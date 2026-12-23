@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net;
 using PcCheck.Checks;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Watch
 {
@@ -11,6 +12,9 @@ namespace PcCheck.Watch
     internal sealed class WatchRecorder
     {
         public static readonly TimeSpan AwayAfter = TimeSpan.FromMinutes(3);
+
+        /// <summary>Короче этого отлучка в истории не показывается.</summary>
+        public static readonly TimeSpan LongAbsence = TimeSpan.FromMinutes(15);
 
         private static readonly TimeSpan Asleep = TimeSpan.FromMinutes(1);
         private static readonly TimeSpan SameEpisode = TimeSpan.FromMinutes(10);
@@ -26,6 +30,7 @@ namespace PcCheck.Watch
         private DateTime? _last, _returned;
         private bool _wasAway;
         private int _blindGpu;
+        private Absence _absence;
 
         /// <param name="open">Отдаёт журнал дня. Если за этот день уже что-то записано, запись продолжается.</param>
         public WatchRecorder(Func<DateTime, WatchDay> open, Func<string, FileFacts> inspect, Func<int, string> commandOf)
@@ -50,16 +55,32 @@ namespace PcCheck.Watch
             Day.Note(problem);
         }
 
+        /// <summary>То, что видно не по показаниям, а сравнением настроек: новое в автозапуске или выключенная защита.</summary>
+        public void Accept(Episode change, DateTime now)
+        {
+            Turn(now);
+            // Узнали уже после полуночи, а случилось до неё: вчерашний день закрыт, поэтому запись идёт в новый.
+            DateTime when = change.From.Date == now.Date && change.From < now ? change.From : now;
+            Touch(change.Kind, change.Subject, change.Detail, when, null, true, e =>
+            {
+                e.Unsigned = change.Unsigned;
+                e.Severe = change.Severe;
+            }, change.Detail, change.Severe);
+        }
+
         public void Accept(WatchSample sample)
         {
             Turn(sample.When);
             TimeSpan step = _last == null ? TimeSpan.Zero : sample.When - _last.Value;
             if (step > TimeSpan.Zero && step < Asleep) Day.Watched += step;
 
+            Absent(sample);
             foreach (KeyValuePair<int, string> process in sample.Programs) See(process.Key, process.Value, sample);
             Connections(sample);
+            foreach (string site in (sample.DnsNames ?? new List<string>()).Select(n => n.TrimEnd('.')).Where(n => Catalog.MiningPool.IsMatch(n)).Distinct(StringComparer.OrdinalIgnoreCase))
+                Touch(EpisodeKind.Pool, site, "", sample.When);
             foreach (SessionFact session in sample.Sessions.Where(s => s.Remote && s.Active))
-                Touch(EpisodeKind.RemoteSession, session.User + (string.IsNullOrEmpty(session.ClientName) ? "" : ", компьютер " + session.ClientName), session.ClientAddress, sample.When);
+                Touch(EpisodeKind.RemoteSession, string.IsNullOrEmpty(session.ClientName) ? session.User : F($"{session.User}, компьютер {session.ClientName}"), session.ClientAddress, sample.When);
             if (sample.Cpu != null) Load(sample);
             _last = sample.When;
         }
@@ -72,7 +93,22 @@ namespace PcCheck.Watch
             _programs.Clear();
             _episodes.Clear();
             _heat.Clear();
+            _absence = null;
             if (finished != null) DayFinished?.Invoke(finished);
+        }
+
+        private void Absent(WatchSample sample)
+        {
+            if (sample.Idle < AwayAfter)
+            {
+                _absence = null;
+                return;
+            }
+            DateTime left = sample.When - sample.Idle;
+            if (_absence == null) _absence = new Absence { From = left < Day.Date ? Day.Date : left };
+            _absence.To = sample.When;
+            _absence.Locked |= sample.Locked;
+            if (_absence.To - _absence.From >= LongAbsence && !Day.Absences.Contains(_absence)) Day.Absences.Add(_absence);
         }
 
         private void See(int id, string path, WatchSample sample)
@@ -93,7 +129,8 @@ namespace PcCheck.Watch
                 Command(id, path, program, sample.When, started && _last != null);
             }
             if (program.Tool != null) Touch(EpisodeKind.RemoteTool, path, program.Tool.Name, sample.When, program.File, program.Row.Starts > 0);
-            if (program.Miner) Touch(EpisodeKind.Miner, path, "", sample.When, program.File);
+            if (program.Trait == Trait.Miner) Touch(EpisodeKind.Miner, path, "", sample.When, program.File);
+            else if (program.Trait != Trait.None) Touch(EpisodeKind.Disguise, path, program.Trait.ToString(), sample.When, program.File);
         }
 
         private Known Remember(string path, DateTime when)
@@ -103,7 +140,7 @@ namespace PcCheck.Watch
             {
                 if (Day.Programs.Count >= MaxPrograms)
                 {
-                    Day.Note("разных программ больше " + MaxPrograms + ", остальные не записаны");
+                    Day.Note(F($"Слишком много разных программ, записаны только первые: {MaxPrograms}"));
                     return null;
                 }
                 Day.Programs.Add(row = new WatchedProgram { Path = path, First = when });
@@ -116,11 +153,10 @@ namespace PcCheck.Watch
         private void Look(Known program, string path)
         {
             FileFacts file = program.File = _inspect(path);
-            string name = Judgement.FileName(path);
             program.Row.Unsigned |= file.Unsigned;
             program.Row.Unverified |= !IsVerified(file);
-            program.Tool = Catalog.RemoteTools.FirstOrDefault(t => Judgement.Matches(t, name, file.OriginalName, file.Description));
-            program.Miner |= Catalog.MinerName.IsMatch(name) || Catalog.MinerName.IsMatch(file.OriginalName ?? "");
+            program.Tool = Catalog.RemoteTools.FirstOrDefault(t => Judgement.Matches(t, Judgement.FileName(path), file.OriginalName, file.Description));
+            if (program.Trait != Trait.Miner) program.Trait = Traits.Of(path, file);
         }
 
         private static bool IsVerified(FileFacts file) => file.Exists && !file.Remote && !file.Unverified;
@@ -134,7 +170,7 @@ namespace PcCheck.Watch
                 program.Row.HiddenCommand |= started && Judgement.NeedsCommand(name, program.File);
                 return;
             }
-            program.Miner |= Catalog.MinerCommand.IsMatch(command);
+            if (Catalog.MinerCommand.IsMatch(command)) program.Trait = Trait.Miner;
             Level level = Judgement.Command(name, command, out _, out _);
             if (level == Level.Ok) return;
 
@@ -146,9 +182,9 @@ namespace PcCheck.Watch
                 string text = Judgement.Short(Secrets.Hide(command), 300);
                 List<string> all = e.Detail.Split('\n').Where(l => l.Length > 0).ToList();
                 if (all.Contains(text) || all.Count > MaxCommands) return;
-                all.Add(all.Count == MaxCommands ? "и другие, они не записаны" : text);
+                all.Add(all.Count == MaxCommands ? T("и другие, они не записаны") : text);
                 e.Detail = string.Join("\n", all);
-            }, severe ? "опасная" : "странная", severe);
+            }, severe ? "severe" : "odd", severe);
         }
 
         private void Connections(WatchSample sample)
@@ -162,6 +198,9 @@ namespace PcCheck.Watch
                 {
                     if (program.Row.Addresses.Count < MaxAddresses && !program.Row.Addresses.Contains(c.RemoteAddress)) program.Row.Addresses.Add(c.RemoteAddress);
                     program.Row.OnlineAway |= sample.Idle >= AwayAfter && !IsShown(sample, path);
+                    if (Catalog.MiningPorts.Contains(c.RemotePort) && !program.File.Trusted) Online(EpisodeKind.Pool, path, c, sample.When, program.File);
+                    // Во временных папках живут и установщики. Сказать сразу стоит, только когда такая программа выходит в интернет.
+                    if (program.File.Unsigned && program.Row.Starts > 0 && Judgement.ZoneOf(path) == Zone.Unusual) Online(EpisodeKind.Stranger, path, c, sample.When, program.File);
                 }
 
                 // Внутри дома к компьютеру подключаются телевизор и телефон, поэтому там важны только порты удалённого доступа.
@@ -176,6 +215,13 @@ namespace PcCheck.Watch
             }
         }
 
+        private void Online(EpisodeKind kind, string path, ConnectionFact c, DateTime when, FileFacts file) => Touch(kind, path, "", when, file, true, e =>
+        {
+            List<string> all = e.Detail.Split(' ').Where(a => a.Length > 0).ToList();
+            string address = c.RemoteAddress + ":" + c.RemotePort;
+            if (all.Count < MaxAddresses && !all.Contains(address)) e.Detail = string.Join(" ", all.Concat(new[] { address }));
+        });
+
         private static bool IsSelf(ConnectionFact c) =>
             c.RemoteAddress == c.LocalAddress || (IPAddress.TryParse(c.RemoteAddress ?? "", out IPAddress ip) && IPAddress.IsLoopback(ip));
 
@@ -187,7 +233,7 @@ namespace PcCheck.Watch
         {
             bool away = sample.Idle >= AwayAfter;
             _blindGpu = sample.Gpu == null ? _blindGpu + 1 : 0;
-            if (_blindGpu >= BlindGpuWindows) Day.Note("Windows не отдаёт загрузку видеокарты");
+            if (_blindGpu >= BlindGpuWindows) Day.Note(T("Windows не отдаёт загрузку видеокарты"));
 
             var load = new Dictionary<string, Busy>(StringComparer.OrdinalIgnoreCase);
             foreach (KeyValuePair<int, string> process in sample.Programs)
@@ -261,7 +307,7 @@ namespace PcCheck.Watch
                 // Предел у каждого вида свой: иначе поток мелочей вытеснил бы удалённый сеанс или майнер.
                 if (!always && Day.Episodes.Count(e => e.Kind == kind) >= MaxEpisodes)
                 {
-                    Day.Note("однотипных событий за день больше " + MaxEpisodes + ", остальные не записаны");
+                    Day.Note(F($"Слишком много однотипных событий за день, записаны только первые: {MaxEpisodes}"));
                     return;
                 }
                 episode = new Episode
@@ -282,7 +328,7 @@ namespace PcCheck.Watch
             public WatchedProgram Row;
             public FileFacts File;
             public KnownTool Tool;
-            public bool Miner;
+            public Trait Trait;
         }
 
         private sealed class Busy

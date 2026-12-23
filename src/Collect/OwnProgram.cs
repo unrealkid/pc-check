@@ -1,17 +1,26 @@
 using System;
 using System.Diagnostics;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
     /// <summary>Сама эта программа. Себя она не проверяет: про неё хозяин и так знает.</summary>
     internal static class OwnProgram
     {
-        public const string Name = "Проверка ПК";
+        /// <summary>Имя для папок и записей в Windows: на любом языке одно и то же.</summary>
+        public const string Id = "PcCheck";
+
+        /// <summary>Имя для человека.</summary>
+        public static string Name => T("Проверка ПК");
+
         public const string ScanArgument = "--scan";
         public const string ReportArgument = "--report";
         public const string WatchArgument = "--watch";
         public const string OfflineArgument = "--offline-scan";
+
+        /// <summary>За ним идёт код языка. Окно с правами администратора может открыться от имени другого человека, и своего выбора у того нет.</summary>
+        public const string LanguageArgument = "--language";
 
         public static readonly string Path = PathForm.Plain(Process.GetCurrentProcess().MainModule.FileName);
 

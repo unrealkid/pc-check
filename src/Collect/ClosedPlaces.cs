@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using PcCheck.Checks;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -12,7 +13,7 @@ namespace PcCheck.Collect
     /// </summary>
     internal sealed class ClosedPlaces
     {
-        private const string AnotherUser = "настройки другого вошедшего пользователя";
+        private static string AnotherUser => T("настройки другого вошедшего пользователя");
 
         private readonly List<string> _names = new List<string>();
 
@@ -27,6 +28,6 @@ namespace PcCheck.Collect
             if (_names.Count > 0) snapshot.Note(step, Text(Names));
         }
 
-        public static string Text(IEnumerable<string> names) => "Windows не дала прочитать: " + Words.List(names.ToList());
+        public static string Text(IEnumerable<string> names) => F($"Windows не дала прочитать: {Words.List(names.Select(StoredText.Shown).ToList())}");
     }
 }

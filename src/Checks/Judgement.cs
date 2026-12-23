@@ -6,6 +6,7 @@ using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Checks
 {
@@ -30,18 +31,18 @@ namespace PcCheck.Checks
         /// <summary>Программы Windows, которые выполняют чужие команды. Опасное может стоять и в конце цепочки: cmd запускает mshta.</summary>
         private static readonly Regex Carrier = new Regex(@"^(powershell|pwsh|cmd|wscript|cscript|mshta|conhost|forfiles|pcalua|explorer|rundll32|regsvr32|certutil|bitsadmin|msiexec|wmic|schtasks|wt)$", Options);
 
-        private static readonly KeyValuePair<Regex, string>[] Misused =
+        private static readonly KeyValuePair<Regex, Func<string>>[] Misused =
         {
-            Rule("mshta", @"(https?:|javascript:|vbscript:)", "Команда открывает страницу из интернета как программу"),
-            Rule("regsvr32", @"/i:\s*https?:", "Команда загружает компонент из интернета"),
-            Rule("rundll32", @"(javascript:|vbscript:|(?<!(FileProtocolHandler|OpenURL)\s+""?)https?:)", "Системная программа запускает сценарий вместо библиотеки"),
-            Rule("certutil", @"[-/](urlcache|decode)", "Команда скачивает или распаковывает скрытый файл"),
-            Rule("bitsadmin", @"/(transfer|setnotifycmdline|addfile)\b", "Команда скрытно скачивает файл"),
-            Rule("msiexec", @"https?:", "Команда устанавливает программу прямо из интернета"),
+            Rule("mshta", @"(https?:|javascript:|vbscript:)", () => T("Команда открывает страницу из интернета как программу")),
+            Rule("regsvr32", @"/i:\s*https?:", () => T("Команда загружает компонент из интернета")),
+            Rule("rundll32", @"(javascript:|vbscript:|(?<!(FileProtocolHandler|OpenURL)\s+""?)https?:)", () => T("Системная программа запускает сценарий вместо библиотеки")),
+            Rule("certutil", @"[-/](urlcache|decode)", () => T("Команда скачивает или распаковывает скрытый файл")),
+            Rule("bitsadmin", @"/(transfer|setnotifycmdline|addfile)\b", () => T("Команда скрытно скачивает файл")),
+            Rule("msiexec", @"https?:", () => T("Команда устанавливает программу прямо из интернета")),
         };
 
-        private static KeyValuePair<Regex, string> Rule(string tool, string arguments, string reason) =>
-            new KeyValuePair<Regex, string>(new Regex(@"(?:^|[\s""'\\/&|(])" + tool + @"(?:\.exe)?[""']?\s[^&|]*?" + arguments, Options), reason);
+        private static KeyValuePair<Regex, Func<string>> Rule(string tool, string arguments, Func<string> reason) =>
+            new KeyValuePair<Regex, Func<string>>(new Regex(@"(?:^|[\s""'\\/&|(])" + tool + @"(?:\.exe)?[""']?\s[^&|]*?" + arguments, Options), reason);
 
         private static readonly Regex DefenderChange = new Regex(@"((add|set)-mppreference[^|;]*-(exclusion|disable)|disableantispyware|disablerealtimemonitoring)", Options);
         private static readonly Regex ScriptPath = new Regex(@"([a-z]:\\[^""*?<>|]+?\.(vbs|vbe|js|jse|wsf|hta|ps1|bat|cmd))(?![\w.])", Options);
@@ -54,29 +55,21 @@ namespace PcCheck.Checks
             return Profile.IsMatch(path) ? Zone.Profile : Zone.Normal;
         }
 
-        public static string ZoneText(string path)
-        {
-            switch (ZoneOf(path))
-            {
-                case Zone.Unusual: return "лежит в необычном для программ месте";
-                case Zone.Profile: return "лежит в папке пользователя, куда программа может записаться без разрешения";
-                default: return null;
-            }
-        }
-
         public static string SignatureText(FileFacts file)
         {
             if (file == null) return null;
-            if (file.Remote) return "Файл на другом компьютере, программа его не открывала";
-            if (file.Unreadable) return "Windows не дала открыть файл";
-            if (!file.Exists) return "Файла нет на диске";
+            if (file.Remote) return T("Файл на другом компьютере, программа его не открывала");
+            if (file.Unreadable) return T("Windows не дала открыть файл");
+            if (!file.Exists) return T("Файла нет на диске");
             switch (file.Signature)
             {
-                case Signature.Unknown: return "Подпись не удалось прочитать";
-                case Signature.Valid: return (file.Packaged ? "Подпись пакета приложения: " : "Подпись: ") + (file.Signer ?? "есть");
-                case Signature.NotSigned: return "Подписи издателя нет";
-                case Signature.Changed: return "Файл изменили после подписи" + (file.Signer == null ? "" : " (" + file.Signer + ")");
-                default: return "Подпись не подтверждена Windows" + (file.Signer == null ? "" : " (" + file.Signer + ")");
+                case Signature.Unknown: return T("Подпись не удалось прочитать");
+                case Signature.Valid:
+                    if (file.Signer == null) return file.Packaged ? T("Подпись пакета приложения: есть") : T("Подпись: есть");
+                    return file.Packaged ? F($"Подпись пакета приложения: {file.Signer}") : F($"Подпись: {file.Signer}");
+                case Signature.NotSigned: return T("Подписи издателя нет");
+                case Signature.Changed: return file.Signer == null ? T("Файл изменили после подписи") : F($"Файл изменили после подписи ({file.Signer})");
+                default: return file.Signer == null ? T("Подпись не подтверждена Windows") : F($"Подпись не подтверждена Windows ({file.Signer})");
             }
         }
 
@@ -95,27 +88,27 @@ namespace PcCheck.Checks
                 if (decoded != null) text += " " + decoded;
             }
 
-            if (Download.IsMatch(text) && Execute.IsMatch(text)) reason = "Команда скачивает код из интернета и сразу запускает его";
-            else if (DefenderChange.IsMatch(text)) reason = "Команда ослабляет защиту Windows";
-            else if (ForeignServer.Match(program + " " + text) is Match server && server.Success && (!server.Groups[1].Success || IsPublic(server.Groups[1].Value))) reason = "Команда запускает файл с чужого сервера в интернете";
-            else if (carrier) reason = Misused.Where(m => m.Key.IsMatch(name + " " + text)).Select(m => m.Value).FirstOrDefault();
+            if (Download.IsMatch(text) && Execute.IsMatch(text)) reason = T("Команда скачивает код из интернета и сразу запускает его");
+            else if (DefenderChange.IsMatch(text)) reason = T("Команда ослабляет защиту Windows");
+            else if (ForeignServer.Match(program + " " + text) is Match server && server.Success && (!server.Groups[1].Success || IsPublic(server.Groups[1].Value))) reason = T("Команда запускает файл с чужого сервера в интернете");
+            else if (carrier) reason = Misused.Where(m => m.Key.IsMatch(name + " " + text)).Select(m => m.Value()).FirstOrDefault();
             if (reason != null) return Level.Danger;
 
             if (encoded.Success)
             {
-                reason = "Содержимое команды закодировано, чтобы его нельзя было прочитать сразу";
+                reason = T("Содержимое команды закодировано, чтобы его нельзя было прочитать сразу");
                 return Level.Warning;
             }
 
             Match script = ScriptHost.IsMatch(name) ? ScriptPath.Match(text) : Match.Empty;
             if (script.Success && ZoneOf(script.Value) == Zone.Unusual)
             {
-                reason = "Запускается сценарий из необычного места: " + script.Value;
+                reason = F($"Запускается сценарий из необычного места: {script.Value}");
                 return Level.Warning;
             }
             if (script.Success && HiddenWindow.IsMatch(text) && ZoneOf(script.Value) == Zone.Profile)
             {
-                reason = "Сценарий запускается в невидимом окне: " + script.Value;
+                reason = F($"Сценарий запускается в невидимом окне: {script.Value}");
                 return Level.Warning;
             }
             return Level.Ok;
@@ -134,7 +127,7 @@ namespace PcCheck.Checks
         {
             List<string> names = s.Processes.Where(p => p.CommandLine == null && p.File != null && NeedsCommand(p.Name, p.File))
                 .Select(p => p.Name).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            if (names.Count > 0) r.Note("Windows не показала команды запуска: " + Words.List(names));
+            if (names.Count > 0) r.Note(F($"Windows не показала команды запуска: {Words.List(names)}"));
         }
 
         /// <summary>За какое время журналы вообще помнят события: Windows стирает старые записи сама.</summary>
@@ -142,16 +135,16 @@ namespace PcCheck.Checks
         {
             List<DateTime> starts = steps.Where(s.JournalFrom.ContainsKey).Select(step => s.JournalFrom[step]).ToList();
             DateTime from = starts.Count == 0 ? DateTime.MinValue : starts.Max();
-            if (from <= s.TakenAt.AddDays(-30)) return "За 30 дней";
-            if (from > s.TakenAt.AddDays(-3)) r.Note("Журнал начинается только с " + Words.Date(from) + ", более старых записей в нём нет");
-            return "С " + Words.Day(from) + " (раньше журнал не помнит)";
+            if (from <= s.TakenAt.AddDays(-30)) return T("Просмотрено 30 дней");
+            if (from > s.TakenAt.AddDays(-3)) r.Note(F($"Журнал начинается только с {Words.Date(from)}, более старых записей в нём нет"));
+            return F($"Записи есть с {Words.Day(from)}, раньше журнал не помнит");
         }
 
         /// <summary>Файл, который Windows не дала проверить, нельзя молча считать хорошим.</summary>
         public static void NoteUnverified(CheckResult r, IEnumerable<FileFacts> files)
         {
             List<string> names = files.Where(f => f != null && f.Unverified).Select(f => FileName(f.Path)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            if (names.Count > 0) r.Note("Не удалось проверить файлы: " + Words.List(names));
+            if (names.Count > 0) r.Note(F($"Не удалось проверить файлы: {Words.List(names)}"));
         }
 
         private static string Decode(string value)
@@ -199,15 +192,11 @@ namespace PcCheck.Checks
 
     public static class Words
     {
-        public static string Count(int n, string one, string few, string many)
+        public static string List(IReadOnlyCollection<string> names)
         {
-            int tens = n % 100, units = n % 10;
-            string word = tens >= 11 && tens <= 14 ? many : units == 1 ? one : units >= 2 && units <= 4 ? few : many;
-            return n + " " + word;
+            string first = string.Join(", ", names.Take(5));
+            return names.Count > 5 ? F($"{first} и ещё {names.Count - 5}") : first;
         }
-
-        public static string List(IReadOnlyCollection<string> names) =>
-            string.Join(", ", names.Take(5)) + (names.Count > 5 ? " и ещё " + (names.Count - 5) : "");
 
         public static string Date(DateTime value) => Day(value) + " " + Time(value);
 

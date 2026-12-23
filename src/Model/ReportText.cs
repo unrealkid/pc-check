@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text;
 using PcCheck.Checks;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Model
 {
@@ -10,22 +11,22 @@ namespace PcCheck.Model
         public static string Verdict(ScanReport report)
         {
             int danger = report.Count(Level.Danger), warning = report.Count(Level.Warning);
-            if (danger > 0) return "Есть опасные признаки: " + danger;
-            if (warning > 0) return "Есть что проверить: " + warning;
-            if (report.Known > 0) return report.Gaps > 0 ? "В проверенной части только знакомое вам" : "Найдено только знакомое вам";
-            return report.Gaps > 0 ? "В проверенной части чисто" : "Следов взлома не найдено";
+            if (danger > 0) return F($"Есть опасные признаки: {danger}");
+            if (warning > 0) return F($"Есть что проверить: {warning}");
+            if (report.Known > 0) return report.Gaps > 0 ? T("В проверенной части только знакомое вам") : T("Найдено только знакомое вам");
+            return report.Gaps > 0 ? T("В проверенной части чисто") : T("Следов взлома не найдено");
         }
 
         public static string Explanation(ScanReport report)
         {
-            string known = report.Known == 0 ? "" : ". Отмечено вами как знакомое: " + report.Known;
-            string skipped = (report.Gaps == 0 ? "" : ". Часть проверок неполная, они отмечены отдельно") + known;
+            string known = report.Known == 0 ? "" : ". " + F($"Отмечено вами как знакомое: {report.Known}");
+            string skipped = (report.Gaps == 0 ? "" : ". " + T("Часть проверок неполная, они отмечены отдельно")) + known;
             switch (report.Worst)
             {
-                case Level.Danger: return "Так выглядят вирусы, майнеры и чужое управление. Начните с красных строк: в каждой написано, что делать" + skipped;
-                case Level.Warning: return "Это ещё не взлом. Так бывает и у обычных программ, поэтому решает одно: знакомо ли вам то, что написано ниже" + skipped;
-                case Level.Skipped: return "Часть проверок пропущена, поэтому вывод неполный" + known;
-                default: return "Явных признаков нет. Это не полная гарантия: хорошо спрятанный вирус может обмануть любую программу внутри Windows" + known;
+                case Level.Danger: return T("Так выглядят вирусы, майнеры и чужое управление. Начните с красных строк: в каждой написано, что делать") + skipped;
+                case Level.Warning: return T("Это ещё не взлом. Так бывает и у обычных программ, поэтому решает одно: знакомо ли вам то, что написано ниже") + skipped;
+                case Level.Skipped: return T("Часть проверок пропущена, поэтому вывод неполный") + known;
+                default: return T("Явных признаков нет. Это не полная гарантия: хорошо спрятанный вирус может обмануть любую программу внутри Windows") + known;
             }
         }
 
@@ -33,11 +34,11 @@ namespace PcCheck.Model
         {
             switch (level)
             {
-                case Level.Danger: return "Опасно";
-                case Level.Warning: return "Проверьте";
-                case Level.Info: return "К сведению";
-                case Level.Skipped: return "Не проверено";
-                default: return "Чисто";
+                case Level.Danger: return T("Опасно");
+                case Level.Warning: return T("Проверьте");
+                case Level.Info: return T("К сведению");
+                case Level.Skipped: return T("Не проверено");
+                default: return T("Чисто");
             }
         }
 
@@ -45,12 +46,12 @@ namespace PcCheck.Model
         {
             Snapshot s = report.Snapshot;
             var text = new StringBuilder();
-            text.AppendLine("Проверка ПК: отчёт");
-            text.AppendLine("Дата: " + Words.Date(s.TakenAt));
-            text.AppendLine("Компьютер: " + s.Machine + ", пользователь: " + s.User);
-            text.AppendLine("Система: " + s.Windows);
-            text.AppendLine("Права администратора: " + (s.Elevated ? "да" : "нет, часть проверок пропущена"));
-            text.AppendLine("Время проверки, секунд: " + (int)report.Seconds);
+            text.AppendLine(T("Проверка ПК: отчёт"));
+            text.AppendLine(F($"Дата: {Words.Date(s.TakenAt)}"));
+            text.AppendLine(F($"Компьютер: {s.Machine}, пользователь: {s.User}"));
+            text.AppendLine(F($"Система: {s.Windows}"));
+            text.AppendLine(s.Elevated ? T("Права администратора: да") : T("Права администратора: нет, часть проверок пропущена"));
+            text.AppendLine(F($"Время проверки, секунд: {(int)report.Seconds}"));
             text.AppendLine();
             text.AppendLine(Verdict(report));
             text.AppendLine(Explanation(report));
@@ -65,16 +66,16 @@ namespace PcCheck.Model
                     text.AppendLine().AppendLine("[" + item.Check.Title + "] " + item.Finding.Title);
                     text.AppendLine("  " + item.Finding.Reason);
                     foreach (string detail in item.Finding.Details) text.AppendLine("  - " + detail);
-                    text.AppendLine(item.Finding.Mark == null ? "  Что делать: " + item.Finding.Advice : "  Вы отметили это знакомым: " + Words.Date(item.Finding.Mark.When));
+                    text.AppendLine("  " + (item.Finding.Mark == null ? F($"Что делать: {item.Finding.Advice}") : F($"Вы отметили это знакомым: {Words.Date(item.Finding.Mark.When)}")));
                 }
             }
 
-            text.AppendLine().AppendLine("ВСЕ ПРОВЕРКИ");
+            text.AppendLine().AppendLine(T("ВСЕ ПРОВЕРКИ"));
             foreach (string section in CheckList.Sections)
             {
                 text.AppendLine().AppendLine(section);
                 foreach (CheckResult r in report.Results.Where(x => x.Section == section))
-                    text.AppendLine("  " + LevelName(r.Level) + ": " + r.Title + ". " + r.Summary + (r.Gap == null ? "" : ". Пробел: " + r.Gap));
+                    text.AppendLine("  " + LevelName(r.Level) + ": " + r.Title + ". " + r.Summary + (r.Gap == null ? "" : ". " + F($"Пробел: {r.Gap}")));
             }
             return text.ToString();
         }

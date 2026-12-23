@@ -7,6 +7,7 @@ using System.Threading;
 using Microsoft.Win32;
 using PcCheck.Model;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -52,9 +53,10 @@ namespace PcCheck.Collect
                 Started = Wmi.Date(r.Item1["CreationDate"]),
                 File = files.Get(r.Item2),
             }).ToList();
+            foreach (ProcessFact process in snapshot.Processes) MinerWords.Look(process.File);
 
             if (hidden.Count > 0)
-                snapshot.Note("processes", "Windows не показала, откуда запущены: " + Checks.Words.List(hidden));
+                snapshot.Note("processes", F($"Windows не показала, откуда запущены: {Checks.Words.List(hidden)}"));
         }
 
         public static void Hidden(Snapshot snapshot, FileInspector files)
@@ -66,8 +68,10 @@ namespace PcCheck.Collect
                 return new ProcessFact { Id = id, Name = file == null ? null : Checks.Judgement.FileName(file.Path), File = file };
             }).ToList();
             if (closed.Count > 0)
-                snapshot.Note("hidden", "Не из общего списка, а рассмотреть Windows не дала: " + Checks.Words.List(closed.Select(id => Checks.Judgement.FileName(ProcessTables.Path(id) ?? "номер " + id)).Distinct().ToList())
-                    + ". Чаще всего это уже закрытые программы");
+            {
+                string names = Checks.Words.List(closed.Select(id => ProcessTables.Path(id) is string path ? Checks.Judgement.FileName(path) : F($"номер {id}")).Distinct().ToList());
+                snapshot.Note("hidden", F($"Не из общего списка, а рассмотреть Windows не дала: {names}. Чаще всего это уже закрытые программы"));
+            }
 
             // Невидимка r77 вычёркивает свои записи из списков реестра, но по точному имени они открываются.
             const string software = @"SOFTWARE\", settings = "$77config", loader = "$77stager";
@@ -76,11 +80,11 @@ namespace PcCheck.Collect
                 // Закрытый раздел с таким именем тоже улика: открыть его не дали, но он есть.
                 bool locked = false;
                 using (RegistryKey key = Hives.OpenMachine(software + settings, view32, _ => locked = true))
-                    if (key != null || locked) snapshot.RootkitTraces.Add(@"Раздел реестра: HKLM\" + software + settings);
+                    if (key != null || locked) snapshot.RootkitTraces.Add(F($@"Раздел реестра: HKLM\{software + settings}"));
                 locked = false;
                 using (RegistryKey key = Hives.OpenMachine(software + loader, view32, _ => locked = true))
                 using (RegistryKey parent = Hives.OpenMachine("SOFTWARE", view32))
-                    if (key != null || locked || parent?.GetValue(loader) != null) snapshot.RootkitTraces.Add(@"Запись реестра: HKLM\" + software + loader);
+                    if (key != null || locked || parent?.GetValue(loader) != null) snapshot.RootkitTraces.Add(F($@"Запись реестра: HKLM\{software + loader}"));
             }
         }
 
@@ -103,7 +107,7 @@ namespace PcCheck.Collect
                 Dictionary<int, double> gpu = counter.Read();
 
                 snapshot.GpuMeasured = gpu != null;
-                if (gpu == null) snapshot.Note("load", "Windows не отдала данные о загрузке видеокарты");
+                if (gpu == null) snapshot.Note("load", T("Windows не отдала данные о загрузке видеокарты"));
                 snapshot.Load = after.Keys.Where(id => id != 0).Select(id => new LoadFact
                 {
                     ProcessId = id,

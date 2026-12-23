@@ -69,7 +69,7 @@ namespace PcCheck.Tests
         public void Flood_of_trifles_does_not_push_out_what_matters()
         {
             for (int port = 10000; port < 10400; port++) See(Here, Connected(port, "8.8.4.4"), Chrome);
-            Assert.Contains("больше 300", _recorder.Day.Problems.Single());
+            Assert.Contains("записаны только первые: 300", _recorder.Day.Problems.Single());
             See(Here, s => s.Sessions.Add(new SessionFact { Id = 2, User = "Мария", Active = true, Remote = true }));
             _commands[100] = "-o stratum+tcp://pool.example:3333";
             See(Here, Started(), Hidden);

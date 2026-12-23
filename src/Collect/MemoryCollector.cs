@@ -6,6 +6,7 @@ using System.Linq;
 using PcCheck.Checks;
 using PcCheck.Model;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -44,8 +45,8 @@ namespace PcCheck.Collect
             List<string> hidden = closed.Where(c => alive.ContainsKey(c.Item1)).Select(c => Judgement.FileName(c.Item2)).ToList();
             if (hidden.Count == 0) return;
             snapshot.Note("memory", snapshot.Elevated
-                ? "Windows не дала заглянуть внутрь: " + Words.List(hidden.Distinct().ToList())
-                : "Без прав администратора не видно, что внутри ещё " + Words.Count(hidden.Count, "программы", "программ", "программ"));
+                ? F($"Windows не дала заглянуть внутрь: {Words.List(hidden.Distinct().ToList())}")
+                : F($"Без прав администратора не видно, что внутри у части программ. Таких программ: {hidden.Count}"));
         }
 
         /// <summary>Администратор видит службы Windows только после того, как попросит об этом отдельно.</summary>

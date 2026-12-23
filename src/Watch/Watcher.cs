@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.IO;
 using System.Threading;
 using PcCheck.Collect;
 using PcCheck.Model;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Watch
 {
@@ -17,7 +17,10 @@ namespace PcCheck.Watch
 
         private readonly WatchJournal _journal;
         private readonly WaitHandle _stop;
-        private readonly Dictionary<string, Tuple<string, FileFacts>> _files = new Dictionary<string, Tuple<string, FileFacts>>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Подпись проверяется один раз, пока файл не изменился: иначе частые запуски грузили бы компьютер.</summary>
+        private readonly FileInspector _files = new FileInspector(true);
+
         private Thread _thread;
 
         public Watcher(string folder, WaitHandle stop)
@@ -39,7 +42,7 @@ namespace PcCheck.Watch
         public void Start()
         {
             // Приоритет обычный: с пониженным майнер, занявший весь процессор, оставил бы наблюдение без времени.
-            _thread = new Thread(Run) { IsBackground = true, Name = "Наблюдение" };
+            _thread = new Thread(Run) { IsBackground = true, Name = "Watch" };
             _thread.Start();
         }
 
@@ -67,6 +70,7 @@ namespace PcCheck.Watch
             recorder.Noticed += e => Noticed?.Invoke(e);
             recorder.DayFinished += _journal.Finish;
             _journal.Forget();
+            var changes = new WatchChanges(DateTime.Now, _files);
 
             // Первая запись сразу: иначе минуту неясно, работает ли наблюдение.
             DateTime last = DateTime.MinValue;
@@ -79,8 +83,11 @@ namespace PcCheck.Watch
                     }
                     catch (Exception error) when (error is Win32Exception || error is InvalidOperationException || WatchJournal.IsTrouble(error))
                     {
-                        recorder.Complain(DateTime.Now, "часть времени Windows не отвечала: " + error.Message.Trim());
+                        recorder.Complain(DateTime.Now, F($"часть времени Windows не отвечала: {error.Message.Trim()}"));
                     }
+                    List<Episode> news = changes.Take(DateTime.Now, out string problem);
+                    foreach (Episode change in news) recorder.Accept(change, DateTime.Now);
+                    if (problem != null) recorder.Complain(DateTime.Now, F($"автозапуск и защиту сравнить не удалось: {problem}"));
                     if (DateTime.UtcNow - last < SaveEvery && DateTime.UtcNow >= last) continue;
                     _journal.Save(recorder.Day);
                     last = DateTime.UtcNow;
@@ -88,30 +95,11 @@ namespace PcCheck.Watch
             _journal.Save(recorder.Day);
         }
 
-        /// <summary>Подпись проверяется один раз, пока файл не изменился: иначе частые запуски грузили бы компьютер.</summary>
         private FileFacts Inspect(string path)
         {
-            string stamp = Stamp(path);
-            if (stamp != null && _files.TryGetValue(path, out Tuple<string, FileFacts> known) && known.Item1 == stamp) return known.Item2;
-            FileFacts facts = new FileInspector().Get(path);
-            if (_files.Count > 5000) _files.Clear();
-            _files[path] = Tuple.Create(stamp, facts);
-            return facts;
-        }
-
-        /// <summary>null: файл не дался. Из-за одного странного пути вроде a.txt:b.exe наблюдение не должно останавливаться.</summary>
-        internal static string Stamp(string path)
-        {
-            try
-            {
-                if (LocalFiles.IsRemote(path)) return "";
-                var file = new FileInfo(path);
-                return file.Exists ? file.Length + "|" + file.LastWriteTimeUtc.Ticks + "|" + file.CreationTimeUtc.Ticks : null;
-            }
-            catch (Exception error) when (WatchJournal.IsTrouble(error))
-            {
-                return null;
-            }
+            FileFacts file = _files.Get(path);
+            MinerWords.Look(file);
+            return file;
         }
     }
 }

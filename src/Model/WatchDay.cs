@@ -27,7 +27,7 @@ namespace PcCheck.Model
         public List<string> Addresses { get; } = new List<string>();
     }
 
-    public enum EpisodeKind { RemoteSession, RemoteTool, Incoming, Load, Command, Miner }
+    public enum EpisodeKind { RemoteSession, RemoteTool, Incoming, Load, Command, Miner, Disguise, Pool, Stranger, Added, Protection }
 
     /// <summary>Событие с началом и концом, на которое стоит взглянуть.</summary>
     public sealed class Episode
@@ -53,6 +53,16 @@ namespace PcCheck.Model
         public bool StoppedOnReturn { get; set; }
     }
 
+    /// <summary>Хозяин отошёл: мышь и клавиатуру никто не трогал.</summary>
+    public sealed class Absence
+    {
+        public DateTime From { get; set; }
+        public DateTime To { get; set; }
+
+        /// <summary>Экран был заблокирован, хотя бы часть этого времени.</summary>
+        public bool Locked { get; set; }
+    }
+
     public sealed class WatchDay
     {
         public DateTime Date { get; set; }
@@ -62,6 +72,7 @@ namespace PcCheck.Model
 
         public List<WatchedProgram> Programs { get; } = new List<WatchedProgram>();
         public List<Episode> Episodes { get; } = new List<Episode>();
+        public List<Absence> Absences { get; } = new List<Absence>();
 
         /// <summary>Чего в журнале не хватает и почему.</summary>
         public List<string> Problems { get; } = new List<string>();

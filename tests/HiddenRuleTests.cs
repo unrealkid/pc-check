@@ -203,10 +203,10 @@ namespace PcCheck.Tests
         }
 
         [Theory]
-        [InlineData(-90, "За 30 дней ", Level.Ok)]
-        [InlineData(-10, "С 11.12.2026 ", Level.Ok)]
-        [InlineData(-1, "Проверено не полностью", Level.Skipped)]
-        public void Journal_answers_only_for_the_time_it_remembers(int days, string start, Level expected)
+        [InlineData(-90, ". Просмотрено 30 дней", Level.Ok)]
+        [InlineData(-10, ". Записи есть с 11.12.2026, раньше журнал не помнит", Level.Ok)]
+        [InlineData(-1, "Проверено не полностью, в видимой части чисто", Level.Skipped)]
+        public void Journal_answers_only_for_the_time_it_remembers(int days, string ending, Level expected)
         {
             Snapshot s = Sample.CleanPc();
             s.JournalFrom["systemlog"] = s.JournalFrom["security"] = s.JournalFrom["rdplog"] = Sample.Now.AddDays(days);
@@ -214,7 +214,7 @@ namespace PcCheck.Tests
             {
                 CheckResult result = s.Check(check);
                 Assert.Equal(expected, result.Level);
-                Assert.StartsWith(start, result.Summary);
+                Assert.EndsWith(ending, result.Summary);
             }
         }
 

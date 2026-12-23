@@ -24,6 +24,9 @@ namespace PcCheck.Model
         /// <summary>Файл на другом компьютере. К нему не обращаемся: программа обещала не выходить в сеть.</summary>
         public bool Remote { get; set; }
 
+        /// <summary>Внутри есть слова, по которым узнают майнеры. Пусто: внутрь не смотрели, это делается только для работающих программ без подписи.</summary>
+        public bool? MinerInside { get; set; }
+
         /// <summary>Файл есть, но Windows не дала его открыть.</summary>
         public bool Unreadable { get; set; }
 
@@ -214,7 +217,8 @@ namespace PcCheck.Model
 
     public enum JournalKind
     {
-        RemoteDesktopLogon, NetworkLogon, FailedLogon, LogCleared, ServiceInstalled, AccountCreated, AdminAdded, PowerOn, Wake
+        RemoteDesktopLogon, NetworkLogon, FailedLogon, LogCleared, ServiceInstalled, AccountCreated, AdminAdded, PowerOn, Wake,
+        PowerOff, Sleep, Crash, LocalLogon, ProtectionOff, ProtectionOn, ExclusionAdded
     }
 
     public sealed class JournalFact
@@ -230,7 +234,9 @@ namespace PcCheck.Model
 
     public sealed class DeviceUseFact
     {
-        public string Device { get; set; }
+        /// <summary>Камера. Иначе микрофон.</summary>
+        public bool Camera { get; set; }
+
         public string App { get; set; }
         public DateTime LastStart { get; set; }
         public bool InUse { get; set; }

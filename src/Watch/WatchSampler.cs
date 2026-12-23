@@ -28,6 +28,13 @@ namespace PcCheck.Watch
         public HashSet<int> Fresh { get; set; } = new HashSet<int>();
 
         public List<ConnectionFact> Connections { get; set; } = new List<ConnectionFact>();
+
+        /// <summary>Имена сайтов, которые недавно спрашивали программы. null: в этот раз не смотрели.</summary>
+        public List<string> DnsNames { get; set; }
+
+        /// <summary>Экран заблокирован.</summary>
+        public bool Locked { get; set; }
+
         public List<SessionFact> Sessions { get; set; } = new List<SessionFact>();
 
         /// <summary>Нагрузка в процентах от всего компьютера. null: в этот раз не измеряли.</summary>
@@ -52,7 +59,7 @@ namespace PcCheck.Watch
         public WatchSample Take()
         {
             Dictionary<int, long> times = ProcessTables.Times();
-            var sample = new WatchSample { When = DateTime.Now, Idle = Idle(), Front = Front(), Connections = SystemTables.Tcp(), Sessions = SystemTables.Sessions() };
+            var sample = new WatchSample { When = DateTime.Now, Idle = Idle(), Front = Front(), Locked = ScreenLock.IsLocked(), Connections = SystemTables.Tcp(), Sessions = SystemTables.Sessions() };
 
             foreach (int gone in _paths.Keys.Where(id => !times.ContainsKey(id)).ToList()) _paths.Remove(gone);
             foreach (int id in times.Keys.Where(i => i > 4))
@@ -66,7 +73,11 @@ namespace PcCheck.Watch
             foreach (int id in _paths.Keys.Where(i => _paths[i] != null && !OwnProgram.Is(_paths[i]))) sample.Programs[id] = _paths[id];
             _last = times;
 
-            if (_turn++ % SamplesPerLoad == 0) MeasureLoad(sample, times);
+            if (_turn++ % SamplesPerLoad == 0)
+            {
+                MeasureLoad(sample, times);
+                sample.DnsNames = SystemTables.DnsNames();
+            }
             return sample;
         }
 

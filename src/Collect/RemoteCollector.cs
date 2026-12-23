@@ -6,6 +6,7 @@ using System.Text;
 using Microsoft.Win32;
 using PcCheck.Model;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -93,7 +94,7 @@ namespace PcCheck.Collect
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
-                snapshot.Partial["toollogs"] = "Не прочитан журнал " + tool + ": " + error.Message;
+                snapshot.Partial["toollogs"] = F($"Не прочитан журнал {tool}: {error.Message}");
             }
         }
     }

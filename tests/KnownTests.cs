@@ -325,7 +325,7 @@ namespace PcCheck.Tests
         public void Damaged_list_is_reported_and_starts_over(string text)
         {
             Directory.CreateDirectory(_own);
-            File.WriteAllText(Path.Combine(_own, "знакомое.txt"), text);
+            File.WriteAllText(Path.Combine(_own, "known.txt"), text);
             Assert.Contains("испорчен", Assert.Throws<InvalidDataException>(() => Store.Load(false)).Message);
             Mark(Entry());
             Assert.NotNull(Next(Entry()).Mark);
@@ -374,7 +374,7 @@ namespace PcCheck.Tests
         public void Command_itself_is_not_written_down()
         {
             Mark(Entry("программа.exe --password СЕКРЕТ"));
-            string text = File.ReadAllText(Path.Combine(_own, "знакомое.txt"));
+            string text = File.ReadAllText(Path.Combine(_own, "known.txt"));
             Assert.Contains("CustomRP", text);
             Assert.DoesNotContain("СЕКРЕТ", text);
         }

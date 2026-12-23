@@ -257,7 +257,7 @@ namespace PcCheck.Tests
         public void Only_old_days_are_forgotten()
         {
             foreach (int age in new[] { 0, 13, 14, 40 }) WatchStore.Save(new WatchDay { Date = _now.Date.AddDays(-age) }, _folder);
-            string stranger = Path.Combine(_folder, "наблюдение за птицами.txt");
+            string stranger = Path.Combine(_folder, "watch for birds.txt");
             File.WriteAllText(stranger, "не наше");
             WatchStore.Forget(_folder, _now);
             Assert.Equal(new[] { _now.Date.AddDays(-13), _now.Date }, WatchStore.Load(_folder, DateTime.MinValue).Select(d => d.Date));

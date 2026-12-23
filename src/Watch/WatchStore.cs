@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using PcCheck.Collect;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Watch
 {
@@ -14,9 +15,9 @@ namespace PcCheck.Watch
         public const int KeptDays = 14;
 
         private const string Header = "Проверка ПК, журнал наблюдения, 1";
-        private const string Prefix = "наблюдение ";
-        private const string TextName = "журнал наблюдения.txt";
-        private const string Aside = ".не прочитан";
+        private const string Prefix = "watch ";
+        private const string TextName = "watch-log.txt";
+        private const string Aside = ".unread";
         private const string DayFormat = "yyyy-MM-dd";
         private const string TimeFormat = "yyyy-MM-dd HH:mm:ss";
 
@@ -32,13 +33,14 @@ namespace PcCheck.Watch
             {
                 File.Delete(path + Aside);
                 File.Move(path, path + Aside);
-                day.Note("прежняя запись этого дня отложена в файл «" + Path.GetFileName(path) + Aside + "»");
+                day.Note(F($"прежняя запись этого дня отложена в файл «{Path.GetFileName(path) + Aside}»"));
             }
             day.Unread = false;
 
             var lines = new List<string> { Header, OwnFolder.Line(new[] { "день", ((long)day.Watched.TotalSeconds).ToString(CultureInfo.InvariantCulture) }.Concat(day.Problems).ToArray()) };
             lines.AddRange(day.Episodes.Select(e => OwnFolder.Line("событие", e.Kind.ToString(), Time(e.From), Time(e.To), e.Subject, e.Detail, Flag(e.Unsigned), Flag(e.ByMicrosoft), Number(e.Cpu), Number(e.Gpu), Flag(e.StoppedOnReturn), Flag(e.Severe), Flag(e.Unverified))));
             lines.AddRange(day.Programs.Select(p => OwnFolder.Line("программа", p.Path, Time(p.First), Time(p.Last), p.Starts.ToString(CultureInfo.InvariantCulture), Flag(p.Unsigned), Flag(p.OnlineAway), Flag(p.Unverified), Flag(p.HiddenCommand), string.Join(" ", p.Addresses))));
+            lines.AddRange(day.Absences.Select(a => OwnFolder.Line("отсутствие", Time(a.From), Time(a.To), Flag(a.Locked))));
             OwnFolder.Write(path, lines);
         }
 
@@ -51,14 +53,14 @@ namespace PcCheck.Watch
         public static void Collect(Snapshot snapshot, string folder, bool running, string otherOwner = null)
         {
             if (otherOwner != null)
-                snapshot.Note("watch", "Проверка идёт от имени «" + Environment.UserName + "», поэтому журнал наблюдения пользователя «" + otherOwner + "» отсюда не виден. Повторите проверку без прав администратора");
+                snapshot.Note("watch", F($"Проверка идёт от имени «{Environment.UserName}», поэтому журнал наблюдения пользователя «{otherOwner}» отсюда не виден. Повторите проверку без прав администратора"));
             try
             {
                 Forget(folder, snapshot.TakenAt);
             }
             catch (IOException error)
             {
-                snapshot.Note("watch", "Старые записи наблюдения остались на диске: " + error.Message);
+                snapshot.Note("watch", F($"Старые записи наблюдения остались на диске: {error.Message}"));
             }
             snapshot.Watch = new WatchFact { Running = running, Days = Load(folder, snapshot.TakenAt.AddDays(1 - KeptDays)) };
         }
@@ -84,7 +86,7 @@ namespace PcCheck.Watch
                 {
                     left = Path.GetFileName(path);
                 }
-            if (left != null) throw new IOException("не удаляется старый журнал «" + left + "»");
+            if (left != null) throw new IOException(F($"не удаляется старый журнал «{left}»"));
         }
 
         private static List<Tuple<string, DateTime>> Files(string folder, string suffix = "")
@@ -125,13 +127,16 @@ namespace PcCheck.Watch
                             program.Addresses.AddRange(f[9].Split(' ').Where(a => a.Length > 0));
                             day.Programs.Add(program);
                             break;
+                        case "отсутствие":
+                            day.Absences.Add(new Absence { From = Time(f[1]), To = Time(f[2]), Locked = f[3] == "1" });
+                            break;
                         default: throw new FormatException();
                     }
             }
             catch (Exception error) when (error is FormatException || error is IndexOutOfRangeException || error is ArgumentException || error is OverflowException || error is IOException || error is UnauthorizedAccessException)
             {
                 day.Unread = true;
-                day.Note(error is IOException || error is UnauthorizedAccessException ? "файл журнала не открылся" : "файл журнала испорчен");
+                day.Note(error is IOException || error is UnauthorizedAccessException ? T("файл журнала не открылся") : T("файл журнала испорчен"));
             }
             return day;
         }

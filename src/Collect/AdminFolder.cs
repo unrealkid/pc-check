@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Security.AccessControl;
 using System.Security.Principal;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -15,7 +16,7 @@ namespace PcCheck.Collect
         private static readonly SecurityIdentifier Windows = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
         private static readonly SecurityIdentifier Everyone = new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null);
 
-        public static string Default => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Проверка ПК");
+        public static string Default => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), OwnProgram.Id);
 
         /// <summary>Папку с таким именем мог заранее создать кто угодно, поэтому важно, чья она.</summary>
         public static bool IsTrusted(string folder)
@@ -32,13 +33,13 @@ namespace PcCheck.Collect
             {
                 DirectorySecurity rights = Rights();
                 if (!Directory.Exists(folder)) Directory.CreateDirectory(folder, rights);
-                if (!IsTrusted(folder)) throw new IOException("папку " + folder + " создал кто-то без прав администратора, запись отменена");
+                if (!IsTrusted(folder)) throw new IOException(F($"папку {folder} создал кто-то без прав администратора, запись отменена"));
                 Directory.SetAccessControl(folder, rights);
             }
             catch (InvalidOperationException error)
             {
                 // Так .NET сообщает, что назначить владельцем администраторов Windows не дала.
-                throw new IOException("не удалось закрыть папку " + folder + " от посторонних: " + error.Message, error);
+                throw new IOException(F($"не удалось закрыть папку {folder} от посторонних: {error.Message}"), error);
             }
         }
 

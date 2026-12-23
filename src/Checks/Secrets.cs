@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Checks
 {
@@ -10,6 +11,9 @@ namespace PcCheck.Checks
         private const int Longest = 4000;
         private const string Name = @"(?:pass|pwd|secret|token|api[-_]?key|access[-_]?key|пароль)";
         private const string Value = @"(?:""[^""]*""|'[^']*'|(?!\()[^\s""'&|;,)]+)";
+
+        /// <summary>Так вместо команды пишется в список для сравнения, на любом языке одинаково.</summary>
+        private const string NotKept = "команда не записана: не удалось проверить, есть ли в ней пароль";
 
         private static readonly Regex[] Places = new[]
         {
@@ -34,7 +38,10 @@ namespace PcCheck.Checks
         }.Select(p => new Regex(p, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(300))).ToArray();
 
         /// <summary>Очень длинная команда обрезается: разбор не должен задерживать наблюдение.</summary>
-        public static string Hide(string command)
+        public static string Hide(string command) => Shown(HideToKeep(command));
+
+        /// <summary>Для значения, которое потом сравнивают: перед показом его пропускают через <see cref="Shown"/>.</summary>
+        internal static string HideToKeep(string command)
         {
             string text = command ?? "";
             if (text.Length > Longest) text = text.Substring(0, Longest);
@@ -45,8 +52,10 @@ namespace PcCheck.Checks
             }
             catch (RegexMatchTimeoutException)
             {
-                return "команда не записана: не удалось проверить, есть ли в ней пароль";
+                return NotKept;
             }
         }
+
+        internal static string Shown(string value) => value == NotKept ? T("команда не записана: не удалось проверить, есть ли в ней пароль") : value;
     }
 }

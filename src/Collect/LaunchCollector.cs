@@ -7,6 +7,7 @@ using Microsoft.Win32;
 using PcCheck.Checks;
 using PcCheck.Model;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -41,16 +42,16 @@ namespace PcCheck.Collect
             {
                 using (RegistryKey key = Hives.OpenUser(sid, Explorer, closed.Add))
                     foreach (string name in key?.GetValueNames() ?? new string[0])
-                        Add(found, FromExplorer(name), key.GetValue(name) is byte[] data && data.Length >= 68 ? Time(data, 60) : null, "меню и рабочий стол");
+                        Add(found, FromExplorer(name), key.GetValue(name) is byte[] data && data.Length >= 68 ? Time(data, 60) : null, T("меню и рабочий стол"));
                 using (RegistryKey key = Hives.OpenUser(sid, Compatibility, closed.Add))
-                    foreach (string name in key?.GetValueNames() ?? new string[0]) Add(found, name, null, "журнал совместимости");
+                    foreach (string name in key?.GetValueNames() ?? new string[0]) Add(found, name, null, T("журнал совместимости"));
                 using (RegistryKey key = Hives.OpenUser(sid + "_Classes", Names, closed.Add))
                     foreach (string name in key?.GetValueNames() ?? new string[0])
-                        Add(found, Regex.Replace(name, @"\.(FriendlyAppName|ApplicationCompany)$", ""), null, "список названий программ");
+                        Add(found, Regex.Replace(name, @"\.(FriendlyAppName|ApplicationCompany)$", ""), null, T("список названий программ"));
             }
 
             if (snapshot.Elevated) Background(found, snapshot, closed);
-            else snapshot.Note("launches", "Без прав администратора не видны фоновые запуски, только то, что открывали через рабочий стол и меню");
+            else snapshot.Note("launches", T("Без прав администратора не видны фоновые запуски, только то, что открывали через рабочий стол и меню"));
 
             closed.NoteIn(snapshot, "launches");
 
@@ -73,18 +74,18 @@ namespace PcCheck.Collect
                     foreach (string sid in users?.GetSubKeyNames() ?? new string[0])
                         using (RegistryKey key = Hives.Open(users, sid, closed.Add))
                             foreach (string name in key?.GetValueNames() ?? new string[0])
-                                if (key.GetValue(name) is byte[] data && data.Length >= 8) Add(found, ProcessTables.FromDevice(name), Time(data, 0), "журнал фоновых запусков");
+                                if (key.GetValue(name) is byte[] data && data.Length >= 8) Add(found, ProcessTables.FromDevice(name), Time(data, 0), T("журнал фоновых запусков"));
 
             string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Prefetch");
             try
             {
                 foreach (FileInfo file in new DirectoryInfo(folder).GetFiles("*.pf"))
                     if (Prefetched.Match(file.Name) is Match match && match.Success)
-                        found.Add(new LaunchFact { Name = match.Groups[1].Value.ToLowerInvariant(), When = file.LastWriteTime, Source = "папка Prefetch" });
+                        found.Add(new LaunchFact { Name = match.Groups[1].Value.ToLowerInvariant(), When = file.LastWriteTime, Source = T("папка Prefetch") });
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
-                snapshot.Note("launches", "Папку Prefetch прочитать не удалось");
+                snapshot.Note("launches", T("Папку Prefetch прочитать не удалось"));
             }
         }
 

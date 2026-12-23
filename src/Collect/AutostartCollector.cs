@@ -8,6 +8,7 @@ using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Win32;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -31,7 +32,7 @@ namespace PcCheck.Collect
             {
                 using (RegistryKey key = Hives.OpenMachine(path, false, _ => closed.Add(@"HKLM\" + path))) AddValues(found, key, @"HKLM\" + path);
                 if (Environment.Is64BitOperatingSystem)
-                    using (RegistryKey key = Hives.OpenMachine(path, true, _ => closed.Add(@"HKLM (32-бит)\" + path))) AddValues(found, key, @"HKLM (32-бит)\" + path);
+                    using (RegistryKey key = Hives.OpenMachine(path, true, _ => closed.Add(StoredText.Machine32 + path))) AddValues(found, key, StoredText.Machine32 + path);
             }
 
             string own;
@@ -40,7 +41,7 @@ namespace PcCheck.Collect
             List<string> loaded = Hives.UserSids();
             List<string> open = Hives.OpenUsers(sid =>
             {
-                snapshot.Note("run", "Нет доступа к автозапуску другого вошедшего пользователя");
+                snapshot.Note("run", T("Нет доступа к автозапуску другого вошедшего пользователя"));
                 snapshot.Closed[sid] = KnownKind.Autostart;
             });
             foreach (string sid in open)
@@ -56,7 +57,7 @@ namespace PcCheck.Collect
             foreach (string place in closed.Names) snapshot.Closed[place] = KnownKind.Autostart;
             closed.NoteIn(snapshot, "run");
             List<string> absent = profiles.Where(p => !loaded.Contains(p.Key, StringComparer.OrdinalIgnoreCase)).Select(p => Path.GetFileName(p.Value)).ToList();
-            if (absent.Count > 0) snapshot.Note("run", "Не видно, что запускается у тех, кто сейчас не вошёл в Windows: " + Checks.Words.List(absent));
+            if (absent.Count > 0) snapshot.Note("run", F($"Не видно, что запускается у тех, кто сейчас не вошёл в Windows: {Checks.Words.List(absent)}"));
             foreach (string sid in profiles.Keys.Where(p => !loaded.Contains(p, StringComparer.OrdinalIgnoreCase))) snapshot.Closed[sid] = KnownKind.Autostart;
 
             AddFolder(found, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), snapshot);
@@ -75,7 +76,7 @@ namespace PcCheck.Collect
                 if (only.Length > 0 && !only.Contains(name, StringComparer.OrdinalIgnoreCase)) continue;
                 string command = Hives.Text(key, name, home);
                 if (string.IsNullOrWhiteSpace(command)) continue;
-                found.Add(new AutostartFact { Kind = AutostartKind.Registry, Name = name.Length == 0 ? "(без имени)" : name, Location = location, Command = command });
+                found.Add(new AutostartFact { Kind = AutostartKind.Registry, Name = name.Length == 0 ? StoredText.Nameless : name, Location = location, Command = command });
             }
         }
 
@@ -92,7 +93,7 @@ namespace PcCheck.Collect
             }
             catch (UnauthorizedAccessException)
             {
-                snapshot.Note("run", "Нет доступа к папке автозапуска другого пользователя");
+                snapshot.Note("run", T("Нет доступа к папке автозапуска другого пользователя"));
                 snapshot.Closed[folder] = KnownKind.Autostart;
                 return;
             }
@@ -164,10 +165,10 @@ namespace PcCheck.Collect
             snapshot.TasksWithoutDescriptor = TasksWithoutDescriptor(closed);
             if (!snapshot.Elevated)
             {
-                snapshot.Note("tasks", "Без прав администратора видны не все задания");
+                snapshot.Note("tasks", T("Без прав администратора видны не все задания"));
                 return;
             }
-            if (unreadable > 0) snapshot.Note("tasks", "Не прочитано заданий: " + unreadable);
+            if (unreadable > 0) snapshot.Note("tasks", F($"Не прочитано заданий: {unreadable}"));
             closed.NoteIn(snapshot, "tasks");
         }
 

@@ -4,7 +4,9 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using PcCheck.Checks;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -16,7 +18,7 @@ namespace PcCheck.Collect
     {
         private const string Header = "Проверка ПК, отмеченное знакомым, 1";
         private const string TimeFormat = "yyyy-MM-dd HH:mm:ss";
-        private const string FileName = "знакомое.txt";
+        private const string FileName = "known.txt";
 
         private readonly string _own, _shared;
         private readonly Func<string, bool> _isTrusted;
@@ -88,8 +90,27 @@ namespace PcCheck.Collect
                 // У одного задания бывает несколько команд. Отметка соседней ничего не говорит про эту.
                 KnownMark last = MarksFor(result, pair.Key).Where(m => !valid.Contains(m)).OrderByDescending(m => m.When).FirstOrDefault();
                 if (last == null) continue;
-                pair.Key.Returned = "Вы отмечали это знакомым " + last.When.ToString("dd.MM.yyyy") + ", но "
-                    + (pair.Value == null ? "сейчас не удалось проверить, прежний ли это файл" : last.Files != pair.Value ? "с тех пор файл изменился" : "с тех пор запись изменилась");
+                string day = Words.Day(last.When);
+                pair.Key.Returned = pair.Value == null ? F($"Вы отмечали это знакомым {day}, но сейчас не удалось проверить, прежний ли это файл")
+                    : last.Files != pair.Value ? F($"Вы отмечали это знакомым {day}, но с тех пор файл изменился")
+                    : F($"Вы отмечали это знакомым {day}, но с тех пор запись изменилась");
+            }
+        }
+
+        /// <summary>Этот файл уже отмечали знакомым в какой-нибудь из проверок, и с тех пор он не изменился.</summary>
+        public bool KnowsFile(string path)
+        {
+            List<KnownMark> marks = _marks.Where(m => m.Subject == Print(m.Check, path.ToUpperInvariant())).ToList();
+            if (marks.Count == 0) return false;
+            try
+            {
+                string files = Print(FilePrint.Of(path));
+                return marks.Any(m => m.Files == files);
+            }
+            catch (Exception error) when (IsUnreadable(error))
+            {
+                // Прежний ли это файл, узнать нельзя, поэтому предупреждение остаётся.
+                return false;
             }
         }
 
@@ -104,7 +125,7 @@ namespace PcCheck.Collect
             }
             catch (Exception error) when (IsUnreadable(error))
             {
-                throw new IOException("файл не прочитался, и узнать его в следующий раз будет нельзя. " + error.Message, error);
+                throw new IOException(F($"файл не прочитался, и узнать его в следующий раз будет нельзя. {error.Message}"), error);
             }
             var mark = new KnownMark { When = DateTime.Now, Check = result.Id, Title = finding.Title, Subject = SubjectOf(result, finding), Same = SameOf(finding), Files = files, Full = full };
             if (full) _prepare(_shared);
@@ -114,7 +135,7 @@ namespace PcCheck.Collect
 
         public void Forget(KnownMark mark, bool full)
         {
-            if (mark.Full && !full) throw new UnauthorizedAccessException("отметку поставили при полной проверке, снять её может только администратор");
+            if (mark.Full && !full) throw new UnauthorizedAccessException(T("отметку поставили при полной проверке, снять её может только администратор"));
             if (mark.Full) _prepare(_shared);
             Save(Others(mark), mark.Full);
         }
@@ -137,7 +158,7 @@ namespace PcCheck.Collect
         {
             string path = FileFor(full);
             if (!File.Exists(path)) return new List<KnownMark>();
-            if (full && !_isTrusted(_shared)) throw new InvalidDataException("отметки полной проверки мог подменить кто угодно, они не учитываются");
+            if (full && !_isTrusted(_shared)) throw new InvalidDataException(T("отметки полной проверки мог подменить кто угодно, они не учитываются"));
             string[] lines = OwnFolder.Read(path);
             try
             {
@@ -149,7 +170,7 @@ namespace PcCheck.Collect
             }
             catch (Exception error) when (error is FormatException || error is IndexOutOfRangeException)
             {
-                throw new InvalidDataException("список того, что вы отметили знакомым, испорчен. Отметьте пункты ещё раз");
+                throw new InvalidDataException(T("список того, что вы отметили знакомым, испорчен. Отметьте пункты ещё раз"));
             }
         }
 
@@ -168,7 +189,7 @@ namespace PcCheck.Collect
 
         private static string FilesOf(Finding finding) => Print(finding.Identity.Files.Select(path =>
         {
-            if (LocalFiles.IsRemote(path)) throw new IOException("Файл лежит на другом компьютере, программа его не открывает");
+            if (LocalFiles.IsRemote(path)) throw new IOException(T("Файл лежит на другом компьютере, программа его не открывает"));
             return finding.Identity.WithoutOpening ? FilePrint.Label(path) : FilePrint.Of(path);
         }).ToArray());
 

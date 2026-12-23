@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using PcCheck.Checks;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -31,7 +32,7 @@ namespace PcCheck.Collect
 
         public static HistoryStore Default => new HistoryStore(OwnFolder.Default, AdminFolder.Default);
 
-        private string FileFor(bool elevated) => elevated ? Path.Combine(_shared, "прошлая полная проверка.txt") : Path.Combine(_own, "прошлая проверка.txt");
+        private string FileFor(bool elevated) => elevated ? Path.Combine(_shared, "last-full-check.txt") : Path.Combine(_own, "last-check.txt");
 
         /// <summary>Без прав администратора видно не больше, чем с ними, поэтому сравнить можно и с полной проверкой. Плохой список не мешает хорошему.</summary>
         public void Load(Snapshot snapshot)
@@ -43,7 +44,7 @@ namespace PcCheck.Collect
                 {
                     string path = FileFor(elevated);
                     if (!File.Exists(path)) continue;
-                    if (elevated && !_isTrusted(_shared)) throw new InvalidDataException("список полной проверки мог подменить кто угодно, он не учитывается");
+                    if (elevated && !_isTrusted(_shared)) throw new InvalidDataException(T("список полной проверки мог подменить кто угодно, он не учитывается"));
                     found.Add(Read(path));
                 }
                 catch (Exception error) when (error is InvalidDataException || error is IOException || error is UnauthorizedAccessException)
@@ -54,7 +55,7 @@ namespace PcCheck.Collect
             snapshot.Previous = found.OrderByDescending(h => h.TakenAt).FirstOrDefault();
             if (failure == null) return;
             if (snapshot.Previous == null) throw failure;
-            snapshot.Note("history", "Один из двух списков для сравнения не прочитался: " + failure.Message.Trim());
+            snapshot.Note("history", F($"Один из двух списков для сравнения не прочитался: {failure.Message.Trim()}"));
         }
 
         /// <summary>Запоминает нынешний список для следующей проверки.</summary>
@@ -93,7 +94,7 @@ namespace PcCheck.Collect
             }
             catch (Exception error) when (error is FormatException || error is IndexOutOfRangeException || error is ArgumentException)
             {
-                throw new InvalidDataException("список с прошлой проверки испорчен, сравнение начнётся заново");
+                throw new InvalidDataException(T("список с прошлой проверки испорчен, сравнение начнётся заново"));
             }
         }
 

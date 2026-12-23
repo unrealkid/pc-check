@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Checks
 {
@@ -15,6 +16,7 @@ namespace PcCheck.Checks
         private const int ShownDays = 7;
 
         private const int Listed = 15;
+        private const string Enabled = "включена", Admin = ", администратор";
 
         /// <summary>Номера версий, длинные коды и хвосты вида _5a3f2 меняются сами, это не новая запись.</summary>
         private static readonly Regex Changing = new Regex(@"\{?[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\}?|\d+(\.\d+)+|_[0-9a-f]{4,8}(?=$|\||\\)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
@@ -29,14 +31,14 @@ namespace PcCheck.Checks
 
         private static readonly Dictionary<KnownKind, string> Titles = new Dictionary<KnownKind, string>
         {
-            [KnownKind.Autostart] = "Новое в автозагрузке", [KnownKind.Task] = "Новое в планировщике заданий", [KnownKind.Service] = "Новое среди служб",
-            [KnownKind.Program] = "Новые установленные программы", [KnownKind.Account] = "Новое в учётных записях",
+            [KnownKind.Autostart] = T("Новое в автозагрузке"), [KnownKind.Task] = T("Новое в планировщике заданий"), [KnownKind.Service] = T("Новое среди служб"),
+            [KnownKind.Program] = T("Новые установленные программы"), [KnownKind.Account] = T("Новое в учётных записях"),
         };
 
         private static readonly Dictionary<KnownKind, string> Lists = new Dictionary<KnownKind, string>
         {
-            [KnownKind.Autostart] = "автозагрузка", [KnownKind.Task] = "планировщик заданий", [KnownKind.Service] = "службы",
-            [KnownKind.Program] = "установленные программы", [KnownKind.Account] = "учётные записи",
+            [KnownKind.Autostart] = T("автозагрузка"), [KnownKind.Task] = T("планировщик заданий"), [KnownKind.Service] = T("службы"),
+            [KnownKind.Program] = T("установленные программы"), [KnownKind.Account] = T("учётные записи"),
         };
 
         public static void News(Snapshot s, CheckResult r)
@@ -47,9 +49,9 @@ namespace PcCheck.Checks
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Info,
-                    Title = "Сравнить пока не с чем",
-                    Why = s.Elevated ? "Это первая проверка на этом компьютере с правами администратора" : "Это первая проверка на этом компьютере",
-                    Advice = "Повторите проверку через несколько дней: здесь появится всё, что добавилось в автозапуск, программы и учётные записи",
+                    Title = T("Сравнить пока не с чем"),
+                    Why = s.Elevated ? T("Это первая проверка на этом компьютере с правами администратора") : T("Это первая проверка на этом компьютере"),
+                    Advice = T("Повторите проверку через несколько дней: здесь появится всё, что добавилось в автозапуск, программы и учётные записи"),
                 });
                 return;
             }
@@ -63,23 +65,38 @@ namespace PcCheck.Checks
                 {
                     Level = account ? Level.Warning : Level.Info,
                     Title = Titles[kind] + ": " + group.Count(),
-                    Why = account ? "Через новую или усиленную учётную запись можно вернуться на компьютер, даже если вы сменили свой пароль"
-                        : "При прошлых проверках этого не было. Сверьте с тем, что вы ставили и обновляли" + (group.Any(i => IsIn(i, s.Previous.Closed)) ? ". В прошлый раз список прочитался не весь, поэтому часть могла быть и раньше" : ""),
-                    Advice = account ? "Если вы никого не добавляли, отключите интернет и удалите лишнего: Параметры, Учётные записи"
-                        : "Незнакомое найдите в других разделах отчёта: там написано, что это за файл",
+                    Why = account ? T("Через новую или усиленную учётную запись можно вернуться на компьютер, даже если вы сменили свой пароль")
+                        : T("При прошлых проверках этого не было. Сверьте с тем, что вы ставили и обновляли")
+                            + (group.Any(i => IsIn(i, s.Previous.Closed)) ? ". " + T("В прошлый раз список прочитался не весь, поэтому часть могла быть и раньше") : ""),
+                    Advice = account ? T("Если вы никого не добавляли, отключите интернет и удалите лишнего: Параметры, Учётные записи")
+                        : T("Незнакомое найдите в других разделах отчёта: там написано, что это за файл"),
                 }.With(group.OrderByDescending(i => i.Unsigned).ThenByDescending(i => i.Appeared).Take(Listed).Select(Line).ToArray())
-                 .With(group.Count() > Listed ? "И ещё " + (group.Count() - Listed) : null));
+                 .With(group.Count() > Listed ? F($"И ещё {group.Count() - Listed}") : null));
             }
 
             List<string> blind = Steps.Keys.Where(k => !s.Previous.Read.Contains(k) && !s.Failed.ContainsKey(Steps[k])).Select(k => Lists[k]).ToList();
-            if (blind.Count > 0) r.Note("В прошлый раз не прочиталось, сравнить не с чем: " + string.Join(", ", blind));
-            r.Summary = "Нового в автозапуске, программах и учётных записях нет. Прошлая проверка: " + Words.Date(s.Previous.TakenAt);
+            if (blind.Count > 0) r.Note(F($"В прошлый раз не прочиталось, сравнить не с чем: {string.Join(", ", blind)}"));
+            r.Summary = F($"Нового в автозапуске, программах и учётных записях нет. Прошлая проверка: {Words.Date(s.Previous.TakenAt)}");
         }
 
         private static string Line(KnownItem item) =>
-            item.Title + (string.IsNullOrEmpty(item.Value) ? "" : ": " + Judgement.Short(item.Value, 200)) + (item.Unsigned ? ", без подписи издателя" : "")
-            + (string.IsNullOrEmpty(item.Before) ? "" : item.Before == item.Value ? ", изменились параметры запуска" : ", раньше было: " + Judgement.Short(item.Before, 200))
-            + ", замечено " + Words.Date(item.Appeared.Value);
+            StoredText.Shown(item.Title) + (string.IsNullOrEmpty(item.Value) ? "" : ": " + Judgement.Short(Shown(item.Kind, item.Value), 200)) + (item.Unsigned ? ", " + T("без подписи издателя") : "")
+            + (string.IsNullOrEmpty(item.Before) ? "" : ", " + (item.Before == item.Value ? T("изменились параметры запуска") : F($"раньше было: {Judgement.Short(Shown(item.Kind, item.Before), 200)}")))
+            + ", " + F($"замечено {Words.Date(item.Appeared.Value)}");
+
+        /// <summary>В списке на диске значения одни и те же на любом языке, иначе смена языка выглядела бы как изменение.</summary>
+        private static string Shown(KnownKind kind, string value)
+        {
+            if (kind != KnownKind.Account) return Secrets.Shown(value);
+            switch (value)
+            {
+                case "включена": return T("включена");
+                case "отключена": return T("отключена");
+                case "включена, администратор": return T("включена, администратор");
+                case "отключена, администратор": return T("отключена, администратор");
+                default: return value;
+            }
+        }
 
         /// <summary>Список для следующей проверки: нынешний, но с датами, когда что заметили.</summary>
         public static History Next(Snapshot s)
@@ -129,14 +146,18 @@ namespace PcCheck.Checks
                 case KnownKind.Task: return s.Tasks.Select(e => Launch(kind, e, e.Location + "|" + e.Name));
                 case KnownKind.Service: return s.Services.Select(e => Launch(kind, e, e.Location + "|" + e.Kind));
                 case KnownKind.Program: return s.Installed.Select(i => new KnownItem { Kind = kind, Id = Stable(i.Name), Title = i.Name, Value = "" });
-                default: return s.Accounts.Select(a => new KnownItem { Kind = kind, Id = a.Sid ?? a.Name, Title = a.Name, Value = (a.Enabled ? "включена" : "отключена") + (a.Admin ? ", администратор" : "") });
+                default: return s.Accounts.Select(a => new KnownItem { Kind = kind, Id = a.Sid ?? a.Name, Title = a.Name, Value = (a.Enabled ? Enabled : "отключена") + (a.Admin ? Admin : "") });
             }
         }
+
+        internal static bool IsEnabled(KnownItem account) => account.Value.StartsWith(Enabled, StringComparison.Ordinal);
+
+        internal static bool IsAdmin(KnownItem account) => account.Value.EndsWith(Admin, StringComparison.Ordinal);
 
         private static KnownItem Launch(KnownKind kind, AutostartFact entry, string id)
         {
             FileFacts file = entry.Payload ?? entry.File;
-            return new KnownItem { Kind = kind, Id = Stable(id), Title = entry.Name, Value = Secrets.Hide(file?.Path), Print = Fingerprint(entry.Command), Unsigned = file != null && file.Unsigned };
+            return new KnownItem { Kind = kind, Id = Stable(id), Title = entry.Name, Value = Secrets.HideToKeep(file?.Path), Print = Fingerprint(entry.Command), Unsigned = file != null && file.Unsigned, Entries = { entry } };
         }
 
         /// <summary>У одного задания бывает несколько действий: добавленное второе тоже новость.</summary>
@@ -147,6 +168,7 @@ namespace PcCheck.Checks
             first.Value = string.Join(", ", all.Select(i => i.Value).Where(v => !string.IsNullOrEmpty(v)).Distinct(StringComparer.OrdinalIgnoreCase));
             first.Print = string.Join(" ", all.Select(i => i.Print).Distinct());
             first.Unsigned = all.Any(i => i.Unsigned);
+            first.Entries.AddRange(all.Skip(1).SelectMany(i => i.Entries));
             return first;
         }
 

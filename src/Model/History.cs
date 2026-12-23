@@ -27,6 +27,9 @@ namespace PcCheck.Model
 
         /// <summary>Известно только во время проверки и в файл не пишется.</summary>
         public bool Unsigned { get; set; }
+
+        /// <summary>Сами записи автозапуска, из которых получился этот пункт. В файл тоже не пишутся.</summary>
+        public List<AutostartFact> Entries { get; } = new List<AutostartFact>();
     }
 
     /// <summary>Список на момент одной проверки.</summary>

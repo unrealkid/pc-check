@@ -3,23 +3,28 @@ using System.Collections.Generic;
 using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Net;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
     internal static class JournalCollector
     {
         private const long Month = 30L * 24 * 3600 * 1000;
-        private const long Week = 7L * 24 * 3600 * 1000;
+
+        private static readonly Regex Exclusion = new Regex(@"\\Windows Defender\\Exclusions\\(Paths|Processes|Extensions|TemporaryPaths)\\(.+?)\s*=\s*0x[0-9a-f]+\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         public static void RemoteDesktop(Snapshot snapshot)
         {
             const string sessions = "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational";
             var found = new List<JournalFact>();
             foreach (Entry entry in Read(snapshot, "rdplog", sessions, "(EventID=21 or EventID=25)", null, Month))
-                if (IsRemote(entry["Address"]))
-                    found.Add(new JournalFact { Kind = JournalKind.RemoteDesktopLogon, When = entry.When, User = entry["User"], Address = entry["Address"] });
+            {
+                bool remote = IsRemote(entry["Address"]);
+                found.Add(new JournalFact { Kind = remote ? JournalKind.RemoteDesktopLogon : JournalKind.LocalLogon, When = entry.When, User = entry["User"], Address = remote ? entry["Address"] : null });
+            }
 
             foreach (Entry entry in Read(snapshot, "rdplog", "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational", "(EventID=1149)", null, Month))
                 if (IsRemote(entry["Param3"]))
@@ -27,7 +32,7 @@ namespace PcCheck.Collect
             snapshot.AddJournal(found);
 
             // Сюда Windows пишет и обычный вход хозяина, поэтому пустым этот журнал сам по себе не бывает.
-            if (!RememberStart(snapshot, "rdplog", sessions)) snapshot.Note("rdplog", "Журнал сеансов Windows пуст или выключен");
+            if (!RememberStart(snapshot, "rdplog", sessions)) snapshot.Note("rdplog", T("Журнал сеансов Windows пуст или выключен"));
         }
 
         public static void SystemLog(Snapshot snapshot, FileInspector files)
@@ -42,19 +47,51 @@ namespace PcCheck.Collect
                 found.Add(new JournalFact { Kind = JournalKind.ServiceInstalled, When = entry.When, Text = entry["ServiceName"], Command = entry["ImagePath"], File = files.Get(path) });
             }
 
-            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=12) and Provider[@Name='Microsoft-Windows-Kernel-General']", null, Week))
+            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=12) and Provider[@Name='Microsoft-Windows-Kernel-General']", null, Month))
                 found.Add(new JournalFact { Kind = JournalKind.PowerOn, When = entry.When });
-            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=1) and Provider[@Name='Microsoft-Windows-Power-Troubleshooter']", null, Week))
+            // Быстрый запуск Windows не считает включением и записывает отдельно.
+            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=27) and Provider[@Name='Microsoft-Windows-Kernel-Boot']", "Data[@Name='BootType']='1'", Month))
+                found.Add(new JournalFact { Kind = JournalKind.PowerOn, When = entry.When });
+            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=1) and Provider[@Name='Microsoft-Windows-Power-Troubleshooter']", null, Month))
                 found.Add(new JournalFact { Kind = JournalKind.Wake, When = entry.When, Text = entry["WakeSourceText"] });
+            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=13) and Provider[@Name='Microsoft-Windows-Kernel-General']", null, Month))
+                found.Add(new JournalFact { Kind = JournalKind.PowerOff, When = entry.When });
+            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=42) and Provider[@Name='Microsoft-Windows-Kernel-Power']", null, Month))
+                found.Add(new JournalFact { Kind = JournalKind.Sleep, When = entry.When });
+            foreach (Entry entry in Read(snapshot, "systemlog", "System", "(EventID=41) and Provider[@Name='Microsoft-Windows-Kernel-Power']", null, Month))
+                found.Add(new JournalFact { Kind = JournalKind.Crash, When = entry.When });
             snapshot.AddJournal(found);
-            if (!RememberStart(snapshot, "systemlog", "System")) snapshot.Note("systemlog", "Системный журнал Windows пуст или выключен");
+            if (!RememberStart(snapshot, "systemlog", "System")) snapshot.Note("systemlog", T("Системный журнал Windows пуст или выключен"));
+        }
+
+        /// <summary>Журнал Защитника открыт и без прав администратора: по нему видно, когда защиту выключали и что ей запретили проверять.</summary>
+        public static void DefenderLog(Snapshot snapshot, TimeSpan age)
+        {
+            const string log = "Microsoft-Windows-Windows Defender/Operational";
+            var found = new List<JournalFact>();
+            foreach (Entry entry in Read(snapshot, "defenderlog", log, "(EventID=5001)", null, (long)age.TotalMilliseconds))
+                found.Add(new JournalFact { Kind = JournalKind.ProtectionOff, When = entry.When });
+            foreach (Entry entry in Read(snapshot, "defenderlog", log, "(EventID=5000)", null, (long)age.TotalMilliseconds))
+                found.Add(new JournalFact { Kind = JournalKind.ProtectionOn, When = entry.When });
+            foreach (Entry entry in Read(snapshot, "defenderlog", log, "(EventID=5007)", null, (long)age.TotalMilliseconds, 5000))
+                if (ExclusionIn(entry["New Value"]) is string exclusion) found.Add(new JournalFact { Kind = JournalKind.ExclusionAdded, When = entry.When, Text = exclusion });
+            snapshot.AddJournal(found);
+        }
+
+        /// <summary>Новое значение настройки выглядит так: HKLM\SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths\C:\Games = 0x0.</summary>
+        internal static string ExclusionIn(string setting)
+        {
+            Match match = Exclusion.Match(setting ?? "");
+            if (!match.Success) return null;
+            string value = match.Groups[2].Value;
+            return match.Groups[1].Value.Equals("Extensions", StringComparison.OrdinalIgnoreCase) ? "*." + value.TrimStart('*', '.') : value;
         }
 
         public static void SecurityLog(Snapshot snapshot)
         {
             if (!snapshot.Elevated)
             {
-                snapshot.Failed["security"] = "Нужны права администратора";
+                snapshot.Failed["security"] = T("Нужны права администратора");
                 return;
             }
             var found = new List<JournalFact>();
@@ -71,7 +108,7 @@ namespace PcCheck.Collect
             foreach (Entry entry in Read(snapshot, "security", "Security", "(EventID=4732)", "Data[@Name='TargetSid']='S-1-5-32-544'", Month))
                 found.Add(new JournalFact { Kind = JournalKind.AdminAdded, When = entry.When, User = entry["MemberSid"], Text = entry["SubjectUserName"] });
             snapshot.AddJournal(found);
-            if (!RememberStart(snapshot, "security", "Security")) snapshot.Note("security", "Журнал безопасности Windows пуст или выключен");
+            if (!RememberStart(snapshot, "security", "Security")) snapshot.Note("security", T("Журнал безопасности Windows пуст или выключен"));
         }
 
         public static bool IsRemote(string address)
@@ -113,7 +150,7 @@ namespace PcCheck.Collect
                         {
                             if (result.Count == limit)
                             {
-                                snapshot.Note(step, "Записей в журнале слишком много, просмотрены последние " + limit);
+                                snapshot.Note(step, F($"Записей в журнале слишком много, просмотрено последних: {limit}"));
                                 break;
                             }
                             result.Add(new Entry(record));

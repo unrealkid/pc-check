@@ -9,6 +9,7 @@ using Microsoft.Win32;
 using PcCheck.Checks;
 using PcCheck.Model;
 using PcCheck.Watch;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -19,16 +20,18 @@ namespace PcCheck.Collect
 
         private readonly string _folder;
         private readonly Snapshot _snapshot = new Snapshot();
-        private readonly FileInspector _files = new FileInspector();
+        private readonly FileInspector _files;
         private readonly KnownStore _known;
         private readonly HashSet<string> _ready = new HashSet<string>();
         private readonly HashSet<string> _reported = new HashSet<string>();
         private readonly List<CheckResult> _results = new List<CheckResult>();
 
         /// <param name="folder">Папка программы: оттуда берутся список с прошлой проверки, отметки «Я это знаю» и журнал наблюдения.</param>
-        public Scanner(string folder)
+        /// <param name="files">Сведения о файлах, если их кто-то уже копит. Иначе свои на один осмотр.</param>
+        public Scanner(string folder, FileInspector files = null)
         {
             _folder = folder;
+            _files = files ?? new FileInspector();
             _known = new KnownStore(folder, AdminFolder.Default);
         }
 
@@ -86,6 +89,41 @@ namespace PcCheck.Collect
             return new ScanReport { Snapshot = _snapshot, Seconds = clock.Elapsed.TotalSeconds, Results = _results.OrderBy(r => order[r.Id]).ToList() };
         }
 
+        /// <summary>Только то, из чего складывается история компьютера: без проверок и без замера нагрузки, поэтому это секунды.</summary>
+        public async Task<Snapshot> PastAsync()
+        {
+            _snapshot.Elevated = IsElevated;
+            await Task.WhenAll(new[]
+            {
+                Step("watch", () => WatchStore.Collect(_snapshot, _folder, WatchControl.IsWatching, WatchControl.OtherOwner)),
+                Step("rdplog", () => JournalCollector.RemoteDesktop(_snapshot)),
+                Step("devices", () => ProtectionCollector.DeviceUse(_snapshot)),
+                Step("defender", () => ProtectionCollector.Defender(_snapshot)),
+                Step("defenderlog", () => JournalCollector.DefenderLog(_snapshot, TimeSpan.FromDays(Timeline.Days))),
+                Step("launches", () => LaunchCollector.Launches(_snapshot, _files)),
+                Step("systemlog", () => JournalCollector.SystemLog(_snapshot, _files)),
+                Step("security", () => JournalCollector.SecurityLog(_snapshot)),
+            }.Select(RunStep));
+            return _snapshot;
+        }
+
+        /// <summary>То, что наблюдение сравнивает раз в несколько минут: кто запускается сам, кто может войти и включена ли защита.</summary>
+        /// <param name="age">За какое время смотреть журнал Защитника.</param>
+        public async Task<Snapshot> SetupAsync(TimeSpan age)
+        {
+            _snapshot.Elevated = IsElevated;
+            await Task.WhenAll(new[]
+            {
+                Step("run", () => AutostartCollector.RunEntries(_snapshot, _files)),
+                Step("services", () => ServiceCollector.Services(_snapshot, _files)),
+                Step("tasks", () => AutostartCollector.Tasks(_snapshot, _files)),
+                Step("accounts", () => ProtectionCollector.Accounts(_snapshot)),
+                Step("defender", () => ProtectionCollector.Defender(_snapshot)),
+                Step("defenderlog", () => JournalCollector.DefenderLog(_snapshot, age)),
+            }.Select(RunStep));
+            return _snapshot;
+        }
+
         private static KeyValuePair<string, Action> Step(string id, Action run) => new KeyValuePair<string, Action>(id, run);
 
         internal async Task RunSteps(IProgress<CheckResult> progress, CancellationToken stop, params KeyValuePair<string, Action>[] steps)
@@ -121,12 +159,12 @@ namespace PcCheck.Collect
             Task work = Task.Factory.StartNew(step.Value, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             if (await Task.WhenAny(work, Task.Delay(StepLimit)) != work)
             {
-                _snapshot.Failed[step.Key] = "Windows не ответила за " + (int)StepLimit.TotalSeconds + " секунд";
+                _snapshot.Failed[step.Key] = F($"Windows не ответила за отведённое время, секунд: {(int)StepLimit.TotalSeconds}");
                 return step.Key;
             }
             // Один сломанный источник не должен срывать весь осмотр, но причина обязана попасть в отчёт.
             if (work.Exception != null)
-                _snapshot.Failed[step.Key] = "Ошибка чтения: " + work.Exception.GetBaseException().Message.Trim();
+                _snapshot.Failed[step.Key] = F($"Ошибка чтения: {work.Exception.GetBaseException().Message.Trim()}");
             return step.Key;
         }
 

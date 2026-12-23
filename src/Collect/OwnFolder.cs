@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -14,7 +15,7 @@ namespace PcCheck.Collect
     /// </summary>
     public static class OwnFolder
     {
-        public static string Default => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Проверка ПК");
+        public static string Default => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), OwnProgram.Id);
 
         public static string Line(params string[] fields) =>
             string.Join("\t", fields.Select(f => (f ?? "").Replace("\\", "\\\\").Replace("\t", "\\t").Replace("\r", "\\r").Replace("\n", "\\n")));
@@ -58,7 +59,7 @@ namespace PcCheck.Collect
             // Программа бывает запущена с правами администратора. Подставная ссылка увела бы её запись в чужое место.
             foreach (string place in new[] { folder, path })
                 if ((File.Exists(place) || Directory.Exists(place)) && (File.GetAttributes(place) & FileAttributes.ReparsePoint) != 0)
-                    throw new IOException(place + " ведёт в другое место, запись отменена");
+                    throw new IOException(F($"{place} ведёт в другое место, запись отменена"));
 
             string fresh = path + ".new";
             using (SafeFileHandle home = FilePlace.OpenFolder(folder))
@@ -69,7 +70,7 @@ namespace PcCheck.Collect
                 {
                     // Ссылку могли подставить уже после проверки, поэтому смотрим, где файл открылся на самом деле.
                     if (!FilePlace.Of(file.SafeFileHandle).Equals(FilePlace.Of(home).TrimEnd('\\') + "\\" + Path.GetFileName(fresh), StringComparison.OrdinalIgnoreCase))
-                        throw new IOException(folder + " подменили во время записи, запись отменена");
+                        throw new IOException(F($"{folder} подменили во время записи, запись отменена"));
                     foreach (string line in lines) writer.WriteLine(line);
                     writer.Flush();
                     file.Flush(true);

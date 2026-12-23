@@ -9,6 +9,7 @@ using Microsoft.Win32;
 using PcCheck.Collect;
 using PcCheck.Model;
 using PcCheck.Native;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Watch
 {
@@ -90,26 +91,26 @@ namespace PcCheck.Watch
             {
                 string owner = OtherOwner;
                 return owner == null ? null
-                    : "Программа сейчас работает от имени «" + Environment.UserName + "», а за компьютером «" + owner + "». Откройте её обычным способом, без прав администратора, и управляйте наблюдением оттуда";
+                    : F($"Программа сейчас работает от имени «{Environment.UserName}», а за компьютером «{owner}». Откройте её обычным способом, без прав администратора, и управляйте наблюдением оттуда");
             }
         }
 
         public string AutostartObstacle =>
             LocalFiles.IsRemote(OwnProgram.Path) || new DriveInfo(Path.GetPathRoot(OwnProgram.Path)).DriveType != DriveType.Fixed
-                ? "Программа открыта с флешки или из сети: пропадёт этот диск, оборвётся и наблюдение. Скопируйте её на диск компьютера и откройте оттуда" : null;
+                ? T("Программа открыта с флешки или из сети: пропадёт этот диск, оборвётся и наблюдение. Скопируйте её на диск компьютера и откройте оттуда") : null;
 
         public void Start()
         {
             if (Scanner.IsElevated) StartThroughDesktop(OwnProgram.Path, OwnProgram.WatchArgument);
             else Process.Start(new ProcessStartInfo(OwnProgram.Path, OwnProgram.WatchArgument) { UseShellExecute = false });
-            if (!Wait(() => IsRunning)) throw new TimeoutException("наблюдение не ответило за " + (int)Patience.TotalSeconds + " секунд");
+            if (!Wait(() => IsRunning)) throw new TimeoutException(F($"наблюдение не ответило за отведённое время, секунд: {(int)Patience.TotalSeconds}"));
         }
 
         public void Stop()
         {
             if (!EventWaitHandle.TryOpenExisting(_signal, out EventWaitHandle signal)) return;
             using (signal) signal.Set();
-            if (!Wait(() => !IsRunning)) throw new TimeoutException("наблюдение не закрылось за " + (int)Patience.TotalSeconds + " секунд");
+            if (!Wait(() => !IsRunning)) throw new TimeoutException(F($"наблюдение не закрылось за отведённое время, секунд: {(int)Patience.TotalSeconds}"));
         }
 
         private static bool Wait(Func<bool> done)
@@ -136,7 +137,7 @@ namespace PcCheck.Watch
                 object location = 0, root = null;
                 int handle = 0;
                 dynamic found = windows.FindWindowSW(ref location, ref root, desktop, ref handle, needObject);
-                if (found == null) throw new InvalidOperationException("рабочий стол Windows не отвечает");
+                if (found == null) throw new InvalidOperationException(T("рабочий стол Windows не отвечает"));
                 found.Document.Application.ShellExecute(path, arguments, Path.GetDirectoryName(path), "open", 1);
             }
             finally
@@ -152,19 +153,19 @@ namespace PcCheck.Watch
             get
             {
                 using (RegistryKey run = Registry.CurrentUser.OpenSubKey(RunKey))
-                    if (!AutostartCommand.Equals(run?.GetValue(OwnProgram.Name) as string, StringComparison.OrdinalIgnoreCase)) return false;
+                    if (!AutostartCommand.Equals(run?.GetValue(OwnProgram.Id) as string, StringComparison.OrdinalIgnoreCase)) return false;
                 // Нечётный первый байт: запись выключили в диспетчере задач.
                 using (RegistryKey approved = Registry.CurrentUser.OpenSubKey(ApprovedKey))
-                    return !(approved?.GetValue(OwnProgram.Name) is byte[] state && state.Length > 0 && (state[0] & 1) == 1);
+                    return !(approved?.GetValue(OwnProgram.Id) is byte[] state && state.Length > 0 && (state[0] & 1) == 1);
             }
         }
 
         public void SetAutostart(bool on)
         {
             using (RegistryKey run = Registry.CurrentUser.CreateSubKey(RunKey))
-                if (on) run.SetValue(OwnProgram.Name, AutostartCommand);
-                else run.DeleteValue(OwnProgram.Name, false);
-            using (RegistryKey approved = Registry.CurrentUser.OpenSubKey(ApprovedKey, true)) approved?.DeleteValue(OwnProgram.Name, false);
+                if (on) run.SetValue(OwnProgram.Id, AutostartCommand);
+                else run.DeleteValue(OwnProgram.Id, false);
+            using (RegistryKey approved = Registry.CurrentUser.OpenSubKey(ApprovedKey, true)) approved?.DeleteValue(OwnProgram.Id, false);
         }
 
         public string WriteJournal()

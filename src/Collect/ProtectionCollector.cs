@@ -6,6 +6,7 @@ using System.Management;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -17,7 +18,7 @@ namespace PcCheck.Collect
         {
             ["Chrome"] = @"SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist",
             ["Edge"] = @"SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist",
-            ["Яндекс Браузер"] = @"SOFTWARE\Policies\YandexBrowser\ExtensionInstallForcelist",
+            [StoredText.Yandex] = @"SOFTWARE\Policies\YandexBrowser\ExtensionInstallForcelist",
             ["Brave"] = @"SOFTWARE\Policies\BraveSoftware\Brave\ExtensionInstallForcelist",
         };
 
@@ -64,7 +65,7 @@ namespace PcCheck.Collect
             }
             catch (ManagementException error)
             {
-                snapshot.Note("defender", "Защитник Windows не ответил: " + error.Message.Trim());
+                snapshot.Note("defender", F($"Защитник Windows не ответил: {error.Message.Trim()}"));
             }
         }
 
@@ -88,7 +89,7 @@ namespace PcCheck.Collect
                 known.TryGetValue(Convert.ToInt64(row["ThreatID"]), out Tuple<string, bool> threat);
                 facts.Threats.Add(new ThreatFact
                 {
-                    Name = threat?.Item1 ?? "Угроза " + row["ThreatID"],
+                    Name = threat?.Item1 ?? F($"Угроза {row["ThreatID"]}"),
                     Active = threat?.Item2,
                     When = Wmi.Date(row["InitialDetectionTime"]),
                     Resources = (row["Resources"] as string[] ?? new string[0]).ToList(),
@@ -124,16 +125,16 @@ namespace PcCheck.Collect
         {
             using (RegistryKey key = Hives.OpenUser(sid, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System", closed.Add))
             {
-                if (Hives.Number(key, "DisableTaskMgr", 0) != 0) facts.BlockedTools.Add("Диспетчер задач");
-                if (Hives.Number(key, "DisableRegistryTools", 0) != 0) facts.BlockedTools.Add("Редактор реестра");
+                if (Hives.Number(key, "DisableTaskMgr", 0) != 0) facts.BlockedTools.Add(T("Диспетчер задач"));
+                if (Hives.Number(key, "DisableRegistryTools", 0) != 0) facts.BlockedTools.Add(T("Редактор реестра"));
             }
             using (RegistryKey key = Hives.OpenUser(sid, @"SOFTWARE\Policies\Microsoft\Windows\System", closed.Add))
-                if (Hives.Number(key, "DisableCMD", 0) != 0) facts.BlockedTools.Add("Командная строка");
+                if (Hives.Number(key, "DisableCMD", 0) != 0) facts.BlockedTools.Add(T("Командная строка"));
 
             using (RegistryKey key = Hives.OpenUser(sid, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings", closed.Add))
             {
                 if (Hives.Number(key, "ProxyEnable", 0) == 1 && key.GetValue("ProxyServer") is string proxy) facts.Proxies.Add(proxy);
-                if (key?.GetValue("AutoConfigURL") is string script && script.Length > 0) facts.Proxies.Add("Сценарий: " + script);
+                if (key?.GetValue("AutoConfigURL") is string script && script.Length > 0) facts.Proxies.Add(StoredText.Script + script);
             }
 
             using (RegistryKey key = Hives.OpenUser(sid, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU", closed.Add))
@@ -157,9 +158,15 @@ namespace PcCheck.Collect
             try
             {
                 int current = policy.CurrentProfileTypes;
-                foreach (var profile in new[] { Tuple.Create(1, "доменная сеть"), Tuple.Create(2, "частная сеть"), Tuple.Create(4, "общедоступная сеть") })
+                var profiles = new[]
+                {
+                    Tuple.Create(1, T("доменная сеть"), T("доменная сеть (используется сейчас)")),
+                    Tuple.Create(2, T("частная сеть"), T("частная сеть (используется сейчас)")),
+                    Tuple.Create(4, T("общедоступная сеть"), T("общедоступная сеть (используется сейчас)")),
+                };
+                foreach (var profile in profiles)
                     if (!(bool)policy.FirewallEnabled[profile.Item1])
-                        facts.FirewallOff.Add(profile.Item2 + ((current & profile.Item1) != 0 ? " (используется сейчас)" : ""));
+                        facts.FirewallOff.Add((current & profile.Item1) != 0 ? profile.Item3 : profile.Item2);
             }
             finally
             {
@@ -200,7 +207,7 @@ namespace PcCheck.Collect
             const string root = @"SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\";
             var closed = new ClosedPlaces();
             foreach (string sid in Hives.OpenUsers(closed.AddUser))
-                foreach (var device in new[] { Tuple.Create("webcam", "Камера"), Tuple.Create("microphone", "Микрофон") })
+                foreach (var device in new[] { Tuple.Create("webcam", true), Tuple.Create("microphone", false) })
                     using (RegistryKey key = Hives.OpenUser(sid, root + device.Item1, closed.Add))
                     {
                         AddDeviceUse(snapshot, key, device.Item2, n => n, closed);
@@ -211,7 +218,7 @@ namespace PcCheck.Collect
             closed.NoteIn(snapshot, "devices");
         }
 
-        private static void AddDeviceUse(Snapshot snapshot, RegistryKey key, string device, Func<string, string> title, ClosedPlaces closed)
+        private static void AddDeviceUse(Snapshot snapshot, RegistryKey key, bool camera, Func<string, string> title, ClosedPlaces closed)
         {
             foreach (string name in key?.GetSubKeyNames() ?? new string[0])
                 using (RegistryKey app = Hives.Open(key, name, closed.Add))
@@ -219,7 +226,7 @@ namespace PcCheck.Collect
                     if (!(app?.GetValue("LastUsedTimeStart") is long start) || start <= 0) continue;
                     snapshot.DeviceUse.Add(new DeviceUseFact
                     {
-                        Device = device,
+                        Camera = camera,
                         App = title(name),
                         LastStart = DateTime.FromFileTime(start),
                         InUse = app.GetValue("LastUsedTimeStop") is long stop && stop == 0,

@@ -120,7 +120,7 @@ namespace PcCheck.Tests
         public void Old_journal_held_by_another_program_does_not_stop_watching()
         {
             Directory.CreateDirectory(_folder);
-            string old = Path.Combine(_folder, "наблюдение 2020-01-01.txt");
+            string old = Path.Combine(_folder, "watch 2020-01-01.txt");
             var said = new List<string>();
             using (new FileStream(old, FileMode.Create, FileAccess.Write, FileShare.None))
             using (var stop = new ManualResetEvent(false))
@@ -140,7 +140,7 @@ namespace PcCheck.Tests
                 Assert.True(finished.WaitOne(30000));
                 Assert.Null(failure);
             }
-            Assert.Contains("наблюдение 2020-01-01.txt", Assert.Single(said));
+            Assert.Contains("watch 2020-01-01.txt", Assert.Single(said));
         }
 
         [Theory]
@@ -149,7 +149,7 @@ namespace PcCheck.Tests
         [InlineData("C:\\a|b<c>.exe")]
         public void Strange_path_is_no_reason_to_stop(string path)
         {
-            Assert.Null(Watcher.Stamp(path));
+            Assert.Null(FileInspector.Stamp(path));
             Assert.False(new FileInspector().Get(path).Trusted);
         }
 

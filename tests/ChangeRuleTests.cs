@@ -18,9 +18,9 @@ namespace PcCheck.Tests
 
         private HistoryStore Store => new HistoryStore(Path.Combine(_folder, "своя"), Path.Combine(_folder, "общая"), _ => true);
 
-        private string OwnList => Path.Combine(_folder, "своя", "прошлая проверка.txt");
+        private string OwnList => Path.Combine(_folder, "своя", "last-check.txt");
 
-        private string FullList => Path.Combine(_folder, "общая", "прошлая полная проверка.txt");
+        private string FullList => Path.Combine(_folder, "общая", "last-full-check.txt");
 
         public void Dispose()
         {

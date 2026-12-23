@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Native
 {
@@ -42,7 +43,7 @@ namespace PcCheck.Native
                     Marshal.FreeHGlobal(buffer);
                 }
             }
-            throw new InvalidOperationException("Таблица соединений меняется быстрее, чем читается");
+            throw new InvalidOperationException(T("Таблица соединений меняется быстрее, чем читается"));
         }
 
         private static void AddRow(IntPtr row, bool v4, List<ConnectionFact> result)
@@ -89,7 +90,7 @@ namespace PcCheck.Native
                     result.Add(new SessionFact
                     {
                         Id = info.Id,
-                        User = string.IsNullOrEmpty(user) ? "имя неизвестно" : user,
+                        User = string.IsNullOrEmpty(user) ? T("имя неизвестно") : user,
                         Active = active,
                         Remote = remote,
                         ClientName = QueryText(info.Id, 10),
@@ -137,7 +138,7 @@ namespace PcCheck.Native
         /// <summary>Имена сайтов, которые компьютер недавно запрашивал: то же, что показывает ipconfig /displaydns.</summary>
         public static List<string> DnsNames()
         {
-            if (!DnsGetCacheDataTable(out IntPtr entry)) throw new InvalidOperationException("Windows не отдала список недавних адресов");
+            if (!DnsGetCacheDataTable(out IntPtr entry)) throw new InvalidOperationException(T("Windows не отдала список недавних адресов"));
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             while (entry != IntPtr.Zero)
             {

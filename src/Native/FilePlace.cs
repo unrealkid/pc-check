@@ -4,6 +4,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Native
 {
@@ -23,7 +24,7 @@ namespace PcCheck.Native
         {
             var text = new StringBuilder(32768);
             int length = GetFinalPathNameByHandle(handle, text, text.Capacity, 0);
-            if (length == 0 || length >= text.Capacity) throw Trouble("Windows не назвала место файла");
+            if (length == 0 || length >= text.Capacity) throw Trouble(T("Windows не назвала место файла"));
             return text.ToString();
         }
 

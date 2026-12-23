@@ -1,19 +1,26 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Checks
 {
     public sealed class KnownTool
     {
-        public KnownTool(string name, string pattern, bool oftenAbused = false, string note = null)
+        public KnownTool(string name, string pattern, bool oftenAbused = false, string note = null, string title = null)
         {
             Name = name;
+            Title = title ?? name;
             Pattern = new Regex(pattern, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
             OftenAbused = oftenAbused;
             Note = note;
         }
 
+        /// <summary>У программ удалённого доступа одинаково на любом языке: записывается в журнал наблюдения.</summary>
         public string Name { get; }
+
+        /// <summary>Название для показа. Торговые названия везде одинаковые.</summary>
+        public string Title { get; }
+
         public Regex Pattern { get; }
 
         /// <summary>Эту программу мошенники регулярно ставят скрытно, без ведома хозяина.</summary>
@@ -30,9 +37,9 @@ namespace PcCheck.Checks
             new KnownTool("AnyDesk", @"^anydesk"),
             new KnownTool("TeamViewer", @"^(teamviewer|tv_w32|tv_x64)"),
             new KnownTool("RustDesk", @"^rustdesk"),
-            new KnownTool("Удалённый рабочий стол Chrome", @"^(remoting_host|remoting_desktop|chrome remote desktop host)"),
-            new KnownTool("Быстрая помощь Windows", @"^(quickassist|quick assist$)"),
-            new KnownTool("Удалённый помощник Windows", @"^msra(\.exe)?$"),
+            new KnownTool("Удалённый рабочий стол Chrome", @"^(remoting_host|remoting_desktop|chrome remote desktop host)", title: T("Удалённый рабочий стол Chrome")),
+            new KnownTool("Быстрая помощь Windows", @"^(quickassist|quick assist$)", title: T("Быстрая помощь Windows")),
+            new KnownTool("Удалённый помощник Windows", @"^msra(\.exe)?$", title: T("Удалённый помощник Windows")),
             new KnownTool("Parsec", @"^(parsec|pservice\.exe)"),
             new KnownTool("Splashtop", @"^(splashtop|srserver|sragent|srmanager|strwinclt)", true),
             new KnownTool("RMS, Remote Utilities", @"^(rutserv|rfusclient|remote utilities|remote manipulator|rms (host|агент|хост))", true),
@@ -66,22 +73,22 @@ namespace PcCheck.Checks
             new KnownTool("NoMachine", @"^(nomachine|nxserver|nxservice)"),
             new KnownTool("Sunshine", @"^sunshine(svc)?(\.exe)?$"),
             new KnownTool("Bomgar, BeyondTrust", @"^(bomgar|beyondtrust remote)", true),
-            new KnownTool("PsExec", @"^psexesvc", true, "Служба PsExec появляется, когда на компьютере удалённо выполняли команды."),
+            new KnownTool("PsExec", @"^psexesvc", true, T("Служба PsExec появляется, когда на компьютере удалённо выполняли команды.")),
         };
 
         /// <summary>Законные программы, которые умеют двигать мышь и печатать. Их легко принять за чужое управление.</summary>
         public static readonly KnownTool[] InputTools =
         {
-            new KnownTool("Claude", @"^claude(\.exe)?$", false, "Помощник с ИИ. Если ему разрешено управление компьютером, он сам двигает мышь и открывает окна."),
-            new KnownTool("Codex", @"^codex", false, "Помощник с ИИ. Может сам запускать программы и команды, а с разрешения и управлять окнами."),
-            new KnownTool("ChatGPT", @"^chatgpt(\.exe)?$", false, "Помощник с ИИ. Режим агента может сам работать в окнах и браузере."),
-            new KnownTool("AutoHotkey", @"^autohotkey", false, "Выполняет сценарии, которые нажимают клавиши и двигают мышь."),
-            new KnownTool("AutoIt", @"^autoit3", false, "Выполняет сценарии, которые нажимают клавиши и двигают мышь."),
-            new KnownTool("Power Automate", @"^pad\.(robot|console\.host)", false, "Выполняет записанные действия с мышью и окнами."),
-            new KnownTool("UiPath", @"^uirobot", false, "Выполняет записанные действия с мышью и окнами."),
-            new KnownTool("Запись макросов", @"^(tinytask|macrorecorder|jitbit|pulover|opautoclicker|autoclicker)", false, "Повторяет записанные движения мыши."),
-            new KnownTool("Мышь без границ", @"^(mousewithoutborders|powertoys\.mousewithoutborders)", false, "Одна мышь на несколько компьютеров: курсором можно управлять с соседнего."),
-            new KnownTool("Synergy, Barrier, Deskflow", @"^(synergy|barriers?|barrierc|input-?leap|deskflow)", false, "Одна мышь на несколько компьютеров: курсором можно управлять с соседнего."),
+            new KnownTool("Claude", @"^claude(\.exe)?$", false, T("Помощник с ИИ. Если ему разрешено управление компьютером, он сам двигает мышь и открывает окна.")),
+            new KnownTool("Codex", @"^codex", false, T("Помощник с ИИ. Может сам запускать программы и команды, а с разрешения и управлять окнами.")),
+            new KnownTool("ChatGPT", @"^chatgpt(\.exe)?$", false, T("Помощник с ИИ. Режим агента может сам работать в окнах и браузере.")),
+            new KnownTool("AutoHotkey", @"^autohotkey", false, T("Выполняет сценарии, которые нажимают клавиши и двигают мышь.")),
+            new KnownTool("AutoIt", @"^autoit3", false, T("Выполняет сценарии, которые нажимают клавиши и двигают мышь.")),
+            new KnownTool("Power Automate", @"^pad\.(robot|console\.host)", false, T("Выполняет записанные действия с мышью и окнами.")),
+            new KnownTool("UiPath", @"^uirobot", false, T("Выполняет записанные действия с мышью и окнами.")),
+            new KnownTool(T("Запись макросов"), @"^(tinytask|macrorecorder|jitbit|pulover|opautoclicker|autoclicker)", false, T("Повторяет записанные движения мыши.")),
+            new KnownTool(T("Мышь без границ"), @"^(mousewithoutborders|powertoys\.mousewithoutborders)", false, T("Одна мышь на несколько компьютеров: курсором можно управлять с соседнего.")),
+            new KnownTool("Synergy, Barrier, Deskflow", @"^(synergy|barriers?|barrierc|input-?leap|deskflow)", false, T("Одна мышь на несколько компьютеров: курсором можно управлять с соседнего.")),
         };
 
         /// <summary>Порты, через которые заходят на чужой компьютер. Порт 3389 проверяется отдельно: у удалённого рабочего стола есть своя настройка.</summary>

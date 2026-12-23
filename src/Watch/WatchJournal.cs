@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security;
+using PcCheck.Checks;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Watch
 {
@@ -41,16 +43,16 @@ namespace PcCheck.Watch
 
         public void Save(WatchDay today)
         {
-            Try("Журнал наблюдения не записывается", () => WatchStore.Save(today, _folder));
+            Try(T("Журнал наблюдения не записывается"), () => WatchStore.Save(today, _folder));
             foreach (WatchDay day in _finished.ToList())
-                Try("Журнал за " + day.Date.ToString("dd.MM.yyyy") + " пока не записан", () =>
+                Try(F($"Журнал за {Words.Day(day.Date)} пока не записан"), () =>
                 {
                     WatchStore.Save(day, _folder);
                     _finished.Remove(day);
                 });
         }
 
-        public void Forget() => Try("Старые записи остались на диске", () => WatchStore.Forget(_folder, DateTime.Now));
+        public void Forget() => Try(T("Старые записи остались на диске"), () => WatchStore.Forget(_folder, DateTime.Now));
 
         private void Try(string trouble, Action action)
         {

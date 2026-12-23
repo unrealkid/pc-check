@@ -6,6 +6,7 @@ using System.Management;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
@@ -66,9 +67,9 @@ namespace PcCheck.Collect
             }
             catch (Exception error) when (!snapshot.Elevated && (error is ManagementException || error is UnauthorizedAccessException))
             {
-                snapshot.Failed["wmi"] = "Нужны права администратора";
+                snapshot.Failed["wmi"] = T("Нужны права администратора");
             }
-            if (!snapshot.Elevated && snapshot.WmiConsumers.Count == 0) snapshot.Failed["wmi"] = "Нужны права администратора";
+            if (!snapshot.Elevated && snapshot.WmiConsumers.Count == 0) snapshot.Failed["wmi"] = T("Нужны права администратора");
         }
 
         public static void Hijacks(Snapshot snapshot, FileInspector files)
@@ -101,7 +102,7 @@ namespace PcCheck.Collect
         {
             const string options = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options";
             const string windows = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows";
-            string root = view32 ? @"HKLM (32-бит)\" : @"HKLM\";
+            string root = view32 ? StoredText.Machine32 : @"HKLM\";
             using (RegistryKey list = Hives.OpenMachine(options, view32, closed.Add))
             {
                 foreach (string name in list?.GetSubKeyNames() ?? new string[0])

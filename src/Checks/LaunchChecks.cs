@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using PcCheck.Model;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Checks
 {
     /// <summary>Программы, которых не видно в обычном списке: спрятанные и уже закрывшиеся.</summary>
     internal static class LaunchChecks
     {
-        private const string Offline = "Отключите интернет и запустите автономную проверку Защитника: она работает до загрузки Windows, и спрятаться от неё труднее";
+        private static string Offline => T("Отключите интернет и запустите автономную проверку Защитника: она работает до загрузки Windows, и спрятаться от неё труднее");
 
         private static readonly Regex WindowsFolder = new Regex(@"^[a-z]:\\(windows|windows\.old|\$windows\.~\w+)\\", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
@@ -19,21 +20,21 @@ namespace PcCheck.Checks
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Danger,
-                    Title = "Программа прячется от Windows: " + (p.Name ?? "номер " + p.Id),
-                    Why = "Она работает, но её нет в общем списке процессов. Диспетчер задач и антивирус её тоже не видят",
+                    Title = p.Name == null ? F($"Программа прячется от Windows: номер {p.Id}") : F($"Программа прячется от Windows: {p.Name}"),
+                    Why = T("Она работает, но её нет в общем списке процессов. Диспетчер задач и антивирус её тоже не видят"),
                     Advice = Offline,
                     FilePath = p.Path,
-                }.With("Номер процесса: " + p.Id, p.Path == null ? null : "Файл: " + p.Path, Judgement.SignatureText(p.File)));
+                }.With(F($"Номер процесса: {p.Id}"), p.Path == null ? null : F($"Файл: {p.Path}"), Judgement.SignatureText(p.File)));
 
             if (s.RootkitTraces.Count > 0)
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Danger,
-                    Title = "Найден след программы-невидимки r77",
-                    Why = "Она прячет файлы, процессы и записи автозапуска. С ней часто ходят скрытые майнеры",
+                    Title = T("Найден след программы-невидимки r77"),
+                    Why = T("Она прячет файлы, процессы и записи автозапуска. С ней часто ходят скрытые майнеры"),
                     Advice = Offline,
                 }.With(s.RootkitTraces.ToArray()));
-            r.Summary = "Все работающие процессы есть в общем списке Windows";
+            r.Summary = T("Все работающие процессы есть в общем списке Windows");
         }
 
         /// <summary>Стоит ли ради этого запуска открывать файл и проверять подпись.</summary>
@@ -52,22 +53,22 @@ namespace PcCheck.Checks
             {
                 LaunchFact launch = group.OrderByDescending(Trust).ThenByDescending(l => l.When ?? DateTime.MinValue).First();
                 bool vouched = launch.File != null && launch.File.Trusted;
-                string danger = Catalog.MinerName.IsMatch(launch.Name) ? "Имя программы совпадает с известным майнером"
+                string danger = Catalog.MinerName.IsMatch(launch.Name) ? T("Имя программы совпадает с известным майнером")
                     : vouched ? null
-                    : Catalog.TrojanName.IsMatch(launch.Name) ? "Имя совпадает с известным трояном"
-                    : ProgramChecks.DoubleExtension.IsMatch(launch.Name) ? "Программа прикидывается документом или картинкой: у файла два расширения"
-                    : IsFakeSystem(launch) ? "Имя как у программы Windows, но запускали её из другого места"
+                    : Catalog.TrojanName.IsMatch(launch.Name) ? T("Имя совпадает с известным трояном")
+                    : ProgramChecks.DoubleExtension.IsMatch(launch.Name) ? T("Программа прикидывается документом или картинкой: у файла два расширения")
+                    : IsFakeSystem(launch) ? T("Имя как у программы Windows, но запускали её из другого места")
                     : null;
                 if (danger != null)
                 {
                     r.Findings.Add(new Finding
                     {
                         Level = Level.Danger,
-                        Title = "Запускалась опасная программа: " + launch.Name,
-                        Why = danger + ". Сейчас она может быть закрыта",
-                        Advice = "Если вы не запускали её сами, проверьте компьютер полной проверкой антивируса",
+                        Title = F($"Запускалась опасная программа: {launch.Name}"),
+                        Why = danger + ". " + T("Сейчас она может быть закрыта"),
+                        Advice = T("Если вы не запускали её сами, проверьте компьютер полной проверкой антивируса"),
                         FilePath = launch.Path,
-                    }.With(Where(launch), "Откуда известно: " + launch.Source, Judgement.SignatureText(launch.File)));
+                    }.With(Where(launch), F($"Откуда известно: {launch.Source}"), Judgement.SignatureText(launch.File)));
                     continue;
                 }
 
@@ -81,20 +82,20 @@ namespace PcCheck.Checks
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Warning,
-                    Title = "Недавно запускались программы без подписи из необычных мест: " + unsigned.Count,
-                    Why = "Временные и общие папки: любимое место вирусов, но так работают и некоторые установщики",
-                    Advice = "Незнакомый файл проверьте на VirusTotal",
+                    Title = F($"Недавно запускались программы без подписи из необычных мест: {unsigned.Count}"),
+                    Why = T("Временные и общие папки: любимое место вирусов, но так работают и некоторые установщики"),
+                    Advice = T("Незнакомый файл проверьте на VirusTotal"),
                     FilePath = unsigned[0].Path,
                 }.With(Listed(unsigned)));
             if (gone.Count > 0)
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Info,
-                    Title = "Запускались из временных папок и уже удалены: " + gone.Count,
-                    Why = "Обычно это установщики и обновления: они убирают за собой. Вирусы стирают себя так же",
-                    Advice = "Сверьте даты с тем, что вы устанавливали",
+                    Title = F($"Запускались из временных папок и уже удалены: {gone.Count}"),
+                    Why = T("Обычно это установщики и обновления: они убирают за собой. Вирусы стирают себя так же"),
+                    Advice = T("Сверьте даты с тем, что вы устанавливали"),
                 }.With(Listed(gone)));
-            r.Summary = "Просмотрено программ, которые запускали раньше: " + s.Launches.Count + ", опасных нет";
+            r.Summary = F($"Просмотрено программ, которые запускали раньше: {s.Launches.Count}, опасных нет");
         }
 
         /// <summary>Из одноимённых файлов первым рассматривается самый сомнительный.</summary>
@@ -110,17 +111,17 @@ namespace PcCheck.Checks
             r.Findings.Add(new Finding
             {
                 Level = recent ? Level.Warning : Level.Info,
-                Title = "Раньше запускалась программа удалённого доступа: " + tool.Name,
-                Why = "Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь",
-                Advice = "Вспомните, вы ли её открывали и кому давали код для подключения",
+                Title = F($"Раньше запускалась программа удалённого доступа: {tool.Title}"),
+                Why = T("Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь"),
+                Advice = T("Вспомните, вы ли её открывали и кому давали код для подключения"),
                 FilePath = launch.Path,
-            }.With(Where(launch), launch.When == null ? "Когда: Windows не записала" : "Последний запуск: " + Words.Date(launch.When.Value)));
+            }.With(Where(launch), launch.When == null ? T("Когда: Windows не записала") : F($"Последний запуск: {Words.Date(launch.When.Value)}")));
         }
 
-        private static string Where(LaunchFact launch) => launch.Path == null ? "Имя файла: " + launch.Name : "Файл: " + launch.Path;
+        private static string Where(LaunchFact launch) => launch.Path == null ? F($"Имя файла: {launch.Name}") : F($"Файл: {launch.Path}");
 
         private static string[] Listed(List<LaunchFact> launches) =>
             launches.OrderByDescending(l => l.When ?? DateTime.MinValue).Take(20).Select(l => (l.When == null ? "" : Words.Date(l.When.Value) + ", ") + l.Path)
-                .Concat(launches.Count > 20 ? new[] { "И ещё " + (launches.Count - 20) } : new string[0]).ToArray();
+                .Concat(launches.Count > 20 ? new[] { F($"И ещё {launches.Count - 20}") } : new string[0]).ToArray();
     }
 }

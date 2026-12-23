@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security;
 using System.Threading;
 using System.Threading.Tasks;
 using PcCheck.Model;
@@ -14,14 +15,36 @@ namespace PcCheck.Collect
     /// <summary>Сведения о файлах с общим кэшем: один файл проверяется один раз за осмотр.</summary>
     public sealed class FileInspector
     {
-        private readonly ConcurrentDictionary<string, Lazy<FileFacts>> _cache =
-            new ConcurrentDictionary<string, Lazy<FileFacts>>(StringComparer.OrdinalIgnoreCase);
+        private const int Most = 10000;
+
+        private readonly ConcurrentDictionary<string, Entry> _cache = new ConcurrentDictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
+        private readonly bool _lasting;
+
+        /// <param name="lasting">Работает часами. Файл проверяется заново, как только изменился, иначе подмену не заметить.</param>
+        public FileInspector(bool lasting = false) => _lasting = lasting;
 
         public FileFacts Get(string path)
         {
             if (string.IsNullOrWhiteSpace(path)) return null;
-            string full = Resolve(PathForm.Plain(path));
-            return _cache.GetOrAdd(full, p => new Lazy<FileFacts>(() => Inspect(p), LazyThreadSafetyMode.ExecutionAndPublication)).Value;
+            string full = Resolve(PathForm.Plain(path)), stamp = _lasting ? Stamp(full) : "";
+            if (_lasting && _cache.Count > Most) _cache.Clear();
+            // Файл, который не дался, каждый раз спрашиваем снова: он мог появиться или открыться.
+            return _cache.AddOrUpdate(full, p => new Entry(stamp, () => Inspect(p)), (p, old) => stamp != null && old.Stamp == stamp ? old : new Entry(stamp, () => Inspect(p))).Facts;
+        }
+
+        /// <summary>null: файл не дался. Из-за одного странного пути вроде a.txt:b.exe наблюдение не должно останавливаться.</summary>
+        internal static string Stamp(string path)
+        {
+            try
+            {
+                if (LocalFiles.IsRemote(path)) return "";
+                var file = new FileInfo(path);
+                return file.Exists ? file.Length + "|" + file.LastWriteTimeUtc.Ticks + "|" + file.CreationTimeUtc.Ticks : null;
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is SecurityException || error is NotSupportedException || error is ArgumentException)
+            {
+                return null;
+            }
         }
 
         /// <summary>Подписи проверяются параллельно, но не на всех ядрах, чтобы компьютер не подвисал.</summary>
@@ -98,6 +121,20 @@ namespace PcCheck.Collect
             facts.Signature = Signature.Valid;
             facts.Signer = package.Signer;
             facts.Packaged = true;
+        }
+
+        private sealed class Entry
+        {
+            private readonly Lazy<FileFacts> _facts;
+
+            public Entry(string stamp, Func<FileFacts> inspect)
+            {
+                Stamp = stamp;
+                _facts = new Lazy<FileFacts>(inspect, LazyThreadSafetyMode.ExecutionAndPublication);
+            }
+
+            public string Stamp { get; }
+            public FileFacts Facts => _facts.Value;
         }
 
         private static string Clean(string text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();

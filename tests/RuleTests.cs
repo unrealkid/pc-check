@@ -252,7 +252,7 @@ namespace PcCheck.Tests
         {
             const string path = @"C:\Users\Мария\AppData\Local\Discord\app-1.0.9242\Discord.exe";
             Snapshot s = Sample.CleanPc();
-            s.DeviceUse.Add(new DeviceUseFact { Device = "Микрофон", App = path, InUse = true, LastStart = Sample.Now.AddMinutes(-5) });
+            s.DeviceUse.Add(new DeviceUseFact { App = path, InUse = true, LastStart = Sample.Now.AddMinutes(-5) });
             Assert.DoesNotContain(s.Check("devices").Findings, f => f.Title.Contains("прямо сейчас"));
             WithProcess(s, Sample.Process(50, path, Sample.Signed("Discord Inc.")));
             Assert.Contains(s.Check("devices").Findings, f => f.Title.Contains("прямо сейчас"));
