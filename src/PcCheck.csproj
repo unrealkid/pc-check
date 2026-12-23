@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>PcCheck</AssemblyName>
+    <RootNamespace>PcCheck</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>2.0.0</Version>
+    <Product>PC Check</Product>
+    <AssemblyTitle>PC Check</AssemblyTitle>
+    <Company>PC Check</Company>
+    <Description>Finds foreign remote access, miners and traces of a break-in. Deletes nothing and sends nothing.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <StartupObject>PcCheck.Program</StartupObject>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=src</PathMap>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="app.ico" />
+    <Translation Include="Lang\*.po" />
+    <EmbeddedResource Include="$(IntermediateOutputPath)languages.zip" LogicalName="languages.zip" WithCulture="false" />
+  </ItemGroup>
+  <Target Name="PackTranslations" BeforeTargets="AssignTargetPaths" Inputs="@(Translation)" Outputs="$(IntermediateOutputPath)languages.zip">
+    <ZipDirectory SourceDirectory="$(MSBuildProjectDirectory)\Lang" DestinationFile="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)languages.zip" Overwrite="true" />
+  </Target>
+</Project>

@@ -1,0 +1,169 @@
+<Window x:Class="PcCheck.Ui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:PcCheck.Ui"
+        Title="Проверка ПК" Width="1120" Height="760" MinWidth="880" MinHeight="600"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="{DynamicResource Page}" Foreground="{DynamicResource Primary}"
+        FontFamily="{DynamicResource TextFont}" FontSize="14" xml:lang="ru-RU">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type ui:FindingCard}">
+            <Border BorderBrush="{StaticResource Hairline}" BorderThickness="0,1,0,0" Padding="16,16,16,16">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition MaxWidth="760"/></Grid.ColumnDefinitions>
+                    <ui:Mark Level="{Binding Level}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Why}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        <TextBox Text="{Binding Details, Mode=OneTime}" Style="{StaticResource Evidence}" Margin="0,12,0,0" Visibility="{Binding HasDetails, Converter={StaticResource Show}}" AutomationProperties.Name="Подробности"/>
+                        <TextBlock Text="{Binding KnownText}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="{Binding IsKnown, Converter={StaticResource Show}}"/>
+                        <TextBlock TextWrapping="Wrap" Margin="0,12,0,0" Visibility="{Binding IsNew, Converter={StaticResource Show}}"><Run Foreground="{StaticResource Muted}" Text="Что делать:"/><Run Text=" "/><Run Text="{Binding Advice, Mode=OneTime}"/></TextBlock>
+                        <WrapPanel Margin="0,4,0,0" Visibility="{Binding HasButtons, Converter={StaticResource Show}}">
+                            <Button Content="Показать файл" Style="{StaticResource PlainButton}" Click="ShowFile" Margin="0,8,8,0" Visibility="{Binding HasFile, Converter={StaticResource Show}}"/>
+                            <Button Content="Проверить на VirusTotal" Style="{StaticResource PlainButton}" Click="CheckFile" Margin="0,8,8,0" Visibility="{Binding HasFile, Converter={StaticResource Show}}" ToolTip="Откроется сайт в браузере. Уйдёт только отпечаток файла, не сам файл"/>
+                            <Button Content="{Binding MarkText}" Style="{StaticResource PlainButton}" Click="SwitchMark" Margin="0,8,0,0" Visibility="{Binding CanSwitchMark, Converter={StaticResource Show}}" ToolTip="{Binding MarkHint}" AutomationProperties.HelpText="{Binding MarkHint}"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding SiteHint}" Foreground="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="{Binding IsSiteOpened, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type ui:CheckRow}">
+            <Border Background="{StaticResource Sheet}" BorderBrush="{StaticResource Hairline}" BorderThickness="1" CornerRadius="12" Margin="0,0,0,8">
+                <StackPanel>
+                    <ToggleButton Style="{StaticResource RowToggle}" IsChecked="{Binding IsOpen}" IsEnabled="{Binding CanOpen}" AutomationProperties.Name="{Binding SpokenName}">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <ui:Mark Level="{Binding Level}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding Title}" Foreground="{StaticResource Primary}"/>
+                                <TextBlock Text="{Binding Summary}" Foreground="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap" Margin="0,2,12,0"/>
+                                <TextBlock Text="{Binding Gap}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,12,0" Visibility="{Binding HasGap, Converter={StaticResource Show}}"/>
+                            </StackPanel>
+                        </Grid>
+                    </ToggleButton>
+                    <ItemsControl ItemsSource="{Binding Findings}" Focusable="False" Visibility="{Binding IsOpen, Converter={StaticResource Show}}"/>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="264"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+        <Border Background="{StaticResource Side}" BorderBrush="{StaticResource Hairline}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="16,24,16,20" LastChildFill="True">
+                <TextBlock DockPanel.Dock="Top" Text="Проверка ПК" FontFamily="{StaticResource TitleFont}" FontSize="18" Margin="12,0,0,20"/>
+                <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Hairline}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                    <StackPanel>
+                        <Button Style="{StaticResource SideButton}" Click="OpenWatch" AutomationProperties.Name="{Binding WatchSpokenName}">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="Наблюдение"/>
+                                <TextBlock Grid.Column="1" Text="{Binding WatchStatus}" Foreground="{StaticResource Muted}" FontSize="13" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Button>
+                        <TextBlock Text="{Binding SideNote}" Foreground="{StaticResource Muted}" FontSize="12" LineHeight="18" TextWrapping="Wrap" Margin="12,8,8,0"/>
+                    </StackPanel>
+                </Border>
+                <ListBox x:Name="SectionList" ItemsSource="{Binding Sections}" SelectedItem="{Binding Selected}" SelectionChanged="SectionChanged" IsEnabled="{Binding IsDone}"
+                         ItemContainerStyle="{StaticResource SectionRow}" Background="Transparent" BorderThickness="0" Padding="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Разделы проверки">
+                    <ListBox.Template>
+                        <ControlTemplate TargetType="ListBox"><ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><ItemsPresenter/></ScrollViewer></ControlTemplate>
+                    </ListBox.Template>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type ui:SectionItem}">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource Primary}"/>
+                                            <Style.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Foreground" Value="{StaticResource Muted}"/></Trigger></Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Grid.Column="1" Text="{Binding CountText}" Foreground="{Binding CountBrush}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+
+            <Border Background="{StaticResource WarningFill}" CornerRadius="8" Padding="16,12" Margin="32,20,20,0" Visibility="{Binding HasNotice, Converter={StaticResource Show}}">
+                <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+            </Border>
+
+            <ScrollViewer x:Name="ResultScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel>
+            <StackPanel Margin="32,28,20,0">
+                <TextBlock x:Name="HeadlineText" Text="{Binding Headline}" Foreground="{Binding HeadlineBrush}" FontFamily="{StaticResource TitleFont}" FontSize="30" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" AutomationProperties.LiveSetting="Polite"/>
+                <TextBlock Text="{Binding Lead}" Foreground="{StaticResource Secondary}" FontSize="15" LineHeight="22" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+
+                <ItemsControl ItemsSource="{Binding Groups}" Focusable="False" Margin="0,24,0,0">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type ui:CellGroup}">
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,0,0,6"/>
+                                <ItemsControl ItemsSource="{Binding Cells}" Focusable="False">
+                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type ui:Cell}">
+                                            <Button Style="{StaticResource CellButton}" Click="OpenCell" IsEnabled="{Binding DataContext.IsDone, RelativeSource={RelativeSource AncestorType=Window}}" ToolTip="{Binding Hint}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{Binding Hint}">
+                                                <ui:Mark Level="{Binding Level}"/>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <WrapPanel Margin="0,8,0,0" Visibility="{Binding IsStart, Converter={StaticResource Show}}">
+                    <Button x:Name="StartButton" Content="{Binding StartText}" Style="{StaticResource MainButton}" Click="StartFull" IsDefault="True" Margin="0,0,8,8"/>
+                    <Button Content="Проверить без прав администратора" Style="{StaticResource PlainButton}" Height="44" Click="StartLimited" Margin="0,0,0,8" Visibility="{Binding NeedsElevation, Converter={StaticResource Show}}"/>
+                </WrapPanel>
+                <WrapPanel Margin="0,8,0,0" Visibility="{Binding IsRunning, Converter={StaticResource Show}}">
+                    <Button Content="Остановить" Style="{StaticResource PlainButton}" Click="Stop" IsCancel="True"/>
+                </WrapPanel>
+                <WrapPanel Margin="0,4,0,8" Visibility="{Binding IsDone, Converter={StaticResource Show}}">
+                    <Button Content="Проверить всё с правами администратора" Style="{StaticResource PlainButton}" Click="StartFull" Margin="0,0,8,8" Visibility="{Binding NeedsElevation, Converter={StaticResource Show}}"/>
+                    <Button Content="Сохранить отчёт" Style="{StaticResource PlainButton}" Click="SaveReport" Margin="0,0,8,8"/>
+                    <Button Content="{Binding CopyText}" Style="{StaticResource PlainButton}" Click="CopyReport" Margin="0,0,8,8"/>
+                    <Button Content="Безопасность Windows" Style="{StaticResource PlainButton}" Click="OpenSecurity" Margin="0,0,8,8" ToolTip="Здесь запускается полная проверка антивирусом"/>
+                    <Button Content="Автономная проверка" Style="{StaticResource PlainButton}" Click="StartOffline" Margin="0,0,8,8" IsEnabled="{Binding CanScanOffline}" ToolTip="{Binding OfflineHint}" ToolTipService.ShowOnDisabled="True"/>
+                    <Button Content="Повторить" Style="{StaticResource PlainButton}" Click="StartLimited" Margin="0,0,0,8"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <StackPanel Margin="32,8,20,24" Visibility="{Binding IsDone, Converter={StaticResource Show}}">
+                <TextBlock Text="{Binding ListTitle}" FontFamily="{StaticResource TitleFont}" FontSize="18" Margin="0,0,0,12"/>
+                <TextBlock Text="{Binding KnownNote}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" Margin="0,0,0,12" Visibility="{Binding ShowsKnownNote, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+                <TextBlock Text="{Binding EmptyText}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" MaxWidth="720" HorizontalAlignment="Left" Visibility="{Binding IsListEmpty, Converter={StaticResource Show}}"/>
+                <ItemsControl ItemsSource="{Binding Rows}" Focusable="False"/>
+            </StackPanel>
+
+            <StackPanel Margin="32,24,20,24" MaxWidth="720" HorizontalAlignment="Left" Visibility="{Binding IsStart, Converter={StaticResource Show}}">
+                <Border BorderBrush="{StaticResource Hairline}" BorderThickness="0,1,0,0" Padding="0,20,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding PromiseText}" TextWrapping="Wrap" LineHeight="22" Foreground="{StaticResource Secondary}"/>
+                        <TextBlock Text="{Binding LimitText}" TextWrapping="Wrap" LineHeight="22" Foreground="{StaticResource Secondary}" Margin="0,12,0,0"/>
+                        <TextBlock Text="{Binding WatchText}" TextWrapping="Wrap" LineHeight="22" Foreground="{StaticResource Secondary}" Margin="0,12,0,0"/>
+                        <TextBlock Text="{Binding RightsText}" TextWrapping="Wrap" LineHeight="22" Foreground="{StaticResource Secondary}" Margin="0,12,0,0" Visibility="{Binding NeedsElevation, Converter={StaticResource Show}}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

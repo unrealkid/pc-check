@@ -1,0 +1,300 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using PcCheck.Checks;
+using PcCheck.Model;
+
+namespace PcCheck.Watch
+{
+    /// <summary>Складывает показания в журнал дня: соседние мгновения сливаются в события с началом и концом.</summary>
+    internal sealed class WatchRecorder
+    {
+        public static readonly TimeSpan AwayAfter = TimeSpan.FromMinutes(3);
+
+        private static readonly TimeSpan Asleep = TimeSpan.FromMinutes(1);
+        private static readonly TimeSpan SameEpisode = TimeSpan.FromMinutes(10);
+        private const int LoadWindows = 6, MaxEpisodes = 300, MaxPrograms = 3000, MaxAddresses = 5, MaxCommands = 10, BlindGpuWindows = 30;
+
+        private readonly Func<DateTime, WatchDay> _open;
+        private readonly Func<string, FileFacts> _inspect;
+        private readonly Func<int, string> _commandOf;
+        private readonly Dictionary<string, Known> _programs = new Dictionary<string, Known>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Episode> _episodes = new Dictionary<string, Episode>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Heat> _heat = new Dictionary<string, Heat>(StringComparer.OrdinalIgnoreCase);
+        private List<string> _suspects = new List<string>();
+        private DateTime? _last, _returned;
+        private bool _wasAway;
+        private int _blindGpu;
+
+        /// <param name="open">Отдаёт журнал дня. Если за этот день уже что-то записано, запись продолжается.</param>
+        public WatchRecorder(Func<DateTime, WatchDay> open, Func<string, FileFacts> inspect, Func<int, string> commandOf)
+        {
+            _open = open;
+            _inspect = inspect;
+            _commandOf = commandOf;
+        }
+
+        public WatchDay Day { get; private set; }
+
+        /// <summary>День закончился, его пора записать в последний раз.</summary>
+        public event Action<WatchDay> DayFinished;
+
+        /// <summary>Началось что-то, о чём хозяину лучше узнать сразу.</summary>
+        public event Action<Episode> Noticed;
+
+        /// <summary>Показания снять не удалось: в журнале должно остаться, что здесь пробел.</summary>
+        public void Complain(DateTime when, string problem)
+        {
+            Turn(when);
+            Day.Note(problem);
+        }
+
+        public void Accept(WatchSample sample)
+        {
+            Turn(sample.When);
+            TimeSpan step = _last == null ? TimeSpan.Zero : sample.When - _last.Value;
+            if (step > TimeSpan.Zero && step < Asleep) Day.Watched += step;
+
+            foreach (KeyValuePair<int, string> process in sample.Programs) See(process.Key, process.Value, sample);
+            Connections(sample);
+            foreach (SessionFact session in sample.Sessions.Where(s => s.Remote && s.Active))
+                Touch(EpisodeKind.RemoteSession, session.User + (string.IsNullOrEmpty(session.ClientName) ? "" : ", компьютер " + session.ClientName), session.ClientAddress, sample.When);
+            if (sample.Cpu != null) Load(sample);
+            _last = sample.When;
+        }
+
+        private void Turn(DateTime when)
+        {
+            if (Day != null && when.Date == Day.Date) return;
+            WatchDay finished = Day;
+            Day = _open(when.Date);
+            _programs.Clear();
+            _episodes.Clear();
+            _heat.Clear();
+            if (finished != null) DayFinished?.Invoke(finished);
+        }
+
+        private void See(int id, string path, WatchSample sample)
+        {
+            bool started = sample.Fresh.Contains(id);
+            bool known = _programs.TryGetValue(path, out Known program);
+            if (!known)
+            {
+                program = Remember(path, sample.When);
+                if (program == null) return;
+            }
+            program.Row.Last = sample.When;
+            if (started || !known)
+            {
+                // Файл могли подменить между запусками.
+                if (known) Look(program, path);
+                if (started && _last != null) program.Row.Starts++;
+                Command(id, path, program, sample.When, started && _last != null);
+            }
+            if (program.Tool != null) Touch(EpisodeKind.RemoteTool, path, program.Tool.Name, sample.When, program.File, program.Row.Starts > 0);
+            if (program.Miner) Touch(EpisodeKind.Miner, path, "", sample.When, program.File);
+        }
+
+        private Known Remember(string path, DateTime when)
+        {
+            WatchedProgram row = Day.Programs.FirstOrDefault(p => p.Path.Equals(path, StringComparison.OrdinalIgnoreCase));
+            if (row == null)
+            {
+                if (Day.Programs.Count >= MaxPrograms)
+                {
+                    Day.Note("разных программ больше " + MaxPrograms + ", остальные не записаны");
+                    return null;
+                }
+                Day.Programs.Add(row = new WatchedProgram { Path = path, First = when });
+            }
+            var program = new Known { Row = row };
+            Look(program, path);
+            return _programs[path] = program;
+        }
+
+        private void Look(Known program, string path)
+        {
+            FileFacts file = program.File = _inspect(path);
+            string name = Judgement.FileName(path);
+            program.Row.Unsigned |= file.Unsigned;
+            program.Row.Unverified |= !IsVerified(file);
+            program.Tool = Catalog.RemoteTools.FirstOrDefault(t => Judgement.Matches(t, name, file.OriginalName, file.Description));
+            program.Miner |= Catalog.MinerName.IsMatch(name) || Catalog.MinerName.IsMatch(file.OriginalName ?? "");
+        }
+
+        private static bool IsVerified(FileFacts file) => file.Exists && !file.Remote && !file.Unverified;
+
+        private void Command(int id, string path, Known program, DateTime when, bool started)
+        {
+            string name = Judgement.FileName(path), command = _commandOf(id);
+            if (command == null)
+            {
+                // Работавшую до наблюдения программу видит обычная проверка, а эту без команды уже никто не разберёт.
+                program.Row.HiddenCommand |= started && Judgement.NeedsCommand(name, program.File);
+                return;
+            }
+            program.Miner |= Catalog.MinerCommand.IsMatch(command);
+            Level level = Judgement.Command(name, command, out _, out _);
+            if (level == Level.Ok) return;
+
+            // Команды одной программы складываются в одно событие: редакторы кода запускают такие десятками.
+            bool severe = level == Level.Danger;
+            Touch(EpisodeKind.Command, path, "", when, program.File, true, e =>
+            {
+                e.Severe = severe;
+                string text = Judgement.Short(Secrets.Hide(command), 300);
+                List<string> all = e.Detail.Split('\n').Where(l => l.Length > 0).ToList();
+                if (all.Contains(text) || all.Count > MaxCommands) return;
+                all.Add(all.Count == MaxCommands ? "и другие, они не записаны" : text);
+                e.Detail = string.Join("\n", all);
+            }, severe ? "опасная" : "странная", severe);
+        }
+
+        private void Connections(WatchSample sample)
+        {
+            var open = new HashSet<int>(sample.Connections.Where(c => c.Listening).Select(c => c.LocalPort));
+            foreach (ConnectionFact c in sample.Connections.Where(c => !c.Listening))
+            {
+                bool outside = Judgement.IsPublic(c.RemoteAddress);
+                Known program = sample.Programs.TryGetValue(c.ProcessId, out string path) && _programs.TryGetValue(path, out Known known) ? known : null;
+                if (outside && program != null)
+                {
+                    if (program.Row.Addresses.Count < MaxAddresses && !program.Row.Addresses.Contains(c.RemoteAddress)) program.Row.Addresses.Add(c.RemoteAddress);
+                    program.Row.OnlineAway |= sample.Idle >= AwayAfter && !IsShown(sample, path);
+                }
+
+                // Внутри дома к компьютеру подключаются телевизор и телефон, поэтому там важны только порты удалённого доступа.
+                bool entrance = c.LocalPort == 3389 || Catalog.RemotePorts.ContainsKey(c.LocalPort);
+                if (!open.Contains(c.LocalPort) || IsSelf(c) || !(outside || entrance)) continue;
+                string port = c.LocalPort.ToString();
+                Touch(EpisodeKind.Incoming, path ?? "Windows", port, sample.When, program?.File, true, e =>
+                {
+                    string[] parts = e.Detail.Split(' ');
+                    if (parts.Length <= MaxAddresses && !parts.Contains(c.RemoteAddress)) e.Detail += " " + c.RemoteAddress;
+                }, port);
+            }
+        }
+
+        private static bool IsSelf(ConnectionFact c) =>
+            c.RemoteAddress == c.LocalAddress || (IPAddress.TryParse(c.RemoteAddress ?? "", out IPAddress ip) && IPAddress.IsLoopback(ip));
+
+        /// <summary>
+        /// Нагрузка записывается, только пока никого нет: при хозяине её видно и так. Пропала сразу после его возвращения:
+        /// так ведут себя майнеры, которые прячутся.
+        /// </summary>
+        private void Load(WatchSample sample)
+        {
+            bool away = sample.Idle >= AwayAfter;
+            _blindGpu = sample.Gpu == null ? _blindGpu + 1 : 0;
+            if (_blindGpu >= BlindGpuWindows) Day.Note("Windows не отдаёт загрузку видеокарты");
+
+            var load = new Dictionary<string, Busy>(StringComparer.OrdinalIgnoreCase);
+            foreach (KeyValuePair<int, string> process in sample.Programs)
+            {
+                if (!load.TryGetValue(process.Value, out Busy busy)) load[process.Value] = busy = new Busy();
+                busy.Cpu += Of(sample.Cpu, process.Key);
+                busy.Gpu = Math.Min(100, busy.Gpu + Of(sample.Gpu, process.Key));
+            }
+
+            if (away) Heavy(sample, load);
+            else if (_wasAway)
+            {
+                _returned = sample.When;
+                _suspects = _heat.Where(h => h.Value.Windows >= LoadWindows && sample.When - h.Value.Last <= TimeSpan.FromSeconds(30)).Select(h => h.Key).ToList();
+                _heat.Clear();
+            }
+            else if (_returned != null && sample.When - _returned.Value >= TimeSpan.FromSeconds(15))
+            {
+                foreach (string path in _suspects.Where(p => !load.TryGetValue(p, out Busy now) || (now.Cpu < 5 && now.Gpu < 5)))
+                {
+                    if (!_episodes.TryGetValue(EpisodeKind.Load + "|" + path, out Episode episode)) continue;
+                    episode.StoppedOnReturn = true;
+                    Noticed?.Invoke(episode);
+                }
+                _returned = null;
+            }
+            _wasAway = away;
+        }
+
+        private void Heavy(WatchSample sample, Dictionary<string, Busy> load)
+        {
+            foreach (KeyValuePair<string, Busy> program in load.Where(l => l.Value.Cpu >= 25 || l.Value.Gpu >= 30))
+            {
+                if (IsShown(sample, program.Key)) continue;
+                if (!_heat.TryGetValue(program.Key, out Heat heat) || sample.When - heat.Last > Asleep) _heat[program.Key] = heat = new Heat { From = sample.When };
+                heat.Windows++;
+                heat.Cpu += program.Value.Cpu;
+                heat.Gpu += program.Value.Gpu;
+                heat.Last = sample.When;
+                if (heat.Windows < LoadWindows) continue;
+                _programs.TryGetValue(program.Key, out Known known);
+                Touch(EpisodeKind.Load, program.Key, "", sample.When, known?.File, true, e =>
+                {
+                    if (heat.From < e.From) e.From = heat.From;
+                    e.Cpu = heat.Cpu / heat.Windows;
+                    e.Gpu = heat.Gpu / heat.Windows;
+                });
+            }
+        }
+
+        /// <summary>
+        /// Программа на переднем плане: кто-то смотрит в ней фильм или играет с геймпада, не трогая мышь.
+        /// Без подписи верить этому нельзя: майнер тоже может открыть окно. К программам Windows это не относится:
+        /// Проводник впереди всегда, когда остальное закрыто.
+        /// </summary>
+        private bool IsShown(WatchSample sample, string path) =>
+            sample.Programs.TryGetValue(sample.Front, out string front) && front.Equals(path, StringComparison.OrdinalIgnoreCase)
+            && _programs.TryGetValue(path, out Known known) && known.File.Trusted && !known.File.ByMicrosoft;
+
+        private static double Of(Dictionary<int, double> values, int id) => values != null && values.TryGetValue(id, out double value) ? value : 0;
+
+        /// <summary>Продолжает начатое событие или открывает новое, если прошлое закончилось давно.</summary>
+        /// <param name="variety">Чем различаются события одного вида у одной программы.</param>
+        /// <param name="always">Записать, даже если таких событий уже слишком много.</param>
+        private void Touch(EpisodeKind kind, string subject, string detail, DateTime when, FileFacts file = null, bool tell = true, Action<Episode> update = null, string variety = null, bool always = false)
+        {
+            string id = kind + "|" + subject + (variety == null ? "" : "|" + variety);
+            bool known = _episodes.TryGetValue(id, out Episode episode) && when - episode.To <= SameEpisode && when >= episode.From;
+            if (!known)
+            {
+                // Предел у каждого вида свой: иначе поток мелочей вытеснил бы удалённый сеанс или майнер.
+                if (!always && Day.Episodes.Count(e => e.Kind == kind) >= MaxEpisodes)
+                {
+                    Day.Note("однотипных событий за день больше " + MaxEpisodes + ", остальные не записаны");
+                    return;
+                }
+                episode = new Episode
+                {
+                    Kind = kind, Subject = subject, Detail = detail ?? "", From = when,
+                    Unsigned = file != null && file.Unsigned, Unverified = file != null && !IsVerified(file), ByMicrosoft = file != null && file.ByMicrosoft,
+                };
+                _episodes[id] = episode;
+                Day.Episodes.Add(episode);
+            }
+            episode.To = when;
+            update?.Invoke(episode);
+            if (!known && tell) Noticed?.Invoke(episode);
+        }
+
+        private sealed class Known
+        {
+            public WatchedProgram Row;
+            public FileFacts File;
+            public KnownTool Tool;
+            public bool Miner;
+        }
+
+        private sealed class Busy
+        {
+            public double Cpu, Gpu;
+        }
+
+        private sealed class Heat
+        {
+            public DateTime From, Last;
+            public int Windows;
+            public double Cpu, Gpu;
+        }
+    }
+}
