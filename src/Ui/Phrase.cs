@@ -13,6 +13,9 @@ namespace PcCheck.Ui
         [ConstructorArgument("text")]
         public string Text { get; set; }
 
+        /// <summary>Язык окон: по нему Windows переносит слова и читает текст вслух.</summary>
+        public static XmlLanguage Speech => XmlLanguage.GetLanguage(Lang.Culture.Name);
+
         public override object ProvideValue(IServiceProvider serviceProvider) => Lang.T(Text);
     }
 }

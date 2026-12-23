@@ -83,6 +83,7 @@ namespace PcCheck.Collect
                 Step("wmi", () => ServiceCollector.WmiConsumers(_snapshot)),
                 Step("accounts", () => ProtectionCollector.Accounts(_snapshot)),
                 Step("systemlog", () => JournalCollector.SystemLog(_snapshot, _files)),
+                Step("defenderlog", () => JournalCollector.DefenderLog(_snapshot, TimeSpan.FromDays(Timeline.Days))),
                 Step("security", () => JournalCollector.SecurityLog(_snapshot)));
 
             var order = CheckList.All.Select((c, i) => new { c.Id, i }).ToDictionary(x => x.Id, x => x.i);

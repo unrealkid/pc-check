@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading;
+using PcCheck.Checks;
 using PcCheck.Collect;
 using PcCheck.Model;
 using PcCheck.Native;
@@ -67,7 +68,13 @@ namespace PcCheck.Watch
         private void Watch()
         {
             var recorder = new WatchRecorder(_journal.Open, Inspect, ProcessTables.CommandLine);
-            recorder.Noticed += e => Noticed?.Invoke(e);
+            // Окно, открытое щелчком по уведомлению, читает журнал с диска: странное должно быть там сразу.
+            bool urgent = false;
+            recorder.Noticed += e =>
+            {
+                urgent |= WatchChecks.Judge(e).Level >= Level.Warning;
+                Noticed?.Invoke(e);
+            };
             recorder.DayFinished += _journal.Finish;
             _journal.Forget();
             var changes = new WatchChanges(DateTime.Now, _files);
@@ -88,7 +95,8 @@ namespace PcCheck.Watch
                     List<Episode> news = changes.Take(DateTime.Now, out string problem);
                     foreach (Episode change in news) recorder.Accept(change, DateTime.Now);
                     if (problem != null) recorder.Complain(DateTime.Now, F($"автозапуск и защиту сравнить не удалось: {problem}"));
-                    if (DateTime.UtcNow - last < SaveEvery && DateTime.UtcNow >= last) continue;
+                    if (!urgent && DateTime.UtcNow - last < SaveEvery && DateTime.UtcNow >= last) continue;
+                    urgent = false;
                     _journal.Save(recorder.Day);
                     last = DateTime.UtcNow;
                 } while (!_stop.WaitOne(Step));

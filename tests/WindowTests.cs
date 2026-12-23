@@ -23,7 +23,7 @@ using Xunit;
 namespace PcCheck.Tests
 {
     /// <summary>Настоящее окно с выдуманными данными. Снимки пишутся в папку из переменной PCCHECK_SHOTS.</summary>
-    public class WindowTests
+    public partial class WindowTests
     {
         private static readonly string Shots = Environment.GetEnvironmentVariable("PCCHECK_SHOTS");
 
@@ -88,6 +88,8 @@ namespace PcCheck.Tests
 
             Marks();
             Panels();
+            Past();
+            SettingsPanel();
             CheckContrast(application);
             Assert.Empty(errors.Lines);
             Dispatcher.CurrentDispatcher.InvokeShutdown();
@@ -240,6 +242,16 @@ namespace PcCheck.Tests
             {
                 Assert.Contains("Последняя запись сделана в", w.State.Lead.Replace('\u00A0', ' '));
                 Assert.Contains("загрузку видеокарты", w.State.Notice.Replace('\u00A0', ' '));
+            });
+
+            var alarmed = new FakeWatch { IsRunning = true };
+            alarmed.Today.SavedAt = DateTime.Now;
+            foreach (int minutes in new[] { 90, 30 }) alarmed.Today.Episodes.Add(new Episode { Kind = EpisodeKind.Load, Subject = @"C:\Users\Мария\AppData\Local\Temp\host.exe", From = DateTime.Now.AddMinutes(-minutes), To = DateTime.Now.AddMinutes(10 - minutes), Unsigned = true, Cpu = 72 });
+            alarmed.Today.Episodes.Add(new Episode { Kind = EpisodeKind.RemoteSession, Subject = "Мария", Detail = "203.0.113.9", From = DateTime.Now.AddMinutes(-50), To = DateTime.Now.AddMinutes(-40) });
+            Panel(alarmed, true, "31-watch-strange", w =>
+            {
+                Assert.Equal(2, w.State.Strange.Count);
+                Assert.DoesNotContain("Ничего странного", w.State.Lead.Replace('\u00A0', ' '));
             });
 
             AskWindow question = AskWindow.OfflineScan();

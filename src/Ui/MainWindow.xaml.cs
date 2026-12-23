@@ -17,6 +17,7 @@ using PcCheck.Collect;
 using PcCheck.Model;
 using PcCheck.Native;
 using PcCheck.Watch;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Ui
 {
@@ -30,10 +31,11 @@ namespace PcCheck.Ui
         private CancellationTokenSource _stop;
         private bool _marking;
 
-        public MainWindow(bool startNow, bool elevated, IWatchControl watch = null, KnownStore known = null)
+        /// <param name="notice">Что не удалось при запуске.</param>
+        public MainWindow(bool startNow, bool elevated, IWatchControl watch = null, KnownStore known = null, string notice = null)
         {
             InitializeComponent();
-            _screen = new Screen(elevated);
+            _screen = new Screen(elevated) { Notice = notice };
             DataContext = _screen;
             _watch = watch ?? new WatchControl(OwnFolder.Default);
             _known = known ?? KnownStore.Default;
@@ -58,12 +60,12 @@ namespace PcCheck.Ui
             }
             try
             {
-                Process.Start(new ProcessStartInfo(OwnProgram.Path, OwnProgram.ScanArgument) { UseShellExecute = true, Verb = "runas" })?.Dispose();
+                Process.Start(new ProcessStartInfo(OwnProgram.Path, OwnProgram.ScanArgument + " " + OwnProgram.LanguageArgument + " " + Code) { UseShellExecute = true, Verb = "runas" })?.Dispose();
                 Close();
             }
             catch (Win32Exception error) when (error.NativeErrorCode == CancelledByUser)
             {
-                _screen.Notice = "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена";
+                _screen.Notice = T("Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена");
             }
         }
 
@@ -103,7 +105,7 @@ namespace PcCheck.Ui
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
-                _screen.Notice = "Не удалось запомнить список для следующего сравнения: " + error.Message;
+                _screen.Notice = F($"Не удалось запомнить список для следующего сравнения: {error.Message}");
             }
         }
 
@@ -125,6 +127,23 @@ namespace PcCheck.Ui
             RefreshWatch();
         }
 
+        /// <summary>Готовая проверка уже прочитала всё, что нужно истории.</summary>
+        private void OpenPast(object sender, RoutedEventArgs e)
+        {
+            Snapshot ready = _screen.Report?.Snapshot;
+            PastWindow.Open(ready == null ? (Func<Task<Snapshot>>)PastWindow.Collect : () => Task.FromResult(ready), this);
+        }
+
+        private void OpenSettings(object sender, RoutedEventArgs e)
+        {
+            Settings settings = null;
+            Attempt(T("Не удалось прочитать настройки"), () => settings = new Settings(OwnFolder.Default));
+            if (settings == null) return;
+            var window = new SettingsWindow(settings, _watch, _screen.IsDone) { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            if (window.ShowDialog() == true) Close();
+            else RefreshWatch();
+        }
+
         private async void StartOffline(object sender, RoutedEventArgs e)
         {
             AskWindow question = AskWindow.OfflineScan();
@@ -136,7 +155,7 @@ namespace PcCheck.Ui
             }
             catch (Win32Exception error) when (error.NativeErrorCode == CancelledByUser)
             {
-                _screen.Notice = "Windows не дала права администратора, без них автономная проверка не начнётся";
+                _screen.Notice = T("Windows не дала права администратора, без них автономная проверка не начнётся");
             }
         }
 
@@ -174,17 +193,17 @@ namespace PcCheck.Ui
         {
             var dialog = new SaveFileDialog
             {
-                Title = "Куда сохранить отчёт",
-                FileName = "Проверка ПК " + _screen.Report.Snapshot.TakenAt.ToString("yyyy-MM-dd HH-mm") + ".txt",
-                Filter = "Текстовый файл|*.txt",
+                Title = T("Куда сохранить отчёт"),
+                FileName = OwnProgram.Name + " " + _screen.Report.Snapshot.TakenAt.ToString("yyyy-MM-dd HH-mm") + ".txt",
+                Filter = T("Текстовый файл") + "|*.txt",
                 InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
             };
             if (dialog.ShowDialog(this) != true) return;
-            Attempt("Не удалось сохранить отчёт", () => File.WriteAllText(dialog.FileName, ReportText.Build(_screen.Report), new UTF8Encoding(true)));
+            Attempt(T("Не удалось сохранить отчёт"), () => File.WriteAllText(dialog.FileName, ReportText.Build(_screen.Report), new UTF8Encoding(true)));
         }
 
         private void CopyReport(object sender, RoutedEventArgs e) =>
-            Attempt("Не удалось скопировать отчёт", () =>
+            Attempt(T("Не удалось скопировать отчёт"), () =>
             {
                 Clipboard.SetDataObject(ReportText.Build(_screen.Report), true);
                 _screen.MarkCopied();
@@ -195,8 +214,8 @@ namespace PcCheck.Ui
         private void ShowFile(object sender, RoutedEventArgs e)
         {
             string path = ((FindingCard)((FrameworkElement)sender).DataContext).FilePath;
-            if (!File.Exists(path)) _screen.Notice = "Файла уже нет на диске: " + path;
-            else Attempt("Не удалось открыть папку", () => Shell.ShowInFolder(path));
+            if (!File.Exists(path)) _screen.Notice = F($"Файла уже нет на диске: {path}");
+            else Attempt(T("Не удалось открыть папку"), () => Shell.ShowInFolder(path));
         }
 
         private async void CheckFile(object sender, RoutedEventArgs e)
@@ -205,7 +224,7 @@ namespace PcCheck.Ui
             try
             {
                 string hash = await Task.Run(() => FilePrint.Of(card.FilePath));
-                Attempt("Не удалось открыть сайт VirusTotal", () =>
+                Attempt(T("Не удалось открыть сайт VirusTotal"), () =>
                 {
                     Shell.Open("https://www.virustotal.com/gui/file/" + hash);
                     card.MarkSiteOpened();
@@ -213,7 +232,7 @@ namespace PcCheck.Ui
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
-                _screen.Notice = "Не удалось прочитать файл: " + error.Message;
+                _screen.Notice = F($"Не удалось прочитать файл: {error.Message}");
             }
         }
 
@@ -241,7 +260,7 @@ namespace PcCheck.Ui
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
-                _screen.Notice = (wasKnown ? "Не удалось снять отметку: " : "Не удалось запомнить отметку: ") + error.Message;
+                _screen.Notice = (wasKnown ? T("Не удалось снять отметку") : T("Не удалось запомнить отметку")) + ": " + error.Message;
             }
             finally
             {
@@ -258,7 +277,7 @@ namespace PcCheck.Ui
             else place.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
         }
 
-        private void Open(string address) => Attempt("Не удалось открыть " + address, () => Shell.Open(address));
+        private void Open(string address) => Attempt(F($"Не удалось открыть {address}"), () => Shell.Open(address));
 
         private void Attempt(string failure, Action action)
         {
@@ -267,7 +286,7 @@ namespace PcCheck.Ui
                 action();
                 if (_screen.HasNotice) _screen.Notice = null;
             }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is Win32Exception || error is ExternalException)
+            catch (Exception error) when (error is IOException || error is InvalidDataException || error is UnauthorizedAccessException || error is Win32Exception || error is ExternalException)
             {
                 _screen.Notice = failure + ": " + error.Message;
             }

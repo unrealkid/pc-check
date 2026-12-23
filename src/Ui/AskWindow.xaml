@@ -5,7 +5,7 @@
         Title="{ui:T 'Проверка ПК'}" Width="520" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
         WindowStartupLocation="CenterOwner" UseLayoutRounding="True" SnapsToDevicePixels="True"
         Background="{DynamicResource Page}" Foreground="{DynamicResource Primary}"
-        FontFamily="{DynamicResource TextFont}" FontSize="14" xml:lang="ru-RU">
+        FontFamily="{DynamicResource TextFont}" FontSize="14" Language="{x:Static ui:T.Speech}">
     <Border Padding="24,20,24,24">
     <StackPanel>
         <TextBlock x:Name="Question" FontFamily="{StaticResource TitleFont}" FontSize="22" TextWrapping="Wrap"/>

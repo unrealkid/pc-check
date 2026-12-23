@@ -1,13 +1,24 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
 using PcCheck.Checks;
 using PcCheck.Collect;
 using PcCheck.Model;
 using PcCheck.Watch;
+using static PcCheck.Model.Lang;
 
 namespace PcCheck.Ui
 {
+    /// <summary>Странное, что наблюдение заметило сегодня.</summary>
+    public sealed class StrangeEvent
+    {
+        public Level Level { get; set; }
+        public string Time { get; set; }
+        public string Title { get; set; }
+    }
+
     /// <summary>Состояние окна наблюдения.</summary>
     public sealed class WatchState : Observable
     {
@@ -30,42 +41,50 @@ namespace PcCheck.Ui
         public bool StartsWithWindows { get; private set; }
         public Level Level => IsRunning ? Level.Ok : Level.Skipped;
 
-        public string Headline => IsRunning ? "Наблюдение включено" : "Наблюдение выключено";
+        public string Headline => IsRunning ? T("Наблюдение включено") : T("Наблюдение выключено");
 
         public string Lead => Glue(
-            !IsRunning ? "Проверка видит только то, что происходит сейчас. Наблюдение помнит и то, что было без вас"
-            : _today.SavedAt != null && DateTime.Now - _today.SavedAt > WatchChecks.Silence ? "Последняя запись сделана в " + _today.SavedAt.Value.ToString("HH:mm") + ". Если за несколько минут не появится новая, остановите наблюдение и включите снова"
-            : _today.Programs.Count == 0 ? "Первые записи появятся через минуту. Если их нет дольше пяти минут, журнал не записывается: остановите наблюдение и включите снова"
-            : "Сегодня записано " + WatchChecks.Length(_today.Watched) + ", программ замечено: " + _today.Programs.Count);
+            !IsRunning ? T("Проверка видит только то, что происходит сейчас. Наблюдение помнит и то, что было без вас")
+            : _today.SavedAt != null && DateTime.Now - _today.SavedAt > WatchChecks.Silence ? F($"Последняя запись сделана в {Words.Time(_today.SavedAt.Value)}. Если за несколько минут не появится новая, остановите наблюдение и включите снова")
+            : _today.Programs.Count == 0 ? T("Первые записи появятся через минуту. Если их нет дольше пяти минут, журнал не записывается: остановите наблюдение и включите снова")
+            : F($"Сегодня записано {WatchChecks.Length(_today.Watched)}, программ замечено: {_today.Programs.Count}") + (HasStrange ? "" : ". " + T("Ничего странного")));
 
-        public string Explanation => Glue("Программа сидит у часов и записывает, что запускалось, что выходило в интернет и что нагружало компьютер, пока вас не было. О подозрительном сообщает сразу. "
-            + "Журнал хранится " + WatchStore.KeptDays + " дней только на этом компьютере, пароли в командах программа старается скрыть." + (IsRunning ? " Если значка у часов не видно, он спрятан под стрелкой." : ""));
+        /// <summary>Об одном и том же одна строка, время последнего раза.</summary>
+        public List<StrangeEvent> Strange { get; private set; } = new List<StrangeEvent>();
 
-        public string AutostartHint => Glue(StartsWithWindows ? "После перезагрузки наблюдение включится само" : _autostartObstacle ?? "Без этой отметки после перезагрузки наблюдение придётся включать снова");
+        public bool HasStrange => Strange.Count > 0;
 
-        public string Notice => Glue(_problem ?? _obstacle ?? (IsRunning && _today.Problems.Count > 0 ? "Сегодня в журнале есть пробелы: " + string.Join("; ", _today.Problems) : null));
+        public string Explanation => Glue(T("Программа сидит у часов и записывает, что запускалось, что выходило в интернет и что нагружало компьютер, пока вас не было. Сообщает только о подозрительном: о майнере, чужом подключении, выключенной защите.") + " "
+            + F($"Журнал хранится только на этом компьютере, дней: {WatchStore.KeptDays}. Пароли в командах программа старается скрыть.") + (IsRunning ? " " + T("Если значка у часов не видно, он спрятан под стрелкой.") : ""));
+
+        public string AutostartHint => Glue(StartsWithWindows ? T("После перезагрузки наблюдение включится само") : _autostartObstacle ?? T("Без этой отметки после перезагрузки наблюдение придётся включать снова"));
+
+        public string Notice => Glue(_problem ?? _obstacle ?? (IsRunning && _today.Problems.Count > 0 ? F($"Сегодня в журнале есть пробелы: {string.Join("; ", _today.Problems)}") : null));
         public bool HasNotice => Notice != null;
         public bool CanControl => _obstacle == null && !_busy;
         public bool CanAutostart => CanControl && (_autostartObstacle == null || StartsWithWindows);
-        public string StartText => _busy && !IsRunning ? "Включается" : "Включить наблюдение";
-        public string StopText => _busy && IsRunning ? "Останавливается" : "Остановить";
+        public string StartText => _busy && !IsRunning ? T("Включается") : T("Включить наблюдение");
+        public string StopText => _busy && IsRunning ? T("Останавливается") : T("Остановить");
 
         public void Refresh()
         {
-            Try("Не удалось узнать, работает ли наблюдение", () =>
+            Try(T("Не удалось узнать, работает ли наблюдение"), () =>
             {
                 _obstacle = _control.Obstacle;
                 _autostartObstacle = _control.AutostartObstacle;
                 IsRunning = _control.IsRunning;
                 StartsWithWindows = _control.StartsWithWindows;
                 _today = _control.Today;
+                Strange = _today.Episodes.Select(e => new { e.To, Finding = WatchChecks.Judge(e) }).Where(x => x.Finding.Level >= Level.Warning).GroupBy(x => x.Finding.Title)
+                    .Select(g => g.OrderByDescending(x => x.To).First()).OrderByDescending(x => x.To)
+                    .Select(x => new StrangeEvent { Level = x.Finding.Level, Time = Words.Time(x.To), Title = Glue(x.Finding.Title) }).ToList();
             });
             Changed();
         }
 
-        public Task Start() => Switch("Не удалось включить наблюдение", _control.Start);
+        public Task Start() => Switch(T("Не удалось включить наблюдение"), _control.Start);
 
-        public Task Stop() => Switch("Не удалось остановить наблюдение", _control.Stop);
+        public Task Stop() => Switch(T("Не удалось остановить наблюдение"), _control.Stop);
 
         /// <summary>Включение и остановка ждут другой процесс, поэтому окно в это время не замирает.</summary>
         private async Task Switch(string failure, Action action)
@@ -90,19 +109,19 @@ namespace PcCheck.Ui
 
         public void SetAutostart(bool on)
         {
-            if (Try("Не удалось изменить автозапуск", () => _control.SetAutostart(on))) Refresh();
+            if (Try(T("Не удалось изменить автозапуск"), () => _control.SetAutostart(on))) Refresh();
             Changed();
         }
 
         public void OpenJournal()
         {
-            Try("Не удалось открыть журнал", () => Shell.Open(_control.WriteJournal()));
+            Try(T("Не удалось открыть журнал"), () => Shell.Open(_control.WriteJournal()));
             Changed();
         }
 
         public bool OpenProgram()
         {
-            bool opened = Try("Не удалось открыть программу", () => Process.Start(new ProcessStartInfo(OwnProgram.Path) { UseShellExecute = false })?.Dispose());
+            bool opened = Try(T("Не удалось открыть программу"), () => Process.Start(new ProcessStartInfo(OwnProgram.Path) { UseShellExecute = false })?.Dispose());
             Changed();
             return opened;
         }

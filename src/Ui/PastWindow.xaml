@@ -1,0 +1,73 @@
+<Window x:Class="PcCheck.Ui.PastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:PcCheck.Ui"
+        Title="{ui:T 'Что было на компьютере'}" Width="760" Height="720" MinWidth="560" MinHeight="480"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="{DynamicResource Page}" Foreground="{DynamicResource Primary}"
+        FontFamily="{DynamicResource TextFont}" FontSize="14" Language="{x:Static ui:T.Speech}">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type ui:PastDay}">
+            <TextBlock Text="{Binding Title, Mode=OneTime}" FontWeight="SemiBold" Margin="0,16,0,8"/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type ui:PastLine}">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="92"/><ColumnDefinition Width="18"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Time, Mode=OneTime}" Foreground="{StaticResource Muted}" Margin="0,6,0,6" Typography.NumeralAlignment="Tabular"/>
+                <Rectangle Grid.Column="1" Width="1" Fill="{StaticResource Hairline}" HorizontalAlignment="Center"/>
+                <Ellipse Grid.Column="1" Width="8" Height="8" Fill="{StaticResource EmptyInk}" Stroke="{StaticResource Page}" StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,12,0,0"/>
+                <ui:Mark Grid.Column="1" Level="{Binding Level, Mode=OneTime}" VerticalAlignment="Top" Margin="0,7,0,0" Visibility="{Binding IsStrange, Mode=OneTime, Converter={StaticResource Show}}"/>
+                <StackPanel Grid.Column="2" Margin="12,6,12,6">
+                    <TextBlock Text="{Binding Title, Mode=OneTime}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Detail, Mode=OneTime}" Foreground="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="{Binding HasDetail, Mode=OneTime, Converter={StaticResource Show}}"/>
+                </StackPanel>
+                <TextBlock Grid.Column="3" Text="{ui:T 'Без вас'}" Foreground="{StaticResource Muted}" FontSize="13" Margin="0,7,0,0" Visibility="{Binding WithoutOwner, Mode=OneTime, Converter={StaticResource Show}}"/>
+            </Grid>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+
+        <StackPanel Margin="24,24,24,12">
+            <TextBlock Text="{ui:T 'Что было на компьютере'}" FontFamily="{StaticResource TitleFont}" FontSize="24" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Lead}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" LineHeight="22" Margin="0,4,0,0"/>
+            <DockPanel Margin="0,16,0,0" LastChildFill="False" Visibility="{Binding IsReady, Converter={StaticResource Show}}">
+                <ListBox x:Name="FilterList" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" ItemContainerStyle="{StaticResource SectionRow}" Style="{StaticResource PlainList}" AutomationProperties.Name="{ui:T 'Какие события показать'}">
+                    <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type ui:PastFilter}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Title, Mode=OneTime}"/>
+                                <TextBlock Text="{Binding CountText}" Foreground="{StaticResource Muted}" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding ShowsOrdinary}" VerticalAlignment="Center" Margin="16,0,0,0" Content="{ui:T 'Показывать обычные запуски программ'}"/>
+            </DockPanel>
+            <TextBlock Text="{Binding Note}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="{Binding HasNote, Converter={StaticResource Show}}"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{StaticResource Sheet}" BorderBrush="{StaticResource Hairline}" BorderThickness="0,1,0,0">
+            <Grid>
+                <ListBox x:Name="EventList" ItemsSource="{Binding Rows}" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource PastRow}" Padding="16,0,0,16"
+                         ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="{ui:T 'События'}">
+                    <ListBox.Template>
+                        <ControlTemplate TargetType="ListBox">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" CanContentScroll="True" Padding="{TemplateBinding Padding}"><ItemsPresenter/></ScrollViewer>
+                        </ControlTemplate>
+                    </ListBox.Template>
+                </ListBox>
+                <TextBlock Text="{ui:T 'Читаю журналы Windows, это несколько секунд'}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" Margin="24,20" Visibility="{Binding IsLoading, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+                <TextBlock Text="{Binding Filter.Empty}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" LineHeight="22" MaxWidth="560" HorizontalAlignment="Left" Margin="24,20" Visibility="{Binding IsEmpty, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+                <StackPanel Margin="24,20" Visibility="{Binding HasProblem, Converter={StaticResource Show}}">
+                    <TextBlock Text="{Binding Problem}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+                    <Button Content="{ui:T 'Повторить'}" Style="{StaticResource PlainButton}" Click="Retry" HorizontalAlignment="Left" Margin="0,16,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

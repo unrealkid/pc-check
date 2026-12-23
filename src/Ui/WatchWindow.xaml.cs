@@ -47,6 +47,12 @@ namespace PcCheck.Ui
 
         private void OpenJournal(object sender, RoutedEventArgs e) => State.OpenJournal();
 
+        private void OpenPast(object sender, RoutedEventArgs e)
+        {
+            PastWindow.Open(PastWindow.Collect, null);
+            Close();
+        }
+
         private void OpenProgram(object sender, RoutedEventArgs e)
         {
             if (State.OpenProgram()) Close();

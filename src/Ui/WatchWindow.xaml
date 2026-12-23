@@ -2,10 +2,10 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="clr-namespace:PcCheck.Ui"
-        Title="Наблюдение" Width="480" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        Title="{ui:T 'Наблюдение'}" Width="480" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         Background="{DynamicResource Page}" Foreground="{DynamicResource Primary}"
-        FontFamily="{DynamicResource TextFont}" FontSize="14" xml:lang="ru-RU">
+        FontFamily="{DynamicResource TextFont}" FontSize="14" Language="{x:Static ui:T.Speech}">
     <Border Padding="24,20,24,24">
     <StackPanel>
         <Grid>
@@ -14,6 +14,22 @@
             <TextBlock Grid.Column="1" Text="{Binding Headline}" FontFamily="{StaticResource TitleFont}" FontSize="22" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
         </Grid>
         <TextBlock Text="{Binding Lead}" TextWrapping="Wrap" LineHeight="22" Margin="0,8,0,0"/>
+        <Border Background="{StaticResource Sheet}" BorderBrush="{StaticResource Hairline}" BorderThickness="1" CornerRadius="12" Margin="0,16,0,8" Visibility="{Binding HasStrange, Converter={StaticResource Show}}">
+            <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" Focusable="False">
+                <ItemsControl ItemsSource="{Binding Strange}" Focusable="False" Margin="16,12,4,4" AutomationProperties.Name="{ui:T 'Странное за сегодня'}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type ui:StrangeEvent}">
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition/><ColumnDefinition Width="52"/></Grid.ColumnDefinitions>
+                                <ui:Mark Level="{Binding Level, Mode=OneTime}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Title, Mode=OneTime}" TextWrapping="Wrap"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Time, Mode=OneTime}" Foreground="{StaticResource Muted}" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
         <TextBlock Text="{Binding Explanation}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" LineHeight="22" Margin="0,8,0,0"/>
 
         <Border Background="{StaticResource WarningFill}" CornerRadius="8" Padding="16,12" Margin="0,16,0,0" Visibility="{Binding HasNotice, Converter={StaticResource Show}}">
@@ -22,15 +38,16 @@
 
         <WrapPanel Margin="0,20,0,0">
             <Button x:Name="StartButton" Content="{Binding StartText}" Style="{StaticResource MainButton}" Height="36" FontSize="14" Click="Start" IsEnabled="{Binding CanControl}" Margin="0,0,8,8" Visibility="{Binding IsStopped, Converter={StaticResource Show}}"/>
-            <Button Content="{Binding StopText}" Style="{StaticResource PlainButton}" Click="Stop" IsEnabled="{Binding CanControl}" Margin="0,0,8,8" Visibility="{Binding IsRunning, Converter={StaticResource Show}}"/>
-            <Button Content="Открыть журнал" Style="{StaticResource PlainButton}" Click="OpenJournal" Margin="0,0,8,8"/>
-            <Button Content="Проверить компьютер" Style="{StaticResource PlainButton}" Click="OpenProgram" Margin="0,0,0,8" Visibility="{Binding FromTray, Converter={StaticResource Show}}"/>
+            <Button Content="{ui:T 'Проверить компьютер'}" Style="{StaticResource PlainButton}" Click="OpenProgram" Margin="0,0,8,8" Visibility="{Binding FromTray, Converter={StaticResource Show}}"/>
+            <Button Content="{ui:T 'Что было на компьютере'}" Style="{StaticResource PlainButton}" Click="OpenPast" Margin="0,0,8,8" Visibility="{Binding FromTray, Converter={StaticResource Show}}"/>
+            <Button Content="{ui:T 'Открыть журнал'}" Style="{StaticResource PlainButton}" Click="OpenJournal" Margin="0,0,8,8"/>
+            <Button Content="{Binding StopText}" Style="{StaticResource PlainButton}" Click="Stop" IsEnabled="{Binding CanControl}" Margin="0,0,0,8" Visibility="{Binding IsRunning, Converter={StaticResource Show}}"/>
         </WrapPanel>
 
         <Border BorderBrush="{StaticResource Hairline}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,16,0,0">
-            <CheckBox Style="{StaticResource Tick}" IsChecked="{Binding StartsWithWindows, Mode=OneWay}" IsEnabled="{Binding CanAutostart}" Click="SwitchAutostart" AutomationProperties.Name="Включать вместе с Windows" AutomationProperties.HelpText="{Binding AutostartHint}">
+            <CheckBox Style="{StaticResource Tick}" IsChecked="{Binding StartsWithWindows, Mode=OneWay}" IsEnabled="{Binding CanAutostart}" Click="SwitchAutostart" AutomationProperties.Name="{ui:T 'Включать вместе с Windows'}" AutomationProperties.HelpText="{Binding AutostartHint}">
                 <StackPanel>
-                    <TextBlock Text="Включать вместе с Windows"/>
+                    <TextBlock Text="{ui:T 'Включать вместе с Windows'}"/>
                     <TextBlock Text="{Binding AutostartHint}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
                 </StackPanel>
             </CheckBox>
