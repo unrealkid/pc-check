@@ -32,10 +32,10 @@ namespace PcCheck.Ui
         private bool _marking;
 
         /// <param name="notice">Что не удалось при запуске.</param>
-        public MainWindow(bool startNow, bool elevated, IWatchControl watch = null, KnownStore known = null, string notice = null)
+        public MainWindow(bool startNow, bool elevated, IWatchControl watch = null, KnownStore known = null, string notice = null, UpdateState updates = null)
         {
             InitializeComponent();
-            _screen = new Screen(elevated) { Notice = notice };
+            _screen = new Screen(elevated, updates) { Notice = notice };
             DataContext = _screen;
             _watch = watch ?? new WatchControl(OwnFolder.Default);
             _known = known ?? KnownStore.Default;
@@ -67,6 +67,32 @@ namespace PcCheck.Ui
             {
                 _screen.Notice = T("Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена");
             }
+        }
+
+        /// <summary>Спрашивает о новой версии, если хозяин этого не запретил. Неудача видна в настройках и проверке не мешает.</summary>
+        public async Task LookForUpdate()
+        {
+            bool allowed;
+            try
+            {
+                allowed = new Settings(OwnFolder.Default).ChecksUpdates;
+            }
+            catch (Exception error) when (error is IOException || error is InvalidDataException || error is UnauthorizedAccessException)
+            {
+                // Что выбрал хозяин, неизвестно, поэтому в интернет программа не идёт.
+                _screen.Notice = F($"Не удалось прочитать настройки: {error.Message}");
+                return;
+            }
+            if (allowed) await _screen.Updates.Look();
+        }
+
+        private void OpenNews(object sender, RoutedEventArgs e) => Open(_screen.Updates.Page);
+
+        private void StartUpdate(object sender, RoutedEventArgs e)
+        {
+            string problem = _screen.Updates.Start();
+            if (problem == null) Close();
+            else _screen.Notice = problem;
         }
 
         private async void StartLimited(object sender, RoutedEventArgs e) => await Scan();
@@ -139,7 +165,7 @@ namespace PcCheck.Ui
             Settings settings = null;
             Attempt(T("Не удалось прочитать настройки"), () => settings = new Settings(OwnFolder.Default));
             if (settings == null) return;
-            var window = new SettingsWindow(settings, _watch, _screen.IsDone) { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+            var window = new SettingsWindow(settings, _watch, _screen.Updates, _screen.IsDone) { Owner = this, WindowStartupLocation = WindowStartupLocation.CenterOwner };
             if (window.ShowDialog() == true) Close();
             else RefreshWatch();
         }

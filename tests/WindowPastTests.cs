@@ -105,7 +105,7 @@ namespace PcCheck.Tests
                 int opened = 0;
                 SettingsWindow Create(FakeWatch watch)
                 {
-                    var window = new SettingsWindow(new Settings(home), watch, true, () => opened++);
+                    var window = new SettingsWindow(new Settings(home), watch, new UpdateState(new FakeReleases()), true, () => opened++);
                     Place(window);
                     return window;
                 }

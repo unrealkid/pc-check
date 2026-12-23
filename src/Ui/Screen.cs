@@ -168,11 +168,16 @@ namespace PcCheck.Ui
         private string _notice;
         private bool? _isWatching;
 
-        public Screen(bool elevated)
+        public Screen(bool elevated, UpdateState updates = null)
         {
             _elevated = elevated;
+            Updates = updates ?? new UpdateState();
             Reset();
         }
+
+        public UpdateState Updates { get; }
+        public bool CanUpdate => !IsRunning;
+        public string UpdateHint => Glue(IsDone ? T("Программа закроется и откроется уже новой. Если отчёт нужен, сначала сохраните его") : T("Программа закроется и откроется уже новой"));
 
         public ScanReport Report { get; private set; }
         public List<CellGroup> Groups { get; private set; }

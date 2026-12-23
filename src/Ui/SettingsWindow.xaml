@@ -28,7 +28,13 @@
                 </StackPanel>
             </CheckBox>
         </Border>
-        <TextBlock Text="{Binding VersionText}" Foreground="{StaticResource Secondary}" Margin="0,16,0,0"/>
+        <DockPanel Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right" Content="{ui:T 'Проверить сейчас'}" Style="{StaticResource PlainButton}" Click="Look" IsEnabled="{Binding Updates.IsIdle}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding VersionText}"/>
+                <TextBlock Text="{Binding Updates.Status}" Foreground="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="{Binding Updates.HasStatus, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+        </DockPanel>
 
         <Border Background="{StaticResource WarningFill}" CornerRadius="8" Padding="16,12" Margin="0,16,0,0" Visibility="{Binding HasNotice, Converter={StaticResource Show}}">
             <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>

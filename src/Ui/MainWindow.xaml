@@ -95,9 +95,23 @@
         <Grid Grid.Column="1">
             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
 
-            <Border Background="{StaticResource WarningFill}" CornerRadius="8" Padding="16,12" Margin="32,20,20,0" Visibility="{Binding HasNotice, Converter={StaticResource Show}}">
-                <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
-            </Border>
+            <StackPanel>
+                <Border Background="{StaticResource InfoFill}" CornerRadius="8" Padding="16,8,8,8" Margin="32,20,20,0" Visibility="{Binding Updates.IsFound, Converter={StaticResource Show}}">
+                    <DockPanel>
+                        <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                            <Button Content="{ui:T 'Что нового'}" Style="{StaticResource PlainButton}" Click="OpenNews" Margin="0,0,8,0"/>
+                            <Button Content="{ui:T 'Обновить'}" Style="{StaticResource MainButton}" Height="36" FontSize="14" Click="StartUpdate" IsEnabled="{Binding CanUpdate}"/>
+                        </WrapPanel>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{Binding Updates.FoundText}" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock Text="{Binding UpdateHint}" Foreground="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Background="{StaticResource WarningFill}" CornerRadius="8" Padding="16,12" Margin="32,20,20,0" Visibility="{Binding HasNotice, Converter={StaticResource Show}}">
+                    <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+                </Border>
+            </StackPanel>
 
             <ScrollViewer x:Name="ResultScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False">
             <StackPanel>

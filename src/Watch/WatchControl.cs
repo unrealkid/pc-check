@@ -43,12 +43,14 @@ namespace PcCheck.Watch
         private const string ApprovedKey = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
         private static readonly TimeSpan Patience = TimeSpan.FromSeconds(10);
 
-        private readonly string _folder, _signal;
+        private readonly string _folder, _signal, _program;
 
-        public WatchControl(string folder, string signal = SignalName)
+        /// <param name="program">Какой файл запускать. Установщик включает наблюдение не из себя, а из установленной программы.</param>
+        public WatchControl(string folder, string signal = SignalName, string program = null)
         {
             _folder = folder;
             _signal = signal;
+            _program = program ?? OwnProgram.Path;
         }
 
         public static bool IsWatching => Exists(SignalName);
@@ -96,13 +98,13 @@ namespace PcCheck.Watch
         }
 
         public string AutostartObstacle =>
-            LocalFiles.IsRemote(OwnProgram.Path) || new DriveInfo(Path.GetPathRoot(OwnProgram.Path)).DriveType != DriveType.Fixed
+            LocalFiles.IsRemote(_program) || new DriveInfo(Path.GetPathRoot(_program)).DriveType != DriveType.Fixed
                 ? T("Программа открыта с флешки или из сети: пропадёт этот диск, оборвётся и наблюдение. Скопируйте её на диск компьютера и откройте оттуда") : null;
 
         public void Start()
         {
-            if (Scanner.IsElevated) StartThroughDesktop(OwnProgram.Path, OwnProgram.WatchArgument);
-            else Process.Start(new ProcessStartInfo(OwnProgram.Path, OwnProgram.WatchArgument) { UseShellExecute = false });
+            if (Scanner.IsElevated) StartThroughDesktop(_program, OwnProgram.WatchArgument);
+            else Process.Start(new ProcessStartInfo(_program, OwnProgram.WatchArgument) { UseShellExecute = false });
             if (!Wait(() => IsRunning)) throw new TimeoutException(F($"наблюдение не ответило за отведённое время, секунд: {(int)Patience.TotalSeconds}"));
         }
 
@@ -146,7 +148,7 @@ namespace PcCheck.Watch
             }
         }
 
-        private static string AutostartCommand => "\"" + OwnProgram.Path + "\" " + OwnProgram.WatchArgument;
+        private string AutostartCommand => "\"" + _program + "\" " + OwnProgram.WatchArgument;
 
         public bool StartsWithWindows
         {

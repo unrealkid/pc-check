@@ -19,6 +19,14 @@ namespace PcCheck.Collect
         public const string WatchArgument = "--watch";
         public const string OfflineArgument = "--offline-scan";
 
+        public const string SetupArgument = "--setup";
+        public const string UninstallArgument = "--uninstall";
+        public const string UpdateArgument = "--update";
+
+        /// <summary>Части установки, которым нужны права администратора. Работают без окна и возвращают код ошибки Windows.</summary>
+        public const string InstallArgument = "--install", RemoveArgument = "--remove";
+        public const string DesktopArgument = "--desktop", DataArgument = "--data";
+
         /// <summary>За ним идёт код языка. Окно с правами администратора может открыться от имени другого человека, и своего выбора у того нет.</summary>
         public const string LanguageArgument = "--language";
 

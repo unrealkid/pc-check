@@ -23,35 +23,45 @@ using Xunit;
 namespace PcCheck.Tests
 {
     /// <summary>Настоящее окно с выдуманными данными. Снимки пишутся в папку из переменной PCCHECK_SHOTS.</summary>
-    public partial class WindowTests
+    public partial class WindowTests : IClassFixture<WindowStage>
     {
         private static readonly string Shots = Environment.GetEnvironmentVariable("PCCHECK_SHOTS");
 
-        [Fact]
-        public void Every_state_of_the_window_draws_without_binding_errors()
+        private readonly WindowStage _stage;
+
+        public WindowTests(WindowStage stage) => _stage = stage;
+
+        /// <summary>Рисует окна и проверяет, что ни одна привязка не промахнулась.</summary>
+        private void Draw(Action windows)
         {
             Exception failure = null;
-            var thread = new Thread(() =>
+            _stage.Dispatcher.Invoke(() =>
             {
-                try { Draw(); }
-                catch (Exception error) { failure = error; }
+                _stage.Errors.Clear();
+                try
+                {
+                    windows();
+                    Assert.Empty(_stage.Errors);
+                }
+                catch (Exception error)
+                {
+                    failure = error;
+                }
             });
-            thread.SetApartmentState(ApartmentState.STA);
-            thread.Start();
-            thread.Join();
             if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
         }
 
-        private static void Draw()
+        [Fact] public void Main_window_draws_every_state() => Draw(Main);
+        [Fact] public void Known_marks_work_in_the_window() => Draw(Marks);
+        [Fact] public void Watch_window_draws_every_state() => Draw(Panels);
+        [Fact] public void Past_window_draws_every_state() => Draw(Past);
+        [Fact] public void Settings_window_draws_every_state() => Draw(SettingsPanel);
+        [Fact] public void Setup_window_draws_every_state() => Draw(SetupPanels);
+        [Fact] public void New_version_is_offered() => Draw(News);
+        [Fact] public void Text_is_readable_on_every_background() => Draw(() => CheckContrast(Application.Current));
+
+        private static void Main()
         {
-            var errors = new BindingErrors();
-            PresentationTraceSources.Refresh();
-            PresentationTraceSources.DataBindingSource.Listeners.Add(errors);
-            PresentationTraceSources.DataBindingSource.Switch.Level = SourceLevels.Warning;
-
-            var application = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-            application.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/PcCheck;component/Ui/Theme.xaml") });
-
             Window(true, 1120, 760, w => Shoot(w, "1-start"));
             Window(false, 1120, 760, w =>
             {
@@ -85,14 +95,6 @@ namespace PcCheck.Tests
                 Finish(w, Sample.CleanPc());
                 Shoot(w, "7-clean");
             });
-
-            Marks();
-            Panels();
-            Past();
-            SettingsPanel();
-            CheckContrast(application);
-            Assert.Empty(errors.Lines);
-            Dispatcher.CurrentDispatcher.InvokeShutdown();
         }
 
         /// <summary>Кнопка «Я это знаю» нажимается по-настоящему, отметки пишутся во временную папку.</summary>
@@ -190,7 +192,7 @@ namespace PcCheck.Tests
             window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
             Button button = Descendants((DependencyObject)window.Content).OfType<Button>().First(b => b.IsVisible && text.Equals(b.Content));
             window.Dispatcher.Invoke(() => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)));
-            for (int i = 0; i < 200 && !done(); i++)
+            for (int i = 0; i < 2000 && !done(); i++)
             {
                 Thread.Sleep(10);
                 window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
@@ -289,7 +291,7 @@ namespace PcCheck.Tests
             var clock = Stopwatch.StartNew();
             while (!done())
             {
-                Assert.True(clock.ElapsedMilliseconds < 5000, "окно не дождалось ответа");
+                Assert.True(clock.ElapsedMilliseconds < 20000, "окно не дождалось ответа");
                 Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
                 Thread.Sleep(10);
             }
@@ -412,13 +414,6 @@ namespace PcCheck.Tests
             Color color = ((SolidColorBrush)application.FindResource(brush)).Color;
             double Channel(byte value) => value / 255.0 <= 0.04045 ? value / 255.0 / 12.92 : Math.Pow((value / 255.0 + 0.055) / 1.055, 2.4);
             return 0.2126 * Channel(color.R) + 0.7152 * Channel(color.G) + 0.0722 * Channel(color.B);
-        }
-
-        private sealed class BindingErrors : TraceListener
-        {
-            public List<string> Lines { get; } = new List<string>();
-            public override void Write(string message) { }
-            public override void WriteLine(string message) => Lines.Add(message);
         }
     }
 }

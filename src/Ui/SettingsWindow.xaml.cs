@@ -13,10 +13,10 @@ namespace PcCheck.Ui
     public partial class SettingsWindow : Window
     {
         /// <param name="hasResults">В главном окне есть готовая проверка: смена языка её закроет.</param>
-        internal SettingsWindow(Settings settings, IWatchControl watch, bool hasResults, Action restart = null)
+        internal SettingsWindow(Settings settings, IWatchControl watch, UpdateState updates, bool hasResults, Action restart = null)
         {
             InitializeComponent();
-            State = new SettingsState(settings, watch, hasResults, restart ?? OpenAgain);
+            State = new SettingsState(settings, watch, updates, hasResults, restart ?? OpenAgain);
             DataContext = State;
             PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && State.IsIdle) Close(); };
             Closing += (_, e) => e.Cancel = !State.IsIdle && DialogResult != true;
@@ -31,6 +31,8 @@ namespace PcCheck.Ui
         {
             if (await State.Apply()) DialogResult = true;
         }
+
+        private async void Look(object sender, RoutedEventArgs e) => await State.Updates.Look();
 
         private void SwitchUpdates(object sender, RoutedEventArgs e)
         {

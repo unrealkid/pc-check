@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using PcCheck.Collect;
 using PcCheck.Model;
+using PcCheck.Setup;
 using PcCheck.Watch;
 using static PcCheck.Model.Lang;
 
@@ -22,8 +22,9 @@ namespace PcCheck.Ui
         private string _notice;
         private bool _busy;
 
-        internal SettingsState(Settings settings, IWatchControl watch, bool hasResults, Action restart)
+        internal SettingsState(Settings settings, IWatchControl watch, UpdateState updates, bool hasResults, Action restart)
         {
+            Updates = updates;
             _settings = settings;
             _watch = watch;
             _hasResults = hasResults;
@@ -49,10 +50,10 @@ namespace PcCheck.Ui
         public string ApplyText => _busy ? T("Открываю заново") : T("Открыть заново");
         public string RestartHint => Glue(T("Чтобы сменить язык, программа откроется заново.") + (_hasResults ? " " + T("Результаты этой проверки закроются: если они нужны, сначала сохраните отчёт.") : ""));
 
+        public UpdateState Updates { get; }
         public bool ChecksUpdates => _settings.ChecksUpdates;
         public string UpdatesHint => Glue(T("Программа спросит у GitHub номер последней версии. Сведения о компьютере она не передаёт"));
-        public string VersionText => F($"Версия {Version}");
-        public static string Version => Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
+        public string VersionText => F($"Версия {Release.Installed}");
 
         public string Notice { get => _notice; private set { _notice = Glue(value); Changed(); } }
         public bool HasNotice => _notice != null;

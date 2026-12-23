@@ -8,6 +8,7 @@ using PcCheck.Checks;
 using PcCheck.Collect;
 using PcCheck.Model;
 using PcCheck.Native;
+using PcCheck.Setup;
 using PcCheck.Ui;
 using static PcCheck.Model.Lang;
 
@@ -24,6 +25,10 @@ namespace PcCheck
 
             // Язык нужен раньше всего остального: названия разделов и проверок складываются один раз.
             Use(ChooseLanguage(After(arguments, OwnProgram.LanguageArgument)));
+            if (arguments.Contains(OwnProgram.InstallArgument)) return SetupWork.Do(() => new Installer().Install(OwnProgram.Path, arguments.Contains(OwnProgram.DesktopArgument)));
+            if (arguments.Contains(OwnProgram.RemoveArgument)) return SetupWork.Do(() => new Installer().Remove(arguments.Contains(OwnProgram.DataArgument)));
+
+            Package.CleanUp(OwnProgram.Path);
             string problem = MoveOldFiles();
             if (arguments.Contains(OwnProgram.ReportArgument)) return WriteReport(After(arguments, OwnProgram.ReportArgument));
 
@@ -38,9 +43,20 @@ namespace PcCheck
                 // У наблюдения свой цикл сообщений, Shutdown его не останавливает.
                 if (watch) application.Dispatcher.InvokeShutdown();
             };
-            return watch ? WatchTray.Run(application, OwnFolder.Default)
-                : application.Run(new MainWindow(arguments.Contains(OwnProgram.ScanArgument), Scanner.IsElevated, notice: problem));
+            if (watch) return WatchTray.Run(application, OwnFolder.Default);
+            if (AskedSetup(arguments) is SetupTask task) return application.Run(new SetupWindow(new SetupWork(), task));
+
+            var window = new MainWindow(arguments.Contains(OwnProgram.ScanArgument), Scanner.IsElevated, notice: problem);
+            window.Loaded += async (_, __) => await window.LookForUpdate();
+            return application.Run(window);
         }
+
+        /// <summary>Установщик это та же программа под именем PcCheck-Setup.</summary>
+        private static SetupTask? AskedSetup(string[] arguments) =>
+            arguments.Contains(OwnProgram.UninstallArgument) ? SetupTask.Remove
+            : arguments.Contains(OwnProgram.UpdateArgument) ? SetupTask.Update
+            : arguments.Contains(OwnProgram.SetupArgument) || arguments.Length == 0 && Path.GetFileName(OwnProgram.Path).IndexOf("Setup", StringComparison.OrdinalIgnoreCase) >= 0 ? SetupTask.Install
+            : (SetupTask?)null;
 
         private static string After(string[] arguments, string name) => arguments.SkipWhile(a => a != name).Skip(1).FirstOrDefault();
 

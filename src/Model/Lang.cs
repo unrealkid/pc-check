@@ -64,7 +64,8 @@ namespace PcCheck.Model
         {
             if (!IsKnown(code)) throw new ArgumentException("Нет такого языка: " + code, nameof(code));
             _own = Read(code);
-            _fallback = Read(Fallback);
+            // Русские фразы уже написаны в коде: запасной английский их бы подменил.
+            _fallback = code == Source ? new Dictionary<string, string>() : Read(Fallback);
             Code = code;
             // Свой вид дат и чисел у человека мог быть настроен в Windows. Для чужого английского берётся британский: в нём день стоит раньше месяца.
             Culture = CultureInfo.CurrentCulture.TwoLetterISOLanguageName == code ? CultureInfo.CurrentCulture : CultureInfo.CreateSpecificCulture(code == "en" ? "en-GB" : code);
