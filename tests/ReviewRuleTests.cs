@@ -153,6 +153,21 @@ namespace PcCheck.Tests
         }
 
         [Theory]
+        [InlineData("Get-Date; Get-Process", "", 0)]
+        [InlineData("Get-Date; Get-Process", "-w hidden ", 1)]
+        [InlineData("& ([scriptblock]::Create($a + $b))", "", 1)]
+        public void Encoded_command_of_a_running_program_is_judged_by_its_content(string inside, string flags, int found)
+        {
+            const string shell = @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe";
+            string command = flags + "-enc " + Convert.ToBase64String(Encoding.Unicode.GetBytes(inside));
+            Snapshot running = With(x => x.Processes.Add(Sample.Process(60, shell, Sample.Microsoft(), command)));
+            Snapshot startup = With(x => x.RunEntries.Add(Sample.Autostart("Код", shell, Sample.Microsoft(), command)));
+            bool Odd(Snapshot x, Level level) => CheckList.All.SelectMany(c => c.Run(x).Findings).Any(f => f.Level == level && f.Details.Any(d => d.Contains(inside)));
+            Assert.Equal(found == 1, Odd(running, Level.Warning));
+            Assert.True(Odd(startup, Level.Danger));
+        }
+
+        [Theory]
         [InlineData(Home + "x.exe", Zone.Profile)]
         [InlineData(Home + @"Игры\tool\tool.exe", Zone.Profile)]
         [InlineData(Home + @"OneDrive\Рабочий стол\x.exe", Zone.Profile)]

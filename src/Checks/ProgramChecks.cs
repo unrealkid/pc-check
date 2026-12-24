@@ -88,6 +88,7 @@ namespace PcCheck.Checks
             foreach (ProcessFact p in s.Processes.Where(p => p.CommandLine != null))
             {
                 Level level = Judgement.Command(p.Name, p.CommandLine, out string reason, out string decoded);
+                if (level == Level.Warning && Judgement.Passing(p.Name, p.CommandLine, out _) == Level.Ok) level = Level.Ok;
                 FileFacts payload = p.Payload;
                 Zone zone = Judgement.ZoneOf(payload?.Path);
                 if (level == Level.Ok && payload != null && payload.Unsigned && (zone == Zone.Unusual || (zone == Zone.Profile && Library.IsMatch(payload.Path))))
