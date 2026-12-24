@@ -114,22 +114,23 @@ namespace PcCheck.Checks
         public static void History(Snapshot s, CheckResult r)
         {
             List<Logon> desktop = Logon.Desktop(s, out List<JournalFact> network);
-            foreach (var same in desktop.GroupBy(l => l.Address)) AddDesktop(same.ToList(), r);
+            foreach (var same in desktop.GroupBy(l => l.Address)) AddDesktop(s, same.ToList(), r);
             foreach (var same in network.GroupBy(j => j.Address))
             {
                 string address = same.First().Address;
-                bool outside = Judgement.IsPublic(address);
+                bool outside = Judgement.IsOutside(s, address), unsure = outside && Judgement.MayBeHome(address);
                 r.Findings.Add(new Finding
                 {
-                    Level = outside ? Level.Danger : Level.Info,
+                    Level = !outside ? Level.Info : unsure ? Level.Warning : Level.Danger,
                     Title = outside ? T("Вход по сети из интернета") : T("Вход по сети из домашней сети"),
-                    Why = T("Обычно так открывают общие папки с другого устройства в той же сети"),
+                    Why = !outside ? T("Обычно так открывают общие папки с другого устройства в той же сети")
+                        : T("Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии") + Unsure(unsure),
                     Advice = outside ? CutOff : T("Проверьте, знакомо ли вам устройство с этим адресом"),
                 }.With(Visits(address, same.Select(j => j.User), same.Count(), same.Max(j => j.When))));
             }
 
             List<JournalFact> failed = s.Journal.Where(j => j.Kind == JournalKind.FailedLogon).ToList();
-            bool stranger = failed.Any(j => Judgement.IsPublic(j.Address));
+            bool stranger = failed.Any(j => Judgement.IsOutside(s, j.Address));
             if (failed.Count >= 20)
                 r.Findings.Add(new Finding
                 {
@@ -163,22 +164,24 @@ namespace PcCheck.Checks
             r.Summary = T("Никто не заходил на компьютер по сети") + ". " + Judgement.Since(s, r, "rdplog", "security");
         }
 
-        private static void AddDesktop(List<Logon> all, CheckResult r)
+        private static void AddDesktop(Snapshot s, List<Logon> all, CheckResult r)
         {
             string address = all[0].Address, entrance = T("удалённый рабочий стол");
-            bool outside = Judgement.IsPublic(address), entered = all.Any(l => l.Entered);
+            bool outside = Judgement.IsOutside(s, address), unsure = outside && Judgement.MayBeHome(address), entered = all.Any(l => l.Entered);
             List<Logon> logons = all.Where(l => l.Entered == entered).ToList();
             r.Findings.Add(new Finding
             {
-                Level = outside && entered ? Level.Danger : Level.Warning,
+                Level = outside && entered && !unsure ? Level.Danger : Level.Warning,
                 Title = entered
                     ? (outside ? T("На компьютер заходили через удалённый рабочий стол из интернета") : T("На компьютер заходили через удалённый рабочий стол из домашней сети"))
                     : (outside ? F($"К компьютеру подключались из интернета через {entrance}") : F($"К компьютеру подключались из вашей сети через {entrance}")),
-                Why = entered ? T("Во время такого сеанса другой человек видит экран и управляет компьютером")
-                    : T("Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же"),
+                Why = (entered ? T("Во время такого сеанса другой человек видит экран и управляет компьютером")
+                    : T("Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же")) + Unsure(unsure),
                 Advice = outside ? CutOff : T("Проверьте, знакомо ли вам устройство с этим адресом"),
             }.With(Visits(address, logons.SelectMany(l => l.Users), logons.Count, logons.Max(l => l.When))));
         }
+
+        private static string Unsure(bool unsure) => unsure ? ". " + T("Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет") : "";
 
         private static string[] Visits(string address, IEnumerable<string> users, int count, DateTime last)
         {

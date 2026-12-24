@@ -49,6 +49,9 @@ namespace PcCheck.Model
         /// <summary>Команда точно вредная, а не просто странная.</summary>
         public bool Severe { get; set; }
 
+        /// <summary>Подключались из своей сети, даже если адреса похожи на интернетные: у IPv6 они одного вида.</summary>
+        public bool Home { get; set; }
+
         /// <summary>Нагрузка пропала, как только хозяин тронул мышь.</summary>
         public bool StoppedOnReturn { get; set; }
     }

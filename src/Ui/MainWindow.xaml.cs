@@ -61,8 +61,12 @@ namespace PcCheck.Ui
             }
             try
             {
-                Process.Start(new ProcessStartInfo(OwnProgram.Path, OwnProgram.ScanArgument + " " + OwnProgram.LanguageArgument + " " + Code) { UseShellExecute = true, Verb = "runas" })?.Dispose();
+                OwnProgram.StartAsAdministrator(OwnProgram.ScanArgument + " " + OwnProgram.LanguageArgument + " " + Code)?.Dispose();
                 Close();
+            }
+            catch (InvalidOperationException error)
+            {
+                _screen.Notice = error.Message;
             }
             catch (Win32Exception error)
             {
@@ -106,11 +110,12 @@ namespace PcCheck.Ui
         private async Task Scan()
         {
             if (_screen.IsRunning) return;
-            using (_stop = new CancellationTokenSource())
+            using (var source = new CancellationTokenSource())
             {
+                _stop = source;
                 _screen.Begin();
                 Screen screen = _screen;
-                CancellationToken stop = _stop.Token;
+                CancellationToken stop = source.Token;
                 var progress = new Progress<CheckResult>(r => { if (screen.IsRunning) screen.Accept(r); });
                 try
                 {
@@ -123,8 +128,9 @@ namespace PcCheck.Ui
                 {
                     _screen.Cancel();
                 }
+                // Пока список сохранялся, хозяин мог начать новую проверку: её остановка уже не наша.
+                if (_stop == source) _stop = null;
             }
-            _stop = null;
         }
 
         private async Task Remember(ScanReport report)
@@ -183,6 +189,10 @@ namespace PcCheck.Ui
             {
                 _screen.Notice = Screen.OfflineAnswer(await Task.Run(() => _screen.NeedsElevation ? AskForOfflineScan() : OfflineScan.Start()));
             }
+            catch (InvalidOperationException error)
+            {
+                _screen.Notice = error.Message;
+            }
             catch (Win32Exception error)
             {
                 _screen.Notice = error.NativeErrorCode == CancelledByUser ? T("Windows не дала права администратора, без них автономная проверка не начнётся")
@@ -192,7 +202,7 @@ namespace PcCheck.Ui
 
         private static int AskForOfflineScan()
         {
-            using (Process helper = Process.Start(new ProcessStartInfo(OwnProgram.Path, OwnProgram.OfflineArgument) { UseShellExecute = true, Verb = "runas" }))
+            using (Process helper = OwnProgram.StartAsAdministrator(OwnProgram.OfflineArgument))
             {
                 helper.WaitForExit();
                 return helper.ExitCode;

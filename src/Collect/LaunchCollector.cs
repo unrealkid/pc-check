@@ -74,7 +74,7 @@ namespace PcCheck.Collect
                     foreach (string sid in users?.GetSubKeyNames() ?? new string[0])
                         using (RegistryKey key = Hives.Open(users, sid, closed.Add))
                             foreach (string name in key?.GetValueNames() ?? new string[0])
-                                if (key.GetValue(name) is byte[] data && data.Length >= 8) Add(found, ProcessTables.FromDevice(name), Time(data, 0), T("журнал фоновых запусков"));
+                                if (key.GetValue(name) is byte[] data && data.Length >= 8) Add(found, ProcessTables.FromDevice(name) ?? name, Time(data, 0), T("журнал фоновых запусков"));
 
             string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Prefetch");
             try

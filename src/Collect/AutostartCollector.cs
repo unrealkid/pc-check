@@ -34,11 +34,15 @@ namespace PcCheck.Collect
         {
             var found = new List<AutostartFact>();
             var closed = new ClosedPlaces();
+            void Values(RegistryKey key, string location, string home = null, params string[] only)
+            {
+                if (!AddValues(found, key, location, home, only)) closed.Add(location);
+            }
             foreach (string path in RunKeys)
             {
-                using (RegistryKey key = Hives.OpenMachine(path, false, _ => closed.Add(@"HKLM\" + path))) AddValues(found, key, @"HKLM\" + path);
+                using (RegistryKey key = Hives.OpenMachine(path, false, _ => closed.Add(@"HKLM\" + path))) Values(key, @"HKLM\" + path);
                 if (Environment.Is64BitOperatingSystem)
-                    using (RegistryKey key = Hives.OpenMachine(path, true, _ => closed.Add(StoredText.Machine32 + path))) AddValues(found, key, StoredText.Machine32 + path);
+                    using (RegistryKey key = Hives.OpenMachine(path, true, _ => closed.Add(StoredText.Machine32 + path))) Values(key, StoredText.Machine32 + path);
             }
             HashSet<string> Machine(string branch)
             {
@@ -65,17 +69,22 @@ namespace PcCheck.Collect
                 string home = sid != own && profiles.TryGetValue(sid, out string folder) ? folder : null;
                 int before = found.Count;
                 foreach (string path in RunKeys)
-                    using (RegistryKey key = Hives.OpenUser(sid, path, _ => closed.Add(@"HKCU\" + path))) AddValues(found, key, @"HKCU\" + path, home);
-                using (RegistryKey key = Hives.OpenUser(sid, UserWindows, _ => closed.Add(@"HKCU\" + UserWindows))) AddValues(found, key, @"HKCU\" + UserWindows, home, "Load", "Run");
-                using (RegistryKey key = Hives.OpenUser(sid, "Environment", _ => closed.Add(@"HKCU\Environment"))) AddValues(found, key, @"HKCU\Environment", home, "UserInitMprLogonScript");
+                    using (RegistryKey key = Hives.OpenUser(sid, path, _ => closed.Add(@"HKCU\" + path))) Values(key, @"HKCU\" + path, home);
+                using (RegistryKey key = Hives.OpenUser(sid, UserWindows, _ => closed.Add(@"HKCU\" + UserWindows))) Values(key, @"HKCU\" + UserWindows, home, "Load", "Run");
+                using (RegistryKey key = Hives.OpenUser(sid, "Environment", _ => closed.Add(@"HKCU\Environment"))) Values(key, @"HKCU\Environment", home, "UserInitMprLogonScript");
                 foreach (AutostartFact entry in found.Skip(before)) entry.User = sid;
                 SwitchOff(found.Skip(before), @"HKCU\" + Run, User(sid, "Run"));
             }
 
             AddFolder(found, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), snapshot, null, Machine("StartupFolder"));
             foreach (string sid in profiles.Keys)
-                AddFolder(found, Path.Combine(profiles[sid], @"AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"), snapshot, profiles[sid],
-                    open.Contains(sid, StringComparer.OrdinalIgnoreCase) ? User(sid, "StartupFolder") : new HashSet<string>());
+            {
+                bool isOpen = open.Contains(sid, StringComparer.OrdinalIgnoreCase);
+                HashSet<string> off = isOpen ? User(sid, "StartupFolder") : new HashSet<string>();
+                string usual = Path.Combine(profiles[sid], @"AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"), moved = isOpen ? StartupFolder(sid, profiles[sid]) : null;
+                AddFolder(found, usual, snapshot, profiles[sid], off);
+                if (!string.IsNullOrWhiteSpace(moved) && !moved.TrimEnd('\\').Equals(usual, StringComparison.OrdinalIgnoreCase)) AddFolder(found, moved, snapshot, profiles[sid], off);
+            }
 
             foreach (string place in closed.Names) snapshot.Closed[place] = KnownKind.Autostart;
             closed.NoteIn(snapshot, "run");
@@ -89,15 +98,25 @@ namespace PcCheck.Collect
             snapshot.RunEntries = found;
         }
 
-        private static void AddValues(List<AutostartFact> found, RegistryKey key, string location, string home = null, params string[] only)
+        /// <summary>Папку автозагрузки можно перенести, и Windows берёт её отсюда.</summary>
+        private static string StartupFolder(string sid, string home)
         {
+            using (RegistryKey key = Hives.OpenUser(sid, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders")) return Hives.Text(key, "Startup", home);
+        }
+
+        /// <returns>false: Windows показывает имя записи, а саму запись не отдаёт. Так бывает, если в имени есть нулевой знак: этим прячут автозапуск.</returns>
+        private static bool AddValues(List<AutostartFact> found, RegistryKey key, string location, string home, string[] only)
+        {
+            bool whole = true;
             foreach (string name in key?.GetValueNames() ?? new string[0])
             {
                 if (only.Length > 0 && !only.Contains(name, StringComparer.OrdinalIgnoreCase)) continue;
                 string command = Hives.Text(key, name, home);
+                whole &= command != null;
                 if (string.IsNullOrWhiteSpace(command)) continue;
                 found.Add(new AutostartFact { Kind = AutostartKind.Registry, Name = name.Length == 0 ? StoredText.Nameless : name, Location = location, Command = command });
             }
+            return whole;
         }
 
         private static void SwitchOff(IEnumerable<AutostartFact> entries, string location, HashSet<string> off)
@@ -128,6 +147,7 @@ namespace PcCheck.Collect
             string[] items;
             try
             {
+                if (LocalFiles.IsRemote(folder)) throw new IOException(folder);
                 items = Directory.GetFiles(folder);
             }
             catch (DirectoryNotFoundException)
@@ -137,6 +157,13 @@ namespace PcCheck.Collect
             catch (UnauthorizedAccessException)
             {
                 snapshot.Note("run", T("Нет доступа к папке автозапуска другого пользователя"));
+                snapshot.Closed[folder] = KnownKind.Autostart;
+                return;
+            }
+            catch (IOException)
+            {
+                // Папку перенесли на другой компьютер или на диск, которого сейчас нет. Остальному автозапуску это не мешает.
+                snapshot.Note("run", ClosedPlaces.Text(new[] { folder }));
                 snapshot.Closed[folder] = KnownKind.Autostart;
                 return;
             }
@@ -176,17 +203,20 @@ namespace PcCheck.Collect
                 var queue = new Queue<string>(new[] { @"\" });
                 while (queue.Count > 0)
                 {
-                    dynamic folder;
+                    var tasks = new List<dynamic>();
                     string path = queue.Dequeue();
-                    try { folder = service.GetFolder(path); }
+                    try
+                    {
+                        dynamic folder = service.GetFolder(path);
+                        foreach (dynamic child in folder.GetFolders(0)) queue.Enqueue((string)child.Path);
+                        foreach (dynamic task in folder.GetTasks(1)) tasks.Add(task);
+                    }
                     catch (Exception error) when (error is UnauthorizedAccessException || error is COMException || error is IOException)
                     {
                         unreadable++;
                         snapshot.Closed[path] = KnownKind.Task;
-                        continue;
                     }
-                    foreach (dynamic child in folder.GetFolders(0)) queue.Enqueue((string)child.Path);
-                    foreach (dynamic task in folder.GetTasks(1))
+                    foreach (dynamic task in tasks)
                         if (!AddTask(found, task, users))
                         {
                             unreadable++;
@@ -265,9 +295,13 @@ namespace PcCheck.Collect
         private static void Walk(RegistryKey parent, string path, List<string> result, ClosedPlaces closed)
         {
             foreach (string name in parent.GetSubKeyNames())
-                using (RegistryKey child = Hives.Open(parent, name, closed.Add))
+                using (RegistryKey child = Hives.Open(parent, name))
                 {
-                    if (child == null) continue;
+                    if (child == null)
+                    {
+                        closed.Add(path + "\\" + name);
+                        continue;
+                    }
                     string[] values = child.GetValueNames();
                     if (values.Contains("Id", StringComparer.OrdinalIgnoreCase) && !values.Contains("SD", StringComparer.OrdinalIgnoreCase)) result.Add(path + "\\" + name);
                     Walk(child, path + "\\" + name, result, closed);

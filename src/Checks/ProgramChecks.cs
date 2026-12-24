@@ -131,7 +131,7 @@ namespace PcCheck.Checks
         {
             int total = 0;
             var unknown = new List<string>();
-            foreach (var group in s.Connections.Where(c => !c.Listening && Judgement.IsPublic(c.RemoteAddress)).GroupBy(c => c.ProcessId))
+            foreach (var group in s.Connections.Where(c => !c.Listening && Judgement.IsOutside(c)).GroupBy(c => c.ProcessId))
             {
                 total++;
                 int id = group.First().ProcessId;
@@ -286,7 +286,8 @@ namespace PcCheck.Checks
                             : T("Такую подмену делают и полезные программы, например Process Explorer вместо диспетчера задач");
                         break;
                     case "appinit":
-                        level = h.File != null && h.File.Trusted ? Level.Info : Level.Danger;
+                        // В этом списке бывает несколько библиотек, а подпись проверена только у первой.
+                        level = h.File == null || !h.File.Trusted ? Level.Danger : string.IsNullOrWhiteSpace(h.Arguments) ? Level.Info : Level.Warning;
                         title = T("Посторонняя библиотека загружается во все программы");
                         why = T("Через этот параметр чужой код попадает в каждое окно");
                         break;

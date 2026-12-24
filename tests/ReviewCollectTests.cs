@@ -145,6 +145,16 @@ namespace PcCheck.Tests
         }
 
         [Fact]
+        public void Startup_folder_on_another_computer_is_a_gap()
+        {
+            const string folder = @"\\server.example\Startup";
+            var snapshot = new Snapshot();
+            AutostartCollector.AddFolder(new List<AutostartFact>(), folder, snapshot, null, new HashSet<string>());
+            Assert.Contains(folder, snapshot.Closed.Keys);
+            Assert.Contains(folder, snapshot.Partial["run"]);
+        }
+
+        [Fact]
         public void Broken_shortcut_is_a_gap_and_not_an_unsigned_program()
         {
             File.WriteAllText(At("сломан.lnk"), "это не ярлык");

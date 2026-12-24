@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Det er som regel sådan, man åbner delte mapper fra en anden enhed på samme netværk"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Nogen er logget på fra denne adresse med den rigtige adgangskode. Den slags logon bruges til at åbne delte mapper og starte programmer på afstand"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Tjek, om du kender enheden med denne adresse"
 
@@ -2184,6 +2188,10 @@ msgstr "Nogen er kommet ind på computeren via Fjernskrivebord fra hjemmenetvær
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Under sådan en session ser en anden person skærmen og styrer computeren"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Men på sådan en adresse (IPv6) kan man ikke altid se, om den er fremmed eller din egen: enheder derhjemme har adresser af samme slags, og internetudbyderen skifter dem ud"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "{0} blev udskiftet under skrivningen, så der blev ikke skrevet noget"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Ved siden af programmet ligger en fil, der ikke hører til det: {0}. Den kan ændre, hvad programmet gør, og derfor beder programmet ikke om administratorrettigheder. Slet filen, eller flyt programmet til en ny, tom mappe"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows viste ikke, hvor disse er startet fra: {0}"
@@ -2896,6 +2908,10 @@ msgstr "ingen forbindelse til GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub svarede ikke inden for den afsatte tid, sekunder: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "mappen {0} blev liggende: den er oprettet af en person uden administratorrettigheder"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

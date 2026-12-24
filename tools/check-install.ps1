@@ -40,8 +40,9 @@ Start-Program $setup '--install', '--language', 'en'
 Assert-That ((Test-Path $menu) -and -not (Test-Path $desktop)) 'second install over the first keeps only the asked shortcuts'
 
 Add-MpPreference -ExclusionPath 'C:\left-by-a-miner' -ErrorAction SilentlyContinue
-Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Windows Defender/Operational'; Id = 5007 } -MaxEvents 5 -ErrorAction SilentlyContinue |
-    ForEach-Object { $_.ToXml() } | Tee-Object (Join-Path $Out 'defender-5007.xml') | Out-Null
+Start-Sleep -Seconds 3
+Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-Windows Defender/Operational'; Id = 5007 } -ErrorAction SilentlyContinue |
+    ForEach-Object { $_.ToXml() } | Where-Object { $_ -match 'Exclusions' } | Select-Object -First 10 | Out-File (Join-Path $Out 'defender-5007.xml') -Encoding utf8
 
 foreach ($language in 'en', 'ru', 'de') {
     $report = Join-Path $Out "report-$language.txt"

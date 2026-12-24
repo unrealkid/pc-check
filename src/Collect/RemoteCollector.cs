@@ -58,8 +58,6 @@ namespace PcCheck.Collect
                         found.Add(new InstalledProgram
                         {
                             Name = name.Trim(),
-                            Publisher = key.GetValue("Publisher") as string,
-                            Location = key.GetValue("InstallLocation") as string,
                             InstallDate = key.GetValue("InstallDate") as string,
                         });
         }

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Management;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Threading;
 using Microsoft.Win32;
 using PcCheck.Model;
@@ -89,6 +91,21 @@ namespace PcCheck.Collect
         }
 
         public static void Network(Snapshot snapshot) => snapshot.Connections = SystemTables.Tcp();
+
+        /// <summary>Свои адреса IPv6. Без них соседнее устройство с таким адресом выглядит чужим, поэтому сбой здесь только добавляет осторожности.</summary>
+        public static List<string> OwnAddresses()
+        {
+            try
+            {
+                return NetworkInterface.GetAllNetworkInterfaces().SelectMany(n => n.GetIPProperties().UnicastAddresses)
+                    .Where(a => a.Address.AddressFamily == AddressFamily.InterNetworkV6).Select(a => a.Address.ToString()).ToList();
+            }
+            catch (NetworkInformationException error)
+            {
+                Console.Error.WriteLine(error);
+                return new List<string>();
+            }
+        }
 
         /// <summary>Отдельный шаг: без службы DNS список сайтов не прочитать, а соединения видны и без неё.</summary>
         public static void Sites(Snapshot snapshot) => snapshot.DnsNames = SystemTables.DnsNames();

@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Meestal worden zo gedeelde mappen geopend vanaf een ander apparaat in hetzelfde netwerk"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Iemand heeft zich vanaf dit adres met het juiste wachtwoord aangemeld. Met zo'n aanmelding worden gedeelde mappen geopend en programma's op afstand gestart"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Ga na of je het apparaat met dit adres kent"
 
@@ -2184,6 +2188,10 @@ msgstr "Iemand is vanuit het thuisnetwerk via Extern bureaublad op de computer g
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Tijdens zo'n sessie ziet een ander het scherm en bestuurt die persoon de computer"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Maar aan zo'n adres (IPv6) is niet altijd te zien of het van een vreemde of van u is: apparaten thuis hebben adressen van dezelfde soort en de internetprovider verandert ze"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "{0} is tijdens het opslaan vervangen, er is niets opgeslagen"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Naast het programma staat een bestand dat er niet bij hoort: {0}. Het kan de werking van het programma veranderen, daarom vraagt het programma geen administratorrechten. Verwijder dit bestand of verplaats het programma naar een nieuwe, lege map"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows heeft niet laten zien waarvandaan deze zijn gestart: {0}"
@@ -2896,6 +2908,10 @@ msgstr "geen verbinding met GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub heeft niet op tijd gereageerd, wachttijd in seconden: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "de map {0} is blijven staan: die is gemaakt door iemand zonder administratorrechten"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

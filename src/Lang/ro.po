@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "De obicei, așa deschide folderele partajate un alt dispozitiv din aceeași rețea"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Cineva s-a conectat de la această adresă cu parola corectă. Printr-o astfel de conectare se deschid foldere partajate și se pornesc programe de la distanță"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Verificați dacă vă este cunoscut dispozitivul cu această adresă"
 
@@ -2184,6 +2188,10 @@ msgstr "Cineva a intrat în computer din rețeaua de acasă, prin Desktop la dis
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Într-o astfel de sesiune, altă persoană vede ecranul și controlează computerul"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Dar după o astfel de adresă (IPv6) nu se vede întotdeauna dacă este a altcuiva sau a dvs.: dispozitivele de acasă au adrese de același fel, iar furnizorul de internet le schimbă"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "Folderul {0} a fost înlocuit în timpul scrierii, scrierea a fost anula
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Lângă program se află un fișier care nu îi aparține: {0}. Acesta poate modifica funcționarea programului, de aceea programul nu cere drepturi de administrator. Ștergeți acest fișier sau mutați programul într-un folder nou și gol"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows nu a arătat de unde au fost pornite: {0}"
@@ -2896,6 +2908,10 @@ msgstr "nu există conexiune la GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub nu a răspuns în timpul alocat, secunde: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "folderul {0} a rămas: a fost creat de cineva fără drepturi de administrator"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

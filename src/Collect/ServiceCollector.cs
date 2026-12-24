@@ -26,12 +26,12 @@ namespace PcCheck.Collect
                 // Программа есть у каждой службы. Пусто здесь, только когда Windows не показала её настройки.
                 if (string.IsNullOrEmpty(command)) closed.Add(name);
                 else
-                    found.Add(new AutostartFact { Kind = AutostartKind.Service, Name = title, Location = name, Command = command, Running = running });
+                    found.Add(new AutostartFact { Kind = AutostartKind.Service, Name = title, Location = name, Command = command });
 
                 using (RegistryKey key = Hives.OpenMachine(@"SYSTEM\CurrentControlSet\Services\" + name + @"\Parameters", closed: _ => closed.Add(name)))
                 {
                     if (key?.GetValue("ServiceDll") is string library && library.Length > 0)
-                        found.Add(new AutostartFact { Kind = AutostartKind.ServiceDll, Name = title, Location = name, Command = "\"" + library + "\"", Running = running });
+                        found.Add(new AutostartFact { Kind = AutostartKind.ServiceDll, Name = title, Location = name, Command = "\"" + library + "\"" });
                 }
             }
             AutostartCollector.Resolve(found, files);

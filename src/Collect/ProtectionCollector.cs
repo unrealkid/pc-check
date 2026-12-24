@@ -270,12 +270,11 @@ namespace PcCheck.Collect
                 foreach (ManagementBaseObject member in Wmi.Query(query)) admins.Add(member["SID"] as string);
             }
 
-            snapshot.Accounts = Wmi.Query("SELECT Name, SID, Disabled, PasswordRequired FROM Win32_UserAccount WHERE LocalAccount = TRUE").Select(r => new AccountFact
+            snapshot.Accounts = Wmi.Query("SELECT Name, SID, Disabled FROM Win32_UserAccount WHERE LocalAccount = TRUE").Select(r => new AccountFact
             {
                 Name = r["Name"] as string,
                 Sid = r["SID"] as string,
                 Enabled = !(bool)r["Disabled"],
-                PasswordRequired = (bool)r["PasswordRequired"],
                 Admin = admins.Contains(r["SID"] as string),
                 HiddenFromLogon = hidden.Contains(r["Name"] as string),
             }).ToList();

@@ -156,6 +156,33 @@ namespace PcCheck.Tests
         }
 
         [Fact]
+        public void Internet_is_told_about_even_after_a_connection_from_home()
+        {
+            for (int i = 1; i <= 7; i++) See(Here, Connected(5900, "192.168.1." + (10 + i)), Chrome);
+            Assert.Contains("из вашей сети", WatchChecks.Judge(Assert.Single(_told)).Title);
+            See(Here, Connected(5900, "8.8.4.4"), Chrome);
+            Finding outside = WatchChecks.Judge(_told.Last());
+            Assert.Equal(2, _told.Count);
+            Assert.Contains("из интернета", outside.Title);
+            Assert.Contains(outside.Details, d => d.Contains("8.8.4.4"));
+        }
+
+        [Theory]
+        [InlineData("2a00:1370:8190:1111::7", "из вашей сети")]
+        [InlineData("2a00:1370:8190:2222::7", "из интернета")]
+        public void Neighbour_with_an_internet_looking_address_stays_at_home(string from, string title)
+        {
+            See(Here, s =>
+            {
+                s.Connections.Add(new ConnectionFact { ProcessId = 100, Listening = true, LocalAddress = "::", LocalPort = 5900 });
+                s.Connections.Add(new ConnectionFact { ProcessId = 100, LocalAddress = "2a00:1370:8190:1111::5", LocalPort = 5900, RemoteAddress = from, RemotePort = 50000 });
+            }, Chrome);
+            WatchStore.Save(_recorder.Day, _folder);
+            Episode kept = Assert.Single(WatchStore.LoadDay(_folder, _now).Episodes);
+            foreach (Episode episode in _told.Concat(new[] { kept })) Assert.Contains(title, WatchChecks.Judge(episode).Title);
+        }
+
+        [Fact]
         public void Television_at_home_own_and_outgoing_connections_are_not_events()
         {
             See(Here, Connected(8060, "192.168.1.7"), Chrome);

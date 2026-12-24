@@ -115,7 +115,7 @@ namespace PcCheck.Checks
                 DateTime? last = latest.When;
                 bool active = group.Any(t => t.Active == true);
                 bool unknown = !active && latest.Active == null;
-                bool mild = Regex.IsMatch(latest.Name ?? "", @"^(HackTool|PUA|PUADlManager|PUABundler|App|Program):", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+                bool mild = IsMild(latest);
                 bool recent = last != null && last > s.TakenAt.AddDays(-60);
                 r.Findings.Add(new Finding
                 {
@@ -132,6 +132,11 @@ namespace PcCheck.Checks
             if (!s.Defender.Available) NoAnswer(s, r);
             r.Summary = T("Защитник Windows не находил угроз");
         }
+
+        private static bool IsMild(ThreatFact threat) => Regex.IsMatch(threat.Name ?? "", @"^(HackTool|PUA|PUADlManager|PUABundler|App|Program):", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>Насколько тревожна одна находка Защитника в истории. Чем кончилось, он говорит не всегда.</summary>
+        internal static Level LevelOf(ThreatFact threat) => threat.Active == true ? (IsMild(threat) ? Level.Warning : Level.Danger) : IsMild(threat) ? Level.Info : Level.Warning;
 
         private static Identity OfList(string subject, IEnumerable<string> items) => new Identity(subject, items.OrderBy(i => i, StringComparer.OrdinalIgnoreCase).ToArray());
 
@@ -228,12 +233,23 @@ namespace PcCheck.Checks
                 r.Findings.Add(new Finding { Level = Level.Info, Title = F($"Администраторов несколько: {enabled.Count(a => a.Admin)}"), Why = T("У каждого из них полные права на компьютере"), Advice = T("Проверьте, всех ли вы знаете") }.With(enabled.Where(a => a.Admin).Select(a => a.Name).ToArray()));
         }
 
+        private static readonly Regex OwnServer = new Regex(@"^(\w+=)?(\w+://)?([^/@\s]*@)?(127(\.\d{1,3}){3}|localhost|\[::1\])(:\d+)?(/|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        /// <summary>Для каждого вида связи может быть свой сервер: http=127.0.0.1:8080;https=чужой:443. Своим прокси считается, только когда свои все.</summary>
+        internal static bool IsOwnProxy(string proxy)
+        {
+            bool script = proxy.StartsWith(StoredText.Script, StringComparison.Ordinal);
+            string text = script ? proxy.Substring(StoredText.Script.Length) : proxy.StartsWith(StoredText.Services, StringComparison.Ordinal) ? proxy.Substring(StoredText.Services.Length) : proxy;
+            string[] servers = script ? new[] { text.Trim() } : text.Split(new[] { ';', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            return servers.Length > 0 && servers.All(OwnServer.IsMatch);
+        }
+
         public static void Proxy(Snapshot s, CheckResult r)
         {
             foreach (string proxy in s.Settings.Proxies.Distinct())
             {
                 bool services = proxy.StartsWith(StoredText.Services, StringComparison.Ordinal);
-                bool local = Regex.IsMatch(proxy, @"(127\.0\.0\.1|localhost|\[::1\])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+                bool local = IsOwnProxy(proxy);
                 r.Findings.Add(new Finding
                 {
                     Level = local ? Level.Info : Level.Warning,

@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Normalment hekk jinfetħu fowlders kondiviżi minn apparat ieħor fuq l-istess netwerk"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Xi ħadd daħal minn dan l-indirizz bil-password it-tajba. Dħul bħal dan jintuża biex jinfetħu fowlders kondiviżi u jinbdew programmi mill-bogħod"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Iċċekkja jekk tafx l-apparat b'dan l-indirizz"
 
@@ -2184,6 +2188,10 @@ msgstr "Xi ħadd daħal fil-kompjuter min-netwerk tad-dar permezz ta' Remote Des
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Waqt sessjoni bħal din, persuna oħra tara l-iskrin u tikkontrolla l-kompjuter"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Iżda minn indirizz bħal dan (IPv6) mhux dejjem jidher jekk hux ta' ħaddieħor jew tiegħek: l-apparat fid-dar għandu indirizzi tal-istess tip, u l-fornitur tal-internet ibiddilhom"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "il-fowlder {0} ġie sostitwit waqt il-kitba, ma nkiteb xejn"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Ħdejn il-programm hemm fajl li mhux parti minnu: {0}. Jista' jibdel il-ħidma tal-programm, u għalhekk il-programm ma jitlobx drittijiet ta' amministratur. Ħassar dan il-fajl jew mexxi l-programm f'fowlder ġdid u vojt"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows ma weriex minn fejn tħaddmu: {0}"
@@ -2896,6 +2908,10 @@ msgstr "m'hemmx konnessjoni ma' GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub ma rrispondiex fiż-żmien mogħti, sekondi: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "il-fowlder {0} baqa' hemm: ħoloq dan xi ħadd mingħajr drittijiet ta' amministratur"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

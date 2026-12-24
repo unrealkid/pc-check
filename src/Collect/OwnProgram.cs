@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.IO;
 using PcCheck.Native;
 using static PcCheck.Model.Lang;
 
@@ -34,6 +35,18 @@ namespace PcCheck.Collect
 
         /// <summary>Место без ссылок по дороге: через папку-ссылку ядро называет программу иначе, чем она себя.</summary>
         private static readonly string Real = ProcessTables.Path(Process.GetCurrentProcess().Id);
+
+        /// <summary>
+        /// Открывает эту же программу с правами администратора. Файл настроек .NET рядом с ней может загрузить в неё чужой код,
+        /// а своего такого файла у программы нет, поэтому при нём права не запрашиваются.
+        /// </summary>
+        public static Process StartAsAdministrator(string arguments)
+        {
+            string settings = Path + ".config";
+            if (File.Exists(settings))
+                throw new InvalidOperationException(F($"Рядом с программой лежит посторонний файл {settings}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"));
+            return Process.Start(new ProcessStartInfo(Path, arguments) { UseShellExecute = true, Verb = "runas" });
+        }
 
         public static bool Is(string path) => path != null && (path.Equals(Path, StringComparison.OrdinalIgnoreCase) || path.Equals(Real, StringComparison.OrdinalIgnoreCase));
     }

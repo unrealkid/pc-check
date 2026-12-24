@@ -122,7 +122,6 @@ namespace PcCheck.Model
         public FileFacts File { get; set; }
         public FileFacts Payload { get; set; }
         public bool Hidden { get; set; }
-        public bool Running { get; set; }
 
         /// <summary>Запуск выключен в диспетчере задач: запись осталась, но не работает.</summary>
         public bool Disabled { get; set; }
@@ -174,8 +173,6 @@ namespace PcCheck.Model
     public sealed class InstalledProgram
     {
         public string Name { get; set; }
-        public string Publisher { get; set; }
-        public string Location { get; set; }
         public string InstallDate { get; set; }
     }
 
@@ -227,7 +224,6 @@ namespace PcCheck.Model
         public bool Enabled { get; set; }
         public bool Admin { get; set; }
         public bool HiddenFromLogon { get; set; }
-        public bool PasswordRequired { get; set; }
     }
 
     public enum JournalKind
@@ -300,6 +296,9 @@ namespace PcCheck.Model
         public string Machine { get; set; }
         public string User { get; set; }
         public string Windows { get; set; }
+
+        /// <summary>Адреса IPv6 этого компьютера: по ним узнаются соседние устройства.</summary>
+        public List<string> OwnAddresses { get; set; } = new List<string>();
 
         public List<ProcessFact> Processes { get; set; } = new List<ProcessFact>();
         public List<ProcessFact> HiddenProcesses { get; set; } = new List<ProcessFact>();

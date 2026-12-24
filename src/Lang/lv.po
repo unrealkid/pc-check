@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Parasti šādi atver koplietotās mapes no citas ierīces tajā pašā tīklā"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Kāds no šīs adreses ir pierakstījies ar pareizo paroli. Šādi pierakstoties, atver koplietotās mapes un attālināti palaiž programmas"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Pārbaudiet, vai pazīstat ierīci ar šo adresi"
 
@@ -2184,6 +2188,10 @@ msgstr "Kāds pierakstījās datorā no mājas tīkla, izmantojot attālo darbvi
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Šādas sesijas laikā cits cilvēks redz ekrānu un vada datoru"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Taču pēc šādas adreses (IPv6) ne vienmēr var redzēt, vai tā ir sveša vai jūsu: mājas ierīcēm ir tāda paša veida adreses, un interneta pakalpojumu sniedzējs tās maina"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "mape {0} rakstīšanas laikā tika aizstāta, tāpēc rakstīšana ir at
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Blakus programmai atrodas fails, kas tai nepieder: {0}. Tas var mainīt programmas darbību, tāpēc programma neprasa administratora tiesības. Izdzēsiet šo failu vai pārvietojiet programmu uz jaunu, tukšu mapi"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows neparādīja, no kurienes ir palaistas programmas: {0}"
@@ -2896,6 +2908,10 @@ msgstr "nav savienojuma ar GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub neatbildēja atvēlētajā laikā, sekundes: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "mape {0} palika: to izveidoja kāds bez administratora tiesībām"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

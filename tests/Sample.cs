@@ -22,7 +22,7 @@ namespace PcCheck.Tests
             s.Processes.Add(Process(1200, @"C:\Program Files\Google\Chrome\Application\chrome.exe", Signed("Google LLC")));
             s.Defender.Available = s.Defender.RealTime = s.Defender.ExclusionsReadable = true;
             s.Defender.LastFullScan = s.Defender.LastQuickScan = Now.AddDays(-3);
-            s.Accounts.Add(new AccountFact { Name = Person, Sid = "S-1-5-21-1-1-1-1001", Enabled = true, Admin = true, PasswordRequired = true });
+            s.Accounts.Add(new AccountFact { Name = Person, Sid = "S-1-5-21-1-1-1-1001", Enabled = true, Admin = true });
             s.RemoteDesktop.Port = 3389;
             s.Previous = ChangeChecks.Next(s);
             s.Previous.TakenAt = Now.AddDays(-4);

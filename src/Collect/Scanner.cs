@@ -54,6 +54,7 @@ namespace PcCheck.Collect
             _snapshot.Machine = Environment.MachineName;
             _snapshot.User = Environment.UserName;
             _snapshot.Windows = WindowsName();
+            _snapshot.OwnAddresses = ProcessCollector.OwnAddresses();
 
             // Отметки нужны каждой проверке, поэтому читаются раньше всего.
             await RunSteps(progress, stop, Step("known", () => _known.Load(_snapshot.Elevated)));
@@ -100,6 +101,7 @@ namespace PcCheck.Collect
         public async Task<Snapshot> PastAsync()
         {
             _snapshot.Elevated = IsElevated;
+            _snapshot.OwnAddresses = ProcessCollector.OwnAddresses();
             await Task.WhenAll(new[]
             {
                 Step("watch", () => WatchStore.Collect(_snapshot, _folder, WatchControl.IsWatching, WatchControl.OtherOwner)),

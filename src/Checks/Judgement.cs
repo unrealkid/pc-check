@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using System.Text.RegularExpressions;
 using PcCheck.Model;
@@ -205,6 +206,22 @@ namespace PcCheck.Checks
             if (b.Length == 16) return !ip.IsIPv6LinkLocal && !ip.IsIPv6SiteLocal && (b[0] & 0xFE) != 0xFC;
             return !(b[0] == 10 || b[0] == 0 || (b[0] == 172 && b[1] >= 16 && b[1] <= 31) || (b[0] == 192 && b[1] == 168) || (b[0] == 169 && b[1] == 254) || (b[0] == 100 && b[1] >= 64 && b[1] <= 127));
         }
+
+        /// <summary>
+        /// У IPv6 домашние устройства получают адреса того же вида, что и весь интернет. Общая у них первая половина,
+        /// а провайдер может её менять.
+        /// </summary>
+        private static bool IsNeighbour(string address, string own) =>
+            IPAddress.TryParse(address ?? "", out IPAddress a) && IPAddress.TryParse(own ?? "", out IPAddress b)
+            && a.AddressFamily == AddressFamily.InterNetworkV6 && b.AddressFamily == AddressFamily.InterNetworkV6
+            && a.GetAddressBytes().Take(8).SequenceEqual(b.GetAddressBytes().Take(8));
+
+        public static bool IsOutside(ConnectionFact c) => IsPublic(c.RemoteAddress) && !IsNeighbour(c.RemoteAddress, c.LocalAddress);
+
+        public static bool IsOutside(Snapshot s, string address) => IsPublic(address) && !s.OwnAddresses.Any(own => IsNeighbour(address, own));
+
+        /// <summary>Адрес из журнала мог принадлежать своему устройству до того, как провайдер сменил первую половину.</summary>
+        public static bool MayBeHome(string address) => IPAddress.TryParse(address ?? "", out IPAddress ip) && ip.AddressFamily == AddressFamily.InterNetworkV6 && !ip.IsIPv4MappedToIPv6;
 
         public static string Short(string text, int limit = 400)
         {

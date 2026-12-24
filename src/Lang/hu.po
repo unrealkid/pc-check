@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Általában így nyitnak meg megosztott mappákat ugyanannak a hálózatnak egy másik eszközéről"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Valaki a helyes jelszóval jelentkezett be erről a címről. Ilyen bejelentkezéssel megosztott mappákat nyitnak meg, és távolról programokat indítanak el"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Ellenőrizze, hogy ismeri-e az eszközt, amelynek ez a címe"
 
@@ -2184,6 +2188,10 @@ msgstr "A Távoli asztalon keresztül beléptek a számítógépre az otthoni h�
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Ilyen munkamenet közben egy másik személy látja a képernyőt, és vezérli a számítógépet"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Az ilyen címről (IPv6) azonban nem mindig látszik, hogy idegené vagy az Öné: az otthoni eszközöknek is ugyanilyen címük van, és az internetszolgáltató változtatja őket"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "{0}: írás közben kicserélték, az írás elmaradt"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "A program mellett egy nem hozzá tartozó fájl van: {0}. Ez megváltoztathatja a program működését, ezért a program nem kér rendszergazdai jogosultságot. Törölje ezt a fájlt, vagy helyezze át a programot egy új, üres mappába"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "A Windows nem mutatta meg, honnan indultak: {0}"
@@ -2896,6 +2908,10 @@ msgstr "nincs kapcsolat a GitHubbal: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "A GitHub nem válaszolt időben, időkorlát másodpercben: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "a(z) {0} mappa megmaradt: olyan valaki hozta létre, akinek nincs rendszergazdai jogosultsága"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

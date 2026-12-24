@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Zwykle w ten sposób otwiera się foldery udostępnione z innego urządzenia w tej samej sieci"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Ktoś zalogował się z tego adresu prawidłowym hasłem. Takie logowanie służy do otwierania folderów udostępnionych i zdalnego uruchamiania programów"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Sprawdź, czy znasz urządzenie o tym adresie"
 
@@ -2184,6 +2188,10 @@ msgstr "Ktoś logował się do komputera z sieci domowej przez Pulpit zdalny"
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Podczas takiej sesji inna osoba widzi ekran i steruje komputerem"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Po takim adresie (IPv6) nie zawsze jednak widać, czy jest obcy, czy Twój: domowe urządzenia mają adresy tego samego rodzaju, a dostawca internetu je zmienia"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "folder {0} podmieniono podczas zapisywania, zapis anulowano"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Obok programu znajduje się plik, który do niego nie należy: {0}. Może on zmienić działanie programu, dlatego program nie prosi o uprawnienia administratora. Usuń ten plik lub przenieś program do nowego, pustego folderu"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "System Windows nie pokazał, skąd uruchomiono: {0}"
@@ -2896,6 +2908,10 @@ msgstr "brak połączenia z serwisem GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub nie odpowiedział w wyznaczonym czasie, liczba sekund: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "folder {0} pozostał: utworzył go ktoś bez uprawnień administratora"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

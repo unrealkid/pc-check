@@ -73,7 +73,7 @@ namespace PcCheck.Checks
                     Advice = T("Если вы не открывали эти сайты сами, на компьютере может быть скрытый майнер"),
                 }.With(pools.Take(10).ToArray()));
 
-            foreach (var group in s.Connections.Where(c => !c.Listening && Catalog.MiningPorts.Contains(c.RemotePort) && Judgement.IsPublic(c.RemoteAddress)).GroupBy(c => c.ProcessId))
+            foreach (var group in s.Connections.Where(c => !c.Listening && Catalog.MiningPorts.Contains(c.RemotePort) && Judgement.IsOutside(c)).GroupBy(c => c.ProcessId))
             {
                 ProcessFact owner = s.Processes.FirstOrDefault(p => p.Id == group.First().ProcessId);
                 if (owner?.File != null && owner.File.Trusted) continue;
@@ -101,7 +101,7 @@ namespace PcCheck.Checks
                     else AddClosed(s, r, load);
                     continue;
                 }
-                bool idle = Catalog.IdleSystemNames.Contains(process.Name);
+                bool idle = Catalog.IsIdle(process.Name, process.Path);
                 bool suspicious = process.File != null && process.File.Unsigned && Judgement.ZoneOf(process.Path) != Zone.Normal;
                 r.Findings.Add(new Finding
                 {

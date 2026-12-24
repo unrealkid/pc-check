@@ -103,14 +103,14 @@ namespace PcCheck.Checks
                 {
                     When = l.When, Level = Level.Warning, Detail = F($"Адрес: {l.Address}"),
                     Title = l.Entered ? F($"Вход через удалённый рабочий стол: {l.User}")
-                        : Judgement.IsPublic(l.Address) ? F($"К компьютеру подключались из интернета через {entrance}") : F($"К компьютеру подключались из вашей сети через {entrance}"),
+                        : Judgement.IsOutside(s, l.Address) ? F($"К компьютеру подключались из интернета через {entrance}") : F($"К компьютеру подключались из вашей сети через {entrance}"),
                 };
             foreach (var same in network.GroupBy(j => j.When.Date + "|" + j.User + "|" + j.Address))
             {
                 JournalFact first = same.OrderBy(x => x.When).First();
                 yield return new PastEvent
                 {
-                    When = first.When, Until = same.Max(x => x.When), Level = Judgement.IsPublic(first.Address) ? Level.Warning : Level.Info,
+                    When = first.When, Until = same.Max(x => x.When), Level = Judgement.IsOutside(s, first.Address) ? Level.Warning : Level.Info,
                     Title = F($"Вход по сети: {first.User}"), Detail = F($"Адрес: {first.Address}, раз: {same.Count()}"),
                 };
             }
@@ -119,7 +119,7 @@ namespace PcCheck.Checks
                 JournalFact first = same.OrderBy(x => x.When).First();
                 yield return new PastEvent
                 {
-                    When = first.When, Until = same.Max(x => x.When), Level = Judgement.IsPublic(first.Address) || same.Count() >= ManyFailures ? Level.Warning : Level.Info,
+                    When = first.When, Until = same.Max(x => x.When), Level = Judgement.IsOutside(s, first.Address) || same.Count() >= ManyFailures ? Level.Warning : Level.Info,
                     Title = F($"Неудачные попытки войти по сети: {same.Count()}"),
                     Detail = F($"Адрес: {first.Address}") + "\n" + F($"Имена: {Words.List(same.Select(x => x.User).Where(u => !string.IsNullOrEmpty(u)).Distinct().ToList())}"),
                 };
@@ -128,7 +128,7 @@ namespace PcCheck.Checks
 
         private static IEnumerable<PastEvent> Threats(Snapshot s) => s.Defender.Threats.Where(t => t.When != null).Select(t => new PastEvent
         {
-            When = t.When.Value, Level = t.Active == false ? Level.Warning : Level.Danger, Title = F($"Защитник Windows нашёл угрозу: {t.Name}"), Detail = string.Join("\n", t.Resources.Take(5).Select(Secrets.Hide)),
+            When = t.When.Value, Level = ProtectionChecks.LevelOf(t), Title = F($"Защитник Windows нашёл угрозу: {t.Name}"), Detail = string.Join("\n", t.Resources.Take(5).Select(Secrets.Hide)),
         });
 
         private static IEnumerable<PastEvent> Devices(Snapshot s) => s.DeviceUse.Select(d => new PastEvent

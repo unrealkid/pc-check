@@ -51,7 +51,7 @@ namespace PcCheck.Checks
             var gone = new List<LaunchFact>();
             foreach (var group in s.Launches.GroupBy(l => l.Name.ToLowerInvariant()))
             {
-                LaunchFact launch = group.OrderByDescending(Trust).ThenByDescending(l => l.When ?? DateTime.MinValue).First();
+                LaunchFact launch = group.OrderByDescending(Doubt).ThenByDescending(l => l.When ?? DateTime.MinValue).First();
                 bool vouched = launch.File != null && launch.File.Trusted;
                 string danger = Catalog.MinerName.IsMatch(launch.Name) ? T("Имя программы совпадает с известным майнером")
                     : vouched ? null
@@ -72,7 +72,7 @@ namespace PcCheck.Checks
                     continue;
                 }
 
-                AddRemoteTool(s, r, launch, month);
+                AddRemoteTool(s, r, group.OrderByDescending(l => l.When ?? DateTime.MinValue).First(), month);
                 foreach (LaunchFact item in group.Where(l => l.File != null && Judgement.ZoneOf(l.Path) == Zone.Unusual))
                     if (item.File.Unsigned && (item.When ?? item.File.Created) > month) unsigned.Add(item);
                     else if (!item.File.Exists && !item.File.Unreadable && item.When > month) gone.Add(item);
@@ -99,7 +99,12 @@ namespace PcCheck.Checks
         }
 
         /// <summary>Из одноимённых файлов первым рассматривается самый сомнительный.</summary>
-        private static int Trust(LaunchFact launch) => IsFakeSystem(launch) ? launch.File != null && launch.File.Trusted ? 1 : 2 : 0;
+        private static int Doubt(LaunchFact launch)
+        {
+            // О запуске из Prefetch известно только имя. Если рядом есть сам файл, судить нужно по нему.
+            bool vouched = launch.File != null && launch.File.Trusted;
+            return IsFakeSystem(launch) ? (vouched ? 1 : 3) : launch.File == null ? 0 : vouched ? 1 : 2;
+        }
 
         private static void AddRemoteTool(Snapshot s, CheckResult r, LaunchFact launch, DateTime month)
         {

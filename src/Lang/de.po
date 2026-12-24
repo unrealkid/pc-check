@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Meist werden so freigegebene Ordner von einem anderen Gerät im selben Netzwerk aus geöffnet"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Jemand hat sich von dieser Adresse aus mit dem richtigen Kennwort angemeldet. Über eine solche Anmeldung werden freigegebene Ordner geöffnet und Programme aus der Ferne gestartet"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Prüfen Sie, ob Sie das Gerät mit dieser Adresse kennen"
 
@@ -2184,6 +2188,10 @@ msgstr "Jemand hat sich aus dem Heimnetz über Remotedesktop am Computer angemel
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Während einer solchen Sitzung sieht eine andere Person den Bildschirm und steuert den Computer"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "An einer solchen Adresse (IPv6) ist aber nicht immer zu erkennen, ob sie fremd ist oder Ihnen gehört: Geräte zu Hause haben Adressen derselben Art, und der Internetanbieter ändert sie"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "{0} wurde während des Schreibens ausgetauscht, der Schreibvorgang wurde
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Neben dem Programm liegt eine Datei, die nicht dazugehört: {0}. Sie kann die Arbeit des Programms verändern, deshalb fordert es keine Administratorrechte an. Löschen Sie diese Datei oder verschieben Sie das Programm in einen neuen, leeren Ordner"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows hat nicht angezeigt, von wo diese Programme gestartet wurden: {0}"
@@ -2896,6 +2908,10 @@ msgstr "keine Verbindung zu GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub hat nicht innerhalb der vorgesehenen Zeit geantwortet, Sekunden: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "der Ordner {0} ist geblieben: Er wurde von jemandem ohne Administratorrechte angelegt"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

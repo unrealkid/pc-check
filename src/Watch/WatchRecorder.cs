@@ -204,7 +204,7 @@ namespace PcCheck.Watch
             var open = new HashSet<int>(sample.Connections.Where(c => c.Listening).Select(c => c.LocalPort));
             foreach (ConnectionFact c in sample.Connections.Where(c => !c.Listening))
             {
-                bool outside = Judgement.IsPublic(c.RemoteAddress);
+                bool outside = Judgement.IsOutside(c);
                 Known program = sample.Programs.TryGetValue(c.ProcessId, out string path) && _programs.TryGetValue(path, out Known known) ? known : null;
                 if (outside && program != null)
                 {
@@ -219,11 +219,13 @@ namespace PcCheck.Watch
                 bool entrance = c.LocalPort == 3389 || Catalog.RemotePorts.ContainsKey(c.LocalPort);
                 if (!open.Contains(c.LocalPort) || IsSelf(c) || !(outside || entrance)) continue;
                 string port = c.LocalPort.ToString();
+                // Подключение из интернета это отдельное событие: о нём нужно сказать, даже если к тому же порту уже подключались из дома.
                 Touch(EpisodeKind.Incoming, path ?? "Windows", port, sample.When, program?.File, true, e =>
                 {
+                    e.Home = !outside;
                     string[] parts = e.Detail.Split(' ');
                     if (parts.Length <= MaxAddresses && !parts.Contains(c.RemoteAddress)) e.Detail += " " + c.RemoteAddress;
-                }, port);
+                }, port + (outside ? " outside" : ""));
             }
         }
 

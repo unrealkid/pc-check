@@ -77,9 +77,7 @@ namespace PcCheck.Ui
         private static void OpenUpdate(string arguments)
         {
             bool administrator = !Scanner.IsElevated && Updater.NeedsAdministrator(OwnProgram.Path);
-            var start = new ProcessStartInfo(OwnProgram.Path, arguments) { UseShellExecute = administrator };
-            if (administrator) start.Verb = "runas";
-            Process.Start(start)?.Dispose();
+            (administrator ? OwnProgram.StartAsAdministrator(arguments) : Process.Start(new ProcessStartInfo(OwnProgram.Path, arguments) { UseShellExecute = false }))?.Dispose();
         }
     }
 }

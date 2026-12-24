@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Paprastai taip atidaromi bendrinami aplankai iš kito to paties tinklo įrenginio"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Kažkas iš šio adreso prisijungė su teisingu slaptažodžiu. Taip prisijungus atidaromi bendrinami aplankai ir per atstumą paleidžiamos programos"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Patikrinkite, ar įrenginys šiuo adresu jums pažįstamas"
 
@@ -2184,6 +2188,10 @@ msgstr "Prie kompiuterio prisijungta per nuotolinį darbalaukį iš namų tinklo
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Tokio seanso metu kitas žmogus mato ekraną ir valdo kompiuterį"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Tačiau iš tokio adreso (IPv6) ne visada matyti, ar jis svetimas, ar jūsų: namų įrenginių adresai yra tokie patys, o interneto tiekėjas juos keičia"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "aplankas {0} įrašymo metu pakeistas kitu, įrašymas atšauktas"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Šalia programos yra jai nepriklausantis failas: {0}. Jis gali pakeisti programos veikimą, todėl programa neprašo administratoriaus teisių. Ištrinkite šį failą arba perkelkite programą į naują tuščią aplanką"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "„Windows“ neparodė, iš kur paleista: {0}"
@@ -2896,6 +2908,10 @@ msgstr "nėra ryšio su „GitHub“: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "„GitHub“ neatsakė per skirtą laiką, sekundžių: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "aplankas {0} liko: jį sukūrė kažkas be administratoriaus teisių"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

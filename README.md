@@ -10,7 +10,7 @@ It only looks. It deletes nothing, changes no settings unless you ask, and sends
 
 37 checks, usually done in under a minute:
 
-- **Remote control.** Who is connected right now, 50 known remote access programs (AnyDesk, TeamViewer, RustDesk, Remote Utilities and others), Remote Desktop and hidden viewing of the screen, open ways in, network sign-ins and password guessing, programs that can move the mouse.
+- **Remote control.** Who is connected right now, 40 known remote access programs (AnyDesk, TeamViewer, RustDesk, Remote Utilities and others), Remote Desktop and hidden viewing of the screen, open ways in, network sign-ins and password guessing, programs that can move the mouse.
 - **Miners.** Known and renamed miners, connections to mining pools, load that appears only while you are away, drivers that miners bring with them.
 - **Programs and startup.** Programs posing as Windows, hidden processes, code injected into other programs, startup apps, scheduled tasks, services, WMI subscriptions, replaced system files, commands pasted into the Run box.
 - **Windows protection.** Antivirus, its exclusions and what it has caught, firewall, redirected websites, proxy, forced browser extensions, accounts.

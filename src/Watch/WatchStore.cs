@@ -39,7 +39,7 @@ namespace PcCheck.Watch
             day.Unread = false;
 
             var lines = new List<string> { Header, OwnFolder.Line(new[] { "день", ((long)day.Watched.TotalSeconds).ToString(CultureInfo.InvariantCulture) }.Concat(day.Problems).ToArray()) };
-            lines.AddRange(day.Episodes.Select(e => OwnFolder.Line("событие", e.Kind.ToString(), Time(e.From), Time(e.To), e.Subject, e.Detail, Flag(e.Unsigned), Flag(e.ByMicrosoft), Number(e.Cpu), Number(e.Gpu), Flag(e.StoppedOnReturn), Flag(e.Severe), Flag(e.Unverified))));
+            lines.AddRange(day.Episodes.Select(e => OwnFolder.Line("событие", e.Kind.ToString(), Time(e.From), Time(e.To), e.Subject, e.Detail, Flag(e.Unsigned), Flag(e.ByMicrosoft), Number(e.Cpu), Number(e.Gpu), Flag(e.StoppedOnReturn), Flag(e.Severe), Flag(e.Unverified), Flag(e.Home))));
             lines.AddRange(day.Programs.Select(p => OwnFolder.Line("программа", p.Path, Time(p.First), Time(p.Last), p.Starts.ToString(CultureInfo.InvariantCulture), Flag(p.Unsigned), Flag(p.OnlineAway), Flag(p.Unverified), Flag(p.HiddenCommand), string.Join(" ", p.Addresses))));
             lines.AddRange(day.Absences.Select(a => OwnFolder.Line("отсутствие", Time(a.From), Time(a.To), Flag(a.Locked))));
             OwnFolder.Write(path, lines);
@@ -121,6 +121,7 @@ namespace PcCheck.Watch
                             {
                                 Kind = (EpisodeKind)Enum.Parse(typeof(EpisodeKind), f[1]), From = Time(f[2]), To = Time(f[3]), Subject = f[4], Detail = f[5],
                                 Unsigned = f[6] == "1", ByMicrosoft = f[7] == "1", Cpu = Number(f[8]), Gpu = Number(f[9]), StoppedOnReturn = f[10] == "1", Severe = f[11] == "1", Unverified = f[12] == "1",
+                                Home = f.Length > 13 && f[13] == "1",
                             };
                             // Файл лежит в профиле, и поправить его может кто угодно. Событие, которое нельзя оценить, уронило бы окно.
                             WatchChecks.Judge(episode);

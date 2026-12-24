@@ -298,6 +298,23 @@ namespace PcCheck.Tests
             Assert.False(Directory.Exists(folder));
         }
 
+        /// <summary>Без прав администратора проверяется всё, кроме самого запроса прав: он появился бы на экране.</summary>
+        [Fact]
+        public void Helper_works_while_its_files_are_held()
+        {
+            // Отчёт без имени файла: программа сразу закрывается с кодом 2.
+            Exception refusal = Assert.Throws<IOException>(() => SetupWork.RunCopy(Built, OwnProgram.ReportArgument, Scanner.IsElevated ? "runas" : "open"));
+            Assert.Equal(SetupWork.Reason(2), refusal.Message);
+        }
+
+        [Fact]
+        public void Rights_are_not_asked_beside_a_foreign_settings_file()
+        {
+            // У программы, которая выполняет тесты, такой файл есть. Без него тест попросил бы права администратора по-настоящему.
+            Assert.True(File.Exists(OwnProgram.Path + ".config"), OwnProgram.Path);
+            Assert.Contains(".config", Assert.Throws<InvalidOperationException>(() => OwnProgram.StartAsAdministrator(OwnProgram.ReportArgument)).Message);
+        }
+
         [Fact]
         public void One_failed_step_does_not_stop_the_others()
         {
@@ -339,12 +356,13 @@ namespace PcCheck.Tests
                     Assert.Empty(Directory.GetFiles(At("desktop")));
                     Assert.Single(Directory.GetFiles(installer.Folder));
 
+                    bool ours = AdminFolder.IsTrusted(At("data"));
                     installer.Remove(true);
                     Assert.False(Directory.Exists(installer.Folder));
                     Assert.Empty(Directory.GetFiles(At("menu")));
                     Assert.Null(machine.OpenSubKey(entry));
-                    // Эту папку создавал не администратор, поэтому чужое в ней остаётся на месте.
-                    Assert.True(Directory.Exists(At("data")));
+                    // Папка, созданная без прав администратора, остаётся на месте: в ней может быть чужое.
+                    Assert.Equal(!ours, Directory.Exists(At("data")));
                 }
                 finally
                 {

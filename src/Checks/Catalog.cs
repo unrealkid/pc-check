@@ -124,7 +124,7 @@ namespace PcCheck.Checks
 
         /// <summary>Драйверы, которые дают программе полный доступ к железу. Нужны и мониторингу, и майнерам.</summary>
         public static readonly Regex HardwareDriver = new Regex(
-            @"(winring0|inpoutx64|inpout32|rtcore64|gdrv|dbutil|physmem|kprocesshacker|procexp15[0-2]|aswarpot|zemana)",
+            @"(winring0|inpoutx64|inpout32|rtcore64|(?<![a-z])gdrv|dbutil|physmem|kprocesshacker|procexp15[0-2]|aswarpot|zemana)",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>Библиотеки, которые сами создают код в памяти: .NET, сценарии, драйверы видеокарт, запуск обычных программ на ARM.</summary>
@@ -147,11 +147,21 @@ namespace PcCheck.Checks
         };
 
         /// <summary>Эти программы почти ничего не делают сами. Долгая нагрузка значит, что внутри работает чужой код.</summary>
-        public static readonly HashSet<string> IdleSystemNames = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
+        private static readonly HashSet<string> IdleSystemNames = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
         {
             "conhost.exe", "notepad.exe", "cmd.exe", "nslookup.exe", "dialer.exe", "attrib.exe", "calc.exe", "sihost.exe", "ctfmon.exe",
-            "winlogon.exe", "smss.exe", "explorer.exe", "regasm.exe", "regsvcs.exe", "installutil.exe", "msbuild.exe", "vbc.exe", "addinprocess.exe", "aspnet_compiler.exe",
+            "winlogon.exe", "smss.exe", "explorer.exe",
         };
+
+        /// <summary>Инструменты сборки из самой Windows: ими почти никто не пользуется, поэтому в них и прячутся. Те же имена в папке Visual Studio работают всерьёз.</summary>
+        private static readonly HashSet<string> IdleBuildNames = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase)
+        {
+            "regasm.exe", "regsvcs.exe", "installutil.exe", "msbuild.exe", "vbc.exe", "addinprocess.exe", "aspnet_compiler.exe",
+        };
+
+        private static readonly Regex WindowsFolder = new Regex(@"^[a-z]:\\windows\\", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        public static bool IsIdle(string name, string path) => IdleSystemNames.Contains(name) || IdleBuildNames.Contains(name) && WindowsFolder.IsMatch(path ?? "");
 
         /// <summary>Кнопки экрана входа: они работают до ввода пароля.</summary>
         public static readonly Regex EntranceProgram = new Regex(

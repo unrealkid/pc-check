@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Običajno se tako odpirajo skupne mape z druge naprave v istem omrežju"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Nekdo se je s tega naslova prijavil s pravilnim geslom. S takšno prijavo se odpirajo skupne mape in na daljavo zaganjajo programi"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Preverite, ali poznate napravo s tem naslovom"
 
@@ -2184,6 +2188,10 @@ msgstr "Nekdo je iz domačega omrežja prek oddaljenega namizja vstopil v račun
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Med tako sejo druga oseba vidi zaslon in upravlja računalnik"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Vendar pri takem naslovu (IPv6) ni vedno razvidno, ali je tuj ali vaš: domače naprave imajo naslove iste vrste, ponudnik interneta pa jih spreminja"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "mapa {0} je bila med zapisovanjem zamenjana, zapisovanje je preklicano"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Ob programu je datoteka, ki ne spada k njemu: {0}. Lahko spremeni delovanje programa, zato program ne zahteva skrbniških pravic. Izbrišite to datoteko ali premaknite program v novo, prazno mapo"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Sistem Windows ni pokazal, od kod so bili zagnani: {0}"
@@ -2896,6 +2908,10 @@ msgstr "ni povezave s storitvijo GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub se ni odzval v predvidenem času, sekund: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "mapa {0} je ostala: ustvaril jo je nekdo brez skrbniških pravic"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Suele ocurrir al abrir carpetas compartidas desde otro dispositivo de la misma red"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Alguien ha iniciado sesión desde esta dirección con la contraseña correcta. Con este tipo de acceso se abren carpetas compartidas y se ejecutan programas a distancia"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Comprueba si conoces el dispositivo que tiene esta dirección"
 
@@ -2184,6 +2188,10 @@ msgstr "Alguien ha entrado en el ordenador por Escritorio remoto desde la red do
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Durante una sesión así, otra persona ve la pantalla y controla el ordenador"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Pero una dirección así (IPv6) no siempre deja ver si es ajena o tuya: los dispositivos de casa tienen direcciones del mismo tipo y el proveedor de internet las cambia"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "la carpeta {0} se ha sustituido mientras se escribía en ella, escritura
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Junto al programa hay un archivo que no forma parte de él: {0}. Podría alterar su funcionamiento, por eso el programa no pide permisos de administrador. Elimina ese archivo o mueve el programa a una carpeta nueva y vacía"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows no ha mostrado desde dónde se ejecutan: {0}"
@@ -2896,6 +2908,10 @@ msgstr "sin conexión con GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub no ha respondido en el tiempo previsto, segundos: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "la carpeta {0} sigue ahí: la creó alguien sin permisos de administrador"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

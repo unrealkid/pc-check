@@ -394,6 +394,7 @@ namespace PcCheck.Tests
             bitmap.Render(drawing);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(bitmap));
+            Directory.CreateDirectory(Shots);
             using (FileStream file = File.Create(Path.Combine(Shots, name + ".png"))) encoder.Save(file);
         }
 

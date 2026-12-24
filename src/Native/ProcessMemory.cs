@@ -61,7 +61,7 @@ namespace PcCheck.Native
 
                 result.Images.AddRange(names.Select(Readable));
                 result.HasOwnImage = names.Any(IsProgramFile)
-                    || result.Images.Contains(ProcessTables.Path(processId), StringComparer.OrdinalIgnoreCase);
+                    || result.Images.Contains(Long(ProcessTables.Path(processId)), StringComparer.OrdinalIgnoreCase);
                 return result;
             }
             finally
@@ -77,8 +77,12 @@ namespace PcCheck.Native
         {
             const string network = @"\Device\Mup\";
             if (native.StartsWith(network, StringComparison.OrdinalIgnoreCase)) return @"\\" + native.Substring(network.Length);
-            string path = ProcessTables.FromDevice(native) ?? native;
-            if (path.IndexOf('~') < 0) return path;
+            return Long(ProcessTables.FromDevice(native) ?? native);
+        }
+
+        private static string Long(string path)
+        {
+            if (path == null || path.IndexOf('~') < 0) return path;
             var text = new StringBuilder(32768);
             return GetLongPathName(path, text, text.Capacity) == 0 ? path : text.ToString();
         }

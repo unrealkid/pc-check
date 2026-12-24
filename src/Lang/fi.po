@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Yleensä näin avataan jaettuja kansioita toiselta saman verkon laitteelta"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Joku on kirjautunut tästä osoitteesta oikealla salasanalla. Tällaisella kirjautumisella avataan jaettuja kansioita ja käynnistetään ohjelmia etänä"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Tarkista, tunnetko laitteen, jolla on tämä osoite"
 
@@ -2184,6 +2188,10 @@ msgstr "Tietokoneeseen on kirjauduttu etätyöpöydän kautta kotiverkosta"
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Tällaisen istunnon aikana toinen ihminen näkee näytön ja ohjaa tietokonetta"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Tällaisesta osoitteesta (IPv6) ei kuitenkaan aina näe, onko se vieras vai oma: kodin laitteilla on samanlaisia osoitteita, ja internetpalveluntarjoaja vaihtaa niitä"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "{0} vaihdettiin toiseen tallennuksen aikana, tallennus peruttiin"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Ohjelman vieressä on tiedosto, joka ei kuulu siihen: {0}. Se voi muuttaa ohjelman toimintaa, joten ohjelma ei pyydä järjestelmänvalvojan oikeuksia. Poista tiedosto tai siirrä ohjelma uuteen tyhjään kansioon"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows ei näyttänyt, mistä nämä käynnistettiin: {0}"
@@ -2896,6 +2908,10 @@ msgstr "ei yhteyttä GitHubiin: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub ei vastannut määräajassa, sekunteja: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "kansio {0} jäi paikalleen: sen on luonut joku, jolla ei ole järjestelmänvalvojan oikeuksia"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

@@ -99,7 +99,7 @@ namespace PcCheck.Checks
             string[] parts = (e.Detail ?? "").Split(' ');
             int.TryParse(parts[0], out int port);
             string entrance = port == 3389 ? T("удалённый рабочий стол") : Catalog.RemotePorts.TryGetValue(port, out string known) ? known : null;
-            bool outside = parts.Skip(1).Any(Judgement.IsPublic);
+            bool outside = !e.Home && parts.Skip(1).Any(Judgement.IsPublic);
             finding.Level = entrance == null ? Level.Info : Level.Warning;
             if (entrance == null)
             {
@@ -117,7 +117,7 @@ namespace PcCheck.Checks
 
         private static void Load(Episode e, string name, Finding finding)
         {
-            bool idle = Catalog.IdleSystemNames.Contains(name);
+            bool idle = Catalog.IsIdle(name, e.Subject);
             bool doubtful = idle || (e.Unsigned || e.Unverified) && (e.StoppedOnReturn || Judgement.ZoneOf(e.Subject) != Zone.Normal);
             finding.Level = !doubtful ? Level.Info : e.StoppedOnReturn && Judgement.ZoneOf(e.Subject) == Zone.Unusual ? Level.Danger : Level.Warning;
             finding.Title = e.StoppedOnReturn ? F($"{name} нагружала компьютер без вас и затихла, когда вы вернулись") : F($"{name} нагружала компьютер без вас");

@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Tavaliselt avatakse nii ühiskaustu mõnest teisest sama võrgu seadmest"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Keegi logis sellelt aadressilt sisse õige parooliga. Sellise sisselogimisega avatakse ühiskaustu ja käivitatakse programme eemalt"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Kontrollige, kas tunnete selle aadressiga seadet"
 
@@ -2184,6 +2188,10 @@ msgstr "Arvutisse siseneti kaugtöölaua kaudu koduvõrgust"
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Sellise seansi ajal näeb teine inimene ekraani ja juhib arvutit"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Sellise aadressi (IPv6) järgi pole aga alati näha, kas see on võõras või teie oma: koduseadmetel on samasugused aadressid ja internetiteenuse pakkuja vahetab neid"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "{0} asendati salvestamise ajal, salvestamine tühistati"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Programmi kõrval on fail, mis selle juurde ei kuulu: {0}. See võib programmi tööd muuta, seepärast programm administraatoriõigusi ei küsi. Kustutage see fail või viige programm uude tühja kausta"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows ei näidanud, kust on käivitatud: {0}"
@@ -2896,6 +2908,10 @@ msgstr "GitHubiga pole ühendust: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub ei vastanud ettenähtud aja jooksul, sekundeid: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "kaust {0} jäi alles: selle lõi keegi ilma administraatoriõigusteta"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

@@ -66,6 +66,9 @@ namespace PcCheck.Setup
             return Afterwards(() => _watch.SetAutostart(false), _watch.Stop, () =>
             {
                 if (data && Directory.Exists(OwnFolder.Default)) Directory.Delete(OwnFolder.Default, true);
+            }, () =>
+            {
+                if (data && Directory.Exists(AdminFolder.Default)) throw new IOException(F($"папка {AdminFolder.Default} осталась: её создал кто-то без прав администратора"));
             });
         });
 
@@ -121,7 +124,9 @@ namespace PcCheck.Setup
             }, () =>
             {
                 var watch = new WatchControl(OwnFolder.Default);
-                if (!watch.IsRunning || watch.Obstacle != null) return;
+                if (!watch.IsRunning) return;
+                // Наблюдение хозяина отсюда не перезапустить: до следующего входа в Windows у него работает прежняя версия.
+                if (watch.Obstacle is string obstacle) throw new InvalidOperationException(obstacle);
                 watch.Stop();
                 watch.Start();
             }, () => OpenProgram(target));
@@ -138,17 +143,22 @@ namespace PcCheck.Setup
 
         /// <summary>
         /// Помощник запускается из новой пустой папки. Установщик чаще всего открывают из «Загрузок», и подложенные рядом
-        /// библиотека или файл настроек .NET получили бы вместе с ним права администратора.
+        /// библиотека или файл настроек .NET получили бы вместе с ним права администратора. Пока он работает, копия и пустой
+        /// файл настроек рядом с ней держатся открытыми: в эту папку может писать любая программа хозяина, а занятый файл не подменить.
         /// </summary>
-        private static void RunAsAdministrator(string arguments)
+        private static void RunAsAdministrator(string arguments) => RunCopy(OwnProgram.Path, arguments, "runas");
+
+        internal static void RunCopy(string program, string arguments, string verb)
         {
             string folder = Path.Combine(Path.GetTempPath(), OwnProgram.Id + "-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
             try
             {
                 string copy = Path.Combine(folder, Package.ProgramFile);
-                using (var own = new FileStream(OwnProgram.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete)) Package.Write(copy, own);
-                RunAsAdministrator(copy, arguments);
+                using (var own = new FileStream(program, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete)) Package.Write(copy, own);
+                File.WriteAllText(copy + ".config", "<configuration />");
+                using (Hold(copy))
+                using (Hold(copy + ".config")) Run(copy, arguments, verb);
             }
             finally
             {
@@ -156,11 +166,13 @@ namespace PcCheck.Setup
             }
         }
 
-        private static void RunAsAdministrator(string program, string arguments)
+        private static FileStream Hold(string file) => new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+        private static void Run(string program, string arguments, string verb)
         {
             try
             {
-                using (Process helper = Process.Start(new ProcessStartInfo(program, arguments) { UseShellExecute = true, Verb = "runas" }))
+                using (Process helper = Process.Start(new ProcessStartInfo(program, arguments) { UseShellExecute = true, Verb = verb }))
                 {
                     helper.WaitForExit();
                     if (helper.ExitCode != 0) throw new IOException(Reason(helper.ExitCode));

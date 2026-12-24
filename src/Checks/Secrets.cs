@@ -9,7 +9,7 @@ namespace PcCheck.Checks
     public static class Secrets
     {
         private const int Longest = 4000;
-        private const string Name = @"(?:pass|pwd|secret|token|api[-_]?key|access[-_]?key|wallet|пароль)";
+        private const string Name = @"(?:pass|pwd|secret|token|api[-_]?key|access[-_]?key|auth[-_]?key|wallet|пароль)";
         private const string Value = @"(?:""[^""]*""|'[^']*'|(?!\()[^\s""'&|;,)]+)";
 
         /// <summary>Так вместо команды пишется в список для сравнения, на любом языке одинаково.</summary>
@@ -38,9 +38,12 @@ namespace PcCheck.Checks
             // 7z -pПароль, mysql -pПароль. У других программ так начинаются -port и -path.
             @"(\b(?:7z[agr]?|rar|unrar|winrar|mysql\w*|mariadb[\w-]*|sshpass)(?:\.exe)?""?\s[^&|]*?(?<=\s)-p)(?![\s:=])" + Value,
             @"(\b(?:bearer|basic)\s+)[a-z0-9._~+/=-]{8,}",
-            // net user имя пароль /add, net use X: \\сервер\папка пароль
+            // schtasks /ru имя /rp пароль
+            @"((?:^|\s)/rp\s+)(?![/*])" + Value,
+            // net user имя пароль /add, net use X: \\сервер\папка пароль, net use \\сервер\папка /user:имя пароль
             @"(\bnet1?(?:\.exe)?[""']?\s+user\s+(?:""[^""]*""|\S+)\s+)(?![/*])" + Value,
             @"(\bnet1?(?:\.exe)?[""']?\s+use\s+[^&|]*?\\\\\S+\s+)(?![/*])" + Value,
+            @"(\bnet1?(?:\.exe)?[""']?\s+use\s[^&|]*?/user:(?:""[^""]*""|\S+)\s+)(?![/*])" + Value,
         }.Select(p => new Regex(p, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(300))).ToArray();
 
         /// <summary>Очень длинная команда обрезается: разбор не должен задерживать наблюдение.</summary>

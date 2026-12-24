@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "De ghnáth is mar seo a osclaítear fillteáin chomhroinnte ó ghléas eile ar an líonra céanna"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Shínigh duine éigin isteach ón seoladh seo leis an bhfocal faire ceart. Úsáidtear síniú isteach den sórt seo chun fillteáin chomhroinnte a oscailt agus chun ríomhchláir a thosú i gcéin"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Seiceáil an aithníonn tú an gléas a bhfuil an seoladh seo aige"
 
@@ -2184,6 +2188,10 @@ msgstr "Chuaigh duine éigin isteach sa ríomhaire ón líonra baile tríd an De
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Le linn seisiúin mar seo bíonn duine eile ag féachaint ar an scáileán agus ag rialú an ríomhaire"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Ach ní léir i gcónaí ó sheoladh den sórt seo (IPv6) cé acu is le duine eile é nó leatsa: bíonn seoltaí den chineál céanna ag gléasanna sa bhaile, agus athraíonn an soláthraí idirlín iad"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "{0}: cuireadh fillteán eile ina áit le linn an scríofa, níor scríob
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Tá comhad in aice leis an ríomhchlár nach mbaineann leis: {0}. D’fhéadfadh sé obair an ríomhchláir a athrú, agus mar sin ní iarrann an ríomhchlár cearta riarthóra. Scrios an comhad seo nó bog an ríomhchlár go fillteán nua folamh"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Níor thaispeáin Windows cad as ar ritheadh iad seo: {0}"
@@ -2896,6 +2908,10 @@ msgstr "níl aon cheangal le GitHub: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "níor fhreagair GitHub san am a ceadaíodh, soicindí: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "d’fhan an fillteán {0} ann: duine gan cearta riarthóra a chruthaigh é"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"

@@ -2126,6 +2126,10 @@ msgid "Обычно так открывают общие папки с друг�
 msgstr "Zvyčajne sa takto otvárajú zdieľané priečinky z iného zariadenia v tej istej sieti"
 
 #: Checks/RemoteChecks.cs
+msgid "Кто-то вошёл с этого адреса с верным паролем. Через такой вход открывают общие папки и запускают программы на расстоянии"
+msgstr "Niekto sa z tejto adresy prihlásil so správnym heslom. Takýmto prihlásením sa otvárajú zdieľané priečinky a na diaľku spúšťajú programy"
+
+#: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Overte, či poznáte zariadenie s touto adresou"
 
@@ -2184,6 +2188,10 @@ msgstr "Niekto sa do počítača prihlásil cez vzdialenú pracovnú plochu z do
 #: Checks/RemoteChecks.cs
 msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
 msgstr "Počas takejto relácie iný človek vidí obrazovku a ovláda počítač"
+
+#: Checks/RemoteChecks.cs
+msgid "Но по такому адресу (IPv6) не всегда видно, чужой он или ваш: у домашних устройств адреса того же вида, и провайдер их меняет"
+msgstr "Podľa takejto adresy (IPv6) však nie je vždy vidieť, či je cudzia, alebo vaša: domáce zariadenia majú adresy rovnakého druhu a poskytovateľ internetu ich mení"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2601,6 +2609,10 @@ msgstr "priečinok {0} niekto počas zápisu vymenil, zápis bol zrušený"
 msgid "Проверка ПК"
 msgstr "PC Check"
 
+#: Collect/OwnProgram.cs
+msgid "Рядом с программой лежит посторонний файл {0}. Он может подменить её работу, поэтому права администратора программа не просит. Удалите этот файл или перенесите программу в новую пустую папку"
+msgstr "Vedľa programu leží súbor, ktorý k nemu nepatrí: {0}. Môže zmeniť jeho činnosť, preto program nežiada o oprávnenia správcu. Odstráňte tento súbor alebo presuňte program do nového prázdneho priečinka"
+
 #: Collect/ProcessCollector.cs
 msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows neukázal, odkiaľ sú spustené: {0}"
@@ -2896,6 +2908,10 @@ msgstr "nepodarilo sa spojiť s GitHubom: {0}"
 #: Setup/Releases.cs
 msgid "GitHub не ответил за отведённое время, секунд: {0}"
 msgstr "GitHub neodpovedal v časovom limite, v sekundách: {0}"
+
+#: Setup/SetupWork.cs
+msgid "папка {0} осталась: её создал кто-то без прав администратора"
+msgstr "priečinok {0} zostal: vytvoril ho niekto bez oprávnení správcu"
 
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"
