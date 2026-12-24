@@ -49,6 +49,8 @@ namespace PcCheck.Checks
             new KeyValuePair<Regex, Func<string>>(new Regex(@"(?:^|[\s""'\\/&|(])" + tool + @"(?:\.exe)?[""']?\s[^&|]*?" + arguments, Options), reason);
 
         private static readonly Regex DefenderChange = new Regex(@"((add|set)-mppreference[^|;]*-(exclusion|disable)|disableantispyware|disablerealtimemonitoring)", Options);
+        /// <summary>Приёмы, которыми команду собирают по частям, чтобы её нельзя было узнать по словам.</summary>
+        private static readonly Regex Tangled = new Regex(@"(\[char\]|\[char\[\]\]|scriptblock|-b?xor\b|\.invoke\(|gzipstream|deflatestream|\[runtime\.interopservices)", Options);
         private static readonly Regex ScriptPath = new Regex(@"([a-z]:\\[^""*?<>|]+?\.(vbs|vbe|js|jse|wsf|hta|ps1|bat|cmd))(?![\w.])", Options);
         private static readonly Regex ScriptHost = new Regex(@"^(powershell|pwsh|cmd|wscript|cscript|mshta)(\.exe)?$", Options);
 
@@ -116,6 +118,21 @@ namespace PcCheck.Checks
                 return Level.Warning;
             }
             return Level.Ok;
+        }
+
+        /// <summary>
+        /// Оценка команды, которую заметили на ходу. Программы для разработки кодируют обычные команды десятки раз в час: если содержимое
+        /// прочиталось и само ничем не странно, тревожить хозяина нечем. К автозапуску это не относится, там честные программы так не делают.
+        /// </summary>
+        /// <param name="readable">Команда, в которой закодированное заменено расшифровкой.</param>
+        public static Level Passing(string program, string arguments, out string readable)
+        {
+            Level level = Command(program, arguments, out _, out string decoded);
+            readable = arguments;
+            if (decoded == null) return level;
+            readable = Encoded.Replace(arguments, m => m.Value.Replace(m.Groups[1].Value, decoded));
+            bool tangled = HiddenWindow.IsMatch(arguments) || Execute.IsMatch(decoded) || Tangled.IsMatch(decoded);
+            return level == Level.Danger || tangled ? level : Command(program, decoded, out _, out _);
         }
 
         /// <summary>Так выглядит текст, который просит вставить в Win+R поддельная проверка «я не робот».</summary>

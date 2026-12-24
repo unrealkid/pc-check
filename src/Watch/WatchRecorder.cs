@@ -179,7 +179,7 @@ namespace PcCheck.Watch
                 return;
             }
             if (Catalog.MinerCommand.IsMatch(command)) program.Trait = Trait.Miner;
-            Level level = Judgement.Command(name, command, out _, out _);
+            Level level = Judgement.Passing(name, command, out string readable);
             if (level == Level.Ok) return;
 
             // Команды одной программы складываются в одно событие: редакторы кода запускают такие десятками.
@@ -188,7 +188,7 @@ namespace PcCheck.Watch
             bool isNew = Touch(EpisodeKind.Command, path, "", when, program.File, true, e =>
             {
                 e.Severe = severe;
-                string text = Judgement.Short(Secrets.Hide(command), 300);
+                string text = Secrets.Short(readable, 300);
                 List<string> all = e.Detail.Split('\n').Where(l => l.Length > 0).ToList();
                 if (all.Contains(text) || all.Count > MaxCommands) return;
                 all.Add(all.Count == MaxCommands ? T("и другие, они не записаны") : text);

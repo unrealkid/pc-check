@@ -19,7 +19,8 @@ namespace PcCheck.Checks
         {
             // ConvertTo-SecureString "пароль" -AsPlainText, "пароль" | ConvertTo-SecureString
             @"(securestring(?:\s+-(?:string|asplaintext|force)\b)*\s+)(?![-/|])" + Value,
-            "()" + Value + @"(?=\s*\|\s*convertto-securestring)",
+            // Начинать можно только с границы слова: иначе на длинной строке без пробелов разбор не успевал закончиться.
+            @"()(?<![^\s""'&|;,()=])" + Value + @"(?=\s*\|\s*convertto-securestring)",
             // -u кошелёк.рабочий, stratum+tcp://кошелёк@пул. Имена людей такими длинными не бывают.
             @"((?:^|\s)--?(?:u|w|wal|user|username)[\s=]+[""']?)(?=(?:\w+:)?[a-z0-9]{25})[^\s""']+",
             @"(://)(?=[a-z0-9]{25})[^\s/@""']+(?=@)",

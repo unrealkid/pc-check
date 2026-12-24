@@ -83,7 +83,7 @@ namespace PcCheck.Tests
             See(Here);
             for (int i = 0; i < 40; i++)
             {
-                _commands[100] = Encoded + " -" + i;
+                _commands[100] = "-w hidden " + Encoded + " -" + i;
                 See(Here, Started(), Shell);
             }
             Episode odd = Assert.Single(_recorder.Day.Episodes);
