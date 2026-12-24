@@ -158,7 +158,7 @@ namespace PcCheck.Collect
         {
             string path = FileFor(full);
             if (!File.Exists(path)) return new List<KnownMark>();
-            if (full && !_isTrusted(_shared)) throw new InvalidDataException(T("отметки полной проверки мог подменить кто угодно, они не учитываются"));
+            if (full && !(_isTrusted(_shared) && _isTrusted(path))) throw new InvalidDataException(T("отметки полной проверки мог подменить кто угодно, они не учитываются"));
             string[] lines = OwnFolder.Read(path);
             try
             {

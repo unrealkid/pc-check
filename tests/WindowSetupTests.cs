@@ -35,12 +35,18 @@ namespace PcCheck.Tests
 
             public Task<string> Install(string language, bool watch, bool desktop) => Do("install " + language + " " + watch + " " + desktop + ";");
             public Task<string> Remove(bool data) => Do("remove " + data + ";");
-            public void Open() => Done += "open;";
+            public Exception CannotOpen { get; set; }
 
-            public async Task Update(IProgress<double> progress, CancellationToken stop)
+            public void Open()
+            {
+                if (CannotOpen != null) throw CannotOpen;
+                Done += "open;";
+            }
+
+            public Task<string> Update(IProgress<double> progress, CancellationToken stop)
             {
                 progress.Report(0.43);
-                await Do("update;", stop);
+                return Do("update;", stop);
             }
         }
 
@@ -82,6 +88,11 @@ namespace PcCheck.Tests
             Settle(() => w.State.IsDone);
             Assert.All(w.State.Cells, c => Assert.Equal(Level.Ok, c.Level));
             Shoot(w, "43-setup-done");
+            work.CannotOpen = new IOException("антивирус убрал файл");
+            Click(w.OpenButton);
+            Assert.True(w.IsVisible);
+            Assert.True(w.State.HasNotice);
+            work.CannotOpen = null;
             Click(w.OpenButton);
             Assert.False(w.IsVisible);
             Assert.Equal("install ru True False;open;", work.Done);
@@ -124,6 +135,12 @@ namespace PcCheck.Tests
             Press(w, "Повторить");
             Settle(() => !w.IsVisible);
             Assert.Equal("update;", work.Done);
+
+            w = Setup(work = new FakeSetup { Notice = "Настройки и наблюдение изменить не удалось: наблюдение не закрылось" }, SetupTask.Update);
+            Settle(() => w.State.IsDone);
+            Shoot(w, "49-update-with-notice");
+            Press(w, "Закрыть");
+            Assert.False(w.IsVisible);
         }
 
         private static void News()

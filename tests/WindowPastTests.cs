@@ -71,17 +71,17 @@ namespace PcCheck.Tests
             DateTime now = Sample.Now, morning = now.Date.AddHours(8).AddMinutes(12);
             s.AddJournal(new[]
             {
-                new JournalFact { Kind = JournalKind.PowerOn, When = morning }, new JournalFact { Kind = JournalKind.LocalLogon, When = morning.AddMinutes(1), User = "Мария" },
+                new JournalFact { Kind = JournalKind.PowerOn, When = morning }, new JournalFact { Kind = JournalKind.LocalLogon, When = morning.AddMinutes(1), User = Sample.Person },
                 new JournalFact { Kind = JournalKind.Sleep, When = morning.AddDays(-1).AddHours(14) }, new JournalFact { Kind = JournalKind.PowerOn, When = morning.AddDays(-1) },
-                new JournalFact { Kind = JournalKind.RemoteDesktopLogon, When = morning.AddDays(-1).AddHours(3), User = "Мария", Address = "203.0.113.9" },
-                new JournalFact { Kind = JournalKind.ExclusionAdded, When = morning.AddDays(-1).AddHours(3.2), Text = @"C:\Users\Мария\AppData\Local\Temp" },
-                new JournalFact { Kind = JournalKind.LogCleared, When = morning.AddDays(-1).AddHours(3.4), Text = "Security", User = "Мария" },
+                new JournalFact { Kind = JournalKind.RemoteDesktopLogon, When = morning.AddDays(-1).AddHours(3), User = Sample.Person, Address = "203.0.113.9" },
+                new JournalFact { Kind = JournalKind.ExclusionAdded, When = morning.AddDays(-1).AddHours(3.2), Text = $@"C:\Users\{Sample.Person}\AppData\Local\Temp" },
+                new JournalFact { Kind = JournalKind.LogCleared, When = morning.AddDays(-1).AddHours(3.4), Text = "Security", User = Sample.Person },
                 new JournalFact { Kind = JournalKind.PowerOff, When = morning.AddDays(-2).AddHours(12) },
             }.ToList());
-            s.Launches.Add(new LaunchFact { Name = "Telegram.exe", Path = @"C:\Users\Мария\AppData\Roaming\Telegram Desktop\Telegram.exe", When = morning.AddMinutes(5), Source = "Prefetch", File = Sample.Signed("Telegram FZ-LLC") });
+            s.Launches.Add(new LaunchFact { Name = "Telegram.exe", Path = $@"C:\Users\{Sample.Person}\AppData\Roaming\Telegram Desktop\Telegram.exe", When = morning.AddMinutes(5), Source = "Prefetch", File = Sample.Signed("Telegram FZ-LLC") });
             var day = new WatchDay { Date = morning.AddDays(-1).Date };
             day.Absences.Add(new Absence { From = morning.AddDays(-1).AddHours(2.5), To = morning.AddDays(-1).AddHours(4), Locked = true });
-            day.Episodes.Add(new Episode { Kind = EpisodeKind.Load, Subject = @"C:\Users\Мария\AppData\Local\Temp\host.exe", From = morning.AddDays(-1).AddHours(3.5), To = morning.AddDays(-1).AddHours(3.9), Unsigned = true, Cpu = 72 });
+            day.Episodes.Add(new Episode { Kind = EpisodeKind.Load, Subject = $@"C:\Users\{Sample.Person}\AppData\Local\Temp\host.exe", From = morning.AddDays(-1).AddHours(3.5), To = morning.AddDays(-1).AddHours(3.9), Unsigned = true, Cpu = 72 });
             s.Watch.Days.Add(day);
             return s;
         }

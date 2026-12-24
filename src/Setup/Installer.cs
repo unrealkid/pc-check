@@ -39,7 +39,7 @@ namespace PcCheck.Setup
         public void Install(string source, bool desktop)
         {
             Directory.CreateDirectory(Folder);
-            // Файл держится открытым: пока он копируется с правами администратора, подменить его нельзя.
+            // Файл держится открытым: посреди копирования его не подменить.
             using (var original = new FileStream(source, FileMode.Open, FileAccess.Read, FileShare.Read)) Package.Replace(Program, original);
             Register();
             DeleteShortcuts();

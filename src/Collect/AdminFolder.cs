@@ -18,11 +18,13 @@ namespace PcCheck.Collect
 
         public static string Default => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), OwnProgram.Id);
 
-        /// <summary>Папку с таким именем мог заранее создать кто угодно, поэтому важно, чья она.</summary>
-        public static bool IsTrusted(string folder)
+        /// <summary>Папку с таким именем мог заранее создать кто угодно, а файл в неё перенести. Поэтому важно, чьи они.</summary>
+        public static bool IsTrusted(string place)
         {
-            if ((File.GetAttributes(folder) & FileAttributes.ReparsePoint) != 0) return false;
-            IdentityReference owner = Directory.GetAccessControl(folder, AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier));
+            FileAttributes about = File.GetAttributes(place);
+            if ((about & FileAttributes.ReparsePoint) != 0) return false;
+            FileSystemSecurity rights = (about & FileAttributes.Directory) != 0 ? (FileSystemSecurity)Directory.GetAccessControl(place, AccessControlSections.Owner) : File.GetAccessControl(place, AccessControlSections.Owner);
+            IdentityReference owner = rights.GetOwner(typeof(SecurityIdentifier));
             return Administrators.Equals(owner) || Windows.Equals(owner);
         }
 

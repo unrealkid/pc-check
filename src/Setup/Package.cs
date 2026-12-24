@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Text.RegularExpressions;
 using PcCheck.Native;
 using static PcCheck.Model.Lang;
 
@@ -34,47 +35,67 @@ namespace PcCheck.Setup
             return path;
         }
 
-        /// <summary>Работающий файл Windows переименовать даёт, а перезаписать нет. Если новый не лёг на место, прежний возвращается.</summary>
+        /// <summary>
+        /// Работающий файл Windows переименовать даёт, а перезаписать нет. Новый сначала целиком пишется рядом:
+        /// пока он не готов, прежний стоит на своём месте и работает.
+        /// </summary>
         public static void Replace(string target, Stream fresh)
         {
-            if (!File.Exists(target))
-            {
-                Write(target, fresh);
-                return;
-            }
-            string old = target + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".old";
-            File.Move(target, old);
+            string ready = target + ".new", old = null;
             try
             {
-                Write(target, fresh);
+                Write(ready, fresh);
+                if (File.Exists(target))
+                {
+                    string aside = target + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".old";
+                    File.Move(target, aside);
+                    old = aside;
+                }
+                File.Move(ready, target);
             }
             catch
             {
-                File.Delete(target);
-                File.Move(old, target);
+                if (old != null) File.Move(old, target);
+                TryDelete(ready);
                 throw;
             }
-            FileRemoval.NowOrLater(old);
+            if (old != null) FileRemoval.NowOrLater(old);
         }
 
         /// <summary>Пишется только содержимое: пометка «скачано из интернета» с установщика на программу не переходит.</summary>
-        private static void Write(string target, Stream fresh)
+        public static void Write(string path, Stream fresh)
         {
-            using (var file = new FileStream(target, FileMode.CreateNew, FileAccess.Write, FileShare.None)) fresh.CopyTo(file);
+            using (var file = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                fresh.CopyTo(file);
+                file.Flush(true);
+            }
         }
 
-        /// <summary>Прежние версии, которые в момент замены ещё работали.</summary>
+        /// <summary>Прежние версии, которые в момент замены ещё работали, и недописанная новая.</summary>
         public static void CleanUp(string target)
         {
-            foreach (string old in Directory.GetFiles(Path.GetDirectoryName(target), Path.GetFileName(target) + ".*.old"))
-                try
-                {
-                    File.Delete(old);
-                }
-                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
-                {
-                    // Прежняя версия ещё не закрылась или папка доступна только администратору. Уберётся в следующий раз или при перезагрузке.
-                }
+            var own = new Regex("^" + Regex.Escape(Path.GetFileName(target)) + @"\.([0-9a-f]{8}\.old|new)$", RegexOptions.IgnoreCase);
+            try
+            {
+                foreach (string file in Directory.GetFiles(Path.GetDirectoryName(target)).Where(f => own.IsMatch(Path.GetFileName(f)))) TryDelete(file);
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                // Запустить файл из этой папки можно, а посмотреть её список нельзя. Работе программы это не мешает.
+            }
+        }
+
+        private static void TryDelete(string path)
+        {
+            try
+            {
+                File.Delete(path);
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                // Файл занят или доступен только администратору. Уберётся в следующий раз или при перезагрузке.
+            }
         }
     }
 }

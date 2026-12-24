@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -22,7 +24,9 @@ namespace PcCheck.Setup
 
         /// <summary>Возвращает, что из личного не удалось, хотя сама программа стоит. null: удалось всё.</summary>
         Task<string> Install(string language, bool watch, bool desktop);
-        Task Update(IProgress<double> progress, CancellationToken stop);
+
+        /// <summary>Возвращает, что не удалось после замены программы. null: удалось всё.</summary>
+        Task<string> Update(IProgress<double> progress, CancellationToken stop);
         Task<string> Remove(bool data);
         void Open();
     }
@@ -43,44 +47,65 @@ namespace PcCheck.Setup
         public Version Installed => _installer.Version;
         public bool WatchesNow => _watch.StartsWithWindows;
 
-        public Task<string> Install(string language, bool watch, bool desktop) => Task.Run(() =>
+        public Task<string> Install(string language, bool watch, bool desktop) => Alone(() =>
         {
+            RefuseForeigner();
             RunAsAdministrator(OwnProgram.InstallArgument + (desktop ? " " + OwnProgram.DesktopArgument : "") + " " + OwnProgram.LanguageArgument + " " + language);
-            return Personal(() =>
+            return Afterwards(() => new Settings(OwnFolder.Default).Language = language, () => _watch.SetAutostart(watch), () =>
             {
-                new Settings(OwnFolder.Default).Language = language;
-                _watch.SetAutostart(watch);
                 _watch.Stop();
                 if (watch) _watch.Start();
             });
         });
 
-        public Task<string> Remove(bool data) => Task.Run(() =>
+        public Task<string> Remove(bool data) => Alone(() =>
         {
+            RefuseForeigner();
             RunAsAdministrator(OwnProgram.RemoveArgument + (data ? " " + OwnProgram.DataArgument : ""));
-            return Personal(() =>
+            // Автозапуск снимается первым: иначе он остался бы и звал программу, которой уже нет.
+            return Afterwards(() => _watch.SetAutostart(false), _watch.Stop, () =>
             {
-                _watch.Stop();
-                _watch.SetAutostart(false);
                 if (data && Directory.Exists(OwnFolder.Default)) Directory.Delete(OwnFolder.Default, true);
             });
         });
 
-        private static string Personal(Action work)
+        /// <summary>Сама программа уже на месте или удалена, поэтому сбой одного шага не отменяет остальные, но о нём говорится.</summary>
+        internal static string Afterwards(params Action[] steps)
         {
-            try
-            {
-                work();
-                return null;
-            }
-            catch (Exception error) when (WatchControl.IsExpected(error) || error is InvalidDataException)
-            {
-                return F($"Настройки и наблюдение изменить не удалось: {error.Message}");
-            }
+            var failures = new List<string>();
+            foreach (Action step in steps)
+                try
+                {
+                    step();
+                }
+                catch (Exception error) when (WatchControl.IsExpected(error) || error is InvalidDataException)
+                {
+                    failures.Add(error.Message.Trim());
+                }
+            return failures.Count == 0 ? null : F($"Настройки и наблюдение изменить не удалось: {string.Join(". ", failures.Distinct())}");
         }
 
+        /// <summary>Язык, автозапуск и журнал у каждого свои. Из окна, открытого от чужого имени, они достались бы не тому.</summary>
+        private static void RefuseForeigner()
+        {
+            string owner = WatchControl.OtherOwner;
+            if (owner != null) throw new InvalidOperationException(F($"Это окно открыто от имени «{Environment.UserName}», а за компьютером «{owner}». Откройте его обычным способом: права администратора Windows спросит сама"));
+        }
+
+        /// <summary>Два таких окна мешали бы друг другу: оба меняют один и тот же файл.</summary>
+        private static Task<string> Alone(Func<string> work) => Alone(() => Task.FromResult(work()));
+
+        private static Task<string> Alone(Func<Task<string>> work) => Task.Run(async () =>
+        {
+            using (new EventWaitHandle(false, EventResetMode.ManualReset, @"Local\PcCheck.Setup", out bool alone))
+            {
+                if (!alone) throw new InvalidOperationException(T("Программу уже устанавливает, обновляет или удаляет другое окно. Дождитесь его"));
+                return await work().ConfigureAwait(false);
+            }
+        });
+
         /// <summary>Меняет тот файл, из которого запущено это окно: установленный или лежащий сам по себе.</summary>
-        public Task Update(IProgress<double> progress, CancellationToken stop) => Task.Run(async () =>
+        public Task<string> Update(IProgress<double> progress, CancellationToken stop) => Alone(async () =>
         {
             string target = OwnProgram.Path, folder = Path.Combine(Scanner.IsElevated ? AdminFolder.Default : OwnFolder.Default, "update");
             if (Scanner.IsElevated)
@@ -89,15 +114,17 @@ namespace PcCheck.Setup
                 AdminFolder.Prepare(folder);
             }
             using (var releases = new Releases()) await Updater.RunAsync(releases, target, folder, progress, stop).ConfigureAwait(false);
-            if (target.Equals(_installer.Program, StringComparison.OrdinalIgnoreCase)) _installer.Register();
 
-            var watch = new WatchControl(OwnFolder.Default);
-            if (watch.IsRunning && watch.Obstacle == null)
+            return Afterwards(() =>
             {
+                if (target.Equals(_installer.Program, StringComparison.OrdinalIgnoreCase)) _installer.Register();
+            }, () =>
+            {
+                var watch = new WatchControl(OwnFolder.Default);
+                if (!watch.IsRunning || watch.Obstacle != null) return;
                 watch.Stop();
                 watch.Start();
-            }
-            OpenProgram(target);
+            }, () => OpenProgram(target));
         });
 
         public void Open() => OpenProgram(_installer.Program);
@@ -109,11 +136,31 @@ namespace PcCheck.Setup
             else Process.Start(new ProcessStartInfo(path) { UseShellExecute = false })?.Dispose();
         }
 
+        /// <summary>
+        /// Помощник запускается из новой пустой папки. Установщик чаще всего открывают из «Загрузок», и подложенные рядом
+        /// библиотека или файл настроек .NET получили бы вместе с ним права администратора.
+        /// </summary>
         private static void RunAsAdministrator(string arguments)
+        {
+            string folder = Path.Combine(Path.GetTempPath(), OwnProgram.Id + "-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            try
+            {
+                string copy = Path.Combine(folder, Package.ProgramFile);
+                using (var own = new FileStream(OwnProgram.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete)) Package.Write(copy, own);
+                RunAsAdministrator(copy, arguments);
+            }
+            finally
+            {
+                Updater.Clear(folder);
+            }
+        }
+
+        private static void RunAsAdministrator(string program, string arguments)
         {
             try
             {
-                using (Process helper = Process.Start(new ProcessStartInfo(OwnProgram.Path, arguments) { UseShellExecute = true, Verb = "runas" }))
+                using (Process helper = Process.Start(new ProcessStartInfo(program, arguments) { UseShellExecute = true, Verb = "runas" }))
                 {
                     helper.WaitForExit();
                     if (helper.ExitCode != 0) throw new IOException(Reason(helper.ExitCode));

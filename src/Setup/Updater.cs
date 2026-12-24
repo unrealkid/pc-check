@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Security.AccessControl;
 using System.Threading;
 using System.Threading.Tasks;
 using static PcCheck.Model.Lang;
@@ -14,6 +15,7 @@ namespace PcCheck.Setup
         {
             Release release = await releases.LatestAsync(stop).ConfigureAwait(false);
             if (!release.IsNewer) throw new InvalidOperationException(T("Последняя версия уже стоит"));
+            Clear(folder);
             Directory.CreateDirectory(folder);
             try
             {
@@ -25,17 +27,32 @@ namespace PcCheck.Setup
             }
             finally
             {
-                Directory.Delete(folder, true);
+                Clear(folder);
             }
             return release;
         }
 
-        /// <summary>Программа лежит там, куда без прав администратора не записать.</summary>
+        /// <summary>Своя папка больше не нужна. Если антивирус ещё держит файл в ней, это не меняет исход установки или обновления.</summary>
+        internal static void Clear(string folder)
+        {
+            try
+            {
+                if (Directory.Exists(folder)) Directory.Delete(folder, true);
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                Console.Error.WriteLine(error);
+            }
+        }
+
+        /// <summary>Программу без прав администратора не заменить: закрыта папка или сам файл.</summary>
         public static bool NeedsAdministrator(string target)
         {
             try
             {
-                using (new FileStream(Path.Combine(Path.GetDirectoryName(target), Path.GetRandomFileName()), FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose)) return false;
+                using (new FileStream(Path.Combine(Path.GetDirectoryName(target), Path.GetRandomFileName()), FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose))
+                    if (!File.Exists(target)) return false;
+                using (new FileStream(target, FileMode.Open, FileSystemRights.Delete, FileShare.ReadWrite | FileShare.Delete, 1, FileOptions.None)) return false;
             }
             catch (UnauthorizedAccessException)
             {

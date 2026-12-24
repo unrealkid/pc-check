@@ -44,7 +44,7 @@ namespace PcCheck.Collect
                 {
                     string path = FileFor(elevated);
                     if (!File.Exists(path)) continue;
-                    if (elevated && !_isTrusted(_shared)) throw new InvalidDataException(T("список полной проверки мог подменить кто угодно, он не учитывается"));
+                    if (elevated && !(_isTrusted(_shared) && _isTrusted(path))) throw new InvalidDataException(T("список полной проверки мог подменить кто угодно, он не учитывается"));
                     found.Add(Read(path));
                 }
                 catch (Exception error) when (error is InvalidDataException || error is IOException || error is UnauthorizedAccessException)

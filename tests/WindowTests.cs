@@ -58,6 +58,7 @@ namespace PcCheck.Tests
         [Fact] public void Settings_window_draws_every_state() => Draw(SettingsPanel);
         [Fact] public void Setup_window_draws_every_state() => Draw(SetupPanels);
         [Fact] public void New_version_is_offered() => Draw(News);
+        [Fact] public void Texts_fit_in_language() => Draw(Gallery);
         [Fact] public void Text_is_readable_on_every_background() => Draw(() => CheckContrast(Application.Current));
 
         private static void Main()
@@ -347,18 +348,18 @@ namespace PcCheck.Tests
         {
             Snapshot s = Sample.CleanPc();
             s.Elevated = elevated;
-            s.Processes.Add(Sample.Process(50, @"C:\Users\Мария\AppData\Local\Temp\svchost.exe", Sample.Unsigned(), "-o stratum+tcp://pool.supportxmr.com:3333 --donate-level 1"));
+            s.Processes.Add(Sample.Process(50, $@"C:\Users\{Sample.Person}\AppData\Local\Temp\svchost.exe", Sample.Unsigned(), "-o stratum+tcp://pool.supportxmr.com:3333 --donate-level 1"));
             s.Processes.Add(Sample.Process(51, @"C:\Program Files (x86)\AnyDesk\AnyDesk.exe", Sample.Signed("AnyDesk Software GmbH")));
             s.Load.Add(new LoadFact { ProcessId = 50, Cpu = 61 });
             s.DnsNames.Add("pool.supportxmr.com");
-            s.RunEntries.Add(Sample.Autostart("Windows Audio Host", @"C:\Users\Мария\AppData\Roaming\Audio\host.exe", Sample.Unsigned()));
-            s.Defender.Exclusions.Add(@"C:\Users\Мария\AppData\Local\Temp");
+            s.RunEntries.Add(Sample.Autostart("Windows Audio Host", $@"C:\Users\{Sample.Person}\AppData\Roaming\Audio\host.exe", Sample.Unsigned()));
+            s.Defender.Exclusions.Add($@"C:\Users\{Sample.Person}\AppData\Local\Temp");
             s.Journal.Add(new JournalFact { Kind = JournalKind.PowerOn, When = Sample.Now.AddHours(-3) });
             if (!elevated) s.Failed["security"] = s.Failed["wmi"] = "Нужны права администратора";
             return s;
         }
 
-        private static void Shoot(Window window, string name)
+        private static void Shoot(Window window, string name, double scale = 1)
         {
             window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
             var content = (FrameworkElement)window.Content;
@@ -374,7 +375,7 @@ namespace PcCheck.Tests
                 context.DrawRectangle(window.Background, null, area);
                 context.DrawRectangle(new VisualBrush(content) { Stretch = Stretch.None, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top, ViewboxUnits = BrushMappingMode.Absolute, Viewbox = area }, null, area);
             }
-            var bitmap = new RenderTargetBitmap((int)content.ActualWidth, (int)content.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            var bitmap = new RenderTargetBitmap((int)(content.ActualWidth * scale), (int)(content.ActualHeight * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
             bitmap.Render(drawing);
             var encoder = new PngBitmapEncoder();
             encoder.Frames.Add(BitmapFrame.Create(bitmap));

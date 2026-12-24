@@ -1,84 +1,120 @@
-# Проверка ПК
+# PC Check
 
-Смотрит, нет ли на компьютере чужого удалённого доступа, майнеров и следов взлома. Только смотрит: ничего не удаляет, ничего не отправляет и не меняет настройки без вашей просьбы.
+Is someone else controlling this computer? Is a hidden miner working on it? PC Check looks at a Windows computer and answers in plain words: what it found, what that means and what to do about it.
 
-## Как пользоваться
+It only looks. It deletes nothing, changes no settings unless you ask, and sends nothing about your computer anywhere.
 
-1. Скопируйте `Проверка ПК.exe` на нужный компьютер, хоть с флешки. Устанавливать ничего не надо, подходят Windows 10 (версия 1903 и новее) и Windows 11.
-2. Запустите. Windows может предупредить, что издатель неизвестен: у программы нет платной цифровой подписи. Нажмите «Подробнее», затем «Выполнить в любом случае».
-3. Нажмите «Начать полную проверку» и согласитесь на запрос прав администратора. Без них часть проверок пропускается, и в отчёте это написано.
-4. Начните с красных строк, потом жёлтые. В каждой написано, что это и что делать.
-5. Если жёлтая строка про вашу программу и вы ей доверяете, нажмите «Я это знаю»: в следующий раз она не будет отвлекать.
-6. Через несколько дней повторите проверку: вверху, в разделе «Что нового», будет видно, что добавилось в автозапуск, службы, программы и учётные записи.
+![PC Check after a full check](docs/report.png)
 
-Что значат отметки:
+## What it looks at
 
-| Отметка | Смысл |
+37 checks, usually done in under a minute:
+
+- **Remote control.** Who is connected right now, about 40 known remote access programs (AnyDesk, TeamViewer, RustDesk, Remote Utilities and others), Remote Desktop and hidden viewing of the screen, open ways in, network sign-ins and password guessing, programs that can move the mouse.
+- **Miners.** Known and renamed miners, connections to mining pools, load that appears only while you are away, drivers that miners bring with them.
+- **Programs and startup.** Programs posing as Windows, hidden processes, code injected into other programs, startup apps, scheduled tasks, services, WMI subscriptions, replaced system files, commands pasted into the Run box.
+- **Windows protection.** Antivirus, its exclusions and what it has caught, firewall, redirected websites, proxy, forced browser extensions, accounts.
+- **Traces and logs.** Programs that have already closed, cleared logs, new services and users, camera and microphone, when the computer was turned on.
+- **New since earlier checks.** What has been added to startup, services, programs and accounts since last time.
+- **Watching.** What happened while you were not at the computer.
+
+Every finding says how serious it is:
+
+| Mark | Meaning |
 | --- | --- |
-| Опасно | Так выглядят вирусы, майнеры и чужое управление |
-| Проверьте | Бывает и у обычных программ, важно, знакомо ли вам это |
-| К сведению | Просто полезно знать |
-| Чисто | Посмотрели, подозрительного нет |
-| Не проверено | Windows не дала посмотреть всё, в строке написано почему |
+| Danger | This is what viruses, miners and outside control look like |
+| Check this | Ordinary programs do this too, what matters is whether you recognise it |
+| Good to know | Nothing wrong, just useful |
+| Clear | Looked, nothing suspicious |
+| Not checked | Windows did not let it look, the line says why |
 
-## Кнопка «Я это знаю»
+## Install
 
-Отмеченное уходит из «Требует внимания», но остаётся в своём разделе. Там же отметку можно снять кнопкой «Снова предупреждать».
+Windows 10 (version 1903 or newer) or Windows 11. Nothing else is needed.
 
-- Предупреждение вернётся само, если изменится файл программы, команда её запуска или список исключений антивируса. В строке будет написано, что изменилось. Обновление программы тоже меняет файл, тогда отметьте её ещё раз.
-- Кнопка есть только у жёлтых строк про файл, автозапуск, исключения, прокси и расширения браузера. Опасное, удалённый доступ, выключенную защиту и подозрительные команды скрыть нельзя.
-- Отметки полной и обычной проверки хранятся отдельно. Полная верит только своим: в обычные мог бы вписать себя вирус без прав администратора. Поэтому отмечайте после полной проверки, тогда отметка подействует в обеих.
-- Сверяется сам файл из строки, а не соседние файлы в той же папке. Файл, который не нравится антивирусу, программа не открывает, а сравнивает его размер и время изменения.
+1. Download `PcCheck-Setup-….exe` from [Releases](https://github.com/unrealkid/pc-check/releases/latest).
+2. Windows may say that the publisher is unknown: the program has no paid digital signature. Choose "More info", then "Run anyway". How to make sure the file is genuine is described [below](#is-the-file-genuine).
+3. Choose the language and press "Install".
 
-## Наблюдение
+To check someone else's computer without installing anything, take `PcCheck-….zip`: `PcCheck.exe` from it runs from any folder or a USB drive.
 
-Проверка видит то, что происходит сейчас. Майнер, который включается без вас, и короткое чужое подключение ловит наблюдение.
+![Choosing the language in the installer](docs/setup.png)
 
-1. Откройте программу обычным способом и нажмите «Наблюдение» слева внизу, затем «Включить наблюдение».
-2. У часов появится значок. Щёлкните по нему, чтобы остановить наблюдение или открыть журнал. О подозрительном программа сообщит сама.
-3. Чтобы наблюдение пережило перезагрузку, поставьте отметку «Включать вместе с Windows». Сама программа себя в автозапуск не добавляет.
-4. Через несколько дней повторите проверку: увиденное попадёт в отчёт.
+## Use
 
-Если права администратора для полной проверки дал другой человек своим паролем, вашего журнала она не увидит и напишет об этом. Тогда откройте программу ещё раз обычным способом и повторите проверку без этих прав.
+1. Press "Start full check" and agree to the request for administrator rights. Without them some of the checks are skipped, and the report says which.
+2. Start with the red lines, then the yellow ones.
+3. If a yellow line is about a program you know and trust, press "I know this" and it will not distract you next time. The warning comes back by itself if the file, the launch command or the list of exclusions changes. Dangerous findings, remote access, protection that is off and suspicious commands cannot be hidden.
+4. Check again in a few days: "What has changed" at the top shows what was added since.
 
-С флешки наблюдение работает, только пока она вставлена. Чтобы оно не оборвалось, скопируйте программу на диск компьютера.
+### Watching
 
-В журнале записано, что запускалось, кто выходил в интернет, кто подключался к компьютеру и что нагружало его, пока вас не было. Он хранится 14 дней и только на этом компьютере. Текстовая копия, которую открывает кнопка «Открыть журнал», убирается через день.
+A check sees only what is happening now. A miner that turns on when you leave and an outside connection that lasts a minute are caught by watching. Turn it on with the "Watching" button or in the installer: an icon appears near the clock, and the program tells you only about strange things, not about every program that opens.
 
-Начало подозрительной команды, до 300 знаков, тоже записывается в журнал. Пароли и ключи в ней программа заменяет звёздочками, но узнаёт только привычную запись вроде `--password …`, поэтому не показывайте журнал посторонним.
+The log is kept for 14 days and only on this computer. Passwords and keys in recorded commands are replaced with asterisks when the program recognises them, but show the log only to people you trust.
 
-## Что она хранит на компьютере
+### What happened on the computer
 
-| Папка | Что в ней |
+A history of the last days gathered from the Windows logs, traces of launches and the watch log: when the computer was turned on, who signed in, what was installed, when protection was turned off, what started while nobody was there.
+
+![What happened on the computer](docs/history.png)
+
+## Updates
+
+When a new version is out, a line with an "Update" button appears in the program. It downloads the archive from this repository, compares its SHA-256 with the one GitHub publishes, checks the product and version of the program inside and only then replaces itself. If anything does not match, the old version stays. Looking for updates can be turned off in the settings.
+
+## What goes over the network
+
+Only the request to GitHub for the number of the latest version and the download of an update. The button "Check on VirusTotal" opens a website in your browser and passes on the fingerprint of the file, not the file.
+
+## What it cannot do
+
+- It does not scan every file on the disks, that is the job of an antivirus. It looks at what is running, hiding or starting by itself, traces of recently closed programs, remote access, protection settings and Windows logs.
+- A well-hidden virus can deceive any program that runs inside Windows. If you have serious suspicions, press "Offline scan": Microsoft Defender will check the computer before Windows starts.
+- Watching looks every two seconds and works without administrator rights, so it may miss something that lived for less and cannot see the commands of system services.
+- A clean result is not a guarantee.
+
+## What it keeps
+
+| Folder | Contents |
 | --- | --- |
-| `%LOCALAPPDATA%\Проверка ПК` | Журнал наблюдения, список для сравнения и отметки «Я это знаю» после обычной проверки |
-| `%ProgramData%\Проверка ПК` | Список для сравнения и отметки после полной проверки. Менять их может только администратор, чтобы вирус не вписал туда себя |
+| `%LOCALAPPDATA%\PcCheck` | Settings, the watch log, the list for comparison and the "I know this" marks of the ordinary check |
+| `%ProgramData%\PcCheck` | The list for comparison and the marks of the full check. Only an administrator can change them, so that a virus cannot add itself |
 
-В списках только имена и пути программ, служб и учётных записей, самих команд запуска там нет. Чтобы убрать всё, снимите отметку «Включать вместе с Windows», остановите наблюдение и удалите обе папки.
+Uninstall it in Windows settings, "Installed apps". The uninstaller asks whether to remove these records too.
 
-## Автономная проверка Защитника
+## Languages
 
-Кнопка «Автономная проверка» в отчёте запускает проверку до загрузки Windows, когда спрятанный вирус не работает. Компьютер перезагрузится и будет занят около 15 минут, поэтому программа сначала спросит. Нужны права администратора и включённый Защитник Windows. Результат будет в «Безопасности Windows»: «Защита от вирусов и угроз», «Журнал защиты».
+All 24 official languages of the European Union, Russian, Ukrainian and Kazakh. The names of Windows pages are the ones Windows itself uses in each language. The translations were checked twice against the original, but not yet by native speakers. If something sounds wrong, open an issue or correct the file in [`src/Lang`](src/Lang): these are ordinary `.po` files.
 
-## Чего она не умеет
+## Is the file genuine
 
-- Не проверяет все файлы на дисках, это делает антивирус. Она смотрит то, что запущено, прячется или запускается само, следы недавно закрытых программ, удалённый доступ, настройки защиты и журналы Windows.
-- Хорошо спрятанный вирус может обмануть любую программу, которая работает внутри Windows. Если подозрения серьёзные, запустите автономную проверку.
-- Наблюдение смотрит раз в две секунды и работает без прав администратора: то, что мелькнуло быстрее, и команды системных служб оно может не увидеть.
-- Чужой файл внутри Проводника или браузера ещё не вирус: так же работают украшения для Windows, счётчики кадров и Discord. Важно, ставили ли вы такое.
-- В отчёте есть имена программ, папок и адреса. Показывайте его только тем, кому доверяете.
+Release files are built by GitHub Actions from the source in this repository, and GitHub signs a record of that. With the [GitHub CLI](https://cli.github.com):
 
-Кнопка «Проверить на VirusTotal» открывает сайт в браузере и передаёт только отпечаток файла (SHA-256), не сам файл. Если сайт отвечает «Item not found», этот файл там ещё не проверяли: это не «вирус» и не «чисто».
+```powershell
+gh attestation verify PcCheck-Setup-2.0.0.exe --repo unrealkid/pc-check
+```
 
-## Для сборки
+## Build it yourself
 
-Нужен .NET SDK, программа собирается под .NET Framework 4.8.
+You need the .NET SDK. The program is built for .NET Framework 4.8, which is part of Windows, and uses no third-party packages.
 
 ```powershell
 dotnet build src/PcCheck.csproj -c Release
 dotnet test tests/PcCheck.Tests.csproj -c Release
 ```
 
-Готовый файл: `src/bin/Release/net48/PcCheck.exe`. Проверка без окна, сразу в файл: `PcCheck.exe --report "C:\отчёт.txt"`. Код 0: отчёт записан, 2: не указан файл, 3: записать не удалось, 4: отчёт записан, но список для сравнения не сохранился. Одно наблюдение без окна: `PcCheck.exe --watch`.
+The result is `src/bin/Release/net48/PcCheck.exe`.
 
-`src/Collect` читает данные Windows, `src/Checks` судит о них, `src/Watch` ведёт наблюдение, `src/Ui` показывает. Правила и списки программ лежат в `src/Checks`, на каждое есть тест на выдуманном компьютере.
+| Argument | What it does |
+| --- | --- |
+| `--report "C:\report.txt"` | Checks without a window and writes a report. Exit codes: 0 written, 2 no path given, 3 could not write, 4 written, but the list for the next comparison was not saved |
+| `--language de` | Language for this run |
+| `--watch` | Watching without the main window |
+| `--setup`, `--uninstall`, `--update` | Installer windows |
+
+`src/Collect` reads Windows, `src/Checks` judges what was read, `src/Watch` watches, `src/Setup` installs and updates, `src/Ui` shows. Rules and lists of programs are in `src/Checks`, and each rule has a test on an invented computer.
+
+## License
+
+[MIT](LICENSE)

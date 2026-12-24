@@ -37,7 +37,7 @@ namespace PcCheck.Ui
             bool done = await State.Run();
             _pace.Stop();
             // Новая версия уже открывается сама, показывать ещё одно окно незачем.
-            if (done && State.Task == SetupTask.Update) Close();
+            if (done && State.Task == SetupTask.Update && !State.HasNotice) Close();
             else if (done && State.Task == SetupTask.Install) OpenButton.Focus();
         }
 
@@ -45,8 +45,7 @@ namespace PcCheck.Ui
 
         private void OpenProgram(object sender, RoutedEventArgs e)
         {
-            State.Open();
-            Close();
+            if (State.Open()) Close();
         }
 
         private void CloseWindow(object sender, RoutedEventArgs e) => Close();

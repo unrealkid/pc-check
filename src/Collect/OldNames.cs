@@ -10,35 +10,51 @@ namespace PcCheck.Collect
     {
         private const string Name = "Проверка ПК";
         private const string DayPrefix = "наблюдение ";
+        private const string Windows = @"SOFTWARE\Microsoft\Windows\CurrentVersion\";
 
+        /// <summary>
+        /// Личные файлы переносит только обычный запуск. С правами администратора чужая ссылка вместо папки
+        /// увела бы их туда, куда вирус без прав сам записать не может.
+        /// </summary>
         public static void Move()
         {
-            MoveFiles(Path.Combine(Path.GetDirectoryName(OwnFolder.Default), Name), OwnFolder.Default);
             string shared = Path.Combine(Path.GetDirectoryName(AdminFolder.Default), Name);
-            if (Scanner.IsElevated && Directory.Exists(shared) && AdminFolder.IsTrusted(shared))
+            if (!Scanner.IsElevated) MoveFiles(Path.Combine(Path.GetDirectoryName(OwnFolder.Default), Name), OwnFolder.Default);
+            else if (Directory.Exists(shared) && AdminFolder.IsTrusted(shared))
             {
                 AdminFolder.Prepare(AdminFolder.Default);
                 MoveFiles(shared, AdminFolder.Default);
             }
-            using (RegistryKey run = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Run", true))
-                if (run?.GetValue(Name) is string command)
-                {
-                    if (run.GetValue(OwnProgram.Id) == null) run.SetValue(OwnProgram.Id, command);
-                    run.DeleteValue(Name, false);
-                }
+            // Вторая запись говорит, не выключена ли первая в диспетчере задач.
+            Rename(Registry.CurrentUser, Windows + @"Explorer\StartupApproved\Run");
+            Rename(Registry.CurrentUser, Windows + "Run");
+        }
+
+        internal static void Rename(RegistryKey root, string path)
+        {
+            using (RegistryKey key = root.OpenSubKey(path, true))
+            {
+                object value = key?.GetValue(Name);
+                if (value == null) return;
+                if (key.GetValue(OwnProgram.Id) == null) key.SetValue(OwnProgram.Id, value, key.GetValueKind(Name));
+                key.DeleteValue(Name, false);
+            }
         }
 
         internal static void MoveFiles(string from, string to)
         {
-            if (!Directory.Exists(from) || (File.GetAttributes(from) & FileAttributes.ReparsePoint) != 0) return;
+            if (!Directory.Exists(from) || IsLink(from)) return;
             Directory.CreateDirectory(to);
+            if (IsLink(to)) return;
             foreach (string path in Directory.GetFiles(from))
             {
                 string name = NewName(Path.GetFileName(path));
-                if (name != null && !File.Exists(Path.Combine(to, name))) File.Move(path, Path.Combine(to, name));
+                if (name != null && !IsLink(path) && !File.Exists(Path.Combine(to, name))) File.Move(path, Path.Combine(to, name));
             }
             if (!Directory.EnumerateFileSystemEntries(from).Any()) Directory.Delete(from);
         }
+
+        private static bool IsLink(string place) => (File.GetAttributes(place) & FileAttributes.ReparsePoint) != 0;
 
         private static string NewName(string old)
         {

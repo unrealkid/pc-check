@@ -25,6 +25,7 @@ namespace PcCheck.Tests
         public string Tag { get; set; } = "v" + Release.Installed;
         public Exception Failure { get; set; }
         public byte[] Archive { get; set; }
+        public Action Downloaded { get; set; }
 
         public static string Answer(string tag, string name = null, string address = null, long size = 1000, string digest = null) =>
             "{\"tag_name\":\"" + tag + "\",\"name\":\"x\",\"assets\":[{\"name\":\"PcCheck-Setup.exe\",\"size\":5,\"browser_download_url\":\"https://github.com/x\",\"digest\":null},{\"name\":\"" + (name ?? "PcCheck-" + tag.TrimStart('v') + ".zip") + "\",\"size\":" + size
@@ -43,6 +44,7 @@ namespace PcCheck.Tests
         {
             File.WriteAllBytes(path, Archive);
             progress?.Report(1);
+            Downloaded?.Invoke();
             return Task.CompletedTask;
         }
     }
@@ -215,6 +217,23 @@ namespace PcCheck.Tests
             Assert.Throws<IOException>(() => Package.Replace(At("p.exe"), new BrokenStream()));
             Assert.Equal("прежний", File.ReadAllText(At("p.exe")));
             Assert.Single(Directory.GetFiles(_home));
+
+            // Антивирус держит прежний файл: новый не встаёт, и лишнего рядом не остаётся.
+            using (new FileStream(At("p.exe"), FileMode.Open, FileAccess.Read, FileShare.Read)) Assert.Throws<IOException>(() => Package.Replace(At("p.exe"), new MemoryStream(new byte[1])));
+            Assert.Equal("прежний", File.ReadAllText(At("p.exe")));
+            Assert.Single(Directory.GetFiles(_home));
+            // Первая установка сорвалась: обрезанной программы на диске нет.
+            Assert.Throws<IOException>(() => Package.Replace(At("q.exe"), new BrokenStream()));
+            Assert.Single(Directory.GetFiles(_home));
+        }
+
+        [Fact]
+        public void Only_own_leftovers_are_cleaned_up()
+        {
+            foreach (string name in new[] { "p.exe", "p.exe.0a1b2c3d.old", "p.exe.new", "p.exe.backup.old", "p.exe.config", "q.exe.0a1b2c3d.old" }) File.WriteAllText(At(name), "");
+            Package.CleanUp(At("p.exe"));
+            Assert.Equal(new[] { "p.exe", "p.exe.backup.old", "p.exe.config", "q.exe.0a1b2c3d.old" }, Directory.GetFiles(_home).Select(Path.GetFileName).OrderBy(n => n, StringComparer.Ordinal));
+            Package.CleanUp(Path.Combine(_home, "нет такой папки", "p.exe"));
         }
 
         [Fact]
@@ -231,6 +250,62 @@ namespace PcCheck.Tests
             await Assert.ThrowsAsync<InvalidDataException>(() => Updater.RunAsync(releases, At("Моя проверка.exe"), folder, null, CancellationToken.None));
             Assert.Equal("прежняя", File.ReadAllText(At("Моя проверка.exe")));
             Assert.False(Directory.Exists(folder));
+
+            byte[] fresh = NewerProgram();
+            releases.Archive = Zip(fresh);
+            await Updater.RunAsync(releases, At("Моя проверка.exe"), folder, null, CancellationToken.None);
+            Assert.Equal(fresh, File.ReadAllBytes(At("Моя проверка.exe")));
+            Assert.Equal(new[] { At("Моя проверка.exe") }, Directory.GetFileSystemEntries(_home));
+        }
+
+        /// <summary>Программа с тем же названием и версией 9.8.7: настоящей следующей версии у теста нет.</summary>
+        private byte[] NewerProgram()
+        {
+            var how = new System.CodeDom.Compiler.CompilerParameters { GenerateExecutable = true, OutputAssembly = At("newer.exe") };
+            using (var compiler = new Microsoft.CSharp.CSharpCodeProvider())
+                Assert.False(compiler.CompileAssemblyFromSource(how, "[assembly: System.Reflection.AssemblyProduct(\"PC Check\")] [assembly: System.Reflection.AssemblyFileVersion(\"9.8.7.0\")] class P { static void Main() { } }").Errors.HasErrors);
+            byte[] program = File.ReadAllBytes(At("newer.exe"));
+            File.Delete(At("newer.exe"));
+            return program;
+        }
+
+        private static byte[] Zip(byte[] program)
+        {
+            using (var memory = new MemoryStream())
+            {
+                using (var archive = new ZipArchive(memory, ZipArchiveMode.Create, true))
+                using (Stream entry = archive.CreateEntry("PcCheck.exe").Open()) entry.Write(program, 0, program.Length);
+                return memory.ToArray();
+            }
+        }
+
+        [Fact]
+        public async Task Update_succeeds_even_if_its_folder_is_still_in_use()
+        {
+            File.WriteAllText(At("p.exe"), "прежняя");
+            byte[] fresh = NewerProgram();
+            string folder = At("update");
+            var releases = new FakeReleases { Tag = "v9.8.7", Archive = Zip(fresh) };
+            FileStream held = null;
+            releases.Downloaded = () => held = new FileStream(Path.Combine(folder, "занят"), FileMode.Create, FileAccess.Write, FileShare.None);
+            await Updater.RunAsync(releases, At("p.exe"), folder, null, CancellationToken.None);
+            using (held) Assert.True(Directory.Exists(folder));
+            Assert.Equal(fresh, File.ReadAllBytes(At("p.exe")));
+
+            // Остаток прошлого раза следующему обновлению не мешает.
+            releases.Downloaded = null;
+            await Updater.RunAsync(releases, At("p.exe"), folder, null, CancellationToken.None);
+            Assert.False(Directory.Exists(folder));
+        }
+
+        [Fact]
+        public void One_failed_step_does_not_stop_the_others()
+        {
+            int done = 0;
+            Assert.Null(SetupWork.Afterwards(() => done++));
+            string told = SetupWork.Afterwards(() => throw new TimeoutException("первое"), () => done++, () => throw new IOException("второе"));
+            Assert.Equal(2, done);
+            Assert.Contains("первое. второе", told);
         }
 
         [Fact]
@@ -286,7 +361,54 @@ namespace PcCheck.Tests
             Assert.False(string.IsNullOrWhiteSpace(SetupWork.Reason(code)));
             Assert.False(string.IsNullOrWhiteSpace(SetupWork.Reason(-1)));
             Assert.False(Updater.NeedsAdministrator(At("a.exe")));
+            File.WriteAllText(At("a.exe"), "");
+            Assert.False(Updater.NeedsAdministrator(At("a.exe")));
+            using (Process self = Process.GetCurrentProcess()) Assert.False(Updater.NeedsAdministrator(Copy(self.MainModule.FileName)));
             Assert.Equal(!Scanner.IsElevated, Updater.NeedsAdministrator(Path.Combine(Environment.SystemDirectory, "a.exe")));
+        }
+
+        [Fact]
+        public void Old_records_do_not_move_through_a_link()
+        {
+            foreach (string folder in new[] { "прежняя", "чужая", "новая" }) Directory.CreateDirectory(At(folder));
+            File.WriteAllText(At(@"прежняя\знакомое.txt"), "отметки");
+            using (Process link = Process.Start(new ProcessStartInfo("cmd.exe", "/c mklink /J \"" + At("ссылка") + "\" \"" + At("чужая") + "\"") { UseShellExecute = false, CreateNoWindow = true })) link.WaitForExit();
+
+            OldNames.MoveFiles(At("прежняя"), At("ссылка"));
+            Assert.Empty(Directory.GetFiles(At("чужая")));
+            OldNames.MoveFiles(At("прежняя"), At("новая"));
+            Assert.Equal("отметки", File.ReadAllText(At(@"новая\known.txt")));
+            // Файл, который положил не администратор, полной проверке не указ, даже если папка своя.
+            Assert.Equal(Scanner.IsElevated, AdminFolder.IsTrusted(At(@"новая\known.txt")));
+            Directory.Delete(At("ссылка"));
+        }
+
+        [Fact]
+        public void Switched_off_start_stays_switched_off_under_the_new_name()
+        {
+            string path = @"Software\PcCheckNames" + Path.GetFileName(_home);
+            var off = new byte[] { 3, 0, 0, 0, 1 };
+            try
+            {
+                using (RegistryKey key = Registry.CurrentUser.CreateSubKey(path)) key.SetValue("Проверка ПК", off, RegistryValueKind.Binary);
+                OldNames.Rename(Registry.CurrentUser, path);
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(path))
+                {
+                    Assert.Equal(new[] { "PcCheck" }, key.GetValueNames());
+                    Assert.Equal(off, key.GetValue("PcCheck"));
+                }
+                OldNames.Rename(Registry.CurrentUser, path + @"\нет");
+            }
+            finally
+            {
+                Registry.CurrentUser.DeleteSubKeyTree(path, false);
+            }
+        }
+
+        private string Copy(string file)
+        {
+            File.Copy(file, At("copy.exe"));
+            return At("copy.exe");
         }
 
         [Fact]

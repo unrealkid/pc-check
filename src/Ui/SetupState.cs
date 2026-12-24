@@ -79,7 +79,7 @@ namespace PcCheck.Ui
         public bool ConfirmsRemoval => IsChoosing && Task == SetupTask.Remove;
         public bool CanOpen => IsDone && Task == SetupTask.Install;
         public bool CanStop => IsWorking && Task == SetupTask.Update;
-        public bool CanClose => IsDone && Task == SetupTask.Remove || IsFailed;
+        public bool CanClose => IsDone && Task != SetupTask.Install || IsFailed;
 
         /// <summary>Настройки хозяина и список полной проверки тоже убрать.</summary>
         public bool RemovesData { get; set; }
@@ -179,19 +179,32 @@ namespace PcCheck.Ui
         {
             if (Task == SetupTask.Install) return await _work.Install(_language.Code, Watches, OnDesktop);
             if (Task == SetupTask.Remove) return await _work.Remove(RemovesData);
-            await _work.Update(new Progress<double>(share =>
+            return await _work.Update(new Progress<double>(share =>
             {
                 if (!IsWorking) return;
                 _share = share;
                 Fill(share);
                 Changed(nameof(Lead));
             }), stop);
-            return null;
         }
 
         public void Stop() => _stop?.Cancel();
 
-        public void Open() => _work.Open();
+        /// <summary>true: программа открылась.</summary>
+        public bool Open()
+        {
+            try
+            {
+                _work.Open();
+                return true;
+            }
+            catch (Exception error) when (WatchControl.IsExpected(error))
+            {
+                _notice = Glue(error.Message);
+                Changed();
+                return false;
+            }
+        }
 
         /// <summary>Ход установки снаружи не виден, поэтому клетки просто идут одна за другой и ждут конца у последних.</summary>
         public void Advance()
