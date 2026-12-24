@@ -1,0 +1,3710 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: fi\n"
+
+#: Checks/Catalog.cs
+msgid "Удалённый рабочий стол Chrome"
+msgstr "Chrome-etäkäyttö"
+
+#: Checks/Catalog.cs
+msgid "Быстрая помощь Windows"
+msgstr "Windowsin Pikatuki"
+
+#: Checks/Catalog.cs
+msgid "Удалённый помощник Windows"
+msgstr "Windowsin etätuki"
+
+#: Checks/Catalog.cs
+msgid "Служба PsExec появляется, когда на компьютере удалённо выполняли команды."
+msgstr "PsExec-palvelu ilmestyy, kun tietokoneessa on suoritettu komentoja etäyhteyden kautta."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Если ему разрешено управление компьютером, он сам двигает мышь и открывает окна."
+msgstr "Tekoälyavustaja. Jos sille on annettu lupa ohjata tietokonetta, se liikuttaa hiirtä ja avaa ikkunoita itse."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Может сам запускать программы и команды, а с разрешения и управлять окнами."
+msgstr "Tekoälyavustaja. Se voi itse käynnistää ohjelmia ja suorittaa komentoja sekä luvan saatuaan ohjata myös ikkunoita."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Режим агента может сам работать в окнах и браузере."
+msgstr "Tekoälyavustaja. Agenttitilassa se voi itse työskennellä ikkunoissa ja selaimessa."
+
+#: Checks/Catalog.cs
+msgid "Выполняет сценарии, которые нажимают клавиши и двигают мышь."
+msgstr "Suorittaa komentosarjoja, jotka painavat näppäimiä ja liikuttavat hiirtä."
+
+#: Checks/Catalog.cs
+msgid "Выполняет записанные действия с мышью и окнами."
+msgstr "Suorittaa tallennettuja hiiri- ja ikkunatoimintoja."
+
+#: Checks/Catalog.cs
+msgid "Запись макросов"
+msgstr "Makrotallennin"
+
+#: Checks/Catalog.cs
+msgid "Повторяет записанные движения мыши."
+msgstr "Toistaa tallennettuja hiiren liikkeitä."
+
+#: Checks/Catalog.cs
+msgid "Мышь без границ"
+msgstr "Mouse Without Borders"
+
+#: Checks/Catalog.cs
+msgid "Одна мышь на несколько компьютеров: курсором можно управлять с соседнего."
+msgstr "Yksi hiiri useille tietokoneille: osoitinta voi ohjata viereiseltä tietokoneelta."
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в автозагрузке"
+msgstr "Uutta käynnistyssovelluksissa"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в планировщике заданий"
+msgstr "Uutta ajoitetuissa tehtävissä"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое среди служб"
+msgstr "Uutta palveluissa"
+
+#: Checks/ChangeChecks.cs
+msgid "Новые установленные программы"
+msgstr "Uudet asennetut ohjelmat"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в учётных записях"
+msgstr "Uutta käyttäjätileissä"
+
+#: Checks/ChangeChecks.cs
+msgid "автозагрузка"
+msgstr "käynnistyssovellukset"
+
+#: Checks/ChangeChecks.cs
+msgid "планировщик заданий"
+msgstr "ajoitetut tehtävät"
+
+#: Checks/ChangeChecks.cs
+msgid "службы"
+msgstr "palvelut"
+
+#: Checks/ChangeChecks.cs
+msgid "установленные программы"
+msgstr "asennetut ohjelmat"
+
+#: Checks/ChangeChecks.cs
+msgid "учётные записи"
+msgstr "käyttäjätilit"
+
+#: Checks/ChangeChecks.cs
+msgid "Сравнить пока не с чем"
+msgstr "Vertailukohtaa ei vielä ole"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере с правами администратора"
+msgstr "Tämä on ensimmäinen tarkistus tässä tietokoneessa järjestelmänvalvojan oikeuksilla"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере"
+msgstr "Tämä on ensimmäinen tarkistus tässä tietokoneessa"
+
+#: Checks/ChangeChecks.cs
+msgid "Повторите проверку через несколько дней: здесь появится всё, что добавилось в автозапуск, программы и учётные записи"
+msgstr "Tee tarkistus uudelleen muutaman päivän päästä: tässä näkyy silloin kaikki, mitä automaattiseen käynnistykseen, ohjelmiin ja käyttäjätileihin on tullut lisää"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Через новую или усиленную учётную запись можно вернуться на компьютер, даже если вы сменили свой пароль"
+msgstr "Uuden tai lisäoikeuksia saaneen käyttäjätilin kautta joku voi päästä takaisin tietokoneeseen, vaikka olisit vaihtanut salasanasi"
+
+#: Checks/ChangeChecks.cs
+msgid "При прошлых проверках этого не было. Сверьте с тем, что вы ставили и обновляли"
+msgstr "Aiemmissa tarkistuksissa tätä ei ollut. Vertaa siihen, mitä olet asentanut ja päivittänyt"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз список прочитался не весь, поэтому часть могла быть и раньше"
+msgstr "Viime kerralla luetteloa ei saatu luettua kokonaan, joten osa näistä on voinut olla olemassa jo aiemmin"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Если вы никого не добавляли, отключите интернет и удалите лишнего: Параметры, Учётные записи"
+msgstr "Jos et ole lisännyt ketään, katkaise internetyhteys ja poista ylimääräiset tilit: Asetukset, Tilit"
+
+#: Checks/ChangeChecks.cs
+msgid "Незнакомое найдите в других разделах отчёта: там написано, что это за файл"
+msgstr "Etsi tuntemattomat kohteet raportin muista osioista: niissä kerrotaan, millainen tiedosto on kyseessä"
+
+#: Checks/ChangeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "И ещё {0}"
+msgstr "Ja vielä {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз не прочиталось, сравнить не с чем: {0}"
+msgstr "Näitä ei saatu luettua viime kerralla, joten vertailukohtaa ei ole: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "Нового в автозапуске, программах и учётных записях нет. Прошлая проверка: {0}"
+msgstr "Automaattisessa käynnistyksessä, ohjelmissa ja käyttäjätileissä ei ole mitään uutta. Edellinen tarkistus: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "без подписи издателя"
+msgstr "ei julkaisijan allekirjoitusta"
+
+#: Checks/ChangeChecks.cs
+msgid "изменились параметры запуска"
+msgstr "käynnistysparametrit ovat muuttuneet"
+
+#: Checks/ChangeChecks.cs
+msgid "раньше было: {0}"
+msgstr "aiemmin: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "замечено {0}"
+msgstr "havaittu {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "включена"
+msgstr "käytössä"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена"
+msgstr "poissa käytöstä"
+
+#: Checks/ChangeChecks.cs
+msgid "включена, администратор"
+msgstr "käytössä, järjestelmänvalvoja"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена, администратор"
+msgstr "poissa käytöstä, järjestelmänvalvoja"
+
+#: Checks/CheckList.cs
+msgid "Посмотреть не удалось"
+msgstr "Tarkistaminen ei onnistunut"
+
+#: Checks/CheckList.cs
+msgid "Ошибка программы: {0}, {1}"
+msgstr "Ohjelmavirhe: {0}, {1}"
+
+#: Checks/CheckList.cs
+msgid "Проверено не полностью, в видимой части чисто"
+msgstr "Tarkistettu vain osittain, näkyvässä osassa ei löydöksiä"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml
+msgid "Что нового"
+msgstr "Mitä uutta"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Удалённое управление"
+msgstr "Etähallinta"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Майнеры"
+msgstr "Kryptolouhijat"
+
+#: Checks/CheckList.cs
+msgid "Программы и автозапуск"
+msgstr "Ohjelmat ja käynnistys"
+
+#: Checks/CheckList.cs
+msgid "Защита Windows"
+msgstr "Windowsin suojaukset"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Следы и журналы"
+msgstr "Jäljet ja lokit"
+
+#: Checks/CheckList.cs
+msgid "Новое с прошлых проверок"
+msgstr "Uutta aiempiin tarkistuksiin verrattuna"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml Ui/Screen.cs Ui/WatchTray.cs Ui/WatchWindow.xaml
+msgid "Наблюдение"
+msgstr "Seuranta"
+
+#: Checks/CheckList.cs
+msgid "Кто подключён сейчас"
+msgstr "Kuka on nyt yhteydessä"
+
+#: Checks/CheckList.cs
+msgid "Программы удалённого доступа"
+msgstr "Etäkäyttöohjelmat"
+
+#: Checks/CheckList.cs
+msgid "Удалённый рабочий стол"
+msgstr "Etätyöpöytä"
+
+#: Checks/CheckList.cs
+msgid "Открытые входы в компьютер"
+msgstr "Avoimet reitit tietokoneeseen"
+
+#: Checks/CheckList.cs
+msgid "Входы по сети за 30 дней"
+msgstr "Verkkokirjautumiset 30 päivän ajalta"
+
+#: Checks/CheckList.cs
+msgid "Кто может двигать мышь"
+msgstr "Mikä voi liikuttaa hiirtä"
+
+#: Checks/CheckList.cs
+msgid "Известные майнеры"
+msgstr "Tunnetut kryptolouhijat"
+
+#: Checks/CheckList.cs
+msgid "Связь с пулами"
+msgstr "Yhteydet louhintapooleihin"
+
+#: Checks/CheckList.cs
+msgid "Нагрузка на процессор и видеокарту"
+msgstr "Suorittimen ja näytönohjaimen kuormitus"
+
+#: Checks/CheckList.cs
+msgid "Драйверы"
+msgstr "Ohjaimet"
+
+#: Checks/CheckList.cs
+msgid "Подделки под Windows"
+msgstr "Windowsiksi tekeytyvät ohjelmat"
+
+#: Checks/CheckList.cs
+msgid "Подозрительные программы"
+msgstr "Epäilyttävät ohjelmat"
+
+#: Checks/CheckList.cs
+msgid "Спрятанные процессы"
+msgstr "Piilotetut prosessit"
+
+#: Checks/CheckList.cs
+msgid "Чужой код внутри программ"
+msgstr "Vieras koodi ohjelmien sisällä"
+
+#: Checks/CheckList.cs
+msgid "Кто выходит в интернет"
+msgstr "Internetiä käyttävät ohjelmat"
+
+#: Checks/CheckList.cs
+msgid "Автозагрузка"
+msgstr "Käynnistyssovellukset"
+
+#: Checks/CheckList.cs
+msgid "Планировщик заданий"
+msgstr "Tehtävien ajoitus"
+
+#: Checks/CheckList.cs
+msgid "Службы"
+msgstr "Palvelut"
+
+#: Checks/CheckList.cs
+msgid "Подмена системных программ"
+msgstr "Korvatut järjestelmäohjelmat"
+
+#: Checks/CheckList.cs
+msgid "Скрытые запуски по событиям"
+msgstr "Tapahtumien laukaisemat piilokäynnistykset"
+
+#: Checks/CheckList.cs
+msgid "Команды из окна «Выполнить»"
+msgstr "Suorita-ikkunan komennot"
+
+#: Checks/CheckList.cs
+msgid "Антивирус"
+msgstr "Virustentorjunta"
+
+#: Checks/CheckList.cs
+msgid "Исключения антивируса"
+msgstr "Virustentorjunnan poikkeukset"
+
+#: Checks/CheckList.cs
+msgid "Найденные угрозы"
+msgstr "Löydetyt uhat"
+
+#: Checks/CheckList.cs
+msgid "Брандмауэр"
+msgstr "Palomuuri"
+
+#: Checks/CheckList.cs
+msgid "Запреты и обновления"
+msgstr "Estot ja päivitykset"
+
+#: Checks/CheckList.cs
+msgid "Подмена сайтов"
+msgstr "Sivustojen uudelleenohjaus"
+
+#: Checks/CheckList.cs
+msgid "Прокси и расширения браузера"
+msgstr "Välityspalvelin ja selainlaajennukset"
+
+#: Checks/CheckList.cs
+msgid "Учётные записи"
+msgstr "Käyttäjätilit"
+
+#: Checks/CheckList.cs
+msgid "Недавние запуски"
+msgstr "Äskettäin käynnistetyt ohjelmat"
+
+#: Checks/CheckList.cs
+msgid "Очистка журналов"
+msgstr "Lokien tyhjennys"
+
+#: Checks/CheckList.cs
+msgid "Новые службы"
+msgstr "Uudet palvelut"
+
+#: Checks/CheckList.cs
+msgid "Новые пользователи"
+msgstr "Uudet käyttäjät"
+
+#: Checks/CheckList.cs
+msgid "Камера и микрофон"
+msgstr "Kamera ja mikrofoni"
+
+#: Checks/CheckList.cs
+msgid "Включения компьютера"
+msgstr "Tietokoneen käynnistykset"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Jos et tunne ohjelmaa, tarkista tiedosto VirusTotal-palvelussa ja suorita Microsoft Defenderin offline-tarkistus"
+
+#: Checks/EpisodeChecks.cs
+msgid "Кто-то работал на компьютере удалённо: {0}"
+msgstr "Joku on käyttänyt tietokonetta etänä: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows"
+msgstr "Windowsin etätyöpöytäistunto oli avoinna"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows, адрес {0}"
+msgstr "Windowsin etätyöpöytäistunto oli avoinna, osoite {0}"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Работала программа удалённого доступа: {0}"
+msgstr "Etäkäyttöohjelma oli käynnissä: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью"
+msgstr "Sen kautta voi nähdä näytön ja ohjata hiirtä"
+
+#: Checks/EpisodeChecks.cs
+msgid "Запускалась подозрительная команда: {0}"
+msgstr "Epäilyttävä komento suoritettiin: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она похожа на то, как вирусы скачивают себя или отключают защиту"
+msgstr "Se muistuttaa tapaa, jolla virukset lataavat itsensä tai poistavat suojauksen käytöstä"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она скрыта от глаз или запускает сценарий из необычного места"
+msgstr "Se on piilotettu näkyvistä tai suorittaa komentosarjan epätavallisesta paikasta"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Команда: {0}"
+msgstr "Komento: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа без подписи из необычного места вышла в интернет: {0}"
+msgstr "Epätavallisessa paikassa oleva allekirjoittamaton ohjelma otti yhteyden internetiin: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/WatchChecks.cs
+msgid "Временные и общие папки: любимое место вирусов, но так работают и некоторые установщики"
+msgstr "Väliaikaiset ja yhteiset kansiot ovat virusten suosikkipaikkoja, mutta myös jotkin asennusohjelmat toimivat näin"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Если это не вы и не человек, которому вы разрешили доступ, отключите интернет и смените пароли с другого устройства"
+msgstr "Jos kyse ei ollut sinusta eikä henkilöstä, jolle annoit luvan, katkaise internetyhteys ja vaihda salasanat toisella laitteella"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, без подписи издателя"
+msgstr "Tiedosto: {0}, ei julkaisijan allekirjoitusta"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, подпись проверить не удалось"
+msgstr "Tiedosto: {0}, allekirjoitusta ei voitu tarkistaa"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs Checks/ProtectionChecks.cs Checks/RemoteChecks.cs
+msgid "Файл: {0}"
+msgstr "Tiedosto: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Адрес: {0}"
+msgstr "Osoite: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не ставили эту программу, запустите полную проверку антивируса"
+msgstr "Jos et ole asentanut tätä ohjelmaa, suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/EpisodeChecks.cs
+msgid "Компьютер обращался к сайту для майнинга: {0}"
+msgstr "Tietokone otti yhteyden kryptolouhintasivustoon: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Этот адрес недавно запрашивала какая-то программа или браузер"
+msgstr "Jokin ohjelma tai selain on äskettäin pyytänyt tätä osoitetta"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не открывали этот сайт сами, на компьютере может быть скрытый майнер"
+msgstr "Jos et avannut tätä sivustoa itse, tietokoneessa voi olla piilotettu kryptolouhija"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "{0} подключена к порту, который любят майнеры"
+msgstr "{0} on yhteydessä porttiin, jota kryptolouhijat suosivat"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Порт сам по себе ничего не доказывает, но у программы нет подтверждённой подписи издателя"
+msgstr "Portti ei yksin todista mitään, mutta ohjelmalla ei ole vahvistettua julkaisijan allekirjoitusta"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal"
+msgstr "Tarkista tiedosto VirusTotal-palvelussa"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "удалённый рабочий стол"
+msgstr "etätyöpöytä"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из интернета: {0}"
+msgstr "Tietokoneeseen on otettu yhteys internetistä: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из вашей сети: {0}"
+msgstr "Tietokoneeseen on otettu yhteys omasta verkostasi: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Другие компьютеры соединялись с программой {0}. Так работают игры и раздачи"
+msgstr "Muut tietokoneet ovat olleet yhteydessä ohjelmaan {0}. Pelit ja tiedostojen jakaminen toimivat näin"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из интернета через {0}"
+msgstr "Tietokoneeseen on otettu yhteys internetistä, yhteystapa: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из вашей сети через {0}"
+msgstr "Tietokoneeseen on otettu yhteys omasta verkostasi, yhteystapa: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же"
+msgstr "Tämän yhteystavan kautta ohjataan tietokonetta tai suoritetaan siinä komentoja. Epäonnistunutkin yritys näyttää samalta"
+
+#: Checks/EpisodeChecks.cs
+msgid "Порт: {0}, адреса: {1}"
+msgstr "Portti: {0}, osoitteet: {1}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Порт: {0}"
+msgstr "Portti: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас и затихла, когда вы вернулись"
+msgstr "{0} kuormitti tietokonetta poissa ollessasi ja hiljeni, kun palasit"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас"
+msgstr "{0} kuormitti tietokonetta poissa ollessasi"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Эта системная программа обычно почти ничего не делает. Долгая нагрузка бывает, когда внутри неё прячется майнер"
+msgstr "Tämä järjestelmäohjelma ei yleensä tee juuri mitään. Pitkäkestoista kuormitusta esiintyy, kun sen sisällä piileskelee kryptolouhija"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так ведут себя майнеры, которые прячутся от хозяина."
+msgstr "Näin toimivat kryptolouhijat, jotka piileskelevät tietokoneen omistajalta."
+
+#: Checks/EpisodeChecks.cs
+msgid "У программы нет подписи издателя"
+msgstr "Ohjelmalla ei ole julkaisijan allekirjoitusta"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Подпись программы проверить не удалось"
+msgstr "Ohjelman allekirjoitusta ei voitu tarkistaa"
+
+#: Checks/EpisodeChecks.cs
+msgid "Windows сама обслуживает компьютер, когда за ним никого нет"
+msgstr "Windows huoltaa tietokonetta itse, kun kukaan ei ole sen ääressä"
+
+#: Checks/EpisodeChecks.cs
+msgid "Для обновлений, обработки видео и резервных копий это нормально"
+msgstr "Päivityksissä, videonkäsittelyssä ja varmuuskopioinnissa tämä on normaalia"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: {1} %"
+msgstr "Suoritin: {0} %, näytönohjain: {1} %"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись администратора: {0}"
+msgstr "Uusi tai muuttunut järjestelmänvalvojan tili: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись: {0}"
+msgstr "Uusi tai muuttunut käyttäjätili: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась служба: {0}"
+msgstr "Uusi tai muuttunut palvelu: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилось или изменилось задание планировщика: {0}"
+msgstr "Uusi tai muuttunut ajoitettu tehtävä: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Новое в автозагрузке: {0}"
+msgstr "Uutta käynnistyssovelluksissa: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так закрепляются вирусы: программа запускается сама, а её файл или команда выглядят опасно"
+msgstr "Näin virukset pesiytyvät tietokoneeseen: ohjelma käynnistyy itsestään, ja sen tiedosto tai komento näyttää vaaralliselta"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа теперь запускается сама, а подтвердить её издателя не удалось"
+msgstr "Ohjelma käynnistyy nyt itsestään, eikä sen julkaisijaa voitu vahvistaa"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так делают многие программы при установке и обновлении"
+msgstr "Monet ohjelmat tekevät näin asennuksen ja päivityksen yhteydessä"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs
+msgid "Если вы ничего не устанавливали в это время, запустите полную проверку антивируса"
+msgstr "Jos et asentanut mitään tuohon aikaan, suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Защита Windows в реальном времени выключилась"
+msgstr "Windowsin reaaliaikainen suojaus poistui käytöstä"
+
+#: Checks/EpisodeChecks.cs
+msgid "Пока она выключена, вирус может запуститься незаметно"
+msgstr "Kun se ei ole käytössä, virus voi käynnistyä huomaamatta"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не выключали её сами, включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Jos et poistanut sitä käytöstä itse, ota se käyttöön: Windowsin suojaus, Virusten ja uhkien torjunta"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Антивирусу запретили проверять: {0}"
+msgstr "Virustentorjuntaa on kielletty tarkistamasta tätä: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/ProtectionChecks.cs
+msgid "Майнеры и трояны добавляют такие исключения, чтобы их не нашли"
+msgstr "Kryptolouhijat ja troijalaiset lisäävät tällaisia poikkeuksia, jotta niitä ei löydettäisi"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файлы в этом месте он больше не проверяет"
+msgstr "Se ei enää tarkista tässä paikassa olevia tiedostoja"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не добавляли это исключение сами, удалите его: Безопасность Windows, Защита от вирусов и угроз, Исключения"
+msgstr "Jos et lisännyt tätä poikkeusta itse, poista se: Windowsin suojaus, Virusten ja uhkien torjunta, Poikkeukset"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы Windows очищали"
+msgstr "Windowsin lokeja on tyhjennetty"
+
+#: Checks/JournalChecks.cs
+msgid "Так заметают следы. Но их чистят и программы для очистки компьютера"
+msgstr "Näin peitetään jälkiä. Lokeja tyhjentävät kuitenkin myös tietokoneen puhdistusohjelmat"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не запускали чистильщик в это время, отнеситесь к этому серьёзно"
+msgstr "Jos et käyttänyt puhdistusohjelmaa tuohon aikaan, suhtaudu tähän vakavasti"
+
+#: Checks/JournalChecks.cs
+msgid "журнал не указан"
+msgstr "lokia ei ole ilmoitettu"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы никто не очищал"
+msgstr "Kukaan ei ole tyhjentänyt lokeja"
+
+#: Checks/JournalChecks.cs
+msgid "Появилась подозрительная служба: {0}"
+msgstr "Uusi epäilyttävä palvelu: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Это программа для удалённого управления"
+msgstr "Tämä on etähallintaohjelma"
+
+#: Checks/JournalChecks.cs
+msgid "Файл службы лежит в необычном для программ месте"
+msgstr "Palvelun tiedosto on paikassa, jossa ohjelmia ei yleensä ole"
+
+#: Checks/JournalChecks.cs Checks/ProtectionChecks.cs
+msgid "Когда: {0}"
+msgstr "Ajankohta: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Установлено служб и драйверов: {0}"
+msgstr "Asennettuja palveluja ja ohjaimia: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Их добавляют обычные установщики программ и игр"
+msgstr "Niitä lisäävät tavalliset ohjelmien ja pelien asennusohjelmat"
+
+#: Checks/JournalChecks.cs
+msgid "Сверьте даты с тем, что вы ставили"
+msgstr "Vertaa päivämääriä siihen, mitä olet asentanut"
+
+#: Checks/JournalChecks.cs
+msgid "Новых служб не появлялось"
+msgstr "Uusia palveluja ei ole ilmestynyt"
+
+#: Checks/JournalChecks.cs Checks/Timeline.cs
+msgid "Создана учётная запись: {0}"
+msgstr "Käyttäjätili luotu: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому-то выдали права администратора"
+msgstr "Jollekulle annettiin järjestelmänvalvojan oikeudet"
+
+#: Checks/JournalChecks.cs
+msgid "Чужую запись создают, чтобы вернуться на компьютер позже"
+msgstr "Ulkopuolinen luo oman tilin päästäkseen tietokoneeseen myöhemmin uudelleen"
+
+#: Checks/JournalChecks.cs
+msgid "Если это сделали не вы, отключите запись и смените свой пароль"
+msgstr "Jos et tehnyt tätä itse, poista tili käytöstä ja vaihda salasanasi"
+
+#: Checks/JournalChecks.cs
+msgid "Кто сделал: {0}"
+msgstr "Tekijä: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому: {0}"
+msgstr "Kenelle: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Новых учётных записей и администраторов не появлялось"
+msgstr "Uusia käyttäjätilejä tai järjestelmänvalvojia ei ole ilmestynyt"
+
+#: Checks/JournalChecks.cs
+msgid "Камера используется прямо сейчас"
+msgstr "Kamera on käytössä juuri nyt"
+
+#: Checks/JournalChecks.cs
+msgid "Микрофон используется прямо сейчас"
+msgstr "Mikrofoni on käytössä juuri nyt"
+
+#: Checks/JournalChecks.cs
+msgid "Её включила программа, указанная ниже"
+msgstr "Sen otti käyttöön alla mainittu ohjelma"
+
+#: Checks/JournalChecks.cs
+msgid "Его включила программа, указанная ниже"
+msgstr "Sen otti käyttöön alla mainittu ohjelma"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не в звонке и ничего не записываете, закройте эту программу"
+msgstr "Jos et ole puhelussa etkä tallenna mitään, sulje tämä ohjelma"
+
+#: Checks/JournalChecks.cs Checks/MemoryChecks.cs Checks/RemoteChecks.cs
+msgid "Программа: {0}"
+msgstr "Ohjelma: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "С какого времени: {0}"
+msgstr "Käytössä alkaen: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кто последним включал камеру и микрофон"
+msgstr "Viimeksi kameraa ja mikrofonia käyttäneet ohjelmat"
+
+#: Checks/JournalChecks.cs
+msgid "Список ведёт сама Windows"
+msgstr "Windows ylläpitää tätä luetteloa itse"
+
+#: Checks/JournalChecks.cs
+msgid "Незнакомая программа в списке: повод проверить её на VirusTotal"
+msgstr "Jos luettelossa on tuntematon ohjelma, se kannattaa tarkistaa VirusTotal-palvelussa"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, камера: {1}"
+msgstr "{0}, kamera: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, микрофон: {1}"
+msgstr "{0}, mikrofoni: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "Камеру и микрофон никто не включал"
+msgstr "Kameraa tai mikrofonia ei ole käytetty"
+
+#: Checks/JournalChecks.cs
+msgid "Когда компьютер включался за неделю"
+msgstr "Tietokoneen käynnistykset viikon ajalta"
+
+#: Checks/JournalChecks.cs
+msgid "Помогает понять, работал ли он без вас"
+msgstr "Auttaa selvittämään, onko tietokone ollut toiminnassa poissa ollessasi"
+
+#: Checks/JournalChecks.cs
+msgid "Сравните с тем, когда вы сами были за компьютером"
+msgstr "Vertaa näitä aikoihin, jolloin olit itse tietokoneen ääressä"
+
+#: Checks/JournalChecks.cs
+msgid "За неделю компьютер не включали и не будили"
+msgstr "Tietokonetta ei ole käynnistetty eikä herätetty viikon aikana"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, включён"
+msgstr "{0}, käynnistyi"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна"
+msgstr "{0}, heräsi lepotilasta"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна: {1}"
+msgstr "{0}, heräsi lepotilasta: {1}"
+
+#: Checks/Judgement.cs
+msgid "Команда открывает страницу из интернета как программу"
+msgstr "Komento avaa verkkosivun ikään kuin se olisi ohjelma"
+
+#: Checks/Judgement.cs
+msgid "Команда загружает компонент из интернета"
+msgstr "Komento lataa komponentin internetistä"
+
+#: Checks/Judgement.cs
+msgid "Системная программа запускает сценарий вместо библиотеки"
+msgstr "Järjestelmäohjelma suorittaa komentosarjan kirjaston sijasta"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает или распаковывает скрытый файл"
+msgstr "Komento lataa tai purkaa piilotetun tiedoston"
+
+#: Checks/Judgement.cs
+msgid "Команда скрытно скачивает файл"
+msgstr "Komento lataa tiedoston salaa"
+
+#: Checks/Judgement.cs
+msgid "Команда устанавливает программу прямо из интернета"
+msgstr "Komento asentaa ohjelman suoraan internetistä"
+
+#: Checks/Judgement.cs
+msgid "Файл на другом компьютере, программа его не открывала"
+msgstr "Tiedosto on toisessa tietokoneessa, PC Check ei avannut sitä"
+
+#: Checks/Judgement.cs
+msgid "Windows не дала открыть файл"
+msgstr "Windows ei antanut avata tiedostoa"
+
+#: Checks/Judgement.cs
+msgid "Файла нет на диске"
+msgstr "Tiedostoa ei ole levyllä"
+
+#: Checks/Judgement.cs
+msgid "Подпись не удалось прочитать"
+msgstr "Allekirjoitusta ei voitu lukea"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: есть"
+msgstr "Sovelluspaketin allekirjoitus: on"
+
+#: Checks/Judgement.cs
+msgid "Подпись: есть"
+msgstr "Allekirjoitus: on"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: {0}"
+msgstr "Sovelluspaketin allekirjoitus: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подпись: {0}"
+msgstr "Allekirjoitus: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подписи издателя нет"
+msgstr "Julkaisijan allekirjoitusta ei ole"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи"
+msgstr "Tiedostoa on muutettu allekirjoittamisen jälkeen"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи ({0})"
+msgstr "Tiedostoa on muutettu allekirjoittamisen jälkeen ({0})"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows"
+msgstr "Windows ei ole vahvistanut allekirjoitusta"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows ({0})"
+msgstr "Windows ei ole vahvistanut allekirjoitusta ({0})"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает код из интернета и сразу запускает его"
+msgstr "Komento lataa koodia internetistä ja suorittaa sen heti"
+
+#: Checks/Judgement.cs
+msgid "Команда ослабляет защиту Windows"
+msgstr "Komento heikentää Windowsin suojausta"
+
+#: Checks/Judgement.cs
+msgid "Команда запускает файл с чужого сервера в интернете"
+msgstr "Komento suorittaa tiedoston vieraalta internetpalvelimelta"
+
+#: Checks/Judgement.cs
+msgid "Содержимое команды закодировано, чтобы его нельзя было прочитать сразу"
+msgstr "Komennon sisältö on koodattu niin, ettei sitä voi lukea suoraan"
+
+#: Checks/Judgement.cs
+msgid "Запускается сценарий из необычного места: {0}"
+msgstr "Komentosarja suoritetaan epätavallisesta paikasta: {0}"
+
+#: Checks/Judgement.cs
+msgid "Сценарий запускается в невидимом окне: {0}"
+msgstr "Komentosarja suoritetaan näkymättömässä ikkunassa: {0}"
+
+#: Checks/Judgement.cs
+msgid "Windows не показала команды запуска: {0}"
+msgstr "Windows ei näyttänyt käynnistyskomentoja: {0}"
+
+#: Checks/Judgement.cs
+msgid "Просмотрено 30 дней"
+msgstr "Tarkasteltu aika: 30 päivää"
+
+#: Checks/Judgement.cs
+msgid "Журнал начинается только с {0}, более старых записей в нём нет"
+msgstr "Loki alkaa vasta {0}, sitä vanhempia merkintöjä siinä ei ole"
+
+#: Checks/Judgement.cs
+msgid "Записи есть с {0}, раньше журнал не помнит"
+msgstr "Merkintöjä on {0} alkaen, vanhempia tietoja lokissa ei ole"
+
+#: Checks/Judgement.cs
+msgid "Не удалось проверить файлы: {0}"
+msgstr "Tiedostoja, joita ei voitu tarkistaa: {0}"
+
+#: Checks/Judgement.cs
+msgid "{0} и ещё {1}"
+msgstr "{0} ja vielä {1}"
+
+#: Checks/LaunchChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника: она работает до загрузки Windows, и спрятаться от неё труднее"
+msgstr "Katkaise internetyhteys ja suorita Microsoft Defenderin offline-tarkistus: se toimii ennen Windowsin käynnistymistä, joten siltä on vaikeampi piiloutua"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: номер {0}"
+msgstr "Ohjelma piileskelee Windowsilta: numero {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: {0}"
+msgstr "Ohjelma piileskelee Windowsilta: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Она работает, но её нет в общем списке процессов. Диспетчер задач и антивирус её тоже не видят"
+msgstr "Se on käynnissä, mutta sitä ei ole yleisessä prosessiluettelossa. Myöskään Tehtävienhallinta ja virustentorjunta eivät näe sitä"
+
+#: Checks/LaunchChecks.cs
+msgid "Номер процесса: {0}"
+msgstr "Prosessin numero: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Найден след программы-невидимки r77"
+msgstr "Löytyi jälki r77-piilohallintaohjelmasta"
+
+#: Checks/LaunchChecks.cs
+msgid "Она прячет файлы, процессы и записи автозапуска. С ней часто ходят скрытые майнеры"
+msgstr "Se piilottaa tiedostoja, prosesseja ja käynnistysmerkintöjä. Sen mukana tulee usein piilotettuja kryptolouhijoita"
+
+#: Checks/LaunchChecks.cs
+msgid "Все работающие процессы есть в общем списке Windows"
+msgstr "Kaikki käynnissä olevat prosessit ovat Windowsin yleisessä luettelossa"
+
+#: Checks/LaunchChecks.cs Checks/MinerChecks.cs
+msgid "Имя программы совпадает с известным майнером"
+msgstr "Ohjelman nimi on sama kuin tunnetulla kryptolouhijalla"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Имя совпадает с известным трояном"
+msgstr "Nimi on sama kuin tunnetulla troijalaisella"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Программа прикидывается документом или картинкой: у файла два расширения"
+msgstr "Ohjelma tekeytyy asiakirjaksi tai kuvaksi: tiedostolla on kaksi tunnistetta"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя как у программы Windows, но запускали её из другого места"
+msgstr "Nimi on sama kuin Windowsin ohjelmalla, mutta ohjelma käynnistettiin muusta paikasta"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускалась опасная программа: {0}"
+msgstr "Vaarallinen ohjelma käynnistettiin: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она может быть закрыта"
+msgstr "Se saattaa olla nyt jo suljettu"
+
+#: Checks/LaunchChecks.cs
+msgid "Если вы не запускали её сами, проверьте компьютер полной проверкой антивируса"
+msgstr "Jos et käynnistänyt sitä itse, suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/LaunchChecks.cs
+msgid "Откуда известно: {0}"
+msgstr "Tiedon lähde: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Недавно запускались программы без подписи из необычных мест: {0}"
+msgstr "Epätavallisista paikoista on äskettäin käynnistetty allekirjoittamattomia ohjelmia: {0}"
+
+#: Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "Незнакомый файл проверьте на VirusTotal"
+msgstr "Tarkista tuntematon tiedosto VirusTotal-palvelussa"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускались из временных папок и уже удалены: {0}"
+msgstr "Käynnistetty väliaikaisista kansioista ja jo poistettu: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Обычно это установщики и обновления: они убирают за собой. Вирусы стирают себя так же"
+msgstr "Yleensä nämä ovat asennusohjelmia ja päivityksiä: ne siivoavat jälkensä. Virukset poistavat itsensä samalla tavalla"
+
+#: Checks/LaunchChecks.cs
+msgid "Сверьте даты с тем, что вы устанавливали"
+msgstr "Vertaa päivämääriä siihen, mitä olet asentanut"
+
+#: Checks/LaunchChecks.cs
+msgid "Просмотрено программ, которые запускали раньше: {0}, опасных нет"
+msgstr "Tarkasteltuja aiemmin käynnistettyjä ohjelmia: {0}, ei vaarallisia"
+
+#: Checks/LaunchChecks.cs
+msgid "Раньше запускалась программа удалённого доступа: {0}"
+msgstr "Etäkäyttöohjelma on ollut aiemmin käynnissä: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь"
+msgstr "Nyt se on suljettu. Sen kautta toinen ihminen on voinut nähdä näytön ja liikuttaa hiirtä"
+
+#: Checks/LaunchChecks.cs
+msgid "Вспомните, вы ли её открывали и кому давали код для подключения"
+msgstr "Muistele, avasitko sen itse ja kenelle annoit yhteyskoodin"
+
+#: Checks/LaunchChecks.cs
+msgid "Когда: Windows не записала"
+msgstr "Ajankohta: Windows ei tallentanut sitä"
+
+#: Checks/LaunchChecks.cs
+msgid "Последний запуск: {0}"
+msgstr "Viimeksi käynnistetty: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя файла: {0}"
+msgstr "Tiedoston nimi: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Запустите автономную проверку Защитника Windows: она смотрит до загрузки Windows, когда чужой код ещё не работает"
+msgstr "Suorita Microsoft Defenderin offline-tarkistus: se tutkii tietokoneen ennen Windowsin käynnistymistä, kun vieras koodi ei ole vielä käynnissä"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужие файлы без подписи внутри программ: {0}"
+msgstr "Vieraita allekirjoittamattomia tiedostoja ohjelmien sisällä: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Так работают дополнения: архиватор в меню Проводника, счётчик кадров в игре. Просмотрите список: всё ли вам знакомо"
+msgstr "Näin toimivat lisäosat, esimerkiksi pakkausohjelma Resurssienhallinnan valikossa tai ruutunopeuden laskuri pelissä. Käy luettelo läpi ja katso, onko kaikki sinulle tuttua"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}"
+msgstr "Vierasta koodia ei näy. Tarkistettuja ohjelmia: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}, ещё {1} Windows охраняет сама"
+msgstr "Vierasta koodia ei näy. Tarkistettuja ohjelmia: {0}, lisäksi Windowsin itsensä suojaamia: {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Под именем {0} работает другой код"
+msgstr "Nimellä {0} toimii jokin muu koodi"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое"
+msgstr "Ohjelma on käynnissä, mutta sen omaa tiedostoa ei ole muistissa. Virukset käynnistävät tavallisen ohjelman ja vaihtavat sen sisällön"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое. Изредка так устроена защита игр от взлома"
+msgstr "Ohjelma on käynnissä, mutta sen omaa tiedostoa ei ole muistissa. Virukset käynnistävät tavallisen ohjelman ja vaihtavat sen sisällön. Joskus harvoin pelien murtosuojaus toimii näin"
+
+#: Checks/MemoryChecks.cs
+msgid "Не удалось проверить файлы на диске без буквы: {0}"
+msgstr "Asemakirjaimettomalla levyllä olevia tiedostoja ei voitu tarkistaa: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "В программе {0} работает файл, которого нет на диске: {1}"
+msgstr "Ohjelmassa {0} on käynnissä tiedosto, jota ei ole levyllä: {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Проверить такой файл нельзя. Вирусы стирают себя с диска и остаются в памяти, изредка то же бывает после обновления или когда вынули флешку"
+msgstr "Tällaista tiedostoa ei voi tarkistaa. Virukset poistavat itsensä levyltä ja jäävät muistiin. Joskus harvoin sama tapahtuu päivityksen jälkeen tai kun USB-muistitikku on irrotettu"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри {0} есть код, которого нет ни в одном файле"
+msgstr "Ohjelman {0} sisällä on koodia, jota ei ole missään tiedostossa"
+
+#: Checks/MemoryChecks.cs
+msgid "Так прячется вирус, который не оставляет файла на диске. Антивирусы и программы, меняющие вид Windows, делают то же самое"
+msgstr "Näin piiloutuu virus, joka ei jätä tiedostoa levylle. Virustentorjuntaohjelmat ja Windowsin ulkoasua muuttavat ohjelmat tekevät samoin"
+
+#: Checks/MemoryChecks.cs
+msgid "Размер кода без файла: {0} КБ"
+msgstr "Tiedostottoman koodin koko: {0} kt"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа подписана, а файл рядом с ней нет, и всё это лежит в необычном для программ месте. Вирусы кладут свою библиотеку рядом с чужой честной программой"
+msgstr "Ohjelma on allekirjoitettu, mutta sen vieressä oleva tiedosto ei ole, ja molemmat ovat paikassa, jossa ohjelmia ei yleensä ole. Virukset laittavat oman kirjastonsa jonkun toisen tekemän vaarattoman ohjelman viereen"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл загружен с другого компьютера в сети"
+msgstr "Tiedosto on ladattu verkon kautta toiselta tietokoneelta"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в необычном для программ месте. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Julkaisija ei ole allekirjoittanut tiedostoa, ja se on paikassa, jossa ohjelmia ei yleensä ole. Näin varastetaan salasanoja, mutta samoin toimivat myös Windowsin ulkoasua muuttavat ohjelmat"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в папке пользователя, куда программа может записаться без разрешения. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Julkaisija ei ole allekirjoittanut tiedostoa, ja se on käyttäjän kansiossa, johon ohjelmat voivat tallentaa itsensä ilman lupaa. Näin varastetaan salasanoja, mutta samoin toimivat myös Windowsin ulkoasua muuttavat ohjelmat"
+
+#: Checks/MemoryChecks.cs
+msgid "{0}: {1}, изменён после подписи"
+msgstr "{0}: {1}, muutettu allekirjoittamisen jälkeen"
+
+#: Checks/MemoryChecks.cs
+msgid "В программу {0} загружен чужой файл {1}"
+msgstr "Ohjelmaan {0} on ladattu vieras tiedosto {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Если вы не ставили такое дополнение, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Jos et ole asentanut tällaista lisäosaa, tarkista tiedosto VirusTotal-palvelussa ja suorita Microsoft Defenderin offline-tarkistus"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри программы: {0}"
+msgstr "Ohjelman sisällä: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не майните сами, проверьте компьютер полной проверкой антивируса и удалите найденный файл"
+msgstr "Jos et louhi kryptovaluuttaa itse, suorita virustentorjunnan perusteellinen tarkistus ja poista löytynyt tiedosto"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер работает сейчас: {0}"
+msgstr "Kryptolouhija on käynnissä nyt: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "В команде запуска указаны настройки добычи криптовалюты"
+msgstr "Käynnistyskomennossa on kryptovaluutan louhinta-asetuksia"
+
+#: Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal. Если это программа для майнинга, которую вы ставили сами, отметьте её знакомой"
+msgstr "Tarkista tiedosto VirusTotal-palvelussa. Jos kyseessä on itse asentamasi louhintaohjelma, merkitse se tutuksi"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер в автозапуске: {0}"
+msgstr "Kryptolouhija automaattisessa käynnistyksessä: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Он будет запускаться снова после каждой перезагрузки"
+msgstr "Se käynnistyy taas jokaisen uudelleenkäynnistyksen jälkeen"
+
+#: Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Где записан: {0}"
+msgstr "Merkinnän paikka: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Майнеров нет. Проверено процессов: {0}, просмотрен автозапуск"
+msgstr "Kryptolouhijoita ei ole. Tarkistettuja prosesseja: {0}, automaattinen käynnistys käyty läpi"
+
+#: Checks/MinerChecks.cs
+msgid "Компьютер обращался к сайтам для майнинга"
+msgstr "Tietokone on ottanut yhteyden kryptolouhintasivustoihin"
+
+#: Checks/MinerChecks.cs
+msgid "Эти адреса недавно запрашивала какая-то программа или браузер"
+msgstr "Jokin ohjelma tai selain on äskettäin pyytänyt näitä osoitteita"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не открывали эти сайты сами, на компьютере может быть скрытый майнер"
+msgstr "Jos et avannut näitä sivustoja itse, tietokoneessa voi olla piilotettu kryptolouhija"
+
+#: Checks/MinerChecks.cs
+msgid "Неизвестная программа подключена к порту, который любят майнеры"
+msgstr "Tuntematon ohjelma on yhteydessä porttiin, jota kryptolouhijat suosivat"
+
+#: Checks/MinerChecks.cs
+msgid "Адрес: {0}:{1}"
+msgstr "Osoite: {0}:{1}"
+
+#: Checks/MinerChecks.cs
+msgid "Соединений с пулами для майнинга не видно"
+msgstr "Yhteyksiä louhintapooleihin ei näy"
+
+#: Checks/MinerChecks.cs
+msgid "{0} сильно грузит компьютер"
+msgstr "{0} kuormittaa tietokonetta voimakkaasti"
+
+#: Checks/MinerChecks.cs
+msgid "Для игр, монтажа и браузера с видео это нормально"
+msgstr "Peleille, videoeditoinnille ja videota toistavalle selaimelle tämä on normaalia"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в необычном для программ месте"
+msgstr "Ohjelmalla ei ole julkaisijan allekirjoitusta, ja se on paikassa, jossa ohjelmia ei yleensä ole"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Ohjelmalla ei ole julkaisijan allekirjoitusta, ja se on käyttäjän kansiossa, johon ohjelmat voivat tallentaa itsensä ilman lupaa"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку. Если нагрузка осталась, запустите полную проверку антивируса"
+msgstr "Sulje kaikki ohjelmat, odota pari minuuttia ja tee tarkistus uudelleen. Jos kuormitus jatkuu, suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы ничего тяжёлого не запускали, проверьте, что это за программа"
+msgstr "Jos et käynnistänyt mitään raskasta, selvitä, mikä ohjelma tämä on"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор занят на {0} %, работает много программ сразу"
+msgstr "Suorittimen kuormitus on {0} %, monta ohjelmaa on käynnissä yhtä aikaa"
+
+#: Checks/MinerChecks.cs
+msgid "Ни одна из них не выделяется. Но майнер в такой нагрузке легко не заметить"
+msgstr "Mikään niistä ei erotu joukosta. Tällaisessa kuormituksessa kryptolouhija jää kuitenkin helposti huomaamatta"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку"
+msgstr "Sulje kaikki ohjelmat, odota pari minuuttia ja tee tarkistus uudelleen"
+
+#: Checks/MinerChecks.cs
+msgid "{0} %: номер {1}"
+msgstr "{0} %: numero {1}"
+
+#: Checks/MinerChecks.cs
+msgid "Скрытой нагрузки нет, процессор занят на {0} %. Майнер может включаться, только когда вы отошли"
+msgstr "Piilotettua kuormitusta ei ole, suorittimen kuormitus on {0} %. Kryptolouhija saattaa käynnistyä vasta, kun poistut tietokoneen äärestä"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: не измерена"
+msgstr "Suoritin: {0} %, näytönohjain: ei mitattu"
+
+#: Checks/MinerChecks.cs
+msgid "Это сама Windows и её драйверы. Так бывает при обновлении, проверке антивирусом и копировании файлов"
+msgstr "Kyse on Windowsista itsestään ja sen ohjaimista. Näin käy päivitysten, virustentorjunnan tarkistusten ja tiedostojen kopioinnin aikana"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} сильно грузит компьютер"
+msgstr "Ohjelma, jonka numero on {0}, kuormittaa tietokonetta voimakkaasti"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} грузила компьютер и закрылась во время проверки"
+msgstr "Ohjelma, jonka numero on {0}, kuormitti tietokonetta ja sulkeutui tarkistuksen aikana"
+
+#: Checks/MinerChecks.cs
+msgid "{0} грузила компьютер и закрылась во время проверки"
+msgstr "{0} kuormitti tietokonetta ja sulkeutui tarkistuksen aikana"
+
+#: Checks/MinerChecks.cs
+msgid "Она лежит в необычном для программ месте. Так ведут себя майнеры, которые прячутся от проверок"
+msgstr "Se on paikassa, jossa ohjelmia ei yleensä ole. Näin toimivat kryptolouhijat, jotka piileskelevät tarkistuksilta"
+
+#: Checks/MinerChecks.cs
+msgid "Чаще всего программа просто закончила работу. Но так поступают и майнеры, которые прячутся от проверок"
+msgstr "Useimmiten ohjelma on vain saanut työnsä valmiiksi. Samoin tekevät kuitenkin myös kryptolouhijat, jotka piileskelevät tarkistuksilta"
+
+#: Checks/MinerChecks.cs
+msgid "Повторите проверку, когда компьютер ничем не занят. Если это повторится, запустите автономную проверку Защитника Windows"
+msgstr "Tee tarkistus uudelleen, kun tietokone ei tee mitään muuta. Jos sama toistuu, suorita Microsoft Defenderin offline-tarkistus"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер с полным доступом к железу: {0}"
+msgstr "Ohjain, jolla on täysi pääsy laitteistoon: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Его ставят программы для разгона, подсветки и температуры. Майнеры берут с собой такой же"
+msgstr "Sitä asentavat ylikellotukseen, valaistukseen ja lämpötilan seurantaan tarkoitetut ohjelmat. Kryptolouhijat tuovat samanlaisen mukanaan"
+
+#: Checks/MinerChecks.cs
+msgid "Если у вас есть MSI Afterburner, OpenRGB или похожая программа, это она"
+msgstr "Jos sinulla on MSI Afterburner, OpenRGB tai vastaava ohjelma, kyse on siitä"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер без подтверждённой подписи: {0}"
+msgstr "Ohjain, jonka allekirjoitusta ei ole vahvistettu: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Windows обычно не загружает такие драйверы. Драйвер работает с полными правами и может прятать другие программы"
+msgstr "Windows ei yleensä lataa tällaisia ohjaimia. Ohjain toimii täysillä oikeuksilla ja voi piilottaa muita ohjelmia"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер работает, а файла на диске нет: {0}"
+msgstr "Ohjain on käynnissä, mutta sen tiedostoa ei ole levyllä: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Так бывает после удаления или обновления программы, пока компьютер не перезагрузили. Но так прячут и чужие драйверы"
+msgstr "Näin käy, kun ohjelma on poistettu tai päivitetty eikä tietokonetta ole vielä käynnistetty uudelleen. Samoin piilotetaan kuitenkin myös vieraita ohjaimia"
+
+#: Checks/MinerChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если драйвер останется в списке, запустите автономную проверку Защитника Windows"
+msgstr "Käynnistä tietokone uudelleen ja toista tarkistus. Jos ohjain on edelleen luettelossa, suorita Microsoft Defenderin offline-tarkistus"
+
+#: Checks/MinerChecks.cs
+msgid "Проверено драйверов: {0}, подозрительных нет"
+msgstr "Tarkistettuja ohjaimia: {0}, ei epäilyttäviä"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверьте файл на VirusTotal. Если программа вам незнакома, запустите полную проверку антивируса"
+msgstr "Tarkista tiedosto VirusTotal-palvelussa. Jos et tunne ohjelmaa, suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выдаёт себя за программу Windows"
+msgstr "{0} tekeytyy Windowsin ohjelmaksi"
+
+#: Checks/ProgramChecks.cs
+msgid "Системный файл не подписан Microsoft, его могли подменить"
+msgstr "Järjestelmätiedostossa ei ole Microsoftin allekirjoitusta, tiedosto on voitu vaihtaa toiseen"
+
+#: Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Настоящий файл с таким именем лежит в папке Windows, а этот запущен из другого места"
+msgstr "Aito samanniminen tiedosto on Windows-kansiossa, mutta tämä on käynnistetty muusta paikasta"
+
+#: Checks/ProgramChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника Windows"
+msgstr "Katkaise internetyhteys ja suorita Microsoft Defenderin offline-tarkistus"
+
+#: Checks/ProgramChecks.cs
+msgid "Системные программы запущены из своих папок и подписаны Microsoft"
+msgstr "Järjestelmäohjelmat on käynnistetty omista kansioistaan, ja ne ovat Microsoftin allekirjoittamia"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в необычном для программ месте"
+msgstr "Tiedosto on piilotettu näkyvistä, sitä ei ole allekirjoitettu ja se on paikassa, jossa ohjelmia ei yleensä ole"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Tiedosto on piilotettu näkyvistä, sitä ei ole allekirjoitettu ja se on käyttäjän kansiossa, johon ohjelmat voivat tallentaa itsensä ilman lupaa"
+
+#: Checks/ProgramChecks.cs
+msgid "У программы нет подтверждённой подписи издателя, она лежит в необычном для программ месте"
+msgstr "Ohjelmalla ei ole vahvistettua julkaisijan allekirjoitusta, ja se on paikassa, jossa ohjelmia ei yleensä ole"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл изменили после того, как издатель его подписал. Так бывает у взломанных программ и у вирусов"
+msgstr "Tiedostoa on muutettu sen jälkeen, kun julkaisija allekirjoitti sen. Tällaista esiintyy murretuissa ohjelmissa ja viruksissa"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительная программа"
+msgstr "{0}: epäilyttävä ohjelma"
+
+#: Checks/ProgramChecks.cs
+msgid "Работают программы без подписи издателя: {0}"
+msgstr "Käynnissä on ohjelmia ilman julkaisijan allekirjoitusta: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Подписи часто нет у небольших и самодельных программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Pienistä ja itse tehdyistä ohjelmista allekirjoitus puuttuu usein. Käy luettelo läpi ja katso, onko kaikki sinulle tuttua"
+
+#: Checks/ProgramChecks.cs
+msgid "Все запущенные программы подписаны издателями"
+msgstr "Kaikki käynnissä olevat ohjelmat ovat julkaisijoidensa allekirjoittamia"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в необычном для программ месте"
+msgstr "Ohjelma käynnistää tiedoston {0}, jota ei ole allekirjoitettu ja joka on paikassa, jossa ohjelmia ei yleensä ole"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Ohjelma käynnistää tiedoston {0}, jota ei ole allekirjoitettu ja joka on käyttäjän kansiossa, johon ohjelmat voivat tallentaa itsensä ilman lupaa"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выполняет подозрительную команду"
+msgstr "{0} suorittaa epäilyttävää komentoa"
+
+#: Checks/ProgramChecks.cs
+msgid "Посмотрите, какая программа её запустила. Если она вам незнакома, запустите полную проверку антивируса"
+msgstr "Katso, mikä ohjelma käynnisti sen. Jos et tunne kyseistä ohjelmaa, suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/ProgramChecks.cs
+msgid "Расшифровка: {0}"
+msgstr "Purettu sisältö: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} запущена с другого компьютера"
+msgstr "{0} on käynnistetty toiselta tietokoneelta"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} работает, а её файла на диске нет"
+msgstr "{0} on käynnissä, mutta sen tiedostoa ei ole levyllä"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл программы лежит не на этом диске, а в сети"
+msgstr "Ohjelman tiedosto ei ole tällä levyllä vaan verkossa"
+
+#: Checks/ProgramChecks.cs
+msgid "Так бывает, когда программа обновилась на ходу. Вирусы стирают свой файл нарочно, чтобы его не нашли"
+msgstr "Näin käy, kun ohjelma päivittyy käytön aikana. Virukset poistavat tiedostonsa tarkoituksella, jotta sitä ei löydettäisi"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы не открывали программы из общей папки, закройте её и запустите полную проверку антивируса"
+msgstr "Jos et ole avannut ohjelmia jaetusta kansiosta, sulje ohjelma ja suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/ProgramChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если строка появится снова, запустите автономную проверку Защитника Windows"
+msgstr "Käynnistä tietokone uudelleen ja toista tarkistus. Jos tämä rivi näkyy taas, suorita Microsoft Defenderin offline-tarkistus"
+
+#: Checks/ProgramChecks.cs
+msgid "Кто запустил: {0}"
+msgstr "Käynnistäjä: {0}"
+
+#: Checks/ProgramChecks.cs Collect/ProcessCollector.cs
+msgid "номер {0}"
+msgstr "numero {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} подключена к интернету, подписи издателя нет"
+msgstr "{0} on yhteydessä internetiin, ei julkaisijan allekirjoitusta"
+
+#: Checks/ProgramChecks.cs
+msgid "Так работают многие небольшие программы и игры"
+msgstr "Monet pienet ohjelmat ja pelit toimivat näin"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в необычном для программ месте и прямо сейчас обменивается данными"
+msgstr "Ohjelma on paikassa, jossa ohjelmia ei yleensä ole, ja se siirtää juuri nyt tietoja verkossa"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в папке пользователя, куда программа может записаться без разрешения, и прямо сейчас обменивается данными"
+msgstr "Ohjelma on käyttäjän kansiossa, johon ohjelmat voivat tallentaa itsensä ilman lupaa, ja se siirtää juuri nyt tietoja verkossa"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal"
+msgstr "Jos et tunne ohjelmaa, tarkista tiedosto VirusTotal-palvelussa"
+
+#: Checks/ProgramChecks.cs Checks/RemoteChecks.cs
+msgid "Адреса: {0}"
+msgstr "Osoitteet: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "В интернет сейчас выходят программ: {0}, все подписаны издателями"
+msgstr "Internetiin nyt yhteydessä olevia ohjelmia: {0}, kaikki julkaisijoidensa allekirjoittamia"
+
+#: Checks/ProgramChecks.cs
+msgid "Записей в автозапуске: {0}, подозрительных нет"
+msgstr "Käynnistysmerkintöjä: {0}, ei epäilyttäviä"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено служб: {0}, подозрительных нет"
+msgstr "Tarkistettuja palveluja: {0}, ei epäilyttäviä"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытое задание: {0}"
+msgstr "Piilotettu tehtävä: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "У задания удалены сведения о правах, поэтому его не видно в планировщике. Так прячутся вирусы"
+msgstr "Tehtävän käyttöoikeustiedot on poistettu, minkä vuoksi se ei näy Tehtävien ajoituksessa. Näin virukset piiloutuvat"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите полную проверку антивируса и покажите отчёт специалисту"
+msgstr "Suorita virustentorjunnan perusteellinen tarkistus ja näytä raportti asiantuntijalle"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание: {0}"
+msgstr "Tehtävä: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено заданий планировщика: {0}, подозрительных нет"
+msgstr "Tarkistettuja ajoitettuja tehtäviä: {0}, ei epäilyttäviä"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, а её файл лежит на другом компьютере в сети"
+msgstr "Ohjelma käynnistyy itsestään, mutta sen tiedosto on toisessa tietokoneessa verkossa"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в необычном для программ месте"
+msgstr "Ohjelma käynnistyy itsestään, sitä ei ole allekirjoitettu ja se on paikassa, jossa ohjelmia ei yleensä ole"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Ohjelma käynnistyy itsestään, sitä ei ole allekirjoitettu ja se on käyttäjän kansiossa, johon ohjelmat voivat tallentaa itsensä ilman lupaa"
+
+#: Checks/ProgramChecks.cs
+msgid "Библиотека системной службы не подписана издателем"
+msgstr "Julkaisija ei ole allekirjoittanut järjestelmäpalvelun kirjastoa"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительный автозапуск"
+msgstr "{0}: epäilyttävä automaattinen käynnistys"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание помечено как скрытое"
+msgstr "Tehtävä on merkitty piilotetuksi"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами и не подписаны издателем: {0}"
+msgstr "Itsestään käynnistyviä ohjelmia ilman julkaisijan allekirjoitusta: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Лежат в обычных папках для программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Ne ovat tavallisissa ohjelmakansioissa. Käy luettelo läpi ja katso, onko kaikki sinulle tuttua"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами, но файл на диске не найден: {0}"
+msgstr "Itsestään käynnistyviä ohjelmia, joiden tiedostoa ei löytynyt levyltä: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Обычно это остатки удалённых программ. Но так выглядит и файл на сетевом диске, который отсюда не виден: такой файл не проверен"
+msgstr "Yleensä nämä ovat poistettujen ohjelmien jäänteitä. Samalta näyttää kuitenkin myös verkkoasemalla oleva tiedosto, joka ei näy täältä: sellaista tiedostoa ei ole tarkistettu"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программу вы удалили, всё в порядке. Незнакомую запись покажите специалисту"
+msgstr "Jos olet poistanut ohjelman, kaikki on kunnossa. Näytä tuntematon merkintä asiantuntijalle"
+
+#: Checks/ProgramChecks.cs
+msgid "Автозапуск выключен в диспетчере задач: {0}"
+msgstr "Tehtävienhallinnassa käytöstä poistettuja käynnistyssovelluksia: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Эти программы остались в списке, но сами больше не запускаются"
+msgstr "Nämä ohjelmat ovat edelleen luettelossa, mutta ne eivät enää käynnisty itsestään"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместе со входом в Windows запускается лишнее"
+msgstr "Windowsiin kirjautumisen yhteydessä käynnistyy jotain ylimääräistä"
+
+#: Checks/ProgramChecks.cs
+msgid "Параметр {0} должен содержать только {1}"
+msgstr "Rekisteriarvon {0} sisältönä pitäisi olla vain {1}"
+
+#: Checks/ProgramChecks.cs
+msgid "Запуск {0} заблокирован"
+msgstr "Ohjelman {0} käynnistyminen on estetty"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместо {0} запускается другая программа"
+msgstr "Ohjelman {0} sijasta käynnistyy toinen ohjelma"
+
+#: Checks/ProgramChecks.cs
+msgid "Так открывают командную строку прямо с экрана входа, без пароля"
+msgstr "Näin komentokehote avataan suoraan kirjautumisnäytöstä ilman salasanaa"
+
+#: Checks/ProgramChecks.cs
+msgid "Это программа защиты. Вирусы не дают таким запускаться"
+msgstr "Tämä on suojausohjelma. Virukset estävät tällaisten ohjelmien käynnistymisen"
+
+#: Checks/ProgramChecks.cs
+msgid "Так программы для настройки Windows отключают лишнее, например сбор статистики"
+msgstr "Näin Windowsin säätöohjelmat poistavat käytöstä tarpeettomia toimintoja, esimerkiksi tilastojen keräämisen"
+
+#: Checks/ProgramChecks.cs
+msgid "Такую подмену делают и полезные программы, например Process Explorer вместо диспетчера задач"
+msgstr "Näin toimivat myös hyödylliset ohjelmat, esimerkiksi Process Explorer, joka korvaa Tehtävienhallinnan"
+
+#: Checks/ProgramChecks.cs
+msgid "Посторонняя библиотека загружается во все программы"
+msgstr "Ulkopuolinen kirjasto ladataan kaikkiin ohjelmiin"
+
+#: Checks/ProgramChecks.cs
+msgid "Через этот параметр чужой код попадает в каждое окно"
+msgstr "Tämän rekisteriarvon kautta vieras koodi pääsee jokaiseen ikkunaan"
+
+#: Checks/ProgramChecks.cs
+msgid "Подменён системный файл {0}"
+msgstr "Järjestelmätiedosto {0} on vaihdettu toiseen"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл не подписан Microsoft"
+msgstr "Microsoft ei ole allekirjoittanut tiedostoa"
+
+#: Checks/ProgramChecks.cs
+msgid "На самом деле это {0}. Так открывают командную строку с экрана входа, без пароля"
+msgstr "Todellisuudessa se on {0}. Näin komentokehote avataan kirjautumisnäytöstä ilman salasanaa"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы ставили такую программу, всё в порядке"
+msgstr "Jos olet asentanut tällaisen ohjelman, kaikki on kunnossa"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите автономную проверку Защитника Windows и покажите отчёт специалисту"
+msgstr "Suorita Microsoft Defenderin offline-tarkistus ja näytä raportti asiantuntijalle"
+
+#: Checks/ProgramChecks.cs
+msgid "Значение: {0}"
+msgstr "Arvo: {0}"
+
+#: Checks/ProgramChecks.cs Checks/ProtectionChecks.cs
+msgid "Где: {0}"
+msgstr "Sijainti: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Вход в Windows и системные кнопки не подменены"
+msgstr "Windowsin kirjautumistoimintoa ja järjestelmän painikkeita ei ole korvattu muilla"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытый запуск по событию: {0}"
+msgstr "Tapahtuman laukaisema piilokäynnistys: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана в служебной базе Windows, её не видно в автозагрузке. На домашних компьютерах так делают почти только вирусы"
+msgstr "Komento on piilotettu Windowsin sisäiseen tietokantaan, eikä se näy käynnistyssovelluksissa. Kotitietokoneissa näin tekevät lähes yksinomaan virukset"
+
+#: Checks/ProgramChecks.cs
+msgid "Покажите команду специалисту или запустите полную проверку антивируса"
+msgstr "Näytä komento asiantuntijalle tai suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытых запусков по событиям нет"
+msgstr "Tapahtumien laukaisemia piilokäynnistyksiä ei ole"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана от глаз или прикидывается проверкой «я не робот»"
+msgstr "Komento on piilotettu näkyvistä tai tekeytyy ”en ole robotti” -tarkistukseksi"
+
+#: Checks/ProgramChecks.cs
+msgid "В окно «Выполнить» вставляли опасную команду"
+msgstr "Suorita-ikkunaan on liitetty vaarallinen komento"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}. Частая уловка: поддельная проверка «я не робот» просит нажать Win+R и вставить текст"
+msgstr "{0}. Yleinen huijaus: väärennetty ”en ole robotti” -tarkistus pyytää painamaan näppäinyhdistelmää Win+R ja liittämään tekstin"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы это делали, считайте пароли в браузере украденными: смените их с другого устройства и выйдите из всех сеансов"
+msgstr "Jos teit näin, pidä selaimeen tallennettuja salasanoja varastettuina: vaihda ne toisella laitteella ja kirjaudu ulos kaikista istunnoista"
+
+#: Checks/ProgramChecks.cs
+msgid "История окна «Выполнить» пуста"
+msgstr "Suorita-ikkunan historia on tyhjä"
+
+#: Checks/ProgramChecks.cs
+msgid "Команд в истории: {0}, опасных нет"
+msgstr "Komentoja historiassa: {0}, ei vaarallisia"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитнику Windows пытались запретить работать"
+msgstr "Microsoft Defenderin toiminta on yritetty estää"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита включена. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Esto on kirjattu Windowsin asetuksiin, mutta suojaus on nyt käytössä. Tällaisen eston jättävät jälkeensä virukset, luvattomat aktivointiohjelmat ja Windowsin säätöohjelmat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита не отвечает. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Esto on kirjattu Windowsin asetuksiin, eikä suojaus vastaa nyt. Tällaisen eston jättävät jälkeensä virukset, luvattomat aktivointiohjelmat ja Windowsin säätöohjelmat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали Защитник сами, запустите полную проверку"
+msgstr "Jos et itse poistanut Microsoft Defenderiä käytöstä, suorita perusteellinen tarkistus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Параметры: {0}"
+msgstr "Asetukset: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows выключен политикой"
+msgstr "Käytäntöasetus on poistanut Microsoft Defenderin käytöstä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Кто-то запретил Защитнику работать. Это делают вирусы, активаторы и программы для отключения защиты"
+msgstr "Joku on estänyt Microsoft Defenderin toiminnan. Näin tekevät virukset, luvattomat aktivointiohjelmat ja ohjelmat, jotka poistavat suojauksen käytöstä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали его сами, запустите автономную проверку Защитника или загрузочный диск с антивирусом"
+msgstr "Jos et itse poistanut sitä käytöstä, suorita Microsoft Defenderin offline-tarkistus tai käytä virustentorjunnan käynnistyslevyä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус не работает"
+msgstr "Virustentorjunta ei ole toiminnassa"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защита в реальном времени выключена, другого антивируса Windows не видит"
+msgstr "Reaaliaikainen suojaus ei ole käytössä, eikä Windows löydä muuta virustentorjuntaa"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Ota se käyttöön: Windowsin suojaus, Virusten ja uhkien torjunta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус давно не обновлялся"
+msgstr "Virustentorjuntaa ei ole päivitetty pitkään aikaan"
+
+#: Checks/ProtectionChecks.cs
+msgid "Базам дней: {0}. Новых угроз он не знает"
+msgstr "Virustietojen ikä päivinä: {0}. Virustentorjunta ei tunne uusia uhkia"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и нажмите «Проверить наличие обновлений»"
+msgstr "Avaa Windowsin suojaus ja valitse ”Tarkista päivitysten saatavuus”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полной проверки антивирусом давно не было"
+msgstr "Virustentorjunnan perusteellista tarkistusta ei ole tehty pitkään aikaan"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая проверка смотрит только основные места, полная просматривает все файлы"
+msgstr "Pikatarkistus käy läpi vain tärkeimmät paikat, perusteellinen tarkistus kaikki tiedostot"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запустите её на ночь: Безопасность Windows, Параметры сканирования, Полное сканирование"
+msgstr "Käynnistä se yöksi: Windowsin suojaus, Tarkistusasetukset, Perusteellinen tarkistus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: не найдена"
+msgstr "Perusteellinen tarkistus: tietoja ei löytynyt"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: {0}"
+msgstr "Perusteellinen tarkistus: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: не найдена"
+msgstr "Pikatarkistus: tietoja ei löytynyt"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: {0}"
+msgstr "Pikatarkistus: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Работает {0}"
+msgstr "Käytössä: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows включён, базы свежие"
+msgstr "Microsoft Defender on käytössä, virustiedot ovat ajan tasalla"
+
+#: Checks/ProtectionChecks.cs
+msgid "Эти сведения есть только в самом антивирусе: {0}"
+msgstr "Nämä tiedot ovat vain virustentorjuntaohjelmassa itsessään: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не ответил"
+msgstr "Microsoft Defender ei vastannut"
+
+#: Checks/ProtectionChecks.cs Collect/JournalCollector.cs Collect/ServiceCollector.cs
+msgid "Нужны права администратора"
+msgstr "Tarvitaan järjestelmänvalvojan oikeudet"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирусу запрещено смотреть в опасные места"
+msgstr "Virustentorjuntaa on kielletty tarkistamasta vaarallisia paikkoja"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите исключения, которые не добавляли сами, и запустите полную проверку"
+msgstr "Poista poikkeukset, joita et ole itse lisännyt, ja suorita perusteellinen tarkistus"
+
+#: Checks/ProtectionChecks.cs
+msgid "У антивируса есть исключения: {0}"
+msgstr "Virustentorjunnalla on poikkeuksia: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Файлы в этих местах он не проверяет"
+msgstr "Se ei tarkista näissä paikoissa olevia tiedostoja"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, вы ли их добавили. Ненужные удалите в Безопасности Windows"
+msgstr "Tarkista, oletko lisännyt ne itse. Poista tarpeettomat Windowsin suojaus -sovelluksessa"
+
+#: Checks/ProtectionChecks.cs
+msgid "Исключений у антивируса нет"
+msgstr "Virustentorjunnalla ei ole poikkeuksia"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус поймал: {0}"
+msgstr "Virustentorjunta sai kiinni: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Нежелательная программа не удалена: {0}"
+msgstr "Ei-toivottua ohjelmaa ei ole poistettu: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза не обезврежена: {0}"
+msgstr "Uhkaa ei ole tehty vaarattomaksi: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это не троян: так Защитник помечает установщики с рекламой, активаторы, взломщики игр и навязчивые программы"
+msgstr "Yleensä kyse ei ole troijalaisesta: Microsoft Defender merkitsee näin mainoksia sisältävät asennusohjelmat, luvattomat aktivointiohjelmat, pelien murto-ohjelmat ja tungettelevat ohjelmat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows считает, что эта угроза ещё на компьютере"
+msgstr "Microsoft Defenderin mukaan tämä uhka on yhä tietokoneessa"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник помнит эту находку, но не сообщает, чем она кончилась"
+msgstr "Microsoft Defender muistaa tämän löydön, mutta ei kerro, miten asia päättyi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза обезврежена, но важно понять, откуда она взялась"
+msgstr "Uhka on tehty vaarattomaksi, mutta on tärkeää selvittää, mistä se tuli"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и выполните предложенное действие. Если файл вам не нужен, удалите его"
+msgstr "Avaa Windowsin suojaus ja suorita ehdotettu toiminto. Jos et tarvitse tiedostoa, poista se"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вспомните, что вы скачивали или открывали в этот день"
+msgstr "Muistele, mitä latasit tai avasit sinä päivänä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не находил угроз"
+msgstr "Microsoft Defender ei ole löytänyt uhkia"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр Windows выключен"
+msgstr "Windowsin palomuuri ei ole käytössä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Он закрывает компьютер от подключений снаружи. Иногда его заменяет другой антивирус"
+msgstr "Se suojaa tietokonetta ulkopuolelta tulevilta yhteyksiltä. Joskus sen korvaa toinen virustentorjuntaohjelma"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Брандмауэр и безопасность сети"
+msgstr "Ota se käyttöön: Windowsin suojaus, Palomuuri ja verkon suojaus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба брандмауэра Windows не работает"
+msgstr "Windowsin palomuuripalvelu ei ole toiminnassa"
+
+#: Checks/ProtectionChecks.cs
+msgid "Где выключен: {0}"
+msgstr "Verkot, joissa se ei ole käytössä: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр включён для всех сетей"
+msgstr "Palomuuri on käytössä kaikissa verkoissa"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрещены системные инструменты"
+msgstr "Järjestelmätyökalujen käyttö on estetty"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вирусы отключают их, чтобы их не нашли и не закрыли. На рабочем компьютере это мог сделать администратор"
+msgstr "Virukset estävät työkalujen käytön, jotta viruksia ei löydettäisi eikä suljettaisi. Työtietokoneessa tämän on voinut tehdä järjestelmänvalvoja"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, запустите автономную проверку Защитника Windows"
+msgstr "Jos tietokone on omasi, suorita Microsoft Defenderin offline-tarkistus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows не спрашивает разрешения на изменения"
+msgstr "Windows ei kysy lupaa muutoksiin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Контроль учётных записей выключен: любая программа может получить полные права без вопроса"
+msgstr "Käyttäjätilien valvonta ei ole käytössä: mikä tahansa ohjelma voi saada täydet oikeudet kysymättä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Найдите в поиске Windows «Изменение параметров контроля учётных записей» и поднимите ползунок"
+msgstr "Kirjoita Windowsin hakuun ”käyttäjätilien valvonta”, avaa sen asetukset ja nosta liukusäädintä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows отключены"
+msgstr "Windowsin päivitykset on poistettu käytöstä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба обновлений выключена. Это делают вручную, но и майнеры тоже"
+msgstr "Päivityspalvelu ei ole käytössä. Jotkut poistavat sen käytöstä itse, mutta niin tekevät myös kryptolouhijat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Без обновлений старые дыры остаются открытыми. Включите службу «Центр обновления Windows»"
+msgstr "Ilman päivityksiä vanhat tietoturva-aukot jäävät auki. Ota käyttöön palvelu ”Windows Update”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows запрещено обновляться самой. Так настраивают вручную и на рабочих компьютерах, но так делают и майнеры"
+msgstr "Windowsin automaattinen päivittyminen on estetty. Jotkut määrittävät asetuksen itse, ja näin tehdään myös työtietokoneissa, mutta samoin toimivat kryptolouhijatkin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows остановлены до: {0}"
+msgstr "Windowsin päivitykset on keskeytetty {0} asti"
+
+#: Checks/ProtectionChecks.cs
+msgid "Пока они остановлены, старые дыры остаются открытыми"
+msgstr "Niin kauan kuin päivitykset ovat keskeytettyinä, vanhat tietoturva-aukot jäävät auki"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы их не останавливали, возобновите: Параметры, Центр обновления Windows"
+msgstr "Jos et keskeyttänyt niitä itse, jatka päivityksiä: Asetukset, Windows Update"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запретов нет, Windows спрашивает разрешение, обновления не отключены"
+msgstr "Estoja ei ole, Windows kysyy lupaa, eikä päivityksiä ole poistettu käytöstä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Закрыт доступ к антивирусам или обновлениям"
+msgstr "Pääsy virustentorjunnan tai päivitysten sivustoille on estetty"
+
+#: Checks/ProtectionChecks.cs
+msgid "В файле hosts записано, что эти сайты открывать нельзя. Так делают вирусы"
+msgstr "Tiedostossa hosts on merkintä, joka estää näiden sivustojen avaamisen. Virukset tekevät näin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите эти строки из файла hosts и запустите полную проверку антивируса"
+msgstr "Poista nämä rivit hosts-tiedostosta ja suorita virustentorjunnan perusteellinen tarkistus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Известные сайты ведут на чужой адрес"
+msgstr "Tunnetut sivustot johtavat vieraaseen osoitteeseen"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вместо настоящего сайта может открываться подделка, которая крадёт пароли"
+msgstr "Oikean sivuston sijasta voi avautua väärennös, joka varastaa salasanoja"
+
+#: Checks/ProtectionChecks.cs
+msgid "Не вводите пароли на этих сайтах, пока не удалите строки из файла hosts"
+msgstr "Älä kirjoita salasanoja näille sivustoille, ennen kuin olet poistanut rivit hosts-tiedostosta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows берёт адреса сайтов из другого файла hosts"
+msgstr "Windows hakee sivustojen osoitteet toisesta hosts-tiedostosta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Место этого файла сменили в реестре Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"
+msgstr "Tämän tiedoston sijaintia on muutettu Windowsin rekisterissä. Näin piilotetaan sivustojen uudelleenohjaus: tavallisessa hosts-tiedostossa se ei näy"
+
+#: Checks/ProtectionChecks.cs
+msgid "Подмены адресов сайтов нет"
+msgstr "Sivustojen osoitteita ei ole vaihdettu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Своих записей в hosts: {0}, антивирусы и известные сайты не затронуты"
+msgstr "Omia merkintöjä hosts-tiedostossa: {0}, ne eivät koske virustentorjuntaohjelmia eivätkä tunnettuja sivustoja"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служебная запись программы Codex: {0}"
+msgstr "Codex-ohjelman palvelutili: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Помощник с ИИ Codex создаёт её, чтобы выполнять команды с урезанными правами. Прав администратора у неё нет"
+msgstr "Tekoälyavustaja Codex luo sen suorittaakseen komentoja rajoitetuilla oikeuksilla. Tilillä ei ole järjestelmänvalvojan oikeuksia"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не ставили Codex, отключите эту запись"
+msgstr "Jos et ole asentanut Codex-ohjelmaa, poista tämä tili käytöstä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Скрытая учётная запись: {0}"
+msgstr "Piilotettu käyttäjätili: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа, но у неё полные права"
+msgstr "Se ei näy kirjautumisnäytössä, mutta sillä on täydet oikeudet"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа"
+msgstr "Se ei näy kirjautumisnäytössä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы или ваша программа её не создавали, отключите запись и смените свой пароль"
+msgstr "Jos et ole luonut tiliä itse eikä mikään ohjelmasi ole luonut sitä, poista tili käytöstä ja vaihda salasanasi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена гостевая запись"
+msgstr "Vierastili on käytössä"
+
+#: Checks/ProtectionChecks.cs
+msgid "По ней можно зайти без пароля. По умолчанию она выключена"
+msgstr "Sillä voi kirjautua ilman salasanaa. Oletusarvoisesti se ei ole käytössä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Выключите запись «Гость»"
+msgstr "Poista Vieras-tili käytöstä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена встроенная запись администратора"
+msgstr "Windowsin sisäänrakennettu järjestelmänvalvojan tili on käytössä"
+
+#: Checks/ProtectionChecks.cs
+msgid "По умолчанию она выключена. На неё не действуют запросы разрешений"
+msgstr "Oletusarvoisesti se ei ole käytössä. Lupakyselyt eivät koske sitä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не включали её сами, выключите"
+msgstr "Jos et ottanut sitä käyttöön itse, poista se käytöstä"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: нет локальных записей"
+msgstr "Tilit, joilla voi kirjautua: ei paikallisia tilejä"
+
+#: Checks/ProtectionChecks.cs
+msgid "{0} (администратор)"
+msgstr "{0} (järjestelmänvalvoja)"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: {0}"
+msgstr "Tilit, joilla voi kirjautua: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Администраторов несколько: {0}"
+msgstr "Järjestelmänvalvojia on useita: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "У каждого из них полные права на компьютере"
+msgstr "Jokaisella heistä on täydet oikeudet tietokoneeseen"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, всех ли вы знаете"
+msgstr "Tarkista, tunnetko heidät kaikki"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через программу на этом компьютере"
+msgstr "Internetyhteys kulkee tässä tietokoneessa olevan ohjelman kautta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через чужой сервер"
+msgstr "Internetyhteys kulkee vieraan palvelimen kautta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это VPN или блокировщик рекламы"
+msgstr "Yleensä kyseessä on VPN tai mainosten esto-ohjelma"
+
+#: Checks/ProtectionChecks.cs
+msgid "Владелец сервера видит, какие сайты вы открываете"
+msgstr "Palvelimen omistaja näkee, mitä sivustoja avaat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если у вас нет VPN, найдите, какая программа это включила"
+msgstr "Jos sinulla ei ole VPN-yhteyttä, selvitä, mikä ohjelma on ottanut tämän käyttöön"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, откройте командную строку от имени администратора и выполните: netsh winhttp reset proxy"
+msgstr "Jos et ole määrittänyt välityspalvelinta, avaa komentokehote järjestelmänvalvojana ja suorita komento: netsh winhttp reset proxy"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"
+msgstr "Jos et ole määrittänyt välityspalvelinta, poista se käytöstä: Asetukset, Verkko ja Internet, Välityspalvelin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси: {0}"
+msgstr "Välityspalvelin: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Расширения браузера установлены принудительно"
+msgstr "Selainlaajennuksia on asennettu pakotetusti"
+
+#: Checks/ProtectionChecks.cs
+msgid "Их нельзя удалить обычным способом. Так ставят расширения на работе, и так же делают рекламные вирусы"
+msgstr "Niitä ei voi poistaa tavalliseen tapaan. Laajennuksia asennetaan näin työpaikoilla, ja samoin tekevät mainosvirukset"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, проверьте эти расширения в браузере"
+msgstr "Jos tietokone on omasi, tarkista nämä laajennukset selaimessa"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси нет, списки принудительных расширений пусты. Проверены Chrome, Edge, Яндекс Браузер и Brave"
+msgstr "Välityspalvelinta ei ole, pakotettujen laajennusten luettelot ovat tyhjiä. Tarkistetut selaimet: Chrome, Edge, Yandex Browser ja Brave"
+
+#: Checks/RemoteChecks.cs
+msgid "Прямо сейчас к компьютеру подключены удалённо"
+msgstr "Joku on juuri nyt etäyhteydessä tietokoneeseen"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый сеанс отключён, но не завершён"
+msgstr "Etäistunto on katkaistu, mutta sitä ei ole lopetettu"
+
+#: Checks/RemoteChecks.cs
+msgid "Открыт сеанс удалённого рабочего стола Windows под именем {0}"
+msgstr "Windowsin etätyöpöytäistunto on avoinna nimellä {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: неизвестен"
+msgstr "Tietokone: tuntematon"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: {0}"
+msgstr "Tietokone: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: никого"
+msgstr "Windowsin etäistuntoja ei ole, tietokoneen ääressä: ei ketään"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: {0}"
+msgstr "Windowsin etäistuntoja ei ole, tietokoneen ääressä: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: работает сейчас"
+msgstr "{0}: käynnissä nyt"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: запускается вместе с Windows"
+msgstr "{0}: käynnistyy Windowsin mukana"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: установлена, но не запущена"
+msgstr "{0}: asennettu, mutta ei käynnissä"
+
+#: Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью. Такие программы часто ставят скрытно"
+msgstr "Sen kautta voi nähdä näytön ja ohjata hiirtä. Tällaisia ohjelmia asennetaan usein salaa"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы её не ставили и никого не просили подключиться, удалите её и смените пароли с другого устройства"
+msgstr "Jos et ole asentanut sitä etkä pyytänyt ketään muodostamaan yhteyttä, poista se ja vaihda salasanat toisella laitteella"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: время неизвестно"
+msgstr "Käynnistetty: aika ei tiedossa"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: {0}"
+msgstr "Käynnistetty: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Автозапуск: {0}"
+msgstr "Automaattinen käynnistys: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Установлена: {0}"
+msgstr "Asennettu: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Известных программ удалённого доступа нет. Проверено по списку: {0}"
+msgstr "Tunnettuja etäkäyttöohjelmia ei ole. Luettelosta tarkistettuja ohjelmia: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За экраном разрешено следить без спроса"
+msgstr "Näyttöä saa seurata lupaa kysymättä"
+
+#: Checks/RemoteChecks.cs
+msgid "Включено скрытое подключение к вашему сеансу с управлением мышью"
+msgstr "Käytössä on asetus, joka sallii piilotetun yhteyden istuntoosi ja hiiren ohjauksen"
+
+#: Checks/RemoteChecks.cs
+msgid "Включён скрытый просмотр вашего экрана"
+msgstr "Käytössä on asetus, joka sallii katsella näyttöäsi salaa"
+
+#: Checks/RemoteChecks.cs
+msgid "На домашнем компьютере такой настройки быть не должно. На рабочем спросите системного администратора"
+msgstr "Kotitietokoneessa tällaista asetusta ei pitäisi olla. Jos kyseessä on työtietokone, kysy järjestelmänvalvojalta"
+
+#: Checks/RemoteChecks.cs
+msgid "Параметр Shadow в {0}"
+msgstr "Rekisteriarvo Shadow, sijainti: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows включён"
+msgstr "Windowsin etätyöpöytä on käytössä"
+
+#: Checks/RemoteChecks.cs
+msgid "К компьютеру можно подключиться по сети даже без пароля"
+msgstr "Tietokoneeseen voi muodostaa yhteyden verkon kautta jopa ilman salasanaa"
+
+#: Checks/RemoteChecks.cs
+msgid "Тот, кто знает пароль, может подключиться к компьютеру по сети. По умолчанию это выключено"
+msgstr "Kuka tahansa salasanan tietävä voi muodostaa yhteyden tietokoneeseen verkon kautta. Oletusarvoisesti tämä ei ole käytössä"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы этим не пользуетесь, выключите: Параметры, Система, Удалённый рабочий стол"
+msgstr "Jos et käytä tätä, poista se käytöstä: Asetukset, Järjestelmä, Etätyöpöytä"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows выключен"
+msgstr "Windowsin etätyöpöytä ei ole käytössä"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер ждёт подключений по {0}"
+msgstr "Tietokone odottaa yhteyksiä, yhteystapa: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} можно зайти на компьютер с другого устройства и выполнять команды"
+msgstr "Kun {0} on käytössä, tietokoneeseen voi kirjautua toiselta laitteelta ja siinä voi suorittaa komentoja"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы это не настраивали, отключите соответствующую службу"
+msgstr "Jos et ole määrittänyt tätä itse, poista vastaava palvelu käytöstä"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: системная"
+msgstr "Ohjelma: järjestelmän oma"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: неизвестна"
+msgstr "Ohjelma: tuntematon"
+
+#: Checks/RemoteChecks.cs
+msgid "SSH, Telnet, VNC, Radmin и WinRM не принимают подключений из сети"
+msgstr "SSH, Telnet, VNC, Radmin ja WinRM eivät ota vastaan yhteyksiä verkosta"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из интернета"
+msgstr "Verkkokirjautuminen internetistä"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из домашней сети"
+msgstr "Verkkokirjautuminen kotiverkosta"
+
+#: Checks/RemoteChecks.cs
+msgid "Обычно так открывают общие папки с другого устройства в той же сети"
+msgstr "Yleensä näin avataan jaettuja kansioita toiselta saman verkon laitteelta"
+
+#: Checks/RemoteChecks.cs
+msgid "Проверьте, знакомо ли вам устройство с этим адресом"
+msgstr "Tarkista, tunnetko laitteen, jolla on tämä osoite"
+
+#: Checks/RemoteChecks.cs
+msgid "Кто-то подбирает пароль по сети"
+msgstr "Joku yrittää arvata salasanaa verkon kautta"
+
+#: Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Неудачные попытки войти по сети: {0}"
+msgstr "Epäonnistuneita verkkokirjautumisyrityksiä: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За 30 дней неудачных попыток входа: {0}"
+msgstr "Epäonnistuneita kirjautumisyrityksiä 30 päivän aikana: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Все они из вашей сети. Чаще всего это своё устройство, которое помнит старый пароль, но подбор пароля выглядит так же"
+msgstr "Ne kaikki tulevat omasta verkostasi. Useimmiten kyseessä on oma laitteesi, joka muistaa vanhan salasanan, mutta salasanan arvaaminen näyttää samalta"
+
+#: Checks/RemoteChecks.cs
+msgid "Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль"
+msgstr "Poista etätyöpöytä käytöstä, jos et tarvitse sitä, ja aseta pitkä salasana"
+
+#: Checks/RemoteChecks.cs
+msgid "Последняя попытка: {0}"
+msgstr "Viimeisin yritys: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} пытались подключиться, но доступ не получили"
+msgstr "Ohjelman {0} kautta yritettiin muodostaa yhteys, mutta pääsyä ei saatu"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа сама ведёт журнал подключений. Ниже его последние строки: время и номер того, кто подключался"
+msgstr "Ohjelma pitää itse lokia yhteyksistä. Alla ovat sen viimeiset rivit: aika ja yhteyden muodostajan numero"
+
+#: Checks/RemoteChecks.cs
+msgid "Сверьте даты с теми днями, когда вы сами просили помощи"
+msgstr "Vertaa päivämääriä päiviin, jolloin pyysit itse apua"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} подключались к этому компьютеру"
+msgstr "Tähän tietokoneeseen on muodostettu yhteys ohjelman {0} kautta"
+
+#: Checks/RemoteChecks.cs
+msgid "Никто не заходил на компьютер по сети"
+msgstr "Kukaan ei ole kirjautunut tietokoneeseen verkon kautta"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из интернета"
+msgstr "Tietokoneeseen on kirjauduttu etätyöpöydän kautta internetistä"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из домашней сети"
+msgstr "Tietokoneeseen on kirjauduttu etätyöpöydän kautta kotiverkosta"
+
+#: Checks/RemoteChecks.cs
+msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
+msgstr "Tällaisen istunnon aikana toinen ihminen näkee näytön ja ohjaa tietokonetta"
+
+#: Checks/RemoteChecks.cs
+msgid "Пользователь: {0}"
+msgstr "Käyttäjä: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Сколько раз за 30 дней: {0}"
+msgstr "Kertoja 30 päivän aikana: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Последний раз: {0}"
+msgstr "Viimeksi: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0} может двигать мышь за вас"
+msgstr "{0} voi liikuttaa hiirtä puolestasi"
+
+#: Checks/RemoteChecks.cs
+msgid "Вспомните, работала ли эта программа, когда вам показалось, что компьютером управляют"
+msgstr "Muistele, oliko tämä ohjelma käynnissä, kun sinusta tuntui, että joku ohjaa tietokonetta"
+
+#: Checks/RemoteChecks.cs
+msgid "Программ, которые сами двигают мышь, не запущено"
+msgstr "Käynnissä ei ole ohjelmia, jotka liikuttavat hiirtä itse"
+
+#: Checks/Secrets.cs
+msgid "команда не записана: не удалось проверить, есть ли в ней пароль"
+msgstr "komentoa ei tallennettu: ei voitu tarkistaa, onko siinä salasana"
+
+#: Checks/Timeline.cs
+msgid "Компьютер включился"
+msgstr "Tietokone käynnistyi"
+
+#: Checks/Timeline.cs
+msgid "Компьютер выключился"
+msgstr "Tietokone sammui"
+
+#: Checks/Timeline.cs
+msgid "Компьютер уснул"
+msgstr "Tietokone siirtyi lepotilaan"
+
+#: Checks/Timeline.cs
+msgid "Компьютер проснулся"
+msgstr "Tietokone heräsi lepotilasta"
+
+#: Checks/Timeline.cs
+msgid "Что разбудило: {0}"
+msgstr "Heräämisen syy: {0}"
+
+#: Checks/Timeline.cs
+msgid "В прошлый раз компьютер выключился аварийно"
+msgstr "Viime kerralla tietokone sammui odottamatta"
+
+#: Checks/Timeline.cs
+msgid "Пропало питание, система зависла или её выключили кнопкой"
+msgstr "Virta katkesi, järjestelmä jumiutui tai tietokone sammutettiin virtapainikkeesta"
+
+#: Checks/Timeline.cs
+msgid "Вход в Windows: {0}"
+msgstr "Kirjautuminen Windowsiin: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защита Windows в реальном времени включилась"
+msgstr "Windowsin reaaliaikainen suojaus tuli käyttöön"
+
+#: Checks/Timeline.cs
+msgid "Очистили журнал Windows: {0}"
+msgstr "Windowsin loki tyhjennettiin: {0}"
+
+#: Checks/Timeline.cs
+msgid "Кто: {0}"
+msgstr "Kuka: {0}"
+
+#: Checks/Timeline.cs
+msgid "Выданы права администратора: {0}"
+msgstr "Järjestelmänvalvojan oikeudet annettiin: {0}"
+
+#: Checks/Timeline.cs
+msgid "Установлена служба или драйвер: {0}"
+msgstr "Palvelu tai ohjain asennettiin: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход через удалённый рабочий стол: {0}"
+msgstr "Kirjautuminen etätyöpöydän kautta: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход по сети: {0}"
+msgstr "Verkkokirjautuminen: {0}"
+
+#: Checks/Timeline.cs
+msgid "Адрес: {0}, раз: {1}"
+msgstr "Osoite: {0}, kertoja: {1}"
+
+#: Checks/Timeline.cs
+msgid "Имена: {0}"
+msgstr "Nimet: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защитник Windows нашёл угрозу: {0}"
+msgstr "Microsoft Defender löysi uhan: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включалась камера: {0}"
+msgstr "Kamera otettiin käyttöön: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включался микрофон: {0}"
+msgstr "Mikrofoni otettiin käyttöön: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}"
+msgstr "Ohjelma käynnistettiin: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}, раз: {1}"
+msgstr "Ohjelma käynnistettiin: {0}, kertoja: {1}"
+
+#: Checks/Timeline.cs
+msgid "{0}, без подписи издателя"
+msgstr "{0}, ei julkaisijan allekirjoitusta"
+
+#: Checks/Timeline.cs
+msgid "Вас не было, экран был заблокирован"
+msgstr "Olit poissa, näyttö oli lukittu"
+
+#: Checks/Timeline.cs Watch/WatchText.cs
+msgid "Вас не было за компьютером"
+msgstr "Et ollut tietokoneen ääressä"
+
+#: Checks/Traits.cs
+msgid "Работал майнер: {0}"
+msgstr "Kryptolouhija oli käynnissä: {0}"
+
+#: Checks/Traits.cs
+msgid "Похоже на переименованный майнер: {0}"
+msgstr "Vaikuttaa uudelleen nimetyltä kryptolouhijalta: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускался троян: {0}"
+msgstr "Troijalainen käynnistettiin: {0}"
+
+#: Checks/Traits.cs
+msgid "Программа выдаёт себя за часть Windows: {0}"
+msgstr "Ohjelma tekeytyy Windowsin osaksi: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускалась подозрительная программа: {0}"
+msgstr "Epäilyttävä ohjelma käynnistettiin: {0}"
+
+#: Checks/Traits.cs
+msgid "Название или команда совпадают с известными программами для добычи криптовалюты"
+msgstr "Nimi tai komento on sama kuin tunnetuissa kryptovaluutan louhintaohjelmissa"
+
+#: Checks/Traits.cs
+msgid "Подписи издателя нет, а внутри файла есть слова, по которым узнают майнеры: адреса пулов и способы добычи"
+msgstr "Julkaisijan allekirjoitusta ei ole, ja tiedoston sisällä on sanoja, joista kryptolouhijat tunnistetaan: louhintapoolien osoitteita ja louhintamenetelmiä"
+
+#: Checks/Traits.cs
+msgid "Файл скрыт от глаз, не подписан и лежит там, куда программа может записаться без разрешения"
+msgstr "Tiedosto on piilotettu näkyvistä, sitä ei ole allekirjoitettu ja se on paikassa, johon ohjelmat voivat tallentaa itsensä ilman lupaa"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал наблюдения пока пуст или принадлежит другому пользователю"
+msgstr "Seurantaloki on vielä tyhjä tai kuuluu toiselle käyttäjälle"
+
+#: Checks/WatchChecks.cs Ui/WatchState.cs
+msgid "Наблюдение выключено"
+msgstr "Seuranta ei ole käytössä"
+
+#: Checks/WatchChecks.cs
+msgid "Проверка видит только то, что работает сейчас. Майнер, который включается без вас, и короткое чужое подключение она может не застать"
+msgstr "Tarkistus näkee vain sen, mikä on käynnissä nyt. Siltä voi jäädä huomaamatta kryptolouhija, joka käynnistyy poissa ollessasi, tai ulkopuolisen lyhyt yhteys"
+
+#: Checks/WatchChecks.cs
+msgid "Нажмите «Наблюдение» слева внизу и включите его на несколько дней, потом повторите проверку"
+msgstr "Valitse vasemmalta alhaalta ”Seuranta”, ota se käyttöön muutamaksi päiväksi ja tee sitten tarkistus uudelleen"
+
+#: Checks/WatchChecks.cs
+msgid "всего раз: {0}"
+msgstr "kertoja yhteensä: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Замечено при наблюдении, похоже на обычную работу: {0}"
+msgstr "Seurannassa havaittu, vaikuttaa tavalliselta toiminnalta: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Игры, раздачи и обслуживание Windows ведут себя так же. Просмотрите список: всё ли вам знакомо"
+msgstr "Pelit, tiedostojen jakaminen ja Windowsin ylläpito toimivat samalla tavalla. Käy luettelo läpi ja katso, onko kaikki sinulle tuttua"
+
+#: Checks/WatchChecks.cs
+msgid "Подробности есть в журнале наблюдения: кнопка «Наблюдение» слева внизу"
+msgstr "Lisätietoja on seurantalokissa: painike ”Seuranta” vasemmalla alhaalla"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал за {0}: {1}"
+msgstr "Loki, {0}: {1}"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет"
+msgstr "Seuranta on käytössä, mutta lokissa ei ole tuoreita merkintöjä"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет, последняя сделана {0}"
+msgstr "Seuranta on käytössä, mutta lokissa ei ole tuoreita merkintöjä, viimeisin on tehty {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Если вы включили его только что, повторите проверку через несколько минут"
+msgstr "Jos otit sen käyttöön juuri äsken, tee tarkistus uudelleen muutaman minuutin kuluttua"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение шло всего {0}, для вывода этого мало"
+msgstr "Seuranta on kestänyt vasta {0}, se ei riitä johtopäätökseen"
+
+#: Checks/WatchChecks.cs
+msgid "Подозрительного нет. Дней наблюдения: {0}, время: {1}"
+msgstr "Ei mitään epäilyttävää. Seurantapäiviä: {0}, aika: {1}"
+
+#: Checks/WatchChecks.cs Ui/SettingsState.cs
+msgid "Сейчас наблюдение выключено"
+msgstr "Seuranta ei ole nyt käytössä"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы без подписи из необычных мест"
+msgstr "Seurannan aikana käynnistettiin allekirjoittamattomia ohjelmia epätavallisista paikoista"
+
+#: Checks/WatchChecks.cs
+msgid "Без вас выходили в интернет программы без подписи"
+msgstr "Poissa ollessasi internetiin oli yhteydessä allekirjoittamattomia ohjelmia"
+
+#: Checks/WatchChecks.cs
+msgid "Многие честные программы обходятся без подписи. Важно, знакомы ли они вам"
+msgstr "Monissa vaarattomissa ohjelmissa ei ole allekirjoitusta. Tärkeää on, tunnetko ne"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы, чью подпись проверить не удалось"
+msgstr "Seurannan aikana käynnistettiin ohjelmia, joiden allekirjoitusta ei voitu tarkistaa"
+
+#: Checks/WatchChecks.cs
+msgid "Файл закрыт от чтения, уже стёрт или лежит на другом компьютере. Стирают за собой и установщики, и вирусы"
+msgstr "Tiedostoa ei saa luettua, se on jo poistettu tai se on toisessa tietokoneessa. Jälkensä siivoavat sekä asennusohjelmat että virukset"
+
+#: Checks/WatchChecks.cs
+msgid "Не удалось проверить подпись у программ из журнала: {0}"
+msgstr "Lokin ohjelmia, joiden allekirjoitusta ei voitu tarkistaa: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении не видны команды запуска, программы закрылись слишком быстро или защищены Windows: {0}"
+msgstr "Seuranta ei nähnyt käynnistyskomentoja, ohjelmat sulkeutuivat liian nopeasti tai ovat Windowsin suojaamia: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0}, последний раз {1}"
+msgstr "{0}, viimeksi {1}"
+
+#: Checks/WatchChecks.cs
+msgid "выходила в интернет без вас: {0}"
+msgstr "oli yhteydessä internetiin poissa ollessasi: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0} ч {1} мин"
+msgstr "{0} h {1} min"
+
+#: Checks/WatchChecks.cs
+msgid "{0} мин"
+msgstr "{0} min"
+
+#: Collect/AdminFolder.cs
+msgid "папку {0} создал кто-то без прав администратора, запись отменена"
+msgstr "kansion {0} on luonut joku, jolla ei ole järjestelmänvalvojan oikeuksia, tallennus peruttiin"
+
+#: Collect/AdminFolder.cs
+msgid "не удалось закрыть папку {0} от посторонних: {1}"
+msgstr "kansion {0} käyttöä ei voitu estää ulkopuolisilta: {1}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к автозапуску другого вошедшего пользователя"
+msgstr "Toisen kirjautuneen käyttäjän käynnistysmerkintöihin ei ole pääsyä"
+
+#: Collect/AutostartCollector.cs
+msgid "Не видно, что запускается у тех, кто сейчас не вошёл в Windows: {0}"
+msgstr "Ei näy, mitä käynnistyy käyttäjillä, jotka eivät ole nyt kirjautuneina Windowsiin: {0}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к папке автозапуска другого пользователя"
+msgstr "Toisen käyttäjän käynnistyskansioon ei ole pääsyä"
+
+#: Collect/AutostartCollector.cs
+msgid "Без прав администратора видны не все задания"
+msgstr "Ilman järjestelmänvalvojan oikeuksia kaikki tehtävät eivät näy"
+
+#: Collect/AutostartCollector.cs
+msgid "Не прочитано заданий: {0}"
+msgstr "Lukematta jääneitä tehtäviä: {0}"
+
+#: Collect/ClosedPlaces.cs
+msgid "настройки другого вошедшего пользователя"
+msgstr "toisen kirjautuneen käyttäjän asetukset"
+
+#: Collect/ClosedPlaces.cs
+msgid "Windows не дала прочитать: {0}"
+msgstr "Windows ei antanut lukea: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список полной проверки мог подменить кто угодно, он не учитывается"
+msgstr "kuka tahansa on voinut vaihtaa täyden tarkistuksen luettelon, joten sitä ei oteta huomioon"
+
+#: Collect/HistoryStore.cs
+msgid "Один из двух списков для сравнения не прочитался: {0}"
+msgstr "Toista vertailtavista luetteloista ei voitu lukea: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список с прошлой проверки испорчен, сравнение начнётся заново"
+msgstr "edellisen tarkistuksen luettelo on vioittunut, vertailu alkaa alusta"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал сеансов Windows пуст или выключен"
+msgstr "Windowsin istuntoloki on tyhjä tai poissa käytöstä"
+
+#: Collect/JournalCollector.cs
+msgid "Системный журнал Windows пуст или выключен"
+msgstr "Windowsin järjestelmäloki on tyhjä tai poissa käytöstä"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал безопасности Windows пуст или выключен"
+msgstr "Windowsin suojausloki on tyhjä tai poissa käytöstä"
+
+#: Collect/JournalCollector.cs Collect/RemoteCollector.cs
+msgid "Не прочитан журнал {0}: {1}"
+msgstr "Lokia {0} ei luettu: {1}"
+
+#: Collect/JournalCollector.cs
+msgid "Записей в журнале слишком много, просмотрено последних: {0}"
+msgstr "Lokissa on liikaa merkintöjä, vain uusimmat käytiin läpi: {0}"
+
+#: Collect/JournalCollector.cs
+msgid "Не прочитано записей журнала: {0}"
+msgstr "Lukematta jääneitä lokimerkintöjä: {0}"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но сейчас не удалось проверить, прежний ли это файл"
+msgstr "Merkitsit tämän tutuksi {0}, mutta nyt ei voitu tarkistaa, onko tiedosto yhä sama"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор файл изменился"
+msgstr "Merkitsit tämän tutuksi {0}, mutta tiedosto on muuttunut sen jälkeen"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор запись изменилась"
+msgstr "Merkitsit tämän tutuksi {0}, mutta kohteen tiedot ovat muuttuneet sen jälkeen"
+
+#: Collect/KnownStore.cs
+msgid "файл не прочитался, и узнать его в следующий раз будет нельзя. {0}"
+msgstr "tiedostoa ei voitu lukea, joten sitä ei pystyttäisi tunnistamaan seuraavalla kerralla. {0}"
+
+#: Collect/KnownStore.cs
+msgid "отметку поставили при полной проверке, снять её может только администратор"
+msgstr "merkintä tehtiin täydessä tarkistuksessa, vain järjestelmänvalvoja voi poistaa sen"
+
+#: Collect/KnownStore.cs
+msgid "отметки полной проверки мог подменить кто угодно, они не учитываются"
+msgstr "kuka tahansa on voinut vaihtaa täyden tarkistuksen merkinnät, joten niitä ei oteta huomioon"
+
+#: Collect/KnownStore.cs
+msgid "список того, что вы отметили знакомым, испорчен. Отметьте пункты ещё раз"
+msgstr "tutuiksi merkitsemiesi kohteiden luettelo on vioittunut. Merkitse kohteet uudelleen"
+
+#: Collect/KnownStore.cs
+msgid "Файл лежит на другом компьютере, программа его не открывает"
+msgstr "Tiedosto on toisessa tietokoneessa, PC Check ei avaa sitä"
+
+#: Collect/LaunchCollector.cs
+msgid "меню и рабочий стол"
+msgstr "valikko ja työpöytä"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал совместимости"
+msgstr "yhteensopivuusloki"
+
+#: Collect/LaunchCollector.cs
+msgid "список названий программ"
+msgstr "ohjelmien nimiluettelo"
+
+#: Collect/LaunchCollector.cs
+msgid "Без прав администратора не видны фоновые запуски, только то, что открывали через рабочий стол и меню"
+msgstr "Ilman järjestelmänvalvojan oikeuksia taustakäynnistykset eivät näy, vain työpöydän ja valikon kautta avatut ohjelmat"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал фоновых запусков"
+msgstr "taustakäynnistysten loki"
+
+#: Collect/LaunchCollector.cs
+msgid "папка Prefetch"
+msgstr "Prefetch-kansio"
+
+#: Collect/LaunchCollector.cs
+msgid "Папку Prefetch прочитать не удалось"
+msgstr "Prefetch-kansiota ei voitu lukea"
+
+#: Collect/MemoryCollector.cs
+msgid "Windows не дала заглянуть внутрь: {0}"
+msgstr "Windows ei antanut tutkia sisältöä: {0}"
+
+#: Collect/MemoryCollector.cs
+msgid "Без прав администратора не видно, что внутри у части программ. Таких программ: {0}"
+msgstr "Ilman järjestelmänvalvojan oikeuksia joidenkin ohjelmien sisältö ei näy. Tällaisia ohjelmia: {0}"
+
+#: Collect/OwnFolder.cs
+msgid "{0} ведёт в другое место, запись отменена"
+msgstr "{0} johtaa muualle, tallennus peruttiin"
+
+#: Collect/OwnFolder.cs
+msgid "{0} подменили во время записи, запись отменена"
+msgstr "{0} vaihdettiin toiseen tallennuksen aikana, tallennus peruttiin"
+
+#: Collect/OwnProgram.cs Ui/AskWindow.xaml Ui/MainWindow.xaml
+msgid "Проверка ПК"
+msgstr "PC Check"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не показала, откуда запущены: {0}"
+msgstr "Windows ei näyttänyt, mistä nämä käynnistettiin: {0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Не из общего списка, а рассмотреть Windows не дала: {0}. Чаще всего это уже закрытые программы"
+msgstr "Eivät ole yleisessä luettelossa, eikä Windows antanut tutkia niitä tarkemmin: {0}. Useimmiten nämä ovat jo sulkeutuneita ohjelmia"
+
+#: Collect/ProcessCollector.cs
+msgid "Раздел реестра: HKLM\\{0}"
+msgstr "Rekisteriavain: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Запись реестра: HKLM\\{0}"
+msgstr "Rekisteriarvo: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не отдала данные о загрузке видеокарты"
+msgstr "Windows ei antanut tietoja näytönohjaimen kuormituksesta"
+
+#: Collect/ProtectionCollector.cs
+msgid "Windows не назвала установленные антивирусы: {0}"
+msgstr "Windows ei kertonut, mitä virustentorjuntaohjelmia on asennettu: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Защитник Windows не ответил: {0}"
+msgstr "Microsoft Defender ei vastannut: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Угроза {0}"
+msgstr "Uhka {0}"
+
+#: Collect/ProtectionCollector.cs Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать файл: {0}"
+msgstr "Tiedostoa ei voitu lukea: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Диспетчер задач"
+msgstr "Tehtävienhallinta"
+
+#: Collect/ProtectionCollector.cs
+msgid "Редактор реестра"
+msgstr "Rekisterieditori"
+
+#: Collect/ProtectionCollector.cs
+msgid "Командная строка"
+msgstr "Komentokehote"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть"
+msgstr "toimialueverkko"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть (используется сейчас)"
+msgstr "toimialueverkko (käytössä nyt)"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть"
+msgstr "yksityinen verkko"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть (используется сейчас)"
+msgstr "yksityinen verkko (käytössä nyt)"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть"
+msgstr "julkinen verkko"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть (используется сейчас)"
+msgstr "julkinen verkko (käytössä nyt)"
+
+#: Collect/Scanner.cs
+msgid "Windows не ответила за отведённое время, секунд: {0}"
+msgstr "Windows ei vastannut määräajassa, sekunteja: {0}"
+
+#: Collect/Scanner.cs
+msgid "Ошибка чтения: {0}"
+msgstr "Lukuvirhe: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть опасные признаки: {0}"
+msgstr "Löytyi vaaran merkkejä: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть что проверить: {0}"
+msgstr "Löytyi tarkistettavaa: {0}"
+
+#: Model/ReportText.cs
+msgid "В проверенной части только знакомое вам"
+msgstr "Tarkistetussa osassa on vain sinulle tuttua"
+
+#: Model/ReportText.cs
+msgid "Найдено только знакомое вам"
+msgstr "Löytyi vain sinulle tuttua"
+
+#: Model/ReportText.cs
+msgid "В проверенной части чисто"
+msgstr "Tarkistetussa osassa ei löydöksiä"
+
+#: Model/ReportText.cs
+msgid "Следов взлома не найдено"
+msgstr "Tietomurron jälkiä ei löytynyt"
+
+#: Model/ReportText.cs
+msgid "Отмечено вами как знакомое: {0}"
+msgstr "Tutuiksi merkitsemiäsi: {0}"
+
+#: Model/ReportText.cs
+msgid "Часть проверок неполная, они отмечены отдельно"
+msgstr "Osa tarkistuksista jäi vajaaksi, ne on merkitty erikseen"
+
+#: Model/ReportText.cs
+msgid "Так выглядят вирусы, майнеры и чужое управление. Начните с красных строк: в каждой написано, что делать"
+msgstr "Tältä näyttävät virukset, kryptolouhijat ja ulkopuolisen etähallinta. Aloita punaisista riveistä: jokaisessa kerrotaan, mitä tehdä"
+
+#: Model/ReportText.cs
+msgid "Это ещё не взлом. Так бывает и у обычных программ, поэтому решает одно: знакомо ли вам то, что написано ниже"
+msgstr "Tämä ei vielä tarkoita tietomurtoa. Samaa esiintyy myös tavallisissa ohjelmissa, joten yksi asia ratkaisee: onko alla mainittu sinulle tuttua"
+
+#: Model/ReportText.cs
+msgid "Часть проверок пропущена, поэтому вывод неполный"
+msgstr "Osa tarkistuksista ohitettiin, joten lopputulos on epätäydellinen"
+
+#: Model/ReportText.cs
+msgid "Явных признаков нет. Это не полная гарантия: хорошо спрятанный вирус может обмануть любую программу внутри Windows"
+msgstr "Selviä merkkejä ei ole. Tämä ei ole täysi tae: hyvin piiloutunut virus voi huijata mitä tahansa Windowsissa toimivaa ohjelmaa"
+
+#: Model/ReportText.cs
+msgid "Опасно"
+msgstr "Vaara"
+
+#: Model/ReportText.cs
+msgid "Проверьте"
+msgstr "Tarkista"
+
+#: Model/ReportText.cs
+msgid "К сведению"
+msgstr "Tiedoksi"
+
+#: Model/ReportText.cs
+msgid "Не проверено"
+msgstr "Ei tarkistettu"
+
+#: Model/ReportText.cs
+msgid "Чисто"
+msgstr "Ei löydöksiä"
+
+#: Model/ReportText.cs
+msgid "Проверка ПК: отчёт"
+msgstr "PC Check: raportti"
+
+#: Model/ReportText.cs
+msgid "Дата: {0}"
+msgstr "Päivämäärä: {0}"
+
+#: Model/ReportText.cs
+msgid "Компьютер: {0}, пользователь: {1}"
+msgstr "Tietokone: {0}, käyttäjä: {1}"
+
+#: Model/ReportText.cs
+msgid "Система: {0}"
+msgstr "Järjestelmä: {0}"
+
+#: Model/ReportText.cs
+msgid "Права администратора: да"
+msgstr "Järjestelmänvalvojan oikeudet: kyllä"
+
+#: Model/ReportText.cs
+msgid "Права администратора: нет, часть проверок пропущена"
+msgstr "Järjestelmänvalvojan oikeudet: ei, osa tarkistuksista ohitettiin"
+
+#: Model/ReportText.cs
+msgid "Время проверки, секунд: {0}"
+msgstr "Tarkistuksen kesto sekunteina: {0}"
+
+#: Model/ReportText.cs
+msgid "Что делать: {0}"
+msgstr "Mitä tehdä: {0}"
+
+#: Model/ReportText.cs
+msgid "Вы отметили это знакомым: {0}"
+msgstr "Merkitsit tämän tutuksi: {0}"
+
+#: Model/ReportText.cs
+msgid "ВСЕ ПРОВЕРКИ"
+msgstr "KAIKKI TARKISTUKSET"
+
+#: Model/ReportText.cs Watch/WatchText.cs
+msgid "Пробел: {0}"
+msgstr "Puute: {0}"
+
+#: Model/StoredText.cs
+msgid "(без имени)"
+msgstr "(ei nimeä)"
+
+#: Model/StoredText.cs
+msgid "HKLM (32-бит)\\{0}"
+msgstr "HKLM (32-bittinen)\\{0}"
+
+#: Model/StoredText.cs
+msgid "Сценарий: {0}"
+msgstr "Komentosarja: {0}"
+
+#: Model/StoredText.cs
+msgid "Службы Windows: {0}"
+msgstr "Windowsin palvelut: {0}"
+
+#: Model/StoredText.cs
+msgid "Яндекс Браузер: {0}"
+msgstr "Yandex Browser: {0}"
+
+#: Native/FilePlace.cs
+msgid "Windows не назвала место файла"
+msgstr "Windows ei ilmoittanut tiedoston sijaintia"
+
+#: Native/SystemTables.cs
+msgid "Таблица соединений меняется быстрее, чем читается"
+msgstr "Yhteystaulukko muuttuu nopeammin kuin sitä ehditään lukea"
+
+#: Native/SystemTables.cs
+msgid "имя неизвестно"
+msgstr "nimi ei tiedossa"
+
+#: Native/SystemTables.cs
+msgid "Windows не отдала список недавних адресов"
+msgstr "Windows ei antanut luetteloa viimeaikaisista osoitteista"
+
+#: Program.cs
+msgid "Программа остановилась из-за ошибки"
+msgstr "Ohjelma pysähtyi virheen vuoksi"
+
+#: Program.cs
+msgid "Не удалось перенести записи прежней версии: {0}"
+msgstr "Edellisen version tietoja ei voitu siirtää: {0}"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве нет программы"
+msgstr "ladatussa arkistotiedostossa ei ole ohjelmaa"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве другая программа или другая версия"
+msgstr "ladatussa arkistotiedostossa on eri ohjelma tai eri versio"
+
+#: Setup/Release.cs
+msgid "GitHub ответил непонятно"
+msgstr "GitHubin vastausta ei voitu tulkita"
+
+#: Setup/Release.cs
+msgid "в выпуске {0} нет файла {1}"
+msgstr "julkaisussa {0} ei ole tiedostoa {1}"
+
+#: Setup/Release.cs
+msgid "файл {0} лежит не там, где должен"
+msgstr "tiedosto {0} ei ole siellä, missä sen pitäisi olla"
+
+#: Setup/Release.cs
+msgid "у файла {0} странный размер"
+msgstr "tiedoston {0} koko on epätavallinen"
+
+#: Setup/Release.cs
+msgid "GitHub не прислал отпечаток файла {0}, без него обновление не проверить"
+msgstr "GitHub ei lähettänyt tiedoston {0} sormenjälkeä, eikä päivitystä voi tarkistaa ilman sitä"
+
+#: Setup/Releases.cs
+msgid "на GitHub пока нет выпусков"
+msgstr "GitHubissa ei ole vielä julkaisuja"
+
+#: Setup/Releases.cs
+msgid "скачанный файл не совпал с выпуском на GitHub, обновление отменено"
+msgstr "ladattu tiedosto ei vastannut GitHubin julkaisua, päivitys peruttiin"
+
+#: Setup/Releases.cs
+msgid "GitHub отправил на чужой адрес: {0}"
+msgstr "GitHub ohjasi vieraaseen osoitteeseen: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub слишком много раз отправил на другой адрес"
+msgstr "GitHub ohjasi toiseen osoitteeseen liian monta kertaa"
+
+#: Setup/Releases.cs
+msgid "GitHub ответил кодом {0}"
+msgstr "GitHub vastasi koodilla {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub прислал больше, чем обещал"
+msgstr "GitHub lähetti enemmän kuin lupasi"
+
+#: Setup/Releases.cs
+msgid "нет связи с GitHub: {0}"
+msgstr "ei yhteyttä GitHubiin: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub не ответил за отведённое время, секунд: {0}"
+msgstr "GitHub ei vastannut määräajassa, sekunteja: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Настройки и наблюдение изменить не удалось: {0}"
+msgstr "Asetuksia ja seurantaa ei voitu muuttaa: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Это окно открыто от имени «{0}», а за компьютером «{1}». Откройте его обычным способом: права администратора Windows спросит сама"
+msgstr "Tämä ikkuna on avattu käyttäjänä ”{0}”, mutta tietokoneen ääressä on ”{1}”. Avaa se tavalliseen tapaan: Windows pyytää järjestelmänvalvojan oikeuksia itse"
+
+#: Setup/SetupWork.cs
+msgid "Программу уже устанавливает, обновляет или удаляет другое окно. Дождитесь его"
+msgstr "Toinen ikkuna on jo asentamassa, päivittämässä tai poistamassa ohjelmaa. Odota, kunnes se on valmis"
+
+#: Setup/SetupWork.cs
+msgid "Windows не дала права администратора"
+msgstr "Windows ei antanut järjestelmänvalvojan oikeuksia"
+
+#: Setup/SetupWork.cs
+msgid "код ошибки {0}"
+msgstr "virhekoodi {0}"
+
+#: Setup/Updater.cs Ui/UpdateState.cs
+msgid "Последняя версия уже стоит"
+msgstr "Uusin versio on jo asennettu"
+
+#: Ui/AskWindow.xaml
+msgid "Не сейчас"
+msgstr "Ei nyt"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить компьютер и проверить его до запуска Windows?"
+msgstr "Käynnistetäänkö tietokone uudelleen ja tarkistetaanko se ennen Windowsin käynnistymistä?"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить и проверить"
+msgstr "Käynnistä uudelleen ja tarkista"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Автономная проверка Защитника смотрит компьютер, пока Windows ещё не запущена: спрятанный вирус в это время не работает. Компьютер перезагрузится почти сразу и будет занят около 15 минут."
+msgstr "Microsoft Defenderin offline-tarkistus tutkii tietokoneen, kun Windows ei ole vielä käynnissä: piilotettu virus ei silloin toimi. Tietokone käynnistyy uudelleen lähes heti ja on varattuna noin 15 minuuttia."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Сохраните файлы и закройте программы. Если диск зашифрован BitLocker, Windows может спросить ключ восстановления: сначала проверьте, что он у вас есть."
+msgstr "Tallenna tiedostosi ja sulje ohjelmat. Jos levyllä on BitLocker-salaus, Windows voi kysyä palautusavainta: varmista ensin, että sinulla on se."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Что нашлось, будет написано в «Безопасности Windows»: «Защита от вирусов и угроз», «Журнал защиты»."
+msgstr "Löydökset näkyvät sovelluksessa ”Windowsin suojaus”: ”Virusten ja uhkien torjunta”, ”Suojaushistoria”."
+
+#: Ui/MainWindow.xaml
+msgid "Подробности"
+msgstr "Lisätiedot"
+
+#: Ui/MainWindow.xaml
+msgid "Что делать:"
+msgstr "Mitä tehdä:"
+
+#: Ui/MainWindow.xaml
+msgid "Показать файл"
+msgstr "Näytä tiedosto"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить на VirusTotal"
+msgstr "Tarkista VirusTotalissa"
+
+#: Ui/MainWindow.xaml
+msgid "Откроется сайт в браузере. Уйдёт только отпечаток файла, не сам файл"
+msgstr "Selaimessa avautuu sivusto. Sinne lähetetään vain tiedoston sormenjälki, ei itse tiedostoa"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/WatchWindow.xaml
+msgid "Что было на компьютере"
+msgstr "Tietokoneen tapahtumat"
+
+#: Ui/MainWindow.xaml Ui/SettingsWindow.xaml
+msgid "Настройки"
+msgstr "Asetukset"
+
+#: Ui/MainWindow.xaml
+msgid "Разделы проверки"
+msgstr "Tarkistuksen osiot"
+
+#: Ui/MainWindow.xaml
+msgid "Обновить"
+msgstr "Päivitä"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить без прав администратора"
+msgstr "Tarkista ilman järjestelmänvalvojan oikeuksia"
+
+#: Ui/MainWindow.xaml Ui/WatchState.cs
+msgid "Остановить"
+msgstr "Pysäytä"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить всё с правами администратора"
+msgstr "Tarkista kaikki järjestelmänvalvojan oikeuksilla"
+
+#: Ui/MainWindow.xaml
+msgid "Сохранить отчёт"
+msgstr "Tallenna raportti"
+
+#: Ui/MainWindow.xaml
+msgid "Безопасность Windows"
+msgstr "Windowsin suojaus"
+
+#: Ui/MainWindow.xaml
+msgid "Здесь запускается полная проверка антивирусом"
+msgstr "Täällä voit käynnistää virustentorjunnan perusteellisen tarkistuksen"
+
+#: Ui/MainWindow.xaml
+msgid "Автономная проверка"
+msgstr "Offline-tarkistus"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Yritä uudelleen"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
+msgstr "Windows ei antanut järjestelmänvalvojan oikeuksia. Voit tehdä tarkistuksen ilman niitä, mutta osa tarkistuksista ohitetaan"
+
+#: Ui/MainWindow.xaml.cs Ui/WatchState.cs
+msgid "Не удалось открыть программу"
+msgstr "Ohjelmaa ei voitu avata"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки: {0}"
+msgstr "Asetuksia ei voitu lukea: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить список для следующего сравнения: {0}"
+msgstr "Luetteloa ei voitu tallentaa seuraavaa vertailua varten: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки"
+msgstr "Asetuksia ei voitu lukea"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора, без них автономная проверка не начнётся"
+msgstr "Windows ei antanut järjestelmänvalvojan oikeuksia, eikä offline-tarkistus käynnisty ilman niitä"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Куда сохранить отчёт"
+msgstr "Raportin tallennuspaikka"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Текстовый файл"
+msgstr "Tekstitiedosto"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось сохранить отчёт"
+msgstr "Raporttia ei voitu tallentaa"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось скопировать отчёт"
+msgstr "Raporttia ei voitu kopioida"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Файла уже нет на диске: {0}"
+msgstr "Tiedostoa ei ole enää levyllä: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть папку"
+msgstr "Kansiota ei voitu avata"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть сайт VirusTotal"
+msgstr "VirusTotal-sivustoa ei voitu avata"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось снять отметку"
+msgstr "Merkintää ei voitu poistaa"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить отметку"
+msgstr "Merkintää ei voitu tallentaa"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть {0}"
+msgstr "Ei voitu avata: {0}"
+
+#: Ui/PastState.cs Ui/PastWindow.xaml
+msgid "Без вас"
+msgstr "Poissa ollessasi"
+
+#: Ui/PastState.cs
+msgid "Всё"
+msgstr "Kaikki"
+
+#: Ui/PastState.cs
+msgid "За это время записей нет"
+msgstr "Tältä ajalta ei ole merkintöjä"
+
+#: Ui/PastState.cs
+msgid "Здесь будет то, что началось, пока за компьютером никого не было. Это знает только наблюдение: пока оно выключено, список пуст"
+msgstr "Tässä näkyy se, mikä alkoi, kun kukaan ei ollut tietokoneen ääressä. Vain seuranta tietää tämän: kun se ei ole käytössä, luettelo on tyhjä"
+
+#: Ui/PastState.cs
+msgid "Странное"
+msgstr "Poikkeavat"
+
+#: Ui/PastState.cs
+msgid "Ничего странного за это время не записано"
+msgstr "Mitään poikkeavaa ei ole kirjattu tältä ajalta"
+
+#: Ui/PastState.cs
+msgid "Журналы Windows, следы запусков и записи наблюдения, дней: {0}"
+msgstr "Windowsin lokit, käynnistysten jäljet ja seurannan merkinnät, päiviä: {0}"
+
+#: Ui/PastState.cs
+msgid "Входы по сети и новые учётные записи Windows показывает только администратору: они появятся здесь после полной проверки"
+msgstr "Windows näyttää verkkokirjautumiset ja uudet käyttäjätilit vain järjestelmänvalvojalle: ne ilmestyvät tähän täyden tarkistuksen jälkeen"
+
+#: Ui/PastState.cs
+msgid "Прочитано не всё: {0}"
+msgstr "Kaikkea ei saatu luettua: {0}"
+
+#: Ui/PastState.cs
+msgid "Историю прочитать не удалось: {0}"
+msgstr "Historiaa ei voitu lukea: {0}"
+
+#: Ui/PastState.cs
+msgid "Сегодня"
+msgstr "Tänään"
+
+#: Ui/PastState.cs
+msgid "Вчера"
+msgstr "Eilen"
+
+#: Ui/PastWindow.xaml
+msgid "Какие события показать"
+msgstr "Näytettävät tapahtumat"
+
+#: Ui/PastWindow.xaml
+msgid "Показывать обычные запуски программ"
+msgstr "Näytä tavalliset ohjelmien käynnistykset"
+
+#: Ui/PastWindow.xaml Watch/WatchText.cs
+msgid "События"
+msgstr "Tapahtumat"
+
+#: Ui/PastWindow.xaml
+msgid "Читаю журналы Windows, это несколько секунд"
+msgstr "Luetaan Windowsin lokeja, tämä kestää muutaman sekunnin"
+
+#: Ui/Screen.cs
+msgid "{0}, требуют внимания: {1}"
+msgstr "{0}, vaatii huomiota: {1}"
+
+#: Ui/Screen.cs
+msgid "Снова предупреждать"
+msgstr "Varoita taas"
+
+#: Ui/Screen.cs
+msgid "Я это знаю"
+msgstr "Tunnen tämän"
+
+#: Ui/Screen.cs
+msgid "Пункт вернётся в «Требует внимания»"
+msgstr "Kohta palaa osioon ”Vaatii huomiota”"
+
+#: Ui/Screen.cs
+msgid "Пункт уйдёт из «Требует внимания». Если файл или запись изменится, предупреждение вернётся"
+msgstr "Kohta poistuu osiosta ”Vaatii huomiota”. Jos tiedosto tai kohteen tiedot muuttuvat, varoitus palaa"
+
+#: Ui/Screen.cs
+msgid "Вы отметили это знакомым {0}. Если файл или запись изменится, предупреждение вернётся"
+msgstr "Merkitsit tämän tutuksi {0}. Jos tiedosto tai kohteen tiedot muuttuvat, varoitus palaa"
+
+#: Ui/Screen.cs
+msgid "Снять отметку можно после проверки с правами администратора"
+msgstr "Merkinnän voi poistaa järjestelmänvalvojan oikeuksilla tehdyn tarkistuksen jälkeen"
+
+#: Ui/Screen.cs
+msgid "Сайт открылся в браузере. Вверху страницы видно, сколько антивирусов считают файл опасным. «Item not found» значит, что этот файл там ещё не проверяли: это не «вирус» и не «чисто», решает, знаком ли он вам"
+msgstr "Sivusto avautui selaimeen. Sivun yläosassa näkyy, kuinka moni virustentorjuntaohjelma pitää tiedostoa vaarallisena. ”Item not found” tarkoittaa, ettei tätä tiedostoa ole vielä tarkistettu siellä: tulos ei ole ”virus” eikä ”puhdas”, vaan ratkaisevaa on, onko tiedosto sinulle tuttu"
+
+#: Ui/Screen.cs
+msgid "Не удалось посмотреть: {0}"
+msgstr "Tarkistaminen ei onnistunut: {0}"
+
+#: Ui/Screen.cs
+msgid "Требует внимания"
+msgstr "Vaatii huomiota"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой. Если отчёт нужен, сначала сохраните его"
+msgstr "Ohjelma sulkeutuu ja avautuu uutena versiona. Jos tarvitset raportin, tallenna se ensin"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой"
+msgstr "Ohjelma sulkeutuu ja avautuu uutena versiona"
+
+#: Ui/Screen.cs
+msgid "Начать проверку"
+msgstr "Aloita tarkistus"
+
+#: Ui/Screen.cs
+msgid "Начать полную проверку"
+msgstr "Aloita täysi tarkistus"
+
+#: Ui/Screen.cs
+msgid "Скопировано"
+msgstr "Kopioitu"
+
+#: Ui/Screen.cs
+msgid "Скопировать"
+msgstr "Kopioi"
+
+#: Ui/Screen.cs
+msgid "Проверим, нет ли чужого доступа и майнеров"
+msgstr "Etsitään merkkejä ulkopuolisten pääsystä ja kryptolouhijoista"
+
+#: Ui/Screen.cs
+msgid "Идёт проверка"
+msgstr "Tarkistus on käynnissä"
+
+#: Ui/Screen.cs
+msgid "Каждая клетка ниже: одна проверка. Обычно все вместе занимают меньше минуты"
+msgstr "Jokainen alla oleva ruutu on yksi tarkistus. Yleensä kaikki yhdessä kestävät alle minuutin"
+
+#: Ui/Screen.cs
+msgid "Готово {0} из {1}. Компьютером можно пользоваться, но лучше ничего тяжёлого не запускать"
+msgstr "Valmiina {0}/{1}. Voit käyttää tietokonetta, mutta on parempi olla käynnistämättä mitään raskasta"
+
+#: Ui/Screen.cs
+msgid "Программа только смотрит: ничего не удаляет и не меняет настройки без вашей просьбы. Сведения о компьютере она никуда не отправляет, в интернет выходит только узнать о новой версии, и это можно выключить в настройках. Если что-то найдётся, она объяснит, что это и что делать."
+msgstr "Ohjelma vain katsoo: se ei poista mitään eikä muuta asetuksia, ellet pyydä. Se ei lähetä tietoja tietokoneesta minnekään. Internetiin se ottaa yhteyden vain selvittääkseen, onko uutta versiota, ja tämän voi poistaa käytöstä asetuksissa. Jos jotain löytyy, ohjelma kertoo, mistä on kyse ja mitä tehdä."
+
+#: Ui/Screen.cs
+msgid "Все файлы подряд она не проверяет, это делает антивирус. Здесь видно, кто управляет компьютером, что запущено, что прячется или уже закрылось, что запускается само и что отключено в защите. У себя программа запоминает список автозапуска, программ и учётных записей, чтобы в следующий раз показать новое."
+msgstr "Ohjelma ei käy läpi kaikkia tiedostoja, sen tekee virustentorjunta. Täällä näet, kuka ohjaa tietokonetta, mitä on käynnissä, mikä piileskelee tai on jo sulkeutunut, mikä käynnistyy itsestään ja mitä suojauksesta on poistettu käytöstä. Ohjelma tallentaa itselleen luettelon käynnistysmerkinnöistä, ohjelmista ja käyttäjätileistä, jotta se voi seuraavalla kerralla näyttää, mikä on uutta."
+
+#: Ui/Screen.cs
+msgid "Майнер может включаться, только когда вас нет, а чужое подключение длится минуты. Для этого есть «Наблюдение» слева внизу: включите его, и о подозрительном программа сообщит сразу."
+msgstr "Kryptolouhija saattaa käynnistyä vasta, kun olet poissa, ja ulkopuolisen yhteys kestää vain minuutteja. Tätä varten vasemmalla alhaalla on ”Seuranta”: ota se käyttöön, niin ohjelma ilmoittaa epäilyttävistä asioista heti."
+
+#: Ui/Screen.cs
+msgid "Для полной проверки Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи. Без прав администратора часть проверок будет пропущена, об этом будет написано."
+msgstr "Täyttä tarkistusta varten Windows kysyy lupaa ja ilmoittaa, että julkaisija on tuntematon: ohjelmalla ei ole maksullista digitaalista allekirjoitusta. Ilman järjestelmänvalvojan oikeuksia osa tarkistuksista ohitetaan, ja ohjelma kertoo siitä."
+
+#: Ui/Screen.cs
+msgid "В отчёте есть имена программ и папок. Показывайте его только тем, кому доверяете"
+msgstr "Raportissa on ohjelmien ja kansioiden nimiä. Näytä se vain ihmisille, joihin luotat"
+
+#: Ui/Screen.cs
+msgid "Права администратора есть"
+msgstr "Järjestelmänvalvojan oikeudet käytössä"
+
+#: Ui/Screen.cs
+msgid "Запущена без прав администратора"
+msgstr "Käynnistetty ilman järjestelmänvalvojan oikeuksia"
+
+#: Ui/Screen.cs
+msgid "Неизвестно"
+msgstr "Ei tiedossa"
+
+#: Ui/Screen.cs
+msgid "Включено"
+msgstr "Käytössä"
+
+#: Ui/Screen.cs
+msgid "Выключено"
+msgstr "Ei käytössä"
+
+#: Ui/Screen.cs
+msgid "Защитник проверит компьютер до запуска Windows. Понадобится перезагрузка, перед ней программа спросит"
+msgstr "Microsoft Defender tarkistaa tietokoneen ennen Windowsin käynnistymistä. Se vaatii uudelleenkäynnistyksen, ja ohjelma kysyy luvan ennen sitä"
+
+#: Ui/Screen.cs
+msgid "Защитник Windows выключен или его заменяет другой антивирус"
+msgstr "Microsoft Defender ei ole käytössä tai sen korvaa toinen virustentorjuntaohjelma"
+
+#: Ui/Screen.cs
+msgid "Защитник согласился на автономную проверку. Компьютер сейчас перезагрузится"
+msgstr "Microsoft Defender hyväksyi offline-tarkistuksen. Tietokone käynnistyy nyt uudelleen"
+
+#: Ui/Screen.cs
+msgid "Защитник не начал автономную проверку, код {0}. Так бывает, когда работает другой антивирус или отключена среда восстановления Windows. Попробуйте начать её сами: «Безопасность Windows», «Защита от вирусов и угроз», «Параметры сканирования»"
+msgstr "Microsoft Defender ei aloittanut offline-tarkistusta, koodi {0}. Näin käy, kun käytössä on toinen virustentorjuntaohjelma tai Windowsin palautusympäristö on poistettu käytöstä. Yritä aloittaa tarkistus itse: ”Windowsin suojaus”, ”Virusten ja uhkien torjunta”, ”Tarkistusasetukset”"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: ничего опасного и подозрительного не нашлось. Подробности по каждой проверке есть в разделах слева"
+msgstr "Täällä on tyhjää: mitään vaarallista tai epäilyttävää ei löytynyt. Jokaisen tarkistuksen tiedot ovat vasemmalla olevissa osioissa"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: всё, что нашлось, вы отметили знакомым. Снять отметку можно в разделах слева"
+msgstr "Täällä on tyhjää: olet merkinnyt kaiken löytyneen tutuksi. Merkinnän voi poistaa vasemmalla olevissa osioissa"
+
+#: Ui/Screen.cs
+msgid "То, что вы отметили знакомым, осталось в разделах слева. Там отметку можно снять"
+msgstr "Tutuiksi merkitsemäsi kohteet ovat edelleen vasemmalla olevissa osioissa. Siellä merkinnän voi poistaa"
+
+#: Ui/SettingsState.cs
+msgid "Открываю заново"
+msgstr "Avataan uudelleen"
+
+#: Ui/SettingsState.cs
+msgid "Открыть заново"
+msgstr "Avaa uudelleen"
+
+#: Ui/SettingsState.cs
+msgid "Чтобы сменить язык, программа откроется заново."
+msgstr "Ohjelma avautuu uudelleen, jotta kieli vaihtuu."
+
+#: Ui/SettingsState.cs
+msgid "Результаты этой проверки закроются: если они нужны, сначала сохраните отчёт."
+msgstr "Tämän tarkistuksen tulokset sulkeutuvat: jos tarvitset niitä, tallenna raportti ensin."
+
+#: Ui/SettingsState.cs
+msgid "Программа спросит у GitHub номер последней версии. Сведения о компьютере она не передаёт"
+msgstr "Ohjelma kysyy GitHubista uusimman version numeroa. Se ei lähetä tietoja tietokoneesta"
+
+#: Ui/SettingsState.cs Ui/SetupState.cs
+msgid "Версия {0}"
+msgstr "Versio {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сохранить настройку: {0}"
+msgstr "Asetusta ei voitu tallentaa: {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сменить язык: {0}"
+msgstr "Kieltä ei voitu vaihtaa: {0}"
+
+#: Ui/SettingsWindow.xaml
+msgid "Язык"
+msgstr "Kieli"
+
+#: Ui/SettingsWindow.xaml
+msgid "Узнавать о новых версиях"
+msgstr "Tarkista uudet versiot"
+
+#: Ui/SettingsWindow.xaml
+msgid "Проверить сейчас"
+msgstr "Tarkista nyt"
+
+#: Ui/SetupState.cs
+msgid "Выберите язык"
+msgstr "Valitse kieli"
+
+#: Ui/SetupState.cs
+msgid "Удалить программу?"
+msgstr "Poistetaanko ohjelma?"
+
+#: Ui/SetupState.cs
+msgid "Устанавливаю"
+msgstr "Asennetaan"
+
+#: Ui/SetupState.cs
+msgid "Обновляю"
+msgstr "Päivitetään"
+
+#: Ui/SetupState.cs
+msgid "Удаляю"
+msgstr "Poistetaan"
+
+#: Ui/SetupState.cs
+msgid "Программа установлена"
+msgstr "Ohjelma on asennettu"
+
+#: Ui/SetupState.cs
+msgid "Программа обновлена"
+msgstr "Ohjelma on päivitetty"
+
+#: Ui/SetupState.cs
+msgid "Программа удалена"
+msgstr "Ohjelma on poistettu"
+
+#: Ui/SetupState.cs
+msgid "Установить не получилось"
+msgstr "Asennus ei onnistunut"
+
+#: Ui/SetupState.cs
+msgid "Обновить не получилось"
+msgstr "Päivitys ei onnistunut"
+
+#: Ui/SetupState.cs
+msgid "Удалить не получилось"
+msgstr "Poistaminen ei onnistunut"
+
+#: Ui/SetupState.cs
+msgid "С компьютера уйдут программа, ярлыки и наблюдение"
+msgstr "Tietokoneesta poistetaan ohjelma, pikakuvakkeet ja seuranta"
+
+#: Ui/SetupState.cs
+msgid "Эта версия уже стоит, она будет установлена заново"
+msgstr "Tämä versio on jo asennettu, se asennetaan uudelleen"
+
+#: Ui/SetupState.cs
+msgid "Сейчас стоит версия {0}, вместо неё будет {1}"
+msgstr "Nyt asennettuna on versio {0}, sen tilalle tulee {1}"
+
+#: Ui/SetupState.cs
+msgid "Это займёт несколько секунд"
+msgstr "Tämä kestää muutaman sekunnin"
+
+#: Ui/SetupState.cs
+msgid "Спрашиваю у GitHub последнюю версию"
+msgstr "Kysytään uusinta versiota GitHubista"
+
+#: Ui/SetupState.cs
+msgid "Скачано {0:P0}"
+msgstr "Ladattu {0:P0}"
+
+#: Ui/SetupState.cs
+msgid "Она есть в меню «Пуск». Что она проверит:"
+msgstr "Löydät sen Käynnistä-valikosta. Tarkistettavat asiat:"
+
+#: Ui/SetupState.cs
+msgid "Наблюдать за компьютером"
+msgstr "Seuraa tietokonetta"
+
+#: Ui/SetupState.cs
+msgid "Значок у часов включается вместе с Windows и предупреждает о майнере или чужом входе"
+msgstr "Kellon vieressä oleva kuvake käynnistyy Windowsin mukana ja varoittaa kryptolouhijasta tai ulkopuolisen kirjautumisesta"
+
+#: Ui/SetupState.cs
+msgid "Ярлык на рабочем столе"
+msgstr "Pikakuvake työpöydälle"
+
+#: Ui/SetupState.cs
+msgid "Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи"
+msgstr "Windows kysyy lupaa ja ilmoittaa, että julkaisija on tuntematon: ohjelmalla ei ole maksullista digitaalista allekirjoitusta"
+
+#: Ui/SetupState.cs
+msgid "Удалить и записи программы"
+msgstr "Poista myös ohjelman tallentamat tiedot"
+
+#: Ui/SetupState.cs
+msgid "Журнал наблюдения, отметки «Я это знаю» и настройки"
+msgstr "Seurantaloki, ”Tunnen tämän” -merkinnät ja asetukset"
+
+#: Ui/SetupState.cs
+msgid "Установить"
+msgstr "Asenna"
+
+#: Ui/SetupState.cs
+msgid "Удалить"
+msgstr "Poista"
+
+#: Ui/SetupState.cs
+msgid "Открыть"
+msgstr "Avaa"
+
+#: Ui/SetupState.cs
+msgid "Отмена"
+msgstr "Peruuta"
+
+#: Ui/SetupState.cs
+msgid "Закрыть"
+msgstr "Sulje"
+
+#: Ui/SetupState.cs
+msgid "Вы отменили обновление, программа осталась прежней"
+msgstr "Peruutit päivityksen, ohjelma pysyi ennallaan"
+
+#: Ui/UpdateState.cs
+msgid "Вышла версия {0}"
+msgstr "Versio {0} on julkaistu"
+
+#: Ui/UpdateState.cs
+msgid "Спрашиваю у GitHub"
+msgstr "Kysytään GitHubista"
+
+#: Ui/UpdateState.cs
+msgid "Узнать о новой версии не удалось: {0}"
+msgstr "Tietoa uudesta versiosta ei saatu: {0}"
+
+#: Ui/UpdateState.cs
+msgid "Обновление не началось: {0}"
+msgstr "Päivitys ei alkanut: {0}"
+
+#: Ui/WatchState.cs
+msgid "Наблюдение включено"
+msgstr "Seuranta on käytössä"
+
+#: Ui/WatchState.cs
+msgid "Проверка видит только то, что происходит сейчас. Наблюдение помнит и то, что было без вас"
+msgstr "Tarkistus näkee vain sen, mitä tapahtuu nyt. Seuranta muistaa myös sen, mitä tapahtui poissa ollessasi"
+
+#: Ui/WatchState.cs
+msgid "Последняя запись сделана в {0}. Если за несколько минут не появится новая, остановите наблюдение и включите снова"
+msgstr "Viimeisin merkintä on tehty kello {0}. Jos uutta ei ilmesty muutamassa minuutissa, pysäytä seuranta ja ota se uudelleen käyttöön"
+
+#: Ui/WatchState.cs
+msgid "Первые записи появятся через минуту. Если их нет дольше пяти минут, журнал не записывается: остановите наблюдение и включите снова"
+msgstr "Ensimmäiset merkinnät ilmestyvät minuutin kuluttua. Jos niitä ei näy yli viiteen minuuttiin, lokia ei tallenneta: pysäytä seuranta ja ota se uudelleen käyttöön"
+
+#: Ui/WatchState.cs
+msgid "Сегодня записано {0}, программ замечено: {1}"
+msgstr "Tänään tallennettu {0}, havaittuja ohjelmia: {1}"
+
+#: Ui/WatchState.cs
+msgid "Ничего странного"
+msgstr "Ei mitään poikkeavaa"
+
+#: Ui/WatchState.cs
+msgid "Программа сидит у часов и записывает, что запускалось, что выходило в интернет и что нагружало компьютер, пока вас не было. Сообщает только о подозрительном: о майнере, чужом подключении, выключенной защите."
+msgstr "Ohjelma on kellon vieressä ja kirjaa, mitä käynnistettiin, mikä oli yhteydessä internetiin ja mikä kuormitti tietokonetta poissa ollessasi. Se ilmoittaa vain epäilyttävistä asioista: kryptolouhijasta, ulkopuolisen yhteydestä tai suojauksen poistumisesta käytöstä."
+
+#: Ui/WatchState.cs
+msgid "Журнал хранится только на этом компьютере, дней: {0}. Пароли в командах программа старается скрыть."
+msgstr "Lokia säilytetään vain tässä tietokoneessa, päiviä: {0}. Ohjelma yrittää piilottaa komennoissa olevat salasanat."
+
+#: Ui/WatchState.cs
+msgid "Если значка у часов не видно, он спрятан под стрелкой."
+msgstr "Jos kuvaketta ei näy kellon vieressä, se on piilossa nuolen alla."
+
+#: Ui/WatchState.cs
+msgid "После перезагрузки наблюдение включится само"
+msgstr "Uudelleenkäynnistyksen jälkeen seuranta käynnistyy itsestään"
+
+#: Ui/WatchState.cs
+msgid "Без этой отметки после перезагрузки наблюдение придётся включать снова"
+msgstr "Jos tätä ei ole valittu, seuranta on otettava uudelleenkäynnistyksen jälkeen taas käyttöön"
+
+#: Ui/WatchState.cs
+msgid "Сегодня в журнале есть пробелы: {0}"
+msgstr "Tämän päivän lokissa on aukkoja: {0}"
+
+#: Ui/WatchState.cs
+msgid "Включается"
+msgstr "Otetaan käyttöön"
+
+#: Ui/WatchState.cs
+msgid "Включить наблюдение"
+msgstr "Ota seuranta käyttöön"
+
+#: Ui/WatchState.cs
+msgid "Останавливается"
+msgstr "Pysäytetään"
+
+#: Ui/WatchState.cs
+msgid "Не удалось узнать, работает ли наблюдение"
+msgstr "Ei saatu selville, onko seuranta toiminnassa"
+
+#: Ui/WatchState.cs
+msgid "Не удалось включить наблюдение"
+msgstr "Seurantaa ei voitu ottaa käyttöön"
+
+#: Ui/WatchState.cs
+msgid "Не удалось остановить наблюдение"
+msgstr "Seurantaa ei voitu pysäyttää"
+
+#: Ui/WatchState.cs
+msgid "Не удалось изменить автозапуск"
+msgstr "Automaattista käynnistystä ei voitu muuttaa"
+
+#: Ui/WatchState.cs
+msgid "Не удалось открыть журнал"
+msgstr "Lokia ei voitu avata"
+
+#: Ui/WatchTray.cs
+msgid "Проверка ПК: идёт наблюдение"
+msgstr "PC Check: seuranta käynnissä"
+
+#: Ui/WatchTray.cs
+msgid "Наблюдение остановилось из-за ошибки"
+msgstr "Seuranta pysähtyi virheen vuoksi"
+
+#: Ui/WatchWindow.xaml Watch/WatchNews.cs
+msgid "Странное за сегодня"
+msgstr "Poikkeavaa tänään"
+
+#: Ui/WatchWindow.xaml
+msgid "Проверить компьютер"
+msgstr "Tarkista tietokone"
+
+#: Ui/WatchWindow.xaml
+msgid "Открыть журнал"
+msgstr "Avaa loki"
+
+#: Ui/WatchWindow.xaml
+msgid "Включать вместе с Windows"
+msgstr "Käynnistä Windowsin mukana"
+
+#: Watch/WatchControl.cs
+msgid "Программа сейчас работает от имени «{0}», а за компьютером «{1}». Откройте её обычным способом, без прав администратора, и управляйте наблюдением оттуда"
+msgstr "Ohjelma toimii nyt käyttäjänä ”{0}”, mutta tietokoneen ääressä on ”{1}”. Avaa ohjelma tavalliseen tapaan ilman järjestelmänvalvojan oikeuksia ja hallitse seurantaa sieltä"
+
+#: Watch/WatchControl.cs
+msgid "Программа открыта с флешки или из сети: пропадёт этот диск, оборвётся и наблюдение. Скопируйте её на диск компьютера и откройте оттуда"
+msgstr "Ohjelma on avattu USB-muistitikulta tai verkosta: jos tämä levy ei ole enää käytettävissä, myös seuranta katkeaa. Kopioi ohjelma tietokoneen levylle ja avaa se sieltä"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не ответило за отведённое время, секунд: {0}"
+msgstr "seuranta ei vastannut määräajassa, sekunteja: {0}"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не закрылось за отведённое время, секунд: {0}"
+msgstr "seuranta ei sulkeutunut määräajassa, sekunteja: {0}"
+
+#: Watch/WatchControl.cs
+msgid "рабочий стол Windows не отвечает"
+msgstr "Windowsin työpöytä ei vastaa"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал наблюдения не записывается"
+msgstr "Seurantalokia ei tallenneta"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал за {0} пока не записан"
+msgstr "Päivän {0} lokia ei ole vielä tallennettu"
+
+#: Watch/WatchJournal.cs
+msgid "Старые записи остались на диске"
+msgstr "Vanhat merkinnät jäivät levylle"
+
+#: Watch/WatchRecorder.cs
+msgid "{0}, компьютер {1}"
+msgstr "{0}, tietokone {1}"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много разных программ, записаны только первые: {0}"
+msgstr "Liian monta eri ohjelmaa, vain ensimmäiset on kirjattu: {0}"
+
+#: Watch/WatchRecorder.cs
+msgid "и другие, они не записаны"
+msgstr "ja muita, niitä ei ole kirjattu"
+
+#: Watch/WatchRecorder.cs
+msgid "Windows не отдаёт загрузку видеокарты"
+msgstr "Windows ei anna tietoja näytönohjaimen kuormituksesta"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много однотипных событий за день, записаны только первые: {0}"
+msgstr "Liian monta samanlaista tapahtumaa päivän aikana, vain ensimmäiset on kirjattu: {0}"
+
+#: Watch/WatchStore.cs
+msgid "прежняя запись этого дня отложена в файл «{0}»"
+msgstr "kyseisen päivän aiempi loki siirrettiin tiedostoon ”{0}”"
+
+#: Watch/WatchStore.cs
+msgid "Проверка идёт от имени «{0}», поэтому журнал наблюдения пользователя «{1}» отсюда не виден. Повторите проверку без прав администратора"
+msgstr "Tarkistus on käynnissä käyttäjänä ”{0}”, joten käyttäjän ”{1}” seurantaloki ei näy täältä. Tee tarkistus uudelleen ilman järjestelmänvalvojan oikeuksia"
+
+#: Watch/WatchStore.cs
+msgid "Старые записи наблюдения остались на диске: {0}"
+msgstr "Vanhat seurannan tiedot jäivät levylle: {0}"
+
+#: Watch/WatchStore.cs
+msgid "не удаляется старый журнал «{0}»"
+msgstr "vanhaa lokia ”{0}” ei voi poistaa"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала не открылся"
+msgstr "lokitiedostoa ei voitu avata"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала испорчен"
+msgstr "lokitiedosto on vioittunut"
+
+#: Watch/WatchText.cs
+msgid "Проверка ПК: журнал наблюдения"
+msgstr "PC Check: seurantaloki"
+
+#: Watch/WatchText.cs
+msgid "Записан {0}. Хранится только на этом компьютере, дни старше {1} удаляются сами"
+msgstr "Tallennettu {0}. Säilytetään vain tässä tietokoneessa, yli {1} päivää vanhat merkinnät poistetaan automaattisesti"
+
+#: Watch/WatchText.cs
+msgid "Программа смотрит раз в две секунды: то, что живёт меньше, могло сюда не попасть. Пароли в командах заменены звёздочками, насколько программа смогла их узнать"
+msgstr "Ohjelma katsoo kahden sekunnin välein: lyhyempi toiminta on voinut jäädä kirjaamatta. Komentojen salasanat on korvattu tähdillä siltä osin kuin ohjelma pystyi tunnistamaan ne"
+
+#: Watch/WatchText.cs
+msgid "Записей пока нет"
+msgstr "Merkintöjä ei vielä ole"
+
+#: Watch/WatchText.cs
+msgid "{0}, наблюдение шло {1}"
+msgstr "{0}, seuranta kesti {1}"
+
+#: Watch/WatchText.cs
+msgid "экран был заблокирован"
+msgstr "näyttö oli lukittu"
+
+#: Watch/WatchText.cs
+msgid "Выходили в интернет, пока вас не было"
+msgstr "Yhteydessä internetiin poissa ollessasi"
+
+#: Watch/WatchText.cs
+msgid "Все программы: {0}"
+msgstr "Kaikki ohjelmat: {0}"
+
+#: Watch/WatchText.cs
+msgid "запусков: {0}"
+msgstr "käynnistyksiä: {0}"
+
+#: Watch/WatchText.cs
+msgid "запущена раньше"
+msgstr "käynnistetty jo aiemmin"
+
+#: Watch/WatchText.cs
+msgid "без подписи"
+msgstr "ei allekirjoitusta"
+
+#: Watch/WatchText.cs
+msgid "подпись проверить не удалось"
+msgstr "allekirjoitusta ei voitu tarkistaa"
+
+#: Watch/WatchText.cs
+msgid "команда запуска не видна"
+msgstr "käynnistyskomento ei näy"
+
+#: Watch/Watcher.cs
+msgid "часть времени Windows не отвечала: {0}"
+msgstr "osan ajasta Windows ei vastannut: {0}"
+
+#: Watch/Watcher.cs
+msgid "автозапуск и защиту сравнить не удалось: {0}"
+msgstr "automaattista käynnistystä ja suojausta ei voitu vertailla: {0}"

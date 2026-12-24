@@ -1,0 +1,3710 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: ro\n"
+
+#: Checks/Catalog.cs
+msgid "Удалённый рабочий стол Chrome"
+msgstr "Desktop la distanță Chrome"
+
+#: Checks/Catalog.cs
+msgid "Быстрая помощь Windows"
+msgstr "Asistență rapidă Windows"
+
+#: Checks/Catalog.cs
+msgid "Удалённый помощник Windows"
+msgstr "Asistență la distanță Windows"
+
+#: Checks/Catalog.cs
+msgid "Служба PsExec появляется, когда на компьютере удалённо выполняли команды."
+msgstr "Serviciul PsExec apare atunci când pe computer s-au executat comenzi de la distanță."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Если ему разрешено управление компьютером, он сам двигает мышь и открывает окна."
+msgstr "Asistent AI. Dacă are permisiunea de a controla computerul, acesta mișcă singur mouse-ul și deschide ferestre."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Может сам запускать программы и команды, а с разрешения и управлять окнами."
+msgstr "Asistent AI. Poate porni singur programe și comenzi, iar cu permisiune poate controla și ferestrele."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Режим агента может сам работать в окнах и браузере."
+msgstr "Asistent AI. În modul agent poate lucra singur în ferestre și în browser."
+
+#: Checks/Catalog.cs
+msgid "Выполняет сценарии, которые нажимают клавиши и двигают мышь."
+msgstr "Programul rulează scripturi care apasă taste și mișcă mouse-ul."
+
+#: Checks/Catalog.cs
+msgid "Выполняет записанные действия с мышью и окнами."
+msgstr "Programul execută acțiuni înregistrate cu mouse-ul și cu ferestrele."
+
+#: Checks/Catalog.cs
+msgid "Запись макросов"
+msgstr "Înregistrare de macrocomenzi"
+
+#: Checks/Catalog.cs
+msgid "Повторяет записанные движения мыши."
+msgstr "Programul repetă mișcările înregistrate ale mouse-ului."
+
+#: Checks/Catalog.cs
+msgid "Мышь без границ"
+msgstr "Mouse Without Borders"
+
+#: Checks/Catalog.cs
+msgid "Одна мышь на несколько компьютеров: курсором можно управлять с соседнего."
+msgstr "Un singur mouse pentru mai multe computere: cursorul poate fi controlat de la computerul alăturat."
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в автозагрузке"
+msgstr "Nou la pornirea automată"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в планировщике заданий"
+msgstr "Nou în Planificatorul de activități"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое среди служб"
+msgstr "Nou printre servicii"
+
+#: Checks/ChangeChecks.cs
+msgid "Новые установленные программы"
+msgstr "Programe nou instalate"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в учётных записях"
+msgstr "Nou la conturile de utilizator"
+
+#: Checks/ChangeChecks.cs
+msgid "автозагрузка"
+msgstr "pornire automată"
+
+#: Checks/ChangeChecks.cs
+msgid "планировщик заданий"
+msgstr "planificator de activități"
+
+#: Checks/ChangeChecks.cs
+msgid "службы"
+msgstr "servicii"
+
+#: Checks/ChangeChecks.cs
+msgid "установленные программы"
+msgstr "programe instalate"
+
+#: Checks/ChangeChecks.cs
+msgid "учётные записи"
+msgstr "conturi de utilizator"
+
+#: Checks/ChangeChecks.cs
+msgid "Сравнить пока не с чем"
+msgstr "Deocamdată nu există termen de comparație"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере с правами администратора"
+msgstr "Este prima verificare pe acest computer cu drepturi de administrator"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере"
+msgstr "Este prima verificare pe acest computer"
+
+#: Checks/ChangeChecks.cs
+msgid "Повторите проверку через несколько дней: здесь появится всё, что добавилось в автозапуск, программы и учётные записи"
+msgstr "Repetați verificarea peste câteva zile: aici va apărea tot ce s-a adăugat la pornirea automată, la programe și la conturi"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Через новую или усиленную учётную запись можно вернуться на компьютер, даже если вы сменили свой пароль"
+msgstr "Printr-un cont nou sau printr-unul care a primit drepturi în plus, cineva poate intra din nou în computer chiar dacă v-ați schimbat parola"
+
+#: Checks/ChangeChecks.cs
+msgid "При прошлых проверках этого не было. Сверьте с тем, что вы ставили и обновляли"
+msgstr "La verificările anterioare nu exista. Comparați cu ce ați instalat și ce ați actualizat"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз список прочитался не весь, поэтому часть могла быть и раньше"
+msgstr "Data trecută lista nu a putut fi citită în întregime, de aceea este posibil ca o parte să fi existat și înainte"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Если вы никого не добавляли, отключите интернет и удалите лишнего: Параметры, Учётные записи"
+msgstr "Dacă nu ați adăugat pe nimeni, deconectați computerul de la internet și eliminați contul în plus: Setări, Conturi"
+
+#: Checks/ChangeChecks.cs
+msgid "Незнакомое найдите в других разделах отчёта: там написано, что это за файл"
+msgstr "Dacă nu recunoașteți ceva, căutați-l în celelalte secțiuni ale raportului: acolo scrie ce fel de fișier este"
+
+#: Checks/ChangeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "И ещё {0}"
+msgstr "Și încă {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз не прочиталось, сравнить не с чем: {0}"
+msgstr "Data trecută nu s-au putut citi, deci nu există termen de comparație: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "Нового в автозапуске, программах и учётных записях нет. Прошлая проверка: {0}"
+msgstr "Nu a apărut nimic nou la pornirea automată, la programe și la conturi. Verificarea anterioară: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "без подписи издателя"
+msgstr "fără semnătura editorului"
+
+#: Checks/ChangeChecks.cs
+msgid "изменились параметры запуска"
+msgstr "parametrii de pornire s-au modificat"
+
+#: Checks/ChangeChecks.cs
+msgid "раньше было: {0}"
+msgstr "înainte era: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "замечено {0}"
+msgstr "observat: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "включена"
+msgstr "activat"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена"
+msgstr "dezactivat"
+
+#: Checks/ChangeChecks.cs
+msgid "включена, администратор"
+msgstr "activat, administrator"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена, администратор"
+msgstr "dezactivat, administrator"
+
+#: Checks/CheckList.cs
+msgid "Посмотреть не удалось"
+msgstr "Nu s-a putut examina"
+
+#: Checks/CheckList.cs
+msgid "Ошибка программы: {0}, {1}"
+msgstr "Eroare de program: {0}, {1}"
+
+#: Checks/CheckList.cs
+msgid "Проверено не полностью, в видимой части чисто"
+msgstr "Verificare incompletă, partea vizibilă este curată"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml
+msgid "Что нового"
+msgstr "Ce este nou"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Удалённое управление"
+msgstr "Control la distanță"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Майнеры"
+msgstr "Mineri cripto"
+
+#: Checks/CheckList.cs
+msgid "Программы и автозапуск"
+msgstr "Programe și pornire"
+
+#: Checks/CheckList.cs
+msgid "Защита Windows"
+msgstr "Protecția Windows"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Следы и журналы"
+msgstr "Urme și jurnale"
+
+#: Checks/CheckList.cs
+msgid "Новое с прошлых проверок"
+msgstr "Nou față de verificările anterioare"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml Ui/Screen.cs Ui/WatchTray.cs Ui/WatchWindow.xaml
+msgid "Наблюдение"
+msgstr "Monitorizare"
+
+#: Checks/CheckList.cs
+msgid "Кто подключён сейчас"
+msgstr "Cine este conectat acum"
+
+#: Checks/CheckList.cs
+msgid "Программы удалённого доступа"
+msgstr "Programe de acces la distanță"
+
+#: Checks/CheckList.cs
+msgid "Удалённый рабочий стол"
+msgstr "Desktop la distanță"
+
+#: Checks/CheckList.cs
+msgid "Открытые входы в компьютер"
+msgstr "Căi de acces deschise spre computer"
+
+#: Checks/CheckList.cs
+msgid "Входы по сети за 30 дней"
+msgstr "Conectări prin rețea în ultimele 30 de zile"
+
+#: Checks/CheckList.cs
+msgid "Кто может двигать мышь"
+msgstr "Ce poate mișca mouse-ul"
+
+#: Checks/CheckList.cs
+msgid "Известные майнеры"
+msgstr "Mineri cunoscuți"
+
+#: Checks/CheckList.cs
+msgid "Связь с пулами"
+msgstr "Conexiuni cu pooluri de minare"
+
+#: Checks/CheckList.cs
+msgid "Нагрузка на процессор и видеокарту"
+msgstr "Încărcarea procesorului și a plăcii video"
+
+#: Checks/CheckList.cs
+msgid "Драйверы"
+msgstr "Drivere"
+
+#: Checks/CheckList.cs
+msgid "Подделки под Windows"
+msgstr "Programe care se dau drept Windows"
+
+#: Checks/CheckList.cs
+msgid "Подозрительные программы"
+msgstr "Programe suspecte"
+
+#: Checks/CheckList.cs
+msgid "Спрятанные процессы"
+msgstr "Procese ascunse"
+
+#: Checks/CheckList.cs
+msgid "Чужой код внутри программ"
+msgstr "Cod străin în programe"
+
+#: Checks/CheckList.cs
+msgid "Кто выходит в интернет"
+msgstr "Ce se conectează la internet"
+
+#: Checks/CheckList.cs
+msgid "Автозагрузка"
+msgstr "Pornire automată"
+
+#: Checks/CheckList.cs
+msgid "Планировщик заданий"
+msgstr "Planificator de activități"
+
+#: Checks/CheckList.cs
+msgid "Службы"
+msgstr "Servicii"
+
+#: Checks/CheckList.cs
+msgid "Подмена системных программ"
+msgstr "Programe de sistem înlocuite"
+
+#: Checks/CheckList.cs
+msgid "Скрытые запуски по событиям"
+msgstr "Porniri ascunse declanșate de evenimente"
+
+#: Checks/CheckList.cs
+msgid "Команды из окна «Выполнить»"
+msgstr "Comenzi din fereastra „Executare”"
+
+#: Checks/CheckList.cs
+msgid "Антивирус"
+msgstr "Antivirus"
+
+#: Checks/CheckList.cs
+msgid "Исключения антивируса"
+msgstr "Excluderi ale antivirusului"
+
+#: Checks/CheckList.cs
+msgid "Найденные угрозы"
+msgstr "Amenințări găsite"
+
+#: Checks/CheckList.cs
+msgid "Брандмауэр"
+msgstr "Firewall"
+
+#: Checks/CheckList.cs
+msgid "Запреты и обновления"
+msgstr "Interdicții și actualizări"
+
+#: Checks/CheckList.cs
+msgid "Подмена сайтов"
+msgstr "Site-uri redirecționate"
+
+#: Checks/CheckList.cs
+msgid "Прокси и расширения браузера"
+msgstr "Proxy și extensii de browser"
+
+#: Checks/CheckList.cs
+msgid "Учётные записи"
+msgstr "Conturi de utilizator"
+
+#: Checks/CheckList.cs
+msgid "Недавние запуски"
+msgstr "Programe rulate recent"
+
+#: Checks/CheckList.cs
+msgid "Очистка журналов"
+msgstr "Jurnale golite"
+
+#: Checks/CheckList.cs
+msgid "Новые службы"
+msgstr "Servicii noi"
+
+#: Checks/CheckList.cs
+msgid "Новые пользователи"
+msgstr "Utilizatori noi"
+
+#: Checks/CheckList.cs
+msgid "Камера и микрофон"
+msgstr "Camera și microfonul"
+
+#: Checks/CheckList.cs
+msgid "Включения компьютера"
+msgstr "Pornirile computerului"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Dacă nu recunoașteți programul, verificați fișierul pe VirusTotal și rulați o scanare offline cu Microsoft Defender"
+
+#: Checks/EpisodeChecks.cs
+msgid "Кто-то работал на компьютере удалённо: {0}"
+msgstr "Cineva a lucrat de la distanță pe computer: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows"
+msgstr "A fost deschisă o sesiune Desktop la distanță din Windows"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows, адрес {0}"
+msgstr "A fost deschisă o sesiune Desktop la distanță din Windows, adresa {0}"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Работала программа удалённого доступа: {0}"
+msgstr "A rulat un program de acces la distanță: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью"
+msgstr "Cu ajutorul lui, cineva poate vedea ecranul și poate controla mouse-ul"
+
+#: Checks/EpisodeChecks.cs
+msgid "Запускалась подозрительная команда: {0}"
+msgstr "A fost executată o comandă suspectă: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она похожа на то, как вирусы скачивают себя или отключают защиту"
+msgstr "Seamănă cu modul în care virușii se descarcă singuri sau dezactivează protecția"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она скрыта от глаз или запускает сценарий из необычного места"
+msgstr "Este ascunsă vederii sau rulează un script dintr-un loc neobișnuit"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Команда: {0}"
+msgstr "Comandă: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа без подписи из необычного места вышла в интернет: {0}"
+msgstr "Un program fără semnătură, aflat într-un loc neobișnuit, s-a conectat la internet: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/WatchChecks.cs
+msgid "Временные и общие папки: любимое место вирусов, но так работают и некоторые установщики"
+msgstr "Folderele temporare și cele partajate sunt locurile preferate ale virușilor, dar așa lucrează și unele programe de instalare"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Если это не вы и не человек, которому вы разрешили доступ, отключите интернет и смените пароли с другого устройства"
+msgstr "Dacă nu ați fost nici dumneavoastră, nici o persoană căreia i-ați permis accesul, deconectați computerul de la internet și schimbați-vă parolele folosind alt dispozitiv"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, без подписи издателя"
+msgstr "Fișier: {0}, fără semnătura editorului"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, подпись проверить не удалось"
+msgstr "Fișier: {0}, semnătura nu a putut fi verificată"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs Checks/ProtectionChecks.cs Checks/RemoteChecks.cs
+msgid "Файл: {0}"
+msgstr "Fișier: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Адрес: {0}"
+msgstr "Adresă: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не ставили эту программу, запустите полную проверку антивируса"
+msgstr "Dacă nu ați instalat acest program, rulați o scanare completă cu antivirusul"
+
+#: Checks/EpisodeChecks.cs
+msgid "Компьютер обращался к сайту для майнинга: {0}"
+msgstr "Computerul a contactat un site de minare cripto: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Этот адрес недавно запрашивала какая-то программа или браузер"
+msgstr "Această adresă a fost solicitată recent de un program sau de un browser"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не открывали этот сайт сами, на компьютере может быть скрытый майнер"
+msgstr "Dacă nu ați deschis chiar dumneavoastră acest site, pe computer poate exista un miner ascuns"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "{0} подключена к порту, который любят майнеры"
+msgstr "Programul {0} este conectat la un port folosit frecvent de mineri"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Порт сам по себе ничего не доказывает, но у программы нет подтверждённой подписи издателя"
+msgstr "Portul în sine nu dovedește nimic, dar programul nu are o semnătură confirmată a editorului"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal"
+msgstr "Verificați fișierul pe VirusTotal"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "удалённый рабочий стол"
+msgstr "Desktop la distanță"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из интернета: {0}"
+msgstr "Cineva de pe internet s-a conectat la computer: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из вашей сети: {0}"
+msgstr "Cineva din rețeaua dumneavoastră s-a conectat la computer: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Другие компьютеры соединялись с программой {0}. Так работают игры и раздачи"
+msgstr "Alte computere s-au conectat la programul {0}. Așa funcționează jocurile și partajarea de fișiere"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из интернета через {0}"
+msgstr "Cineva de pe internet s-a conectat la computer prin {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из вашей сети через {0}"
+msgstr "Cineva din rețeaua dumneavoastră s-a conectat la computer prin {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же"
+msgstr "Prin această cale de acces se controlează computerul sau se execută comenzi pe el. Chiar și o încercare nereușită arată la fel"
+
+#: Checks/EpisodeChecks.cs
+msgid "Порт: {0}, адреса: {1}"
+msgstr "Port: {0}, adrese: {1}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Порт: {0}"
+msgstr "Port: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас и затихла, когда вы вернулись"
+msgstr "Programul {0} a solicitat computerul în lipsa dumneavoastră și s-a liniștit când ați revenit"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас"
+msgstr "Programul {0} a solicitat computerul în lipsa dumneavoastră"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Эта системная программа обычно почти ничего не делает. Долгая нагрузка бывает, когда внутри неё прячется майнер"
+msgstr "De obicei, acest program de sistem nu face aproape nimic. O încărcare de durată apare când în interiorul lui se ascunde un miner"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так ведут себя майнеры, которые прячутся от хозяина."
+msgstr "Așa se comportă minerii care se ascund de proprietarul computerului."
+
+#: Checks/EpisodeChecks.cs
+msgid "У программы нет подписи издателя"
+msgstr "Programul nu are semnătura editorului"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Подпись программы проверить не удалось"
+msgstr "Semnătura programului nu a putut fi verificată"
+
+#: Checks/EpisodeChecks.cs
+msgid "Windows сама обслуживает компьютер, когда за ним никого нет"
+msgstr "Windows face singur lucrări de întreținere când nu este nimeni la computer"
+
+#: Checks/EpisodeChecks.cs
+msgid "Для обновлений, обработки видео и резервных копий это нормально"
+msgstr "Acest lucru este normal la actualizări, la prelucrarea video și la copiile de rezervă"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: {1} %"
+msgstr "Procesor: {0}%, placă video: {1}%"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись администратора: {0}"
+msgstr "A apărut sau s-a modificat un cont de administrator: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись: {0}"
+msgstr "A apărut sau s-a modificat un cont: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась служба: {0}"
+msgstr "A apărut sau s-a modificat un serviciu: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилось или изменилось задание планировщика: {0}"
+msgstr "A apărut sau s-a modificat o activitate planificată: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Новое в автозагрузке: {0}"
+msgstr "Nou la pornirea automată: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так закрепляются вирусы: программа запускается сама, а её файл или команда выглядят опасно"
+msgstr "Așa procedează virușii ca să rămână pe computer: programul pornește singur, iar fișierul sau comanda lui par periculoase"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа теперь запускается сама, а подтвердить её издателя не удалось"
+msgstr "Acum programul pornește singur, iar editorul lui nu a putut fi confirmat"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так делают многие программы при установке и обновлении"
+msgstr "Multe programe fac acest lucru la instalare și la actualizare"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs
+msgid "Если вы ничего не устанавливали в это время, запустите полную проверку антивируса"
+msgstr "Dacă nu ați instalat nimic în acel moment, rulați o scanare completă cu antivirusul"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Защита Windows в реальном времени выключилась"
+msgstr "Protecția Windows în timp real s-a dezactivat"
+
+#: Checks/EpisodeChecks.cs
+msgid "Пока она выключена, вирус может запуститься незаметно"
+msgstr "Cât timp este dezactivată, un virus poate porni neobservat"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не выключали её сами, включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Dacă nu ați dezactivat-o chiar dumneavoastră, activați-o: Securitate Windows, Protecție antivirus și împotriva amenințărilor"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Антивирусу запретили проверять: {0}"
+msgstr "Antivirusului i s-a interzis să verifice: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/ProtectionChecks.cs
+msgid "Майнеры и трояны добавляют такие исключения, чтобы их не нашли"
+msgstr "Minerii și troienii adaugă astfel de excluderi ca să nu fie găsiți"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файлы в этом месте он больше не проверяет"
+msgstr "Antivirusul nu mai verifică fișierele din acest loc"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не добавляли это исключение сами, удалите его: Безопасность Windows, Защита от вирусов и угроз, Исключения"
+msgstr "Dacă nu ați adăugat chiar dumneavoastră această excludere, eliminați-o: Securitate Windows, Protecție antivirus și împotriva amenințărilor, Excluderi"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы Windows очищали"
+msgstr "Jurnalele Windows au fost golite"
+
+#: Checks/JournalChecks.cs
+msgid "Так заметают следы. Но их чистят и программы для очистки компьютера"
+msgstr "Așa se șterg urmele. Dar jurnalele sunt golite și de programele de curățare a computerului"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не запускали чистильщик в это время, отнеситесь к этому серьёзно"
+msgstr "Dacă nu ați rulat un program de curățare în acel moment, tratați situația cu seriozitate"
+
+#: Checks/JournalChecks.cs
+msgid "журнал не указан"
+msgstr "jurnal nespecificat"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы никто не очищал"
+msgstr "Nimeni nu a golit jurnalele"
+
+#: Checks/JournalChecks.cs
+msgid "Появилась подозрительная служба: {0}"
+msgstr "A apărut un serviciu suspect: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Это программа для удалённого управления"
+msgstr "Este un program de control la distanță"
+
+#: Checks/JournalChecks.cs
+msgid "Файл службы лежит в необычном для программ месте"
+msgstr "Fișierul serviciului se află într-un loc neobișnuit pentru programe"
+
+#: Checks/JournalChecks.cs Checks/ProtectionChecks.cs
+msgid "Когда: {0}"
+msgstr "Când: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Установлено служб и драйверов: {0}"
+msgstr "Servicii și drivere instalate: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Их добавляют обычные установщики программ и игр"
+msgstr "Sunt adăugate de programele obișnuite de instalare a aplicațiilor și a jocurilor"
+
+#: Checks/JournalChecks.cs
+msgid "Сверьте даты с тем, что вы ставили"
+msgstr "Vedeți dacă datele corespund cu ce ați instalat"
+
+#: Checks/JournalChecks.cs
+msgid "Новых служб не появлялось"
+msgstr "Nu au apărut servicii noi"
+
+#: Checks/JournalChecks.cs Checks/Timeline.cs
+msgid "Создана учётная запись: {0}"
+msgstr "Cont creat: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому-то выдали права администратора"
+msgstr "Cuiva i s-au acordat drepturi de administrator"
+
+#: Checks/JournalChecks.cs
+msgid "Чужую запись создают, чтобы вернуться на компьютер позже"
+msgstr "Un cont în plus se creează pentru a putea reveni mai târziu pe computer"
+
+#: Checks/JournalChecks.cs
+msgid "Если это сделали не вы, отключите запись и смените свой пароль"
+msgstr "Dacă nu ați făcut dumneavoastră acest lucru, dezactivați contul și schimbați-vă parola"
+
+#: Checks/JournalChecks.cs
+msgid "Кто сделал: {0}"
+msgstr "Cine a făcut acest lucru: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому: {0}"
+msgstr "Cui: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Новых учётных записей и администраторов не появлялось"
+msgstr "Nu au apărut conturi noi sau administratori noi"
+
+#: Checks/JournalChecks.cs
+msgid "Камера используется прямо сейчас"
+msgstr "Camera este folosită chiar acum"
+
+#: Checks/JournalChecks.cs
+msgid "Микрофон используется прямо сейчас"
+msgstr "Microfonul este folosit chiar acum"
+
+#: Checks/JournalChecks.cs
+msgid "Её включила программа, указанная ниже"
+msgstr "A fost pornită de programul indicat mai jos"
+
+#: Checks/JournalChecks.cs
+msgid "Его включила программа, указанная ниже"
+msgstr "A fost pornit de programul indicat mai jos"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не в звонке и ничего не записываете, закройте эту программу"
+msgstr "Dacă nu sunteți într-un apel și nu înregistrați nimic, închideți acest program"
+
+#: Checks/JournalChecks.cs Checks/MemoryChecks.cs Checks/RemoteChecks.cs
+msgid "Программа: {0}"
+msgstr "Program: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "С какого времени: {0}"
+msgstr "Începând cu: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кто последним включал камеру и микрофон"
+msgstr "Ce a folosit ultima dată camera și microfonul"
+
+#: Checks/JournalChecks.cs
+msgid "Список ведёт сама Windows"
+msgstr "Lista este ținută chiar de Windows"
+
+#: Checks/JournalChecks.cs
+msgid "Незнакомая программа в списке: повод проверить её на VirusTotal"
+msgstr "Un program necunoscut în listă este un motiv să îl verificați pe VirusTotal"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, камера: {1}"
+msgstr "{0}, cameră: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, микрофон: {1}"
+msgstr "{0}, microfon: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "Камеру и микрофон никто не включал"
+msgstr "Nimic nu a folosit camera sau microfonul"
+
+#: Checks/JournalChecks.cs
+msgid "Когда компьютер включался за неделю"
+msgstr "Când a fost pornit computerul în ultima săptămână"
+
+#: Checks/JournalChecks.cs
+msgid "Помогает понять, работал ли он без вас"
+msgstr "Vă ajută să aflați dacă a funcționat în lipsa dumneavoastră"
+
+#: Checks/JournalChecks.cs
+msgid "Сравните с тем, когда вы сами были за компьютером"
+msgstr "Comparați cu perioadele în care ați fost chiar dumneavoastră la computer"
+
+#: Checks/JournalChecks.cs
+msgid "За неделю компьютер не включали и не будили"
+msgstr "În ultima săptămână, computerul nu a fost nici pornit, nici trezit din repaus"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, включён"
+msgstr "{0}, pornit"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна"
+msgstr "{0}, ieșit din repaus"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна: {1}"
+msgstr "{0}, ieșit din repaus: {1}"
+
+#: Checks/Judgement.cs
+msgid "Команда открывает страницу из интернета как программу"
+msgstr "Comanda deschide o pagină de pe internet ca pe un program"
+
+#: Checks/Judgement.cs
+msgid "Команда загружает компонент из интернета"
+msgstr "Comanda încarcă o componentă de pe internet"
+
+#: Checks/Judgement.cs
+msgid "Системная программа запускает сценарий вместо библиотеки"
+msgstr "Un program de sistem rulează un script în locul unei biblioteci"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает или распаковывает скрытый файл"
+msgstr "Comanda descarcă sau despachetează un fișier ascuns"
+
+#: Checks/Judgement.cs
+msgid "Команда скрытно скачивает файл"
+msgstr "Comanda descarcă pe ascuns un fișier"
+
+#: Checks/Judgement.cs
+msgid "Команда устанавливает программу прямо из интернета"
+msgstr "Comanda instalează un program direct de pe internet"
+
+#: Checks/Judgement.cs
+msgid "Файл на другом компьютере, программа его не открывала"
+msgstr "Fișierul se află pe alt computer, PC Check nu l-a deschis"
+
+#: Checks/Judgement.cs
+msgid "Windows не дала открыть файл"
+msgstr "Windows nu a permis deschiderea fișierului"
+
+#: Checks/Judgement.cs
+msgid "Файла нет на диске"
+msgstr "Fișierul nu există pe disc"
+
+#: Checks/Judgement.cs
+msgid "Подпись не удалось прочитать"
+msgstr "Semnătura nu a putut fi citită"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: есть"
+msgstr "Semnătura pachetului aplicației: există"
+
+#: Checks/Judgement.cs
+msgid "Подпись: есть"
+msgstr "Semnătură: există"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: {0}"
+msgstr "Semnătura pachetului aplicației: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подпись: {0}"
+msgstr "Semnătură: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подписи издателя нет"
+msgstr "Semnătura editorului lipsește"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи"
+msgstr "Fișierul a fost modificat după semnare"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи ({0})"
+msgstr "Fișierul a fost modificat după semnare ({0})"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows"
+msgstr "Semnătura nu este confirmată de Windows"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows ({0})"
+msgstr "Semnătura nu este confirmată de Windows ({0})"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает код из интернета и сразу запускает его"
+msgstr "Comanda descarcă cod de pe internet și îl rulează imediat"
+
+#: Checks/Judgement.cs
+msgid "Команда ослабляет защиту Windows"
+msgstr "Comanda slăbește protecția Windows"
+
+#: Checks/Judgement.cs
+msgid "Команда запускает файл с чужого сервера в интернете"
+msgstr "Comanda rulează un fișier aflat pe internet, pe serverul altcuiva"
+
+#: Checks/Judgement.cs
+msgid "Содержимое команды закодировано, чтобы его нельзя было прочитать сразу"
+msgstr "Conținutul comenzii este codificat, ca să nu poată fi citit imediat"
+
+#: Checks/Judgement.cs
+msgid "Запускается сценарий из необычного места: {0}"
+msgstr "Se rulează un script dintr-un loc neobișnuit: {0}"
+
+#: Checks/Judgement.cs
+msgid "Сценарий запускается в невидимом окне: {0}"
+msgstr "Se rulează un script într-o fereastră invizibilă: {0}"
+
+#: Checks/Judgement.cs
+msgid "Windows не показала команды запуска: {0}"
+msgstr "Windows nu a arătat comenzile de pornire: {0}"
+
+#: Checks/Judgement.cs
+msgid "Просмотрено 30 дней"
+msgstr "Perioada examinată: 30 de zile"
+
+#: Checks/Judgement.cs
+msgid "Журнал начинается только с {0}, более старых записей в нём нет"
+msgstr "Jurnalul începe abia din {0} și nu conține intrări mai vechi"
+
+#: Checks/Judgement.cs
+msgid "Записи есть с {0}, раньше журнал не помнит"
+msgstr "Există intrări începând cu {0}, jurnalul nu păstrează nimic mai vechi"
+
+#: Checks/Judgement.cs
+msgid "Не удалось проверить файлы: {0}"
+msgstr "Fișiere care nu au putut fi verificate: {0}"
+
+#: Checks/Judgement.cs
+msgid "{0} и ещё {1}"
+msgstr "{0} și încă {1}"
+
+#: Checks/LaunchChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника: она работает до загрузки Windows, и спрятаться от неё труднее"
+msgstr "Deconectați computerul de la internet și rulați o scanare offline cu Microsoft Defender: aceasta lucrează înainte de încărcarea Windows și este mai greu să i se ascundă ceva"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: номер {0}"
+msgstr "Un program se ascunde de Windows: procesul cu numărul {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: {0}"
+msgstr "Un program se ascunde de Windows: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Она работает, но её нет в общем списке процессов. Диспетчер задач и антивирус её тоже не видят"
+msgstr "Rulează, dar nu apare în lista generală de procese. Nici Managerul de activități, nici antivirusul nu îl văd"
+
+#: Checks/LaunchChecks.cs
+msgid "Номер процесса: {0}"
+msgstr "Numărul procesului: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Найден след программы-невидимки r77"
+msgstr "S-a găsit o urmă a programului de camuflare r77"
+
+#: Checks/LaunchChecks.cs
+msgid "Она прячет файлы, процессы и записи автозапуска. С ней часто ходят скрытые майнеры"
+msgstr "Acesta ascunde fișiere, procese și intrări de pornire automată. Este adesea însoțit de mineri ascunși"
+
+#: Checks/LaunchChecks.cs
+msgid "Все работающие процессы есть в общем списке Windows"
+msgstr "Toate procesele care rulează apar în lista generală din Windows"
+
+#: Checks/LaunchChecks.cs Checks/MinerChecks.cs
+msgid "Имя программы совпадает с известным майнером"
+msgstr "Numele programului coincide cu cel al unui miner cunoscut"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Имя совпадает с известным трояном"
+msgstr "Numele coincide cu cel al unui troian cunoscut"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Программа прикидывается документом или картинкой: у файла два расширения"
+msgstr "Programul se dă drept document sau imagine: fișierul are două extensii"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя как у программы Windows, но запускали её из другого места"
+msgstr "Are numele unui program Windows, dar a fost pornit din alt loc"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускалась опасная программа: {0}"
+msgstr "A fost rulat un program periculos: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она может быть закрыта"
+msgstr "Este posibil ca acum să fie închis"
+
+#: Checks/LaunchChecks.cs
+msgid "Если вы не запускали её сами, проверьте компьютер полной проверкой антивируса"
+msgstr "Dacă nu l-ați pornit chiar dumneavoastră, scanați complet computerul cu antivirusul"
+
+#: Checks/LaunchChecks.cs
+msgid "Откуда известно: {0}"
+msgstr "Sursa informației: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Недавно запускались программы без подписи из необычных мест: {0}"
+msgstr "Programe fără semnătură rulate recent din locuri neobișnuite: {0}"
+
+#: Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "Незнакомый файл проверьте на VirusTotal"
+msgstr "Dacă nu recunoașteți un fișier, verificați-l pe VirusTotal"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускались из временных папок и уже удалены: {0}"
+msgstr "Rulate din foldere temporare și deja șterse: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Обычно это установщики и обновления: они убирают за собой. Вирусы стирают себя так же"
+msgstr "De obicei sunt programe de instalare și actualizări, care fac curat după ele. Virușii se șterg singuri în același mod"
+
+#: Checks/LaunchChecks.cs
+msgid "Сверьте даты с тем, что вы устанавливали"
+msgstr "Vedeți dacă datele corespund cu ce ați instalat"
+
+#: Checks/LaunchChecks.cs
+msgid "Просмотрено программ, которые запускали раньше: {0}, опасных нет"
+msgstr "Programe rulate anterior și examinate: {0}, niciunul periculos"
+
+#: Checks/LaunchChecks.cs
+msgid "Раньше запускалась программа удалённого доступа: {0}"
+msgstr "Anterior a fost rulat un program de acces la distanță: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь"
+msgstr "Acum este închis. Prin el, altă persoană putea să vadă ecranul și să miște mouse-ul"
+
+#: Checks/LaunchChecks.cs
+msgid "Вспомните, вы ли её открывали и кому давали код для подключения"
+msgstr "Încercați să vă amintiți dacă dumneavoastră l-ați deschis și cui i-ați dat codul de conectare"
+
+#: Checks/LaunchChecks.cs
+msgid "Когда: Windows не записала"
+msgstr "Când: Windows nu a înregistrat"
+
+#: Checks/LaunchChecks.cs
+msgid "Последний запуск: {0}"
+msgstr "Ultima rulare: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя файла: {0}"
+msgstr "Numele fișierului: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Запустите автономную проверку Защитника Windows: она смотрит до загрузки Windows, когда чужой код ещё не работает"
+msgstr "Rulați o scanare offline cu Microsoft Defender: aceasta verifică computerul înainte de încărcarea Windows, când codul străin încă nu rulează"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужие файлы без подписи внутри программ: {0}"
+msgstr "Fișiere străine fără semnătură în programe: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Так работают дополнения: архиватор в меню Проводника, счётчик кадров в игре. Просмотрите список: всё ли вам знакомо"
+msgstr "Așa funcționează suplimentele: un program de arhivare în meniul din Explorer, un contor de cadre într-un joc. Parcurgeți lista și vedeți dacă recunoașteți totul"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}"
+msgstr "Nu se observă cod străin. Programe verificate: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}, ещё {1} Windows охраняет сама"
+msgstr "Nu se observă cod străin. Programe verificate: {0}, altele protejate chiar de Windows: {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Под именем {0} работает другой код"
+msgstr "Sub numele {0} rulează alt cod"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое"
+msgstr "Programul este pornit, dar propriul lui fișier nu se află în memorie. Virușii pornesc un program obișnuit și îi înlocuiesc conținutul"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое. Изредка так устроена защита игр от взлома"
+msgstr "Programul este pornit, dar propriul lui fișier nu se află în memorie. Virușii pornesc un program obișnuit și îi înlocuiesc conținutul. În cazuri rare, așa este construită protecția jocurilor împotriva spargerii"
+
+#: Checks/MemoryChecks.cs
+msgid "Не удалось проверить файлы на диске без буквы: {0}"
+msgstr "Nu s-au putut verifica fișierele de pe o unitate fără literă: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "В программе {0} работает файл, которого нет на диске: {1}"
+msgstr "În programul {0} rulează un fișier care nu există pe disc: {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Проверить такой файл нельзя. Вирусы стирают себя с диска и остаются в памяти, изредка то же бывает после обновления или когда вынули флешку"
+msgstr "Un astfel de fișier nu poate fi verificat. Virușii se șterg de pe disc și rămân în memorie. În cazuri rare, același lucru se întâmplă după o actualizare sau după scoaterea unui stick USB"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри {0} есть код, которого нет ни в одном файле"
+msgstr "În programul {0} există cod care nu se găsește în niciun fișier"
+
+#: Checks/MemoryChecks.cs
+msgid "Так прячется вирус, который не оставляет файла на диске. Антивирусы и программы, меняющие вид Windows, делают то же самое"
+msgstr "Așa se ascunde un virus care nu lasă niciun fișier pe disc. Programele antivirus și cele care schimbă aspectul Windows fac același lucru"
+
+#: Checks/MemoryChecks.cs
+msgid "Размер кода без файла: {0} КБ"
+msgstr "Dimensiunea codului fără fișier: {0} KB"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа подписана, а файл рядом с ней нет, и всё это лежит в необычном для программ месте. Вирусы кладут свою библиотеку рядом с чужой честной программой"
+msgstr "Programul este semnat, fișierul de lângă el nu este, iar totul se află într-un loc neobișnuit pentru programe. Virușii își pun biblioteca lângă un program legitim al altcuiva"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл загружен с другого компьютера в сети"
+msgstr "Fișierul a fost încărcat de pe alt computer din rețea"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в необычном для программ месте. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Fișierul nu este semnat de editor și se află într-un loc neobișnuit pentru programe. Așa se fură parole, dar la fel funcționează și programele care schimbă aspectul Windows"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в папке пользователя, куда программа может записаться без разрешения. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Fișierul nu este semnat de editor și se află într-un folder al utilizatorului, unde un program se poate copia fără permisiune. Așa se fură parole, dar la fel funcționează și programele care schimbă aspectul Windows"
+
+#: Checks/MemoryChecks.cs
+msgid "{0}: {1}, изменён после подписи"
+msgstr "{0}: {1}, modificat după semnare"
+
+#: Checks/MemoryChecks.cs
+msgid "В программу {0} загружен чужой файл {1}"
+msgstr "În programul {0} este încărcat fișierul străin {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Если вы не ставили такое дополнение, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Dacă nu ați instalat un astfel de supliment, verificați fișierul pe VirusTotal și rulați o scanare offline cu Microsoft Defender"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри программы: {0}"
+msgstr "În interiorul programului: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не майните сами, проверьте компьютер полной проверкой антивируса и удалите найденный файл"
+msgstr "Dacă nu minați chiar dumneavoastră criptomonede, scanați complet computerul cu antivirusul și ștergeți fișierul găsit"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер работает сейчас: {0}"
+msgstr "Un miner rulează acum: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "В команде запуска указаны настройки добычи криптовалюты"
+msgstr "Comanda de pornire conține setări pentru minarea de criptomonede"
+
+#: Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal. Если это программа для майнинга, которую вы ставили сами, отметьте её знакомой"
+msgstr "Verificați fișierul pe VirusTotal. Dacă este un program de minare pe care l-ați instalat chiar dumneavoastră, marcați-l drept cunoscut"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер в автозапуске: {0}"
+msgstr "Miner la pornirea automată: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Он будет запускаться снова после каждой перезагрузки"
+msgstr "Va porni din nou după fiecare repornire a computerului"
+
+#: Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Где записан: {0}"
+msgstr "Unde este înregistrat: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Майнеров нет. Проверено процессов: {0}, просмотрен автозапуск"
+msgstr "Nu există mineri. Procese verificate: {0}, pornirea automată a fost examinată"
+
+#: Checks/MinerChecks.cs
+msgid "Компьютер обращался к сайтам для майнинга"
+msgstr "Computerul a contactat site-uri de minare cripto"
+
+#: Checks/MinerChecks.cs
+msgid "Эти адреса недавно запрашивала какая-то программа или браузер"
+msgstr "Aceste adrese au fost solicitate recent de un program sau de un browser"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не открывали эти сайты сами, на компьютере может быть скрытый майнер"
+msgstr "Dacă nu ați deschis chiar dumneavoastră aceste site-uri, pe computer poate exista un miner ascuns"
+
+#: Checks/MinerChecks.cs
+msgid "Неизвестная программа подключена к порту, который любят майнеры"
+msgstr "Un program necunoscut este conectat la un port folosit frecvent de mineri"
+
+#: Checks/MinerChecks.cs
+msgid "Адрес: {0}:{1}"
+msgstr "Adresă: {0}:{1}"
+
+#: Checks/MinerChecks.cs
+msgid "Соединений с пулами для майнинга не видно"
+msgstr "Nu se observă conexiuni cu pooluri de minare"
+
+#: Checks/MinerChecks.cs
+msgid "{0} сильно грузит компьютер"
+msgstr "Programul {0} solicită puternic computerul"
+
+#: Checks/MinerChecks.cs
+msgid "Для игр, монтажа и браузера с видео это нормально"
+msgstr "Este normal pentru jocuri, pentru montajul video și pentru browserul în care rulează un videoclip"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в необычном для программ месте"
+msgstr "Programul nu are semnătura editorului și se află într-un loc neobișnuit pentru programe"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Programul nu are semnătura editorului și se află într-un folder al utilizatorului, unde un program se poate copia fără permisiune"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку. Если нагрузка осталась, запустите полную проверку антивируса"
+msgstr "Închideți toate programele, așteptați câteva minute și repetați verificarea. Dacă încărcarea persistă, rulați o scanare completă cu antivirusul"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы ничего тяжёлого не запускали, проверьте, что это за программа"
+msgstr "Dacă nu ați pornit nimic solicitant, aflați ce este acest program"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор занят на {0} %, работает много программ сразу"
+msgstr "Procesorul este ocupat în proporție de {0}%, rulează multe programe simultan"
+
+#: Checks/MinerChecks.cs
+msgid "Ни одна из них не выделяется. Но майнер в такой нагрузке легко не заметить"
+msgstr "Niciunul dintre ele nu iese în evidență. Dar, la o astfel de încărcare, un miner poate trece ușor neobservat"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку"
+msgstr "Închideți toate programele, așteptați câteva minute și repetați verificarea"
+
+#: Checks/MinerChecks.cs
+msgid "{0} %: номер {1}"
+msgstr "{0}%: procesul cu numărul {1}"
+
+#: Checks/MinerChecks.cs
+msgid "Скрытой нагрузки нет, процессор занят на {0} %. Майнер может включаться, только когда вы отошли"
+msgstr "Nu există încărcare ascunsă, procesorul este ocupat în proporție de {0}%. Un miner poate porni doar când nu sunteți la computer"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: не измерена"
+msgstr "Procesor: {0}%, placă video: nemăsurată"
+
+#: Checks/MinerChecks.cs
+msgid "Это сама Windows и её драйверы. Так бывает при обновлении, проверке антивирусом и копировании файлов"
+msgstr "Este chiar Windows, împreună cu driverele lui. Așa se întâmplă la actualizare, la scanarea cu antivirusul și la copierea fișierelor"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} сильно грузит компьютер"
+msgstr "Procesul cu numărul {0} solicită puternic computerul"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} грузила компьютер и закрылась во время проверки"
+msgstr "Procesul cu numărul {0} a solicitat computerul și s-a închis în timpul verificării"
+
+#: Checks/MinerChecks.cs
+msgid "{0} грузила компьютер и закрылась во время проверки"
+msgstr "Programul {0} a solicitat computerul și s-a închis în timpul verificării"
+
+#: Checks/MinerChecks.cs
+msgid "Она лежит в необычном для программ месте. Так ведут себя майнеры, которые прячутся от проверок"
+msgstr "Se află într-un loc neobișnuit pentru programe. Așa se comportă minerii care se ascund de verificări"
+
+#: Checks/MinerChecks.cs
+msgid "Чаще всего программа просто закончила работу. Но так поступают и майнеры, которые прячутся от проверок"
+msgstr "Cel mai adesea, programul pur și simplu și-a încheiat lucrul. Dar la fel procedează și minerii care se ascund de verificări"
+
+#: Checks/MinerChecks.cs
+msgid "Повторите проверку, когда компьютер ничем не занят. Если это повторится, запустите автономную проверку Защитника Windows"
+msgstr "Repetați verificarea când computerul nu este ocupat cu nimic. Dacă situația se repetă, rulați o scanare offline cu Microsoft Defender"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер с полным доступом к железу: {0}"
+msgstr "Driver cu acces complet la hardware: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Его ставят программы для разгона, подсветки и температуры. Майнеры берут с собой такой же"
+msgstr "Este instalat de programele pentru overclocking, iluminare și temperatură. Minerii aduc cu ei unul la fel"
+
+#: Checks/MinerChecks.cs
+msgid "Если у вас есть MSI Afterburner, OpenRGB или похожая программа, это она"
+msgstr "Dacă aveți MSI Afterburner, OpenRGB sau un program asemănător, driverul este al acestuia"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер без подтверждённой подписи: {0}"
+msgstr "Driver fără semnătură confirmată: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Windows обычно не загружает такие драйверы. Драйвер работает с полными правами и может прятать другие программы"
+msgstr "De obicei, Windows nu încarcă astfel de drivere. Un driver funcționează cu drepturi depline și poate ascunde alte programe"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер работает, а файла на диске нет: {0}"
+msgstr "Driverul rulează, dar fișierul lui nu există pe disc: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Так бывает после удаления или обновления программы, пока компьютер не перезагрузили. Но так прячут и чужие драйверы"
+msgstr "Se întâmplă după dezinstalarea sau actualizarea unui program, până la repornirea computerului. Dar la fel se ascund și driverele străine"
+
+#: Checks/MinerChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если драйвер останется в списке, запустите автономную проверку Защитника Windows"
+msgstr "Reporniți computerul și repetați verificarea. Dacă driverul rămâne în listă, rulați o scanare offline cu Microsoft Defender"
+
+#: Checks/MinerChecks.cs
+msgid "Проверено драйверов: {0}, подозрительных нет"
+msgstr "Drivere verificate: {0}, niciunul suspect"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверьте файл на VirusTotal. Если программа вам незнакома, запустите полную проверку антивируса"
+msgstr "Verificați fișierul pe VirusTotal. Dacă nu recunoașteți programul, rulați o scanare completă cu antivirusul"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выдаёт себя за программу Windows"
+msgstr "Programul {0} se dă drept program Windows"
+
+#: Checks/ProgramChecks.cs
+msgid "Системный файл не подписан Microsoft, его могли подменить"
+msgstr "Fișierul de sistem nu este semnat de Microsoft, este posibil să fi fost înlocuit"
+
+#: Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Настоящий файл с таким именем лежит в папке Windows, а этот запущен из другого места"
+msgstr "Fișierul autentic cu acest nume se află în folderul Windows, iar acesta a fost pornit din alt loc"
+
+#: Checks/ProgramChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника Windows"
+msgstr "Deconectați computerul de la internet și rulați o scanare offline cu Microsoft Defender"
+
+#: Checks/ProgramChecks.cs
+msgid "Системные программы запущены из своих папок и подписаны Microsoft"
+msgstr "Programele de sistem au fost pornite din folderele lor și sunt semnate de Microsoft"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в необычном для программ месте"
+msgstr "Fișierul este ascuns vederii, nu este semnat și se află într-un loc neobișnuit pentru programe"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Fișierul este ascuns vederii, nu este semnat și se află într-un folder al utilizatorului, unde un program se poate copia fără permisiune"
+
+#: Checks/ProgramChecks.cs
+msgid "У программы нет подтверждённой подписи издателя, она лежит в необычном для программ месте"
+msgstr "Programul nu are o semnătură confirmată a editorului și se află într-un loc neobișnuit pentru programe"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл изменили после того, как издатель его подписал. Так бывает у взломанных программ и у вирусов"
+msgstr "Fișierul a fost modificat după ce editorul l-a semnat. Așa se întâmplă la programele sparte și la viruși"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительная программа"
+msgstr "{0}: program suspect"
+
+#: Checks/ProgramChecks.cs
+msgid "Работают программы без подписи издателя: {0}"
+msgstr "Rulează programe fără semnătura editorului: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Подписи часто нет у небольших и самодельных программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Programele mici și cele făcute de amatori adesea nu au semnătură. Parcurgeți lista și vedeți dacă recunoașteți totul"
+
+#: Checks/ProgramChecks.cs
+msgid "Все запущенные программы подписаны издателями"
+msgstr "Toate programele pornite sunt semnate de editorii lor"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в необычном для программ месте"
+msgstr "Programul rulează fișierul {0}, care nu este semnat și se află într-un loc neobișnuit pentru programe"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Programul rulează fișierul {0}, care nu este semnat și se află într-un folder al utilizatorului, unde un program se poate copia fără permisiune"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выполняет подозрительную команду"
+msgstr "Programul {0} execută o comandă suspectă"
+
+#: Checks/ProgramChecks.cs
+msgid "Посмотрите, какая программа её запустила. Если она вам незнакома, запустите полную проверку антивируса"
+msgstr "Vedeți ce program a lansat-o. Dacă nu recunoașteți acel program, rulați o scanare completă cu antivirusul"
+
+#: Checks/ProgramChecks.cs
+msgid "Расшифровка: {0}"
+msgstr "Decodat: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} запущена с другого компьютера"
+msgstr "Programul {0} a fost pornit de pe alt computer"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} работает, а её файла на диске нет"
+msgstr "Programul {0} rulează, dar fișierul lui nu există pe disc"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл программы лежит не на этом диске, а в сети"
+msgstr "Fișierul programului nu se află pe acest disc, ci în rețea"
+
+#: Checks/ProgramChecks.cs
+msgid "Так бывает, когда программа обновилась на ходу. Вирусы стирают свой файл нарочно, чтобы его не нашли"
+msgstr "Așa se întâmplă când un program s-a actualizat în timp ce rula. Virușii își șterg fișierul intenționat, ca să nu fie găsit"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы не открывали программы из общей папки, закройте её и запустите полную проверку антивируса"
+msgstr "Dacă nu ați deschis programe dintr-un folder partajat, închideți acest program și rulați o scanare completă cu antivirusul"
+
+#: Checks/ProgramChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если строка появится снова, запустите автономную проверку Защитника Windows"
+msgstr "Reporniți computerul și repetați verificarea. Dacă rândul apare din nou, rulați o scanare offline cu Microsoft Defender"
+
+#: Checks/ProgramChecks.cs
+msgid "Кто запустил: {0}"
+msgstr "Pornit de: {0}"
+
+#: Checks/ProgramChecks.cs Collect/ProcessCollector.cs
+msgid "номер {0}"
+msgstr "procesul cu numărul {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} подключена к интернету, подписи издателя нет"
+msgstr "Programul {0} este conectat la internet și nu are semnătura editorului"
+
+#: Checks/ProgramChecks.cs
+msgid "Так работают многие небольшие программы и игры"
+msgstr "Așa funcționează multe programe mici și jocuri"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в необычном для программ месте и прямо сейчас обменивается данными"
+msgstr "Programul se află într-un loc neobișnuit pentru programe și chiar acum face schimb de date"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в папке пользователя, куда программа может записаться без разрешения, и прямо сейчас обменивается данными"
+msgstr "Programul se află într-un folder al utilizatorului, unde un program se poate copia fără permisiune, și chiar acum face schimb de date"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal"
+msgstr "Dacă nu recunoașteți programul, verificați fișierul pe VirusTotal"
+
+#: Checks/ProgramChecks.cs Checks/RemoteChecks.cs
+msgid "Адреса: {0}"
+msgstr "Adrese: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "В интернет сейчас выходят программ: {0}, все подписаны издателями"
+msgstr "Programe conectate acum la internet: {0}, toate semnate de editorii lor"
+
+#: Checks/ProgramChecks.cs
+msgid "Записей в автозапуске: {0}, подозрительных нет"
+msgstr "Intrări de pornire automată: {0}, niciuna suspectă"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено служб: {0}, подозрительных нет"
+msgstr "Servicii verificate: {0}, niciunul suspect"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытое задание: {0}"
+msgstr "Activitate planificată ascunsă: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "У задания удалены сведения о правах, поэтому его не видно в планировщике. Так прячутся вирусы"
+msgstr "Informațiile despre permisiunile activității au fost șterse, de aceea aceasta nu apare în planificator. Așa se ascund virușii"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите полную проверку антивируса и покажите отчёт специалисту"
+msgstr "Rulați o scanare completă cu antivirusul și arătați raportul unui specialist"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание: {0}"
+msgstr "Activitate: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено заданий планировщика: {0}, подозрительных нет"
+msgstr "Activități planificate verificate: {0}, niciuna suspectă"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, а её файл лежит на другом компьютере в сети"
+msgstr "Programul pornește singur, iar fișierul lui se află pe alt computer din rețea"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в необычном для программ месте"
+msgstr "Programul pornește singur, nu este semnat și se află într-un loc neobișnuit pentru programe"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Programul pornește singur, nu este semnat și se află într-un folder al utilizatorului, unde un program se poate copia fără permisiune"
+
+#: Checks/ProgramChecks.cs
+msgid "Библиотека системной службы не подписана издателем"
+msgstr "Biblioteca unui serviciu de sistem nu este semnată de editor"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительный автозапуск"
+msgstr "{0}: pornire automată suspectă"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание помечено как скрытое"
+msgstr "Activitatea este marcată ca ascunsă"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами и не подписаны издателем: {0}"
+msgstr "Pornesc singure și nu sunt semnate de editor: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Лежат в обычных папках для программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Se află în folderele obișnuite pentru programe. Parcurgeți lista și vedeți dacă recunoașteți totul"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами, но файл на диске не найден: {0}"
+msgstr "Pornesc singure, dar fișierul nu a fost găsit pe disc: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Обычно это остатки удалённых программ. Но так выглядит и файл на сетевом диске, который отсюда не виден: такой файл не проверен"
+msgstr "De obicei sunt resturi ale programelor dezinstalate. Dar la fel arată și un fișier de pe o unitate de rețea care nu se vede de aici: un astfel de fișier nu a fost verificat"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программу вы удалили, всё в порядке. Незнакомую запись покажите специалисту"
+msgstr "Dacă ați dezinstalat programul, totul este în regulă. Dacă nu recunoașteți o intrare, arătați-o unui specialist"
+
+#: Checks/ProgramChecks.cs
+msgid "Автозапуск выключен в диспетчере задач: {0}"
+msgstr "Pornire automată dezactivată în Managerul de activități: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Эти программы остались в списке, но сами больше не запускаются"
+msgstr "Aceste programe au rămas în listă, dar nu mai pornesc singure"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместе со входом в Windows запускается лишнее"
+msgstr "Odată cu conectarea la Windows pornește ceva în plus"
+
+#: Checks/ProgramChecks.cs
+msgid "Параметр {0} должен содержать только {1}"
+msgstr "Valoarea {0} trebuie să conțină doar {1}"
+
+#: Checks/ProgramChecks.cs
+msgid "Запуск {0} заблокирован"
+msgstr "Pornirea programului {0} este blocată"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместо {0} запускается другая программа"
+msgstr "În locul programului {0} pornește alt program"
+
+#: Checks/ProgramChecks.cs
+msgid "Так открывают командную строку прямо с экрана входа, без пароля"
+msgstr "Așa se deschide linia de comandă direct din ecranul de conectare, fără parolă"
+
+#: Checks/ProgramChecks.cs
+msgid "Это программа защиты. Вирусы не дают таким запускаться"
+msgstr "Este un program de protecție. Virușii împiedică pornirea unor astfel de programe"
+
+#: Checks/ProgramChecks.cs
+msgid "Так программы для настройки Windows отключают лишнее, например сбор статистики"
+msgstr "Programele de ajustare a setărilor Windows dezactivează astfel ce este de prisos, de exemplu colectarea de statistici"
+
+#: Checks/ProgramChecks.cs
+msgid "Такую подмену делают и полезные программы, например Process Explorer вместо диспетчера задач"
+msgstr "Și unele programe utile fac o astfel de înlocuire, de exemplu Process Explorer în locul Managerului de activități"
+
+#: Checks/ProgramChecks.cs
+msgid "Посторонняя библиотека загружается во все программы"
+msgstr "O bibliotecă străină se încarcă în toate programele"
+
+#: Checks/ProgramChecks.cs
+msgid "Через этот параметр чужой код попадает в каждое окно"
+msgstr "Prin această valoare, codul străin ajunge în fiecare fereastră"
+
+#: Checks/ProgramChecks.cs
+msgid "Подменён системный файл {0}"
+msgstr "Fișierul de sistem {0} a fost înlocuit"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл не подписан Microsoft"
+msgstr "Fișierul nu este semnat de Microsoft"
+
+#: Checks/ProgramChecks.cs
+msgid "На самом деле это {0}. Так открывают командную строку с экрана входа, без пароля"
+msgstr "De fapt este {0}. Așa se deschide linia de comandă din ecranul de conectare, fără parolă"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы ставили такую программу, всё в порядке"
+msgstr "Dacă ați instalat un astfel de program, totul este în regulă"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите автономную проверку Защитника Windows и покажите отчёт специалисту"
+msgstr "Rulați o scanare offline cu Microsoft Defender și arătați raportul unui specialist"
+
+#: Checks/ProgramChecks.cs
+msgid "Значение: {0}"
+msgstr "Valoare: {0}"
+
+#: Checks/ProgramChecks.cs Checks/ProtectionChecks.cs
+msgid "Где: {0}"
+msgstr "Unde: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Вход в Windows и системные кнопки не подменены"
+msgstr "La conectarea la Windows și la butoanele de sistem nu a fost înlocuit nimic"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытый запуск по событию: {0}"
+msgstr "Pornire ascunsă declanșată de un eveniment: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана в служебной базе Windows, её не видно в автозагрузке. На домашних компьютерах так делают почти только вирусы"
+msgstr "Comanda este ascunsă într-o bază de date internă a Windows și nu se vede la pornirea automată. Pe computerele de acasă, aproape numai virușii procedează așa"
+
+#: Checks/ProgramChecks.cs
+msgid "Покажите команду специалисту или запустите полную проверку антивируса"
+msgstr "Arătați comanda unui specialist sau rulați o scanare completă cu antivirusul"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытых запусков по событиям нет"
+msgstr "Nu există porniri ascunse declanșate de evenimente"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана от глаз или прикидывается проверкой «я не робот»"
+msgstr "Comanda este ascunsă vederii sau se dă drept verificarea „Nu sunt robot”"
+
+#: Checks/ProgramChecks.cs
+msgid "В окно «Выполнить» вставляли опасную команду"
+msgstr "În fereastra „Executare” a fost lipită o comandă periculoasă"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}. Частая уловка: поддельная проверка «я не робот» просит нажать Win+R и вставить текст"
+msgstr "{0}. O capcană frecventă: o verificare falsă „Nu sunt robot” vă cere să apăsați Win+R și să lipiți un text"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы это делали, считайте пароли в браузере украденными: смените их с другого устройства и выйдите из всех сеансов"
+msgstr "Dacă ați făcut acest lucru, considerați furate parolele din browser: schimbați-le folosind alt dispozitiv și deconectați-vă din toate sesiunile"
+
+#: Checks/ProgramChecks.cs
+msgid "История окна «Выполнить» пуста"
+msgstr "Istoricul ferestrei „Executare” este gol"
+
+#: Checks/ProgramChecks.cs
+msgid "Команд в истории: {0}, опасных нет"
+msgstr "Comenzi în istoric: {0}, niciuna periculoasă"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитнику Windows пытались запретить работать"
+msgstr "S-a încercat blocarea funcționării Microsoft Defender"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита включена. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Interdicția este înregistrată în setările Windows, dar acum protecția este activată. O lasă în urmă virușii, activatoarele și programele de ajustare a setărilor Windows"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита не отвечает. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Interdicția este înregistrată în setările Windows, iar acum protecția nu răspunde. O lasă în urmă virușii, activatoarele și programele de ajustare a setărilor Windows"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали Защитник сами, запустите полную проверку"
+msgstr "Dacă nu ați dezactivat chiar dumneavoastră Microsoft Defender, rulați o scanare completă"
+
+#: Checks/ProtectionChecks.cs
+msgid "Параметры: {0}"
+msgstr "Setări: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows выключен политикой"
+msgstr "Microsoft Defender este dezactivat printr-o politică Windows"
+
+#: Checks/ProtectionChecks.cs
+msgid "Кто-то запретил Защитнику работать. Это делают вирусы, активаторы и программы для отключения защиты"
+msgstr "Cineva a interzis funcționarea Microsoft Defender. Așa procedează virușii, activatoarele și programele de dezactivare a protecției"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали его сами, запустите автономную проверку Защитника или загрузочный диск с антивирусом"
+msgstr "Dacă nu l-ați dezactivat chiar dumneavoastră, rulați o scanare offline cu Microsoft Defender sau folosiți un disc de pornire cu antivirus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус не работает"
+msgstr "Antivirusul nu funcționează"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защита в реальном времени выключена, другого антивируса Windows не видит"
+msgstr "Protecția în timp real este dezactivată, iar Windows nu vede alt antivirus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Activați-o: Securitate Windows, Protecție antivirus și împotriva amenințărilor"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус давно не обновлялся"
+msgstr "Antivirusul nu a mai fost actualizat de mult timp"
+
+#: Checks/ProtectionChecks.cs
+msgid "Базам дней: {0}. Новых угроз он не знает"
+msgstr "Vechimea definițiilor, în zile: {0}. Antivirusul nu cunoaște amenințările noi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и нажмите «Проверить наличие обновлений»"
+msgstr "Deschideți Securitate Windows și apăsați „Căutați actualizări”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полной проверки антивирусом давно не было"
+msgstr "Nu s-a mai făcut de mult timp o scanare completă cu antivirusul"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая проверка смотрит только основные места, полная просматривает все файлы"
+msgstr "Scanarea rapidă verifică doar locurile principale, cea completă verifică toate fișierele"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запустите её на ночь: Безопасность Windows, Параметры сканирования, Полное сканирование"
+msgstr "Porniți-o peste noapte: Securitate Windows, Opțiuni de scanare, Scanare completă"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: не найдена"
+msgstr "Completă: nu s-a găsit niciuna"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: {0}"
+msgstr "Completă: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: не найдена"
+msgstr "Rapidă: nu s-a găsit niciuna"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: {0}"
+msgstr "Rapidă: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Работает {0}"
+msgstr "Antivirus activ: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows включён, базы свежие"
+msgstr "Microsoft Defender este activat, definițiile sunt la zi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Эти сведения есть только в самом антивирусе: {0}"
+msgstr "Doar antivirusul însuși are aceste informații: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не ответил"
+msgstr "Microsoft Defender nu a răspuns"
+
+#: Checks/ProtectionChecks.cs Collect/JournalCollector.cs Collect/ServiceCollector.cs
+msgid "Нужны права администратора"
+msgstr "Sunt necesare drepturi de administrator"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирусу запрещено смотреть в опасные места"
+msgstr "Antivirusului i s-a interzis să verifice locuri periculoase"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите исключения, которые не добавляли сами, и запустите полную проверку"
+msgstr "Eliminați excluderile pe care nu le-ați adăugat chiar dumneavoastră și rulați o scanare completă"
+
+#: Checks/ProtectionChecks.cs
+msgid "У антивируса есть исключения: {0}"
+msgstr "Antivirusul are excluderi: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Файлы в этих местах он не проверяет"
+msgstr "Antivirusul nu verifică fișierele din aceste locuri"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, вы ли их добавили. Ненужные удалите в Безопасности Windows"
+msgstr "Verificați dacă dumneavoastră le-ați adăugat. În Securitate Windows, eliminați-le pe cele de care nu aveți nevoie"
+
+#: Checks/ProtectionChecks.cs
+msgid "Исключений у антивируса нет"
+msgstr "Antivirusul nu are excluderi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус поймал: {0}"
+msgstr "Antivirusul a prins: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Нежелательная программа не удалена: {0}"
+msgstr "Un program nedorit nu a fost eliminat: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза не обезврежена: {0}"
+msgstr "O amenințare nu a fost neutralizată: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это не троян: так Защитник помечает установщики с рекламой, активаторы, взломщики игр и навязчивые программы"
+msgstr "De obicei nu este un troian: așa marchează Microsoft Defender programele de instalare cu reclame, activatoarele, crackurile pentru jocuri și programele insistente"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows считает, что эта угроза ещё на компьютере"
+msgstr "Microsoft Defender consideră că această amenințare se află încă pe computer"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник помнит эту находку, но не сообщает, чем она кончилась"
+msgstr "Microsoft Defender ține minte această detectare, dar nu spune cum s-a încheiat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза обезврежена, но важно понять, откуда она взялась"
+msgstr "Amenințarea a fost neutralizată, dar este important să înțelegeți de unde a apărut"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и выполните предложенное действие. Если файл вам не нужен, удалите его"
+msgstr "Deschideți Securitate Windows și efectuați acțiunea propusă. Dacă nu aveți nevoie de fișier, ștergeți-l"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вспомните, что вы скачивали или открывали в этот день"
+msgstr "Încercați să vă amintiți ce ați descărcat sau ce ați deschis în ziua respectivă"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не находил угроз"
+msgstr "Microsoft Defender nu a găsit amenințări"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр Windows выключен"
+msgstr "Firewallul Windows este dezactivat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Он закрывает компьютер от подключений снаружи. Иногда его заменяет другой антивирус"
+msgstr "Firewallul blochează conexiunile din exterior către computer. Uneori este înlocuit de alt antivirus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Брандмауэр и безопасность сети"
+msgstr "Activați-l: Securitate Windows, Firewall și protecția rețelei"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба брандмауэра Windows не работает"
+msgstr "Serviciul de firewall Windows nu rulează"
+
+#: Checks/ProtectionChecks.cs
+msgid "Где выключен: {0}"
+msgstr "Unde este dezactivat: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр включён для всех сетей"
+msgstr "Firewallul este activat pentru toate rețelele"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрещены системные инструменты"
+msgstr "Sunt interzise instrumente de sistem"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вирусы отключают их, чтобы их не нашли и не закрыли. На рабочем компьютере это мог сделать администратор"
+msgstr "Virușii le dezactivează ca să nu fie găsiți și închiși. Pe un computer de serviciu, este posibil ca administratorul să fi făcut acest lucru"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, запустите автономную проверку Защитника Windows"
+msgstr "Dacă este computerul dumneavoastră personal, rulați o scanare offline cu Microsoft Defender"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows не спрашивает разрешения на изменения"
+msgstr "Windows nu cere permisiunea pentru modificări"
+
+#: Checks/ProtectionChecks.cs
+msgid "Контроль учётных записей выключен: любая программа может получить полные права без вопроса"
+msgstr "Control cont utilizator este dezactivat: orice program poate obține drepturi depline fără să întrebe"
+
+#: Checks/ProtectionChecks.cs
+msgid "Найдите в поиске Windows «Изменение параметров контроля учётных записей» и поднимите ползунок"
+msgstr "Căutați în Windows „Modificare setări Control cont utilizator” și ridicați cursorul"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows отключены"
+msgstr "Actualizările Windows sunt dezactivate"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба обновлений выключена. Это делают вручную, но и майнеры тоже"
+msgstr "Serviciul de actualizare este dezactivat. Unii îl dezactivează manual, dar la fel procedează și minerii"
+
+#: Checks/ProtectionChecks.cs
+msgid "Без обновлений старые дыры остаются открытыми. Включите службу «Центр обновления Windows»"
+msgstr "Fără actualizări, breșele vechi rămân deschise. Activați serviciul „Windows Update”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows запрещено обновляться самой. Так настраивают вручную и на рабочих компьютерах, но так делают и майнеры"
+msgstr "Windows nu are voie să se actualizeze singur. Unii fac această setare manual, ea este folosită și pe computerele de serviciu, dar la fel procedează și minerii"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows остановлены до: {0}"
+msgstr "Actualizările Windows sunt întrerupte până la: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Пока они остановлены, старые дыры остаются открытыми"
+msgstr "Cât timp sunt întrerupte, breșele vechi rămân deschise"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы их не останавливали, возобновите: Параметры, Центр обновления Windows"
+msgstr "Dacă nu le-ați întrerupt chiar dumneavoastră, reluați-le: Setări, Windows Update"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запретов нет, Windows спрашивает разрешение, обновления не отключены"
+msgstr "Nu există interdicții, Windows cere permisiunea, actualizările nu sunt dezactivate"
+
+#: Checks/ProtectionChecks.cs
+msgid "Закрыт доступ к антивирусам или обновлениям"
+msgstr "Accesul la site-urile de antivirus sau de actualizări este blocat"
+
+#: Checks/ProtectionChecks.cs
+msgid "В файле hosts записано, что эти сайты открывать нельзя. Так делают вирусы"
+msgstr "În fișierul hosts scrie că aceste site-uri nu trebuie deschise. Așa procedează virușii"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите эти строки из файла hosts и запустите полную проверку антивируса"
+msgstr "Ștergeți aceste rânduri din fișierul hosts și rulați o scanare completă cu antivirusul"
+
+#: Checks/ProtectionChecks.cs
+msgid "Известные сайты ведут на чужой адрес"
+msgstr "Site-uri cunoscute duc la o adresă care nu este a lor"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вместо настоящего сайта может открываться подделка, которая крадёт пароли"
+msgstr "În locul site-ului adevărat se poate deschide unul fals, care fură parole"
+
+#: Checks/ProtectionChecks.cs
+msgid "Не вводите пароли на этих сайтах, пока не удалите строки из файла hosts"
+msgstr "Nu introduceți parole pe aceste site-uri până nu ștergeți rândurile din fișierul hosts"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows берёт адреса сайтов из другого файла hosts"
+msgstr "Windows ia adresele site-urilor din alt fișier hosts"
+
+#: Checks/ProtectionChecks.cs
+msgid "Место этого файла сменили в реестре Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"
+msgstr "Locația acestui fișier a fost schimbată în registry-ul Windows. Așa se ascunde redirecționarea site-urilor: în fișierul hosts obișnuit aceasta nu se vede"
+
+#: Checks/ProtectionChecks.cs
+msgid "Подмены адресов сайтов нет"
+msgstr "Nicio adresă de site nu a fost înlocuită"
+
+#: Checks/ProtectionChecks.cs
+msgid "Своих записей в hosts: {0}, антивирусы и известные сайты не затронуты"
+msgstr "Intrări proprii în hosts: {0}, site-urile de antivirus și site-urile cunoscute nu sunt afectate"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служебная запись программы Codex: {0}"
+msgstr "Cont tehnic al programului Codex: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Помощник с ИИ Codex создаёт её, чтобы выполнять команды с урезанными правами. Прав администратора у неё нет"
+msgstr "Asistentul AI Codex îl creează pentru a executa comenzi cu drepturi limitate. Contul nu are drepturi de administrator"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не ставили Codex, отключите эту запись"
+msgstr "Dacă nu ați instalat Codex, dezactivați acest cont"
+
+#: Checks/ProtectionChecks.cs
+msgid "Скрытая учётная запись: {0}"
+msgstr "Cont ascuns: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа, но у неё полные права"
+msgstr "Nu apare pe ecranul de conectare, dar are drepturi depline"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа"
+msgstr "Nu apare pe ecranul de conectare"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы или ваша программа её не создавали, отключите запись и смените свой пароль"
+msgstr "Dacă nu l-ați creat nici dumneavoastră, nici vreun program al dumneavoastră, dezactivați contul și schimbați-vă parola"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена гостевая запись"
+msgstr "Contul de invitat este activat"
+
+#: Checks/ProtectionChecks.cs
+msgid "По ней можно зайти без пароля. По умолчанию она выключена"
+msgstr "Acest cont permite conectarea fără parolă. În mod implicit este dezactivat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Выключите запись «Гость»"
+msgstr "Dezactivați contul de invitat „Guest”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена встроенная запись администратора"
+msgstr "Contul de administrator încorporat este activat"
+
+#: Checks/ProtectionChecks.cs
+msgid "По умолчанию она выключена. На неё не действуют запросы разрешений"
+msgstr "În mod implicit este dezactivat. Solicitările de permisiune nu i se aplică"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не включали её сами, выключите"
+msgstr "Dacă nu l-ați activat chiar dumneavoastră, dezactivați-l"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: нет локальных записей"
+msgstr "Se pot conecta: niciun cont local"
+
+#: Checks/ProtectionChecks.cs
+msgid "{0} (администратор)"
+msgstr "{0} (administrator)"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: {0}"
+msgstr "Se pot conecta: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Администраторов несколько: {0}"
+msgstr "Există mai mulți administratori: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "У каждого из них полные права на компьютере"
+msgstr "Fiecare dintre ei are drepturi depline pe computer"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, всех ли вы знаете"
+msgstr "Verificați dacă îi cunoașteți pe toți"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через программу на этом компьютере"
+msgstr "Traficul de internet trece printr-un program de pe acest computer"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через чужой сервер"
+msgstr "Traficul de internet trece prin serverul altcuiva"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это VPN или блокировщик рекламы"
+msgstr "De obicei este un VPN sau un program de blocare a reclamelor"
+
+#: Checks/ProtectionChecks.cs
+msgid "Владелец сервера видит, какие сайты вы открываете"
+msgstr "Proprietarul serverului vede ce site-uri deschideți"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если у вас нет VPN, найдите, какая программа это включила"
+msgstr "Dacă nu aveți VPN, aflați ce program a activat acest lucru"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, откройте командную строку от имени администратора и выполните: netsh winhttp reset proxy"
+msgstr "Dacă nu ați configurat un proxy, deschideți linia de comandă ca administrator și executați: netsh winhttp reset proxy"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"
+msgstr "Dacă nu ați configurat un proxy, dezactivați-l: Setări, Rețea și internet, Proxy"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси: {0}"
+msgstr "Proxy: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Расширения браузера установлены принудительно"
+msgstr "Există extensii de browser instalate forțat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Их нельзя удалить обычным способом. Так ставят расширения на работе, и так же делают рекламные вирусы"
+msgstr "Nu pot fi eliminate în modul obișnuit. Așa se instalează extensii la serviciu, dar la fel procedează și virușii care afișează reclame"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, проверьте эти расширения в браузере"
+msgstr "Dacă este computerul dumneavoastră personal, verificați aceste extensii în browser"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси нет, списки принудительных расширений пусты. Проверены Chrome, Edge, Яндекс Браузер и Brave"
+msgstr "Nu există proxy, listele de extensii impuse sunt goale. Au fost verificate Chrome, Edge, Yandex Browser și Brave"
+
+#: Checks/RemoteChecks.cs
+msgid "Прямо сейчас к компьютеру подключены удалённо"
+msgstr "Chiar acum cineva este conectat de la distanță la computer"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый сеанс отключён, но не завершён"
+msgstr "O sesiune la distanță este deconectată, dar nu s-a încheiat"
+
+#: Checks/RemoteChecks.cs
+msgid "Открыт сеанс удалённого рабочего стола Windows под именем {0}"
+msgstr "Este deschisă o sesiune Desktop la distanță din Windows sub numele {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: неизвестен"
+msgstr "Computer: necunoscut"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: {0}"
+msgstr "Computer: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: никого"
+msgstr "Nu există sesiuni Windows la distanță, la computer: nimeni"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: {0}"
+msgstr "Nu există sesiuni Windows la distanță, la computer: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: работает сейчас"
+msgstr "{0}: rulează acum"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: запускается вместе с Windows"
+msgstr "{0}: pornește odată cu Windows"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: установлена, но не запущена"
+msgstr "{0}: instalat, dar nepornit"
+
+#: Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью. Такие программы часто ставят скрытно"
+msgstr "Cu ajutorul lui, cineva poate vedea ecranul și poate controla mouse-ul. Astfel de programe sunt adesea instalate pe ascuns"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы её не ставили и никого не просили подключиться, удалите её и смените пароли с другого устройства"
+msgstr "Dacă nu l-ați instalat și nu ați rugat pe nimeni să se conecteze, dezinstalați-l și schimbați-vă parolele folosind alt dispozitiv"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: время неизвестно"
+msgstr "Pornit: nu se știe când"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: {0}"
+msgstr "Pornit: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Автозапуск: {0}"
+msgstr "Pornire automată: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Установлена: {0}"
+msgstr "Instalat: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Известных программ удалённого доступа нет. Проверено по списку: {0}"
+msgstr "Nu există programe cunoscute de acces la distanță. Programe verificate după listă: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За экраном разрешено следить без спроса"
+msgstr "Ecranul poate fi urmărit fără să vi se ceară permisiunea"
+
+#: Checks/RemoteChecks.cs
+msgid "Включено скрытое подключение к вашему сеансу с управлением мышью"
+msgstr "Este activată conectarea ascunsă la sesiunea dumneavoastră, cu controlul mouse-ului"
+
+#: Checks/RemoteChecks.cs
+msgid "Включён скрытый просмотр вашего экрана"
+msgstr "Este activată vizualizarea ascunsă a ecranului dumneavoastră"
+
+#: Checks/RemoteChecks.cs
+msgid "На домашнем компьютере такой настройки быть не должно. На рабочем спросите системного администратора"
+msgstr "Pe un computer de acasă nu trebuie să existe o astfel de setare. Pe unul de serviciu, întrebați administratorul de sistem"
+
+#: Checks/RemoteChecks.cs
+msgid "Параметр Shadow в {0}"
+msgstr "Valoarea Shadow din {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows включён"
+msgstr "Desktop la distanță din Windows este activat"
+
+#: Checks/RemoteChecks.cs
+msgid "К компьютеру можно подключиться по сети даже без пароля"
+msgstr "Conectarea la computer prin rețea este posibilă chiar și fără parolă"
+
+#: Checks/RemoteChecks.cs
+msgid "Тот, кто знает пароль, может подключиться к компьютеру по сети. По умолчанию это выключено"
+msgstr "Cine știe parola se poate conecta la computer prin rețea. În mod implicit, această funcție este dezactivată"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы этим не пользуетесь, выключите: Параметры, Система, Удалённый рабочий стол"
+msgstr "Dacă nu folosiți această funcție, dezactivați-o: Setări, Sistem, Desktop la distanță"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows выключен"
+msgstr "Desktop la distanță din Windows este dezactivat"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер ждёт подключений по {0}"
+msgstr "Computerul așteaptă conexiuni prin {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} можно зайти на компьютер с другого устройства и выполнять команды"
+msgstr "Prin {0} se poate intra în computer de pe alt dispozitiv și se pot executa comenzi"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы это не настраивали, отключите соответствующую службу"
+msgstr "Dacă nu ați configurat dumneavoastră acest lucru, dezactivați serviciul corespunzător"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: системная"
+msgstr "Program: de sistem"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: неизвестна"
+msgstr "Program: necunoscut"
+
+#: Checks/RemoteChecks.cs
+msgid "SSH, Telnet, VNC, Radmin и WinRM не принимают подключений из сети"
+msgstr "SSH, Telnet, VNC, Radmin și WinRM nu acceptă conexiuni din rețea"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из интернета"
+msgstr "Conectare prin rețea, de pe internet"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из домашней сети"
+msgstr "Conectare prin rețea, din rețeaua de acasă"
+
+#: Checks/RemoteChecks.cs
+msgid "Обычно так открывают общие папки с другого устройства в той же сети"
+msgstr "De obicei, așa deschide folderele partajate un alt dispozitiv din aceeași rețea"
+
+#: Checks/RemoteChecks.cs
+msgid "Проверьте, знакомо ли вам устройство с этим адресом"
+msgstr "Verificați dacă vă este cunoscut dispozitivul cu această adresă"
+
+#: Checks/RemoteChecks.cs
+msgid "Кто-то подбирает пароль по сети"
+msgstr "Cineva încearcă să ghicească parola prin rețea"
+
+#: Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Неудачные попытки войти по сети: {0}"
+msgstr "Încercări nereușite de conectare prin rețea: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За 30 дней неудачных попыток входа: {0}"
+msgstr "Încercări nereușite de conectare în 30 de zile: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Все они из вашей сети. Чаще всего это своё устройство, которое помнит старый пароль, но подбор пароля выглядит так же"
+msgstr "Toate provin din rețeaua dumneavoastră. Cel mai adesea este un dispozitiv propriu care ține minte parola veche, dar la fel arată și încercările de a ghici parola"
+
+#: Checks/RemoteChecks.cs
+msgid "Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль"
+msgstr "Dezactivați Desktop la distanță dacă nu aveți nevoie de el și setați o parolă lungă"
+
+#: Checks/RemoteChecks.cs
+msgid "Последняя попытка: {0}"
+msgstr "Ultima încercare: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} пытались подключиться, но доступ не получили"
+msgstr "Cineva a încercat să se conecteze prin {0}, dar nu a primit acces"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа сама ведёт журнал подключений. Ниже его последние строки: время и номер того, кто подключался"
+msgstr "Programul ține singur un jurnal al conexiunilor. Mai jos sunt ultimele rânduri din el: ora și numărul celui care s-a conectat"
+
+#: Checks/RemoteChecks.cs
+msgid "Сверьте даты с теми днями, когда вы сами просили помощи"
+msgstr "Comparați datele cu zilele în care ați cerut chiar dumneavoastră ajutor"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} подключались к этому компьютеру"
+msgstr "Cineva s-a conectat la acest computer prin {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Никто не заходил на компьютер по сети"
+msgstr "Nimeni nu a intrat în computer prin rețea"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из интернета"
+msgstr "Cineva a intrat în computer de pe internet, prin Desktop la distanță"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из домашней сети"
+msgstr "Cineva a intrat în computer din rețeaua de acasă, prin Desktop la distanță"
+
+#: Checks/RemoteChecks.cs
+msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
+msgstr "Într-o astfel de sesiune, altă persoană vede ecranul și controlează computerul"
+
+#: Checks/RemoteChecks.cs
+msgid "Пользователь: {0}"
+msgstr "Utilizator: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Сколько раз за 30 дней: {0}"
+msgstr "De câte ori în 30 de zile: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Последний раз: {0}"
+msgstr "Ultima dată: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0} может двигать мышь за вас"
+msgstr "Programul {0} poate mișca mouse-ul în locul dumneavoastră"
+
+#: Checks/RemoteChecks.cs
+msgid "Вспомните, работала ли эта программа, когда вам показалось, что компьютером управляют"
+msgstr "Încercați să vă amintiți dacă acest program rula când vi s-a părut că cineva controlează computerul"
+
+#: Checks/RemoteChecks.cs
+msgid "Программ, которые сами двигают мышь, не запущено"
+msgstr "Nu rulează programe care mișcă singure mouse-ul"
+
+#: Checks/Secrets.cs
+msgid "команда не записана: не удалось проверить, есть ли в ней пароль"
+msgstr "comandă neînregistrată: nu s-a putut verifica dacă include o parolă"
+
+#: Checks/Timeline.cs
+msgid "Компьютер включился"
+msgstr "Computerul a pornit"
+
+#: Checks/Timeline.cs
+msgid "Компьютер выключился"
+msgstr "Computerul s-a oprit"
+
+#: Checks/Timeline.cs
+msgid "Компьютер уснул"
+msgstr "Computerul a intrat în repaus"
+
+#: Checks/Timeline.cs
+msgid "Компьютер проснулся"
+msgstr "Computerul a ieșit din repaus"
+
+#: Checks/Timeline.cs
+msgid "Что разбудило: {0}"
+msgstr "Ce l-a trezit: {0}"
+
+#: Checks/Timeline.cs
+msgid "В прошлый раз компьютер выключился аварийно"
+msgstr "Data trecută computerul s-a oprit neașteptat"
+
+#: Checks/Timeline.cs
+msgid "Пропало питание, система зависла или её выключили кнопкой"
+msgstr "S-a întrerupt alimentarea, sistemul s-a blocat sau a fost oprit din buton"
+
+#: Checks/Timeline.cs
+msgid "Вход в Windows: {0}"
+msgstr "Conectare la Windows: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защита Windows в реальном времени включилась"
+msgstr "Protecția Windows în timp real s-a activat"
+
+#: Checks/Timeline.cs
+msgid "Очистили журнал Windows: {0}"
+msgstr "A fost golit un jurnal Windows: {0}"
+
+#: Checks/Timeline.cs
+msgid "Кто: {0}"
+msgstr "Cine: {0}"
+
+#: Checks/Timeline.cs
+msgid "Выданы права администратора: {0}"
+msgstr "Drepturi de administrator acordate: {0}"
+
+#: Checks/Timeline.cs
+msgid "Установлена служба или драйвер: {0}"
+msgstr "Serviciu sau driver instalat: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход через удалённый рабочий стол: {0}"
+msgstr "Conectare prin Desktop la distanță: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход по сети: {0}"
+msgstr "Conectare prin rețea: {0}"
+
+#: Checks/Timeline.cs
+msgid "Адрес: {0}, раз: {1}"
+msgstr "Adresă: {0}, de câte ori: {1}"
+
+#: Checks/Timeline.cs
+msgid "Имена: {0}"
+msgstr "Nume: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защитник Windows нашёл угрозу: {0}"
+msgstr "Microsoft Defender a găsit o amenințare: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включалась камера: {0}"
+msgstr "Camera a fost pornită: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включался микрофон: {0}"
+msgstr "Microfonul a fost pornit: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}"
+msgstr "A fost rulat un program: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}, раз: {1}"
+msgstr "A fost rulat un program: {0}, de câte ori: {1}"
+
+#: Checks/Timeline.cs
+msgid "{0}, без подписи издателя"
+msgstr "{0}, fără semnătura editorului"
+
+#: Checks/Timeline.cs
+msgid "Вас не было, экран был заблокирован"
+msgstr "Nu erați la computer, ecranul era blocat"
+
+#: Checks/Timeline.cs Watch/WatchText.cs
+msgid "Вас не было за компьютером"
+msgstr "Nu erați la computer"
+
+#: Checks/Traits.cs
+msgid "Работал майнер: {0}"
+msgstr "A rulat un miner: {0}"
+
+#: Checks/Traits.cs
+msgid "Похоже на переименованный майнер: {0}"
+msgstr "Seamănă cu un miner redenumit: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускался троян: {0}"
+msgstr "A fost rulat un troian: {0}"
+
+#: Checks/Traits.cs
+msgid "Программа выдаёт себя за часть Windows: {0}"
+msgstr "Un program se dă drept componentă Windows: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускалась подозрительная программа: {0}"
+msgstr "A fost rulat un program suspect: {0}"
+
+#: Checks/Traits.cs
+msgid "Название или команда совпадают с известными программами для добычи криптовалюты"
+msgstr "Numele sau comanda coincid cu cele ale unor programe cunoscute de minare a criptomonedelor"
+
+#: Checks/Traits.cs
+msgid "Подписи издателя нет, а внутри файла есть слова, по которым узнают майнеры: адреса пулов и способы добычи"
+msgstr "Semnătura editorului lipsește, iar în fișier există cuvinte după care se recunosc minerii: adrese de pooluri și metode de minare"
+
+#: Checks/Traits.cs
+msgid "Файл скрыт от глаз, не подписан и лежит там, куда программа может записаться без разрешения"
+msgstr "Fișierul este ascuns vederii, nu este semnat și se află într-un loc unde un program se poate copia fără permisiune"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал наблюдения пока пуст или принадлежит другому пользователю"
+msgstr "Jurnalul de monitorizare este încă gol sau aparține altui utilizator"
+
+#: Checks/WatchChecks.cs Ui/WatchState.cs
+msgid "Наблюдение выключено"
+msgstr "Monitorizarea este dezactivată"
+
+#: Checks/WatchChecks.cs
+msgid "Проверка видит только то, что работает сейчас. Майнер, который включается без вас, и короткое чужое подключение она может не застать"
+msgstr "Verificarea vede doar ce rulează acum. S-ar putea să nu surprindă un miner care pornește în lipsa dumneavoastră sau o conexiune scurtă din exterior"
+
+#: Checks/WatchChecks.cs
+msgid "Нажмите «Наблюдение» слева внизу и включите его на несколько дней, потом повторите проверку"
+msgstr "Apăsați „Monitorizare” în stânga jos și activați această funcție pentru câteva zile, apoi repetați verificarea"
+
+#: Checks/WatchChecks.cs
+msgid "всего раз: {0}"
+msgstr "de câte ori în total: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Замечено при наблюдении, похоже на обычную работу: {0}"
+msgstr "Observat la monitorizare, pare activitate obișnuită: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Игры, раздачи и обслуживание Windows ведут себя так же. Просмотрите список: всё ли вам знакомо"
+msgstr "Jocurile, partajarea de fișiere și întreținerea Windows se comportă la fel. Parcurgeți lista și vedeți dacă recunoașteți totul"
+
+#: Checks/WatchChecks.cs
+msgid "Подробности есть в журнале наблюдения: кнопка «Наблюдение» слева внизу"
+msgstr "Detaliile sunt în jurnalul de monitorizare: butonul „Monitorizare” din stânga jos"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал за {0}: {1}"
+msgstr "Jurnalul din {0}: {1}"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет"
+msgstr "Monitorizarea este activată, dar jurnalul nu conține intrări recente"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет, последняя сделана {0}"
+msgstr "Monitorizarea este activată, dar jurnalul nu conține intrări recente, ultima datează din {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Если вы включили его только что, повторите проверку через несколько минут"
+msgstr "Dacă abia ați activat-o, repetați verificarea peste câteva minute"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение шло всего {0}, для вывода этого мало"
+msgstr "Monitorizarea a durat doar {0}, prea puțin pentru o concluzie"
+
+#: Checks/WatchChecks.cs
+msgid "Подозрительного нет. Дней наблюдения: {0}, время: {1}"
+msgstr "Nimic suspect. Zile de monitorizare: {0}, durată: {1}"
+
+#: Checks/WatchChecks.cs Ui/SettingsState.cs
+msgid "Сейчас наблюдение выключено"
+msgstr "Acum monitorizarea este dezactivată"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы без подписи из необычных мест"
+msgstr "În timpul monitorizării au fost rulate programe fără semnătură din locuri neobișnuite"
+
+#: Checks/WatchChecks.cs
+msgid "Без вас выходили в интернет программы без подписи"
+msgstr "În lipsa dumneavoastră s-au conectat la internet programe fără semnătură"
+
+#: Checks/WatchChecks.cs
+msgid "Многие честные программы обходятся без подписи. Важно, знакомы ли они вам"
+msgstr "Multe programe legitime nu au semnătură. Important este dacă le recunoașteți"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы, чью подпись проверить не удалось"
+msgstr "În timpul monitorizării au fost rulate programe a căror semnătură nu a putut fi verificată"
+
+#: Checks/WatchChecks.cs
+msgid "Файл закрыт от чтения, уже стёрт или лежит на другом компьютере. Стирают за собой и установщики, и вирусы"
+msgstr "Fișierul nu poate fi deschis pentru citire, a fost deja șters sau se află pe alt computer. Atât programele de instalare, cât și virușii se șterg singuri"
+
+#: Checks/WatchChecks.cs
+msgid "Не удалось проверить подпись у программ из журнала: {0}"
+msgstr "Programe din jurnal a căror semnătură nu a putut fi verificată: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении не видны команды запуска, программы закрылись слишком быстро или защищены Windows: {0}"
+msgstr "La monitorizare nu s-au văzut comenzile de pornire, programele s-au închis prea repede sau sunt protejate de Windows: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0}, последний раз {1}"
+msgstr "{0}, ultima dată: {1}"
+
+#: Checks/WatchChecks.cs
+msgid "выходила в интернет без вас: {0}"
+msgstr "s-a conectat la internet în lipsa dumneavoastră: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0} ч {1} мин"
+msgstr "{0} h {1} min"
+
+#: Checks/WatchChecks.cs
+msgid "{0} мин"
+msgstr "{0} min"
+
+#: Collect/AdminFolder.cs
+msgid "папку {0} создал кто-то без прав администратора, запись отменена"
+msgstr "folderul {0} a fost creat de cineva fără drepturi de administrator, scrierea a fost anulată"
+
+#: Collect/AdminFolder.cs
+msgid "не удалось закрыть папку {0} от посторонних: {1}"
+msgstr "nu s-a putut bloca accesul altora la folderul {0}: {1}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к автозапуску другого вошедшего пользователя"
+msgstr "Nu există acces la pornirea automată a altui utilizator conectat"
+
+#: Collect/AutostartCollector.cs
+msgid "Не видно, что запускается у тех, кто сейчас не вошёл в Windows: {0}"
+msgstr "Nu se vede ce pornește la utilizatorii care nu sunt conectați acum la Windows: {0}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к папке автозапуска другого пользователя"
+msgstr "Nu există acces la folderul de pornire automată al altui utilizator"
+
+#: Collect/AutostartCollector.cs
+msgid "Без прав администратора видны не все задания"
+msgstr "Fără drepturi de administrator nu se văd toate activitățile planificate"
+
+#: Collect/AutostartCollector.cs
+msgid "Не прочитано заданий: {0}"
+msgstr "Activități planificate necitite: {0}"
+
+#: Collect/ClosedPlaces.cs
+msgid "настройки другого вошедшего пользователя"
+msgstr "setările altui utilizator conectat"
+
+#: Collect/ClosedPlaces.cs
+msgid "Windows не дала прочитать: {0}"
+msgstr "Windows nu a permis citirea: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список полной проверки мог подменить кто угодно, он не учитывается"
+msgstr "lista verificării complete putea fi înlocuită de oricine, de aceea nu este luată în considerare"
+
+#: Collect/HistoryStore.cs
+msgid "Один из двух списков для сравнения не прочитался: {0}"
+msgstr "Una dintre cele două liste de comparat nu a putut fi citită: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список с прошлой проверки испорчен, сравнение начнётся заново"
+msgstr "lista de la verificarea anterioară este deteriorată, comparația va începe de la zero"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал сеансов Windows пуст или выключен"
+msgstr "Jurnalul de sesiuni Windows este gol sau dezactivat"
+
+#: Collect/JournalCollector.cs
+msgid "Системный журнал Windows пуст или выключен"
+msgstr "Jurnalul de sistem Windows este gol sau dezactivat"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал безопасности Windows пуст или выключен"
+msgstr "Jurnalul de securitate Windows este gol sau dezactivat"
+
+#: Collect/JournalCollector.cs Collect/RemoteCollector.cs
+msgid "Не прочитан журнал {0}: {1}"
+msgstr "Jurnalul {0} nu a fost citit: {1}"
+
+#: Collect/JournalCollector.cs
+msgid "Записей в журнале слишком много, просмотрено последних: {0}"
+msgstr "Jurnalul are prea multe intrări, au fost examinate cele mai recente: {0}"
+
+#: Collect/JournalCollector.cs
+msgid "Не прочитано записей журнала: {0}"
+msgstr "Intrări de jurnal necitite: {0}"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но сейчас не удалось проверить, прежний ли это файл"
+msgstr "La {0} ați marcat acest element drept cunoscut, dar acum nu s-a putut verifica dacă fișierul este același"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор файл изменился"
+msgstr "La {0} ați marcat acest element drept cunoscut, dar de atunci fișierul s-a modificat"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор запись изменилась"
+msgstr "La {0} ați marcat acest element drept cunoscut, dar de atunci intrarea s-a modificat"
+
+#: Collect/KnownStore.cs
+msgid "файл не прочитался, и узнать его в следующий раз будет нельзя. {0}"
+msgstr "fișierul nu a putut fi citit și nu va putea fi recunoscut data viitoare. {0}"
+
+#: Collect/KnownStore.cs
+msgid "отметку поставили при полной проверке, снять её может только администратор"
+msgstr "marcajul a fost făcut la o verificare completă, doar un administrator îl poate elimina"
+
+#: Collect/KnownStore.cs
+msgid "отметки полной проверки мог подменить кто угодно, они не учитываются"
+msgstr "marcajele verificării complete puteau fi înlocuite de oricine, de aceea nu sunt luate în considerare"
+
+#: Collect/KnownStore.cs
+msgid "список того, что вы отметили знакомым, испорчен. Отметьте пункты ещё раз"
+msgstr "lista elementelor marcate de dumneavoastră drept cunoscute este deteriorată. Marcați elementele din nou"
+
+#: Collect/KnownStore.cs
+msgid "Файл лежит на другом компьютере, программа его не открывает"
+msgstr "Fișierul se află pe alt computer, PC Check nu îl deschide"
+
+#: Collect/LaunchCollector.cs
+msgid "меню и рабочий стол"
+msgstr "meniu și desktop"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал совместимости"
+msgstr "jurnal de compatibilitate"
+
+#: Collect/LaunchCollector.cs
+msgid "список названий программ"
+msgstr "listă de nume de programe"
+
+#: Collect/LaunchCollector.cs
+msgid "Без прав администратора не видны фоновые запуски, только то, что открывали через рабочий стол и меню"
+msgstr "Fără drepturi de administrator nu se văd pornirile în fundal, ci doar ce s-a deschis de pe desktop și din meniu"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал фоновых запусков"
+msgstr "jurnal al pornirilor în fundal"
+
+#: Collect/LaunchCollector.cs
+msgid "папка Prefetch"
+msgstr "folderul Prefetch"
+
+#: Collect/LaunchCollector.cs
+msgid "Папку Prefetch прочитать не удалось"
+msgstr "Folderul Prefetch nu a putut fi citit"
+
+#: Collect/MemoryCollector.cs
+msgid "Windows не дала заглянуть внутрь: {0}"
+msgstr "Windows nu a permis examinarea conținutului: {0}"
+
+#: Collect/MemoryCollector.cs
+msgid "Без прав администратора не видно, что внутри у части программ. Таких программ: {0}"
+msgstr "Fără drepturi de administrator nu se vede ce este în interiorul unor programe. Numărul acestor programe: {0}"
+
+#: Collect/OwnFolder.cs
+msgid "{0} ведёт в другое место, запись отменена"
+msgstr "{0} duce în alt loc, scrierea a fost anulată"
+
+#: Collect/OwnFolder.cs
+msgid "{0} подменили во время записи, запись отменена"
+msgstr "Folderul {0} a fost înlocuit în timpul scrierii, scrierea a fost anulată"
+
+#: Collect/OwnProgram.cs Ui/AskWindow.xaml Ui/MainWindow.xaml
+msgid "Проверка ПК"
+msgstr "PC Check"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не показала, откуда запущены: {0}"
+msgstr "Windows nu a arătat de unde au fost pornite: {0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Не из общего списка, а рассмотреть Windows не дала: {0}. Чаще всего это уже закрытые программы"
+msgstr "Nu fac parte din lista generală, iar Windows nu a permis examinarea lor: {0}. Cel mai adesea sunt programe deja închise"
+
+#: Collect/ProcessCollector.cs
+msgid "Раздел реестра: HKLM\\{0}"
+msgstr "Cheie de registry: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Запись реестра: HKLM\\{0}"
+msgstr "Valoare de registry: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не отдала данные о загрузке видеокарты"
+msgstr "Windows nu a furnizat date despre încărcarea plăcii video"
+
+#: Collect/ProtectionCollector.cs
+msgid "Windows не назвала установленные антивирусы: {0}"
+msgstr "Windows nu a indicat antivirusurile instalate: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Защитник Windows не ответил: {0}"
+msgstr "Microsoft Defender nu a răspuns: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Угроза {0}"
+msgstr "Amenințarea {0}"
+
+#: Collect/ProtectionCollector.cs Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать файл: {0}"
+msgstr "Fișierul nu a putut fi citit: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Диспетчер задач"
+msgstr "Manager de activități"
+
+#: Collect/ProtectionCollector.cs
+msgid "Редактор реестра"
+msgstr "Editor de registry"
+
+#: Collect/ProtectionCollector.cs
+msgid "Командная строка"
+msgstr "Linie de comandă"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть"
+msgstr "rețea domeniu"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть (используется сейчас)"
+msgstr "rețea domeniu (folosită acum)"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть"
+msgstr "rețea privată"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть (используется сейчас)"
+msgstr "rețea privată (folosită acum)"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть"
+msgstr "rețea publică"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть (используется сейчас)"
+msgstr "rețea publică (folosită acum)"
+
+#: Collect/Scanner.cs
+msgid "Windows не ответила за отведённое время, секунд: {0}"
+msgstr "Windows nu a răspuns în timpul alocat, secunde: {0}"
+
+#: Collect/Scanner.cs
+msgid "Ошибка чтения: {0}"
+msgstr "Eroare de citire: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть опасные признаки: {0}"
+msgstr "Există semne de pericol: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть что проверить: {0}"
+msgstr "Există elemente de verificat: {0}"
+
+#: Model/ReportText.cs
+msgid "В проверенной части только знакомое вам"
+msgstr "În partea verificată există doar elemente cunoscute de dumneavoastră"
+
+#: Model/ReportText.cs
+msgid "Найдено только знакомое вам"
+msgstr "S-au găsit doar elemente cunoscute de dumneavoastră"
+
+#: Model/ReportText.cs
+msgid "В проверенной части чисто"
+msgstr "Partea verificată este curată"
+
+#: Model/ReportText.cs
+msgid "Следов взлома не найдено"
+msgstr "Nu s-au găsit urme de intruziune"
+
+#: Model/ReportText.cs
+msgid "Отмечено вами как знакомое: {0}"
+msgstr "Marcate de dumneavoastră drept cunoscute: {0}"
+
+#: Model/ReportText.cs
+msgid "Часть проверок неполная, они отмечены отдельно"
+msgstr "Unele verificări sunt incomplete, ele sunt marcate separat"
+
+#: Model/ReportText.cs
+msgid "Так выглядят вирусы, майнеры и чужое управление. Начните с красных строк: в каждой написано, что делать"
+msgstr "Așa arată virușii, minerii și controlul din exterior. Începeți cu rândurile roșii: în fiecare scrie ce trebuie făcut"
+
+#: Model/ReportText.cs
+msgid "Это ещё не взлом. Так бывает и у обычных программ, поэтому решает одно: знакомо ли вам то, что написано ниже"
+msgstr "Aceasta nu este încă o intruziune. Se întâmplă și la programele obișnuite, de aceea contează un singur lucru: dacă recunoașteți ce scrie mai jos"
+
+#: Model/ReportText.cs
+msgid "Часть проверок пропущена, поэтому вывод неполный"
+msgstr "Unele verificări au fost omise, de aceea concluzia este incompletă"
+
+#: Model/ReportText.cs
+msgid "Явных признаков нет. Это не полная гарантия: хорошо спрятанный вирус может обмануть любую программу внутри Windows"
+msgstr "Nu există semne evidente. Aceasta nu este o garanție deplină: un virus bine ascuns poate înșela orice program care rulează în Windows"
+
+#: Model/ReportText.cs
+msgid "Опасно"
+msgstr "Pericol"
+
+#: Model/ReportText.cs
+msgid "Проверьте"
+msgstr "De verificat"
+
+#: Model/ReportText.cs
+msgid "К сведению"
+msgstr "Informativ"
+
+#: Model/ReportText.cs
+msgid "Не проверено"
+msgstr "Neverificat"
+
+#: Model/ReportText.cs
+msgid "Чисто"
+msgstr "Curat"
+
+#: Model/ReportText.cs
+msgid "Проверка ПК: отчёт"
+msgstr "PC Check: raport"
+
+#: Model/ReportText.cs
+msgid "Дата: {0}"
+msgstr "Data: {0}"
+
+#: Model/ReportText.cs
+msgid "Компьютер: {0}, пользователь: {1}"
+msgstr "Computer: {0}, utilizator: {1}"
+
+#: Model/ReportText.cs
+msgid "Система: {0}"
+msgstr "Sistem: {0}"
+
+#: Model/ReportText.cs
+msgid "Права администратора: да"
+msgstr "Drepturi de administrator: da"
+
+#: Model/ReportText.cs
+msgid "Права администратора: нет, часть проверок пропущена"
+msgstr "Drepturi de administrator: nu, unele verificări au fost omise"
+
+#: Model/ReportText.cs
+msgid "Время проверки, секунд: {0}"
+msgstr "Durata verificării, secunde: {0}"
+
+#: Model/ReportText.cs
+msgid "Что делать: {0}"
+msgstr "Ce trebuie făcut: {0}"
+
+#: Model/ReportText.cs
+msgid "Вы отметили это знакомым: {0}"
+msgstr "Ați marcat acest element drept cunoscut: {0}"
+
+#: Model/ReportText.cs
+msgid "ВСЕ ПРОВЕРКИ"
+msgstr "TOATE VERIFICĂRILE"
+
+#: Model/ReportText.cs Watch/WatchText.cs
+msgid "Пробел: {0}"
+msgstr "Lacună: {0}"
+
+#: Model/StoredText.cs
+msgid "(без имени)"
+msgstr "(fără nume)"
+
+#: Model/StoredText.cs
+msgid "HKLM (32-бит)\\{0}"
+msgstr "HKLM (32 de biți)\\{0}"
+
+#: Model/StoredText.cs
+msgid "Сценарий: {0}"
+msgstr "Script: {0}"
+
+#: Model/StoredText.cs
+msgid "Службы Windows: {0}"
+msgstr "Serviciile Windows: {0}"
+
+#: Model/StoredText.cs
+msgid "Яндекс Браузер: {0}"
+msgstr "Yandex Browser: {0}"
+
+#: Native/FilePlace.cs
+msgid "Windows не назвала место файла"
+msgstr "Windows nu a indicat locul fișierului"
+
+#: Native/SystemTables.cs
+msgid "Таблица соединений меняется быстрее, чем читается"
+msgstr "Tabelul de conexiuni se modifică mai repede decât poate fi citit"
+
+#: Native/SystemTables.cs
+msgid "имя неизвестно"
+msgstr "nume necunoscut"
+
+#: Native/SystemTables.cs
+msgid "Windows не отдала список недавних адресов"
+msgstr "Windows nu a furnizat lista adreselor recente"
+
+#: Program.cs
+msgid "Программа остановилась из-за ошибки"
+msgstr "Programul s-a oprit din cauza unei erori"
+
+#: Program.cs
+msgid "Не удалось перенести записи прежней версии: {0}"
+msgstr "Înregistrările versiunii anterioare nu au putut fi transferate: {0}"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве нет программы"
+msgstr "arhiva descărcată nu conține programul"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве другая программа или другая версия"
+msgstr "arhiva descărcată conține alt program sau altă versiune"
+
+#: Setup/Release.cs
+msgid "GitHub ответил непонятно"
+msgstr "GitHub a trimis un răspuns de neînțeles"
+
+#: Setup/Release.cs
+msgid "в выпуске {0} нет файла {1}"
+msgstr "versiunea {0} nu conține fișierul {1}"
+
+#: Setup/Release.cs
+msgid "файл {0} лежит не там, где должен"
+msgstr "fișierul {0} nu se află unde ar trebui"
+
+#: Setup/Release.cs
+msgid "у файла {0} странный размер"
+msgstr "fișierul {0} are o dimensiune neobișnuită"
+
+#: Setup/Release.cs
+msgid "GitHub не прислал отпечаток файла {0}, без него обновление не проверить"
+msgstr "GitHub nu a trimis amprenta fișierului {0}, fără ea actualizarea nu poate fi verificată"
+
+#: Setup/Releases.cs
+msgid "на GitHub пока нет выпусков"
+msgstr "pe GitHub nu există încă versiuni publicate"
+
+#: Setup/Releases.cs
+msgid "скачанный файл не совпал с выпуском на GitHub, обновление отменено"
+msgstr "fișierul descărcat nu corespunde versiunii de pe GitHub, actualizarea a fost anulată"
+
+#: Setup/Releases.cs
+msgid "GitHub отправил на чужой адрес: {0}"
+msgstr "GitHub a redirecționat către o adresă care nu îi aparține: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub слишком много раз отправил на другой адрес"
+msgstr "GitHub a redirecționat de prea multe ori către altă adresă"
+
+#: Setup/Releases.cs
+msgid "GitHub ответил кодом {0}"
+msgstr "GitHub a răspuns cu codul {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub прислал больше, чем обещал"
+msgstr "GitHub a trimis mai mult decât a anunțat"
+
+#: Setup/Releases.cs
+msgid "нет связи с GitHub: {0}"
+msgstr "nu există conexiune la GitHub: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub не ответил за отведённое время, секунд: {0}"
+msgstr "GitHub nu a răspuns în timpul alocat, secunde: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Настройки и наблюдение изменить не удалось: {0}"
+msgstr "Setările și monitorizarea nu au putut fi modificate: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Это окно открыто от имени «{0}», а за компьютером «{1}». Откройте его обычным способом: права администратора Windows спросит сама"
+msgstr "Această fereastră este deschisă în numele utilizatorului „{0}”, dar la computer este „{1}”. Deschideți-o în modul obișnuit: Windows va cere singur drepturile de administrator"
+
+#: Setup/SetupWork.cs
+msgid "Программу уже устанавливает, обновляет или удаляет другое окно. Дождитесь его"
+msgstr "Altă fereastră instalează, actualizează sau dezinstalează deja programul. Așteptați să termine"
+
+#: Setup/SetupWork.cs
+msgid "Windows не дала права администратора"
+msgstr "Windows nu a acordat drepturi de administrator"
+
+#: Setup/SetupWork.cs
+msgid "код ошибки {0}"
+msgstr "cod de eroare {0}"
+
+#: Setup/Updater.cs Ui/UpdateState.cs
+msgid "Последняя версия уже стоит"
+msgstr "Cea mai recentă versiune este deja instalată"
+
+#: Ui/AskWindow.xaml
+msgid "Не сейчас"
+msgstr "Nu acum"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить компьютер и проверить его до запуска Windows?"
+msgstr "Reporniți computerul și îl scanați înainte de pornirea Windows?"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить и проверить"
+msgstr "Reporniți și scanați"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Автономная проверка Защитника смотрит компьютер, пока Windows ещё не запущена: спрятанный вирус в это время не работает. Компьютер перезагрузится почти сразу и будет занят около 15 минут."
+msgstr "Scanarea offline cu Microsoft Defender verifică computerul cât timp Windows încă nu a pornit: în acest timp, un virus ascuns nu funcționează. Computerul va reporni aproape imediat și va fi ocupat aproximativ 15 minute."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Сохраните файлы и закройте программы. Если диск зашифрован BitLocker, Windows может спросить ключ восстановления: сначала проверьте, что он у вас есть."
+msgstr "Salvați fișierele și închideți programele. Dacă discul este criptat cu BitLocker, Windows poate cere cheia de recuperare: asigurați-vă mai întâi că o aveți."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Что нашлось, будет написано в «Безопасности Windows»: «Защита от вирусов и угроз», «Журнал защиты»."
+msgstr "Ce s-a găsit va fi afișat în „Securitate Windows”: „Protecție antivirus și împotriva amenințărilor”, „Istoric protecție”."
+
+#: Ui/MainWindow.xaml
+msgid "Подробности"
+msgstr "Detalii"
+
+#: Ui/MainWindow.xaml
+msgid "Что делать:"
+msgstr "Ce trebuie făcut:"
+
+#: Ui/MainWindow.xaml
+msgid "Показать файл"
+msgstr "Afișați fișierul"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить на VirusTotal"
+msgstr "Verificați pe VirusTotal"
+
+#: Ui/MainWindow.xaml
+msgid "Откроется сайт в браузере. Уйдёт только отпечаток файла, не сам файл"
+msgstr "Se va deschide un site în browser. Se trimite doar amprenta fișierului, nu și fișierul în sine"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/WatchWindow.xaml
+msgid "Что было на компьютере"
+msgstr "Istoricul computerului"
+
+#: Ui/MainWindow.xaml Ui/SettingsWindow.xaml
+msgid "Настройки"
+msgstr "Setări"
+
+#: Ui/MainWindow.xaml
+msgid "Разделы проверки"
+msgstr "Secțiunile verificării"
+
+#: Ui/MainWindow.xaml
+msgid "Обновить"
+msgstr "Actualizare"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить без прав администратора"
+msgstr "Verificați fără drepturi de administrator"
+
+#: Ui/MainWindow.xaml Ui/WatchState.cs
+msgid "Остановить"
+msgstr "Oprire"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить всё с правами администратора"
+msgstr "Verificați totul cu drepturi de administrator"
+
+#: Ui/MainWindow.xaml
+msgid "Сохранить отчёт"
+msgstr "Salvați raportul"
+
+#: Ui/MainWindow.xaml
+msgid "Безопасность Windows"
+msgstr "Securitate Windows"
+
+#: Ui/MainWindow.xaml
+msgid "Здесь запускается полная проверка антивирусом"
+msgstr "De aici se pornește o scanare completă cu antivirusul"
+
+#: Ui/MainWindow.xaml
+msgid "Автономная проверка"
+msgstr "Scanare offline"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Reîncercare"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
+msgstr "Windows nu a acordat drepturi de administrator. Puteți face verificarea și fără ele, dar o parte din verificări va fi omisă"
+
+#: Ui/MainWindow.xaml.cs Ui/WatchState.cs
+msgid "Не удалось открыть программу"
+msgstr "Programul nu a putut fi deschis"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки: {0}"
+msgstr "Setările nu au putut fi citite: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить список для следующего сравнения: {0}"
+msgstr "Lista pentru următoarea comparație nu a putut fi salvată: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки"
+msgstr "Setările nu au putut fi citite"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора, без них автономная проверка не начнётся"
+msgstr "Windows nu a acordat drepturi de administrator, iar fără ele scanarea offline nu va porni"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Куда сохранить отчёт"
+msgstr "Unde se salvează raportul"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Текстовый файл"
+msgstr "Fișier text"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось сохранить отчёт"
+msgstr "Raportul nu a putut fi salvat"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось скопировать отчёт"
+msgstr "Raportul nu a putut fi copiat"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Файла уже нет на диске: {0}"
+msgstr "Fișierul nu mai există pe disc: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть папку"
+msgstr "Folderul nu a putut fi deschis"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть сайт VirusTotal"
+msgstr "Site-ul VirusTotal nu a putut fi deschis"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось снять отметку"
+msgstr "Marcajul nu a putut fi eliminat"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить отметку"
+msgstr "Marcajul nu a putut fi salvat"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть {0}"
+msgstr "Nu s-a putut deschide {0}"
+
+#: Ui/PastState.cs Ui/PastWindow.xaml
+msgid "Без вас"
+msgstr "Cât ați lipsit"
+
+#: Ui/PastState.cs
+msgid "Всё"
+msgstr "Toate"
+
+#: Ui/PastState.cs
+msgid "За это время записей нет"
+msgstr "Nu există intrări pentru această perioadă"
+
+#: Ui/PastState.cs
+msgid "Здесь будет то, что началось, пока за компьютером никого не было. Это знает только наблюдение: пока оно выключено, список пуст"
+msgstr "Aici va apărea ce a început cât timp nu era nimeni la computer. Acest lucru se știe doar din monitorizare: cât timp este dezactivată, lista rămâne goală"
+
+#: Ui/PastState.cs
+msgid "Странное"
+msgstr "Neobișnuite"
+
+#: Ui/PastState.cs
+msgid "Ничего странного за это время не записано"
+msgstr "În această perioadă nu s-a înregistrat nimic neobișnuit"
+
+#: Ui/PastState.cs
+msgid "Журналы Windows, следы запусков и записи наблюдения, дней: {0}"
+msgstr "Jurnalele Windows, urmele pornirilor și înregistrările monitorizării, zile: {0}"
+
+#: Ui/PastState.cs
+msgid "Входы по сети и новые учётные записи Windows показывает только администратору: они появятся здесь после полной проверки"
+msgstr "Windows arată conectările prin rețea și conturile noi doar administratorului: ele vor apărea aici după o verificare completă"
+
+#: Ui/PastState.cs
+msgid "Прочитано не всё: {0}"
+msgstr "Nu s-a citit totul: {0}"
+
+#: Ui/PastState.cs
+msgid "Историю прочитать не удалось: {0}"
+msgstr "Istoricul nu a putut fi citit: {0}"
+
+#: Ui/PastState.cs
+msgid "Сегодня"
+msgstr "Astăzi"
+
+#: Ui/PastState.cs
+msgid "Вчера"
+msgstr "Ieri"
+
+#: Ui/PastWindow.xaml
+msgid "Какие события показать"
+msgstr "Ce evenimente se afișează"
+
+#: Ui/PastWindow.xaml
+msgid "Показывать обычные запуски программ"
+msgstr "Afișați pornirile obișnuite ale programelor"
+
+#: Ui/PastWindow.xaml Watch/WatchText.cs
+msgid "События"
+msgstr "Evenimente"
+
+#: Ui/PastWindow.xaml
+msgid "Читаю журналы Windows, это несколько секунд"
+msgstr "Se citesc jurnalele Windows, durează câteva secunde"
+
+#: Ui/Screen.cs
+msgid "{0}, требуют внимания: {1}"
+msgstr "{0}, necesită atenție: {1}"
+
+#: Ui/Screen.cs
+msgid "Снова предупреждать"
+msgstr "Avertizează-mă din nou"
+
+#: Ui/Screen.cs
+msgid "Я это знаю"
+msgstr "Știu ce este"
+
+#: Ui/Screen.cs
+msgid "Пункт вернётся в «Требует внимания»"
+msgstr "Elementul va reveni în „Necesită atenție”"
+
+#: Ui/Screen.cs
+msgid "Пункт уйдёт из «Требует внимания». Если файл или запись изменится, предупреждение вернётся"
+msgstr "Elementul va dispărea din „Necesită atenție”. Dacă fișierul sau intrarea se modifică, avertizarea va reveni"
+
+#: Ui/Screen.cs
+msgid "Вы отметили это знакомым {0}. Если файл или запись изменится, предупреждение вернётся"
+msgstr "La {0} ați marcat acest element drept cunoscut. Dacă fișierul sau intrarea se modifică, avertizarea va reveni"
+
+#: Ui/Screen.cs
+msgid "Снять отметку можно после проверки с правами администратора"
+msgstr "Marcajul poate fi eliminat după o verificare cu drepturi de administrator"
+
+#: Ui/Screen.cs
+msgid "Сайт открылся в браузере. Вверху страницы видно, сколько антивирусов считают файл опасным. «Item not found» значит, что этот файл там ещё не проверяли: это не «вирус» и не «чисто», решает, знаком ли он вам"
+msgstr "Site-ul s-a deschis în browser. În partea de sus a paginii se vede câte antivirusuri consideră fișierul periculos. „Item not found” înseamnă că acest fișier nu a mai fost verificat acolo: nu înseamnă nici „virus”, nici „curat”, contează dacă îl recunoașteți"
+
+#: Ui/Screen.cs
+msgid "Не удалось посмотреть: {0}"
+msgstr "Nu s-a putut examina: {0}"
+
+#: Ui/Screen.cs
+msgid "Требует внимания"
+msgstr "Necesită atenție"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой. Если отчёт нужен, сначала сохраните его"
+msgstr "Programul se va închide și se va deschide în versiunea nouă. Dacă aveți nevoie de raport, salvați-l mai întâi"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой"
+msgstr "Programul se va închide și se va deschide în versiunea nouă"
+
+#: Ui/Screen.cs
+msgid "Начать проверку"
+msgstr "Începeți verificarea"
+
+#: Ui/Screen.cs
+msgid "Начать полную проверку"
+msgstr "Începeți verificarea completă"
+
+#: Ui/Screen.cs
+msgid "Скопировано"
+msgstr "Copiat"
+
+#: Ui/Screen.cs
+msgid "Скопировать"
+msgstr "Copiere"
+
+#: Ui/Screen.cs
+msgid "Проверим, нет ли чужого доступа и майнеров"
+msgstr "Verificăm dacă există acces din exterior sau mineri cripto"
+
+#: Ui/Screen.cs
+msgid "Идёт проверка"
+msgstr "Verificare în curs"
+
+#: Ui/Screen.cs
+msgid "Каждая клетка ниже: одна проверка. Обычно все вместе занимают меньше минуты"
+msgstr "Fiecare pătrat de mai jos este o verificare. De obicei, toate împreună durează mai puțin de un minut"
+
+#: Ui/Screen.cs
+msgid "Готово {0} из {1}. Компьютером можно пользоваться, но лучше ничего тяжёлого не запускать"
+msgstr "Finalizate: {0} din {1}. Puteți folosi computerul, dar este mai bine să nu porniți nimic solicitant"
+
+#: Ui/Screen.cs
+msgid "Программа только смотрит: ничего не удаляет и не меняет настройки без вашей просьбы. Сведения о компьютере она никуда не отправляет, в интернет выходит только узнать о новой версии, и это можно выключить в настройках. Если что-то найдётся, она объяснит, что это и что делать."
+msgstr "Programul doar examinează: nu șterge nimic și nu modifică setările decât la cererea dumneavoastră. Informațiile despre computer nu sunt trimise nicăieri, programul se conectează la internet doar pentru a afla dacă există o versiune nouă, iar acest lucru poate fi dezactivat în setări. Dacă găsește ceva, vă va explica ce este și ce trebuie făcut."
+
+#: Ui/Screen.cs
+msgid "Все файлы подряд она не проверяет, это делает антивирус. Здесь видно, кто управляет компьютером, что запущено, что прячется или уже закрылось, что запускается само и что отключено в защите. У себя программа запоминает список автозапуска, программ и учётных записей, чтобы в следующий раз показать новое."
+msgstr "Nu verifică toate fișierele la rând, acesta este rolul antivirusului. Aici se vede cine controlează computerul, ce rulează, ce se ascunde sau s-a închis deja, ce pornește singur și ce parte din protecție este dezactivată. Programul își păstrează lista cu pornirea automată, programele și conturile, pentru ca data viitoare să arate ce este nou."
+
+#: Ui/Screen.cs
+msgid "Майнер может включаться, только когда вас нет, а чужое подключение длится минуты. Для этого есть «Наблюдение» слева внизу: включите его, и о подозрительном программа сообщит сразу."
+msgstr "Un miner poate porni doar când lipsiți, iar o conexiune din exterior durează câteva minute. Pentru asta există „Monitorizare” în stânga jos: activați această funcție, iar programul vă va anunța imediat dacă apare ceva suspect."
+
+#: Ui/Screen.cs
+msgid "Для полной проверки Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи. Без прав администратора часть проверок будет пропущена, об этом будет написано."
+msgstr "Pentru verificarea completă, Windows va cere permisiunea și va scrie că editorul este necunoscut: programul nu are o semnătură digitală plătită. Fără drepturi de administrator, o parte din verificări va fi omisă, iar programul va menționa acest lucru."
+
+#: Ui/Screen.cs
+msgid "В отчёте есть имена программ и папок. Показывайте его только тем, кому доверяете"
+msgstr "Raportul conține nume de programe și de foldere. Arătați-l doar persoanelor în care aveți încredere"
+
+#: Ui/Screen.cs
+msgid "Права администратора есть"
+msgstr "Drepturi de administrator: da"
+
+#: Ui/Screen.cs
+msgid "Запущена без прав администратора"
+msgstr "Pornit fără drepturi de administrator"
+
+#: Ui/Screen.cs
+msgid "Неизвестно"
+msgstr "Stare necunoscută"
+
+#: Ui/Screen.cs
+msgid "Включено"
+msgstr "Activată"
+
+#: Ui/Screen.cs
+msgid "Выключено"
+msgstr "Dezactivată"
+
+#: Ui/Screen.cs
+msgid "Защитник проверит компьютер до запуска Windows. Понадобится перезагрузка, перед ней программа спросит"
+msgstr "Microsoft Defender va scana computerul înainte de pornirea Windows. Este necesară o repornire, iar programul vă va întreba înainte"
+
+#: Ui/Screen.cs
+msgid "Защитник Windows выключен или его заменяет другой антивирус"
+msgstr "Microsoft Defender este dezactivat sau înlocuit de alt antivirus"
+
+#: Ui/Screen.cs
+msgid "Защитник согласился на автономную проверку. Компьютер сейчас перезагрузится"
+msgstr "Microsoft Defender a acceptat scanarea offline. Computerul va reporni acum"
+
+#: Ui/Screen.cs
+msgid "Защитник не начал автономную проверку, код {0}. Так бывает, когда работает другой антивирус или отключена среда восстановления Windows. Попробуйте начать её сами: «Безопасность Windows», «Защита от вирусов и угроз», «Параметры сканирования»"
+msgstr "Microsoft Defender nu a început scanarea offline, cod {0}. Acest lucru se întâmplă când funcționează alt antivirus sau când este dezactivat mediul de recuperare Windows. Încercați să o porniți chiar dumneavoastră: „Securitate Windows”, „Protecție antivirus și împotriva amenințărilor”, „Opțiuni de scanare”"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: ничего опасного и подозрительного не нашлось. Подробности по каждой проверке есть в разделах слева"
+msgstr "Aici nu este nimic: nu s-a găsit nimic periculos sau suspect. Detaliile fiecărei verificări sunt în secțiunile din stânga"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: всё, что нашлось, вы отметили знакомым. Снять отметку можно в разделах слева"
+msgstr "Aici nu este nimic: ați marcat drept cunoscut tot ce s-a găsit. Marcajele pot fi eliminate în secțiunile din stânga"
+
+#: Ui/Screen.cs
+msgid "То, что вы отметили знакомым, осталось в разделах слева. Там отметку можно снять"
+msgstr "Ce ați marcat drept cunoscut a rămas în secțiunile din stânga. Tot acolo se poate elimina marcajul"
+
+#: Ui/SettingsState.cs
+msgid "Открываю заново"
+msgstr "Se redeschide"
+
+#: Ui/SettingsState.cs
+msgid "Открыть заново"
+msgstr "Redeschidere"
+
+#: Ui/SettingsState.cs
+msgid "Чтобы сменить язык, программа откроется заново."
+msgstr "Pentru a schimba limba, programul se va redeschide."
+
+#: Ui/SettingsState.cs
+msgid "Результаты этой проверки закроются: если они нужны, сначала сохраните отчёт."
+msgstr "Rezultatele acestei verificări se vor închide: dacă aveți nevoie de ele, salvați mai întâi raportul."
+
+#: Ui/SettingsState.cs
+msgid "Программа спросит у GitHub номер последней версии. Сведения о компьютере она не передаёт"
+msgstr "Programul va cere de la GitHub numărul celei mai recente versiuni. Nu transmite informații despre computer"
+
+#: Ui/SettingsState.cs Ui/SetupState.cs
+msgid "Версия {0}"
+msgstr "Versiunea {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сохранить настройку: {0}"
+msgstr "Setarea nu a putut fi salvată: {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сменить язык: {0}"
+msgstr "Limba nu a putut fi schimbată: {0}"
+
+#: Ui/SettingsWindow.xaml
+msgid "Язык"
+msgstr "Limbă"
+
+#: Ui/SettingsWindow.xaml
+msgid "Узнавать о новых версиях"
+msgstr "Căutați versiuni noi"
+
+#: Ui/SettingsWindow.xaml
+msgid "Проверить сейчас"
+msgstr "Verificați acum"
+
+#: Ui/SetupState.cs
+msgid "Выберите язык"
+msgstr "Alegeți limba"
+
+#: Ui/SetupState.cs
+msgid "Удалить программу?"
+msgstr "Dezinstalați programul?"
+
+#: Ui/SetupState.cs
+msgid "Устанавливаю"
+msgstr "Se instalează"
+
+#: Ui/SetupState.cs
+msgid "Обновляю"
+msgstr "Se actualizează"
+
+#: Ui/SetupState.cs
+msgid "Удаляю"
+msgstr "Se dezinstalează"
+
+#: Ui/SetupState.cs
+msgid "Программа установлена"
+msgstr "Programul a fost instalat"
+
+#: Ui/SetupState.cs
+msgid "Программа обновлена"
+msgstr "Programul a fost actualizat"
+
+#: Ui/SetupState.cs
+msgid "Программа удалена"
+msgstr "Programul a fost dezinstalat"
+
+#: Ui/SetupState.cs
+msgid "Установить не получилось"
+msgstr "Instalarea nu a reușit"
+
+#: Ui/SetupState.cs
+msgid "Обновить не получилось"
+msgstr "Actualizarea nu a reușit"
+
+#: Ui/SetupState.cs
+msgid "Удалить не получилось"
+msgstr "Dezinstalarea nu a reușit"
+
+#: Ui/SetupState.cs
+msgid "С компьютера уйдут программа, ярлыки и наблюдение"
+msgstr "De pe computer vor fi eliminate programul, comenzile rapide și monitorizarea"
+
+#: Ui/SetupState.cs
+msgid "Эта версия уже стоит, она будет установлена заново"
+msgstr "Această versiune este deja instalată, va fi instalată din nou"
+
+#: Ui/SetupState.cs
+msgid "Сейчас стоит версия {0}, вместо неё будет {1}"
+msgstr "Acum este instalată versiunea {0}, care va fi înlocuită cu {1}"
+
+#: Ui/SetupState.cs
+msgid "Это займёт несколько секунд"
+msgstr "Va dura câteva secunde"
+
+#: Ui/SetupState.cs
+msgid "Спрашиваю у GitHub последнюю версию"
+msgstr "Se caută pe GitHub cea mai recentă versiune"
+
+#: Ui/SetupState.cs
+msgid "Скачано {0:P0}"
+msgstr "Descărcat {0:P0}"
+
+#: Ui/SetupState.cs
+msgid "Она есть в меню «Пуск». Что она проверит:"
+msgstr "Îl găsiți în meniul Start. Ce va verifica:"
+
+#: Ui/SetupState.cs
+msgid "Наблюдать за компьютером"
+msgstr "Monitorizați computerul"
+
+#: Ui/SetupState.cs
+msgid "Значок у часов включается вместе с Windows и предупреждает о майнере или чужом входе"
+msgstr "O pictogramă de lângă ceas pornește odată cu Windows și vă avertizează dacă apare un miner sau dacă intră altcineva în computer"
+
+#: Ui/SetupState.cs
+msgid "Ярлык на рабочем столе"
+msgstr "Comandă rapidă pe desktop"
+
+#: Ui/SetupState.cs
+msgid "Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи"
+msgstr "Windows va cere permisiunea și va scrie că editorul este necunoscut: programul nu are o semnătură digitală plătită"
+
+#: Ui/SetupState.cs
+msgid "Удалить и записи программы"
+msgstr "Ștergeți și înregistrările programului"
+
+#: Ui/SetupState.cs
+msgid "Журнал наблюдения, отметки «Я это знаю» и настройки"
+msgstr "Jurnalul de monitorizare, marcajele „Știu ce este” și setările"
+
+#: Ui/SetupState.cs
+msgid "Установить"
+msgstr "Instalare"
+
+#: Ui/SetupState.cs
+msgid "Удалить"
+msgstr "Dezinstalare"
+
+#: Ui/SetupState.cs
+msgid "Открыть"
+msgstr "Deschidere"
+
+#: Ui/SetupState.cs
+msgid "Отмена"
+msgstr "Anulare"
+
+#: Ui/SetupState.cs
+msgid "Закрыть"
+msgstr "Închidere"
+
+#: Ui/SetupState.cs
+msgid "Вы отменили обновление, программа осталась прежней"
+msgstr "Ați anulat actualizarea, programul a rămas neschimbat"
+
+#: Ui/UpdateState.cs
+msgid "Вышла версия {0}"
+msgstr "A apărut versiunea {0}"
+
+#: Ui/UpdateState.cs
+msgid "Спрашиваю у GitHub"
+msgstr "Se verifică pe GitHub"
+
+#: Ui/UpdateState.cs
+msgid "Узнать о новой версии не удалось: {0}"
+msgstr "Nu s-a putut afla dacă există o versiune nouă: {0}"
+
+#: Ui/UpdateState.cs
+msgid "Обновление не началось: {0}"
+msgstr "Actualizarea nu a început: {0}"
+
+#: Ui/WatchState.cs
+msgid "Наблюдение включено"
+msgstr "Monitorizarea este activată"
+
+#: Ui/WatchState.cs
+msgid "Проверка видит только то, что происходит сейчас. Наблюдение помнит и то, что было без вас"
+msgstr "Verificarea vede doar ce se întâmplă acum. Monitorizarea ține minte și ce s-a întâmplat în lipsa dumneavoastră"
+
+#: Ui/WatchState.cs
+msgid "Последняя запись сделана в {0}. Если за несколько минут не появится новая, остановите наблюдение и включите снова"
+msgstr "Ultima intrare a fost făcută la {0}. Dacă în câteva minute nu apare una nouă, opriți monitorizarea și activați-o din nou"
+
+#: Ui/WatchState.cs
+msgid "Первые записи появятся через минуту. Если их нет дольше пяти минут, журнал не записывается: остановите наблюдение и включите снова"
+msgstr "Primele intrări vor apărea peste un minut. Dacă lipsesc mai mult de cinci minute, jurnalul nu se scrie: opriți monitorizarea și activați-o din nou"
+
+#: Ui/WatchState.cs
+msgid "Сегодня записано {0}, программ замечено: {1}"
+msgstr "Înregistrat astăzi: {0}, programe observate: {1}"
+
+#: Ui/WatchState.cs
+msgid "Ничего странного"
+msgstr "Nimic neobișnuit"
+
+#: Ui/WatchState.cs
+msgid "Программа сидит у часов и записывает, что запускалось, что выходило в интернет и что нагружало компьютер, пока вас не было. Сообщает только о подозрительном: о майнере, чужом подключении, выключенной защите."
+msgstr "Programul stă lângă ceas și notează ce s-a pornit, ce s-a conectat la internet și ce a solicitat computerul cât timp ați lipsit. Vă anunță doar despre lucruri suspecte: un miner, o conexiune din exterior, protecția dezactivată."
+
+#: Ui/WatchState.cs
+msgid "Журнал хранится только на этом компьютере, дней: {0}. Пароли в командах программа старается скрыть."
+msgstr "Jurnalul se păstrează doar pe acest computer, zile: {0}. Programul încearcă să ascundă parolele din comenzi."
+
+#: Ui/WatchState.cs
+msgid "Если значка у часов не видно, он спрятан под стрелкой."
+msgstr "Dacă pictograma nu se vede lângă ceas, este ascunsă sub săgeată."
+
+#: Ui/WatchState.cs
+msgid "После перезагрузки наблюдение включится само"
+msgstr "După repornirea computerului, monitorizarea se va activa singură"
+
+#: Ui/WatchState.cs
+msgid "Без этой отметки после перезагрузки наблюдение придётся включать снова"
+msgstr "Fără această bifă, după repornirea computerului va trebui să activați din nou monitorizarea"
+
+#: Ui/WatchState.cs
+msgid "Сегодня в журнале есть пробелы: {0}"
+msgstr "Jurnalul de astăzi are lacune: {0}"
+
+#: Ui/WatchState.cs
+msgid "Включается"
+msgstr "Se activează"
+
+#: Ui/WatchState.cs
+msgid "Включить наблюдение"
+msgstr "Activați monitorizarea"
+
+#: Ui/WatchState.cs
+msgid "Останавливается"
+msgstr "Se oprește"
+
+#: Ui/WatchState.cs
+msgid "Не удалось узнать, работает ли наблюдение"
+msgstr "Nu s-a putut afla dacă monitorizarea funcționează"
+
+#: Ui/WatchState.cs
+msgid "Не удалось включить наблюдение"
+msgstr "Monitorizarea nu a putut fi activată"
+
+#: Ui/WatchState.cs
+msgid "Не удалось остановить наблюдение"
+msgstr "Monitorizarea nu a putut fi oprită"
+
+#: Ui/WatchState.cs
+msgid "Не удалось изменить автозапуск"
+msgstr "Pornirea automată nu a putut fi modificată"
+
+#: Ui/WatchState.cs
+msgid "Не удалось открыть журнал"
+msgstr "Jurnalul nu a putut fi deschis"
+
+#: Ui/WatchTray.cs
+msgid "Проверка ПК: идёт наблюдение"
+msgstr "PC Check: monitorizare în curs"
+
+#: Ui/WatchTray.cs
+msgid "Наблюдение остановилось из-за ошибки"
+msgstr "Monitorizarea s-a oprit din cauza unei erori"
+
+#: Ui/WatchWindow.xaml Watch/WatchNews.cs
+msgid "Странное за сегодня"
+msgstr "Neobișnuit astăzi"
+
+#: Ui/WatchWindow.xaml
+msgid "Проверить компьютер"
+msgstr "Verificați computerul"
+
+#: Ui/WatchWindow.xaml
+msgid "Открыть журнал"
+msgstr "Deschideți jurnalul"
+
+#: Ui/WatchWindow.xaml
+msgid "Включать вместе с Windows"
+msgstr "Pornire odată cu Windows"
+
+#: Watch/WatchControl.cs
+msgid "Программа сейчас работает от имени «{0}», а за компьютером «{1}». Откройте её обычным способом, без прав администратора, и управляйте наблюдением оттуда"
+msgstr "Programul rulează acum în numele utilizatorului „{0}”, dar la computer este „{1}”. Deschideți-l în modul obișnuit, fără drepturi de administrator, și gestionați monitorizarea de acolo"
+
+#: Watch/WatchControl.cs
+msgid "Программа открыта с флешки или из сети: пропадёт этот диск, оборвётся и наблюдение. Скопируйте её на диск компьютера и откройте оттуда"
+msgstr "Programul a fost deschis de pe un stick USB sau din rețea: dacă dispare unitatea respectivă, se întrerupe și monitorizarea. Copiați-l pe discul computerului și deschideți-l de acolo"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не ответило за отведённое время, секунд: {0}"
+msgstr "monitorizarea nu a răspuns în timpul alocat, secunde: {0}"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не закрылось за отведённое время, секунд: {0}"
+msgstr "monitorizarea nu s-a închis în timpul alocat, secunde: {0}"
+
+#: Watch/WatchControl.cs
+msgid "рабочий стол Windows не отвечает"
+msgstr "desktopul Windows nu răspunde"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал наблюдения не записывается"
+msgstr "Jurnalul de monitorizare nu se scrie"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал за {0} пока не записан"
+msgstr "Jurnalul din {0} nu a fost scris încă"
+
+#: Watch/WatchJournal.cs
+msgid "Старые записи остались на диске"
+msgstr "Intrările vechi au rămas pe disc"
+
+#: Watch/WatchRecorder.cs
+msgid "{0}, компьютер {1}"
+msgstr "{0}, computerul {1}"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много разных программ, записаны только первые: {0}"
+msgstr "Prea multe programe diferite, au fost înregistrate doar primele: {0}"
+
+#: Watch/WatchRecorder.cs
+msgid "и другие, они не записаны"
+msgstr "și altele, care nu au fost înregistrate"
+
+#: Watch/WatchRecorder.cs
+msgid "Windows не отдаёт загрузку видеокарты"
+msgstr "Windows nu furnizează încărcarea plăcii video"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много однотипных событий за день, записаны только первые: {0}"
+msgstr "Prea multe evenimente de același tip într-o zi, au fost înregistrate doar primele: {0}"
+
+#: Watch/WatchStore.cs
+msgid "прежняя запись этого дня отложена в файл «{0}»"
+msgstr "înregistrarea anterioară a acestei zile a fost pusă deoparte în fișierul „{0}”"
+
+#: Watch/WatchStore.cs
+msgid "Проверка идёт от имени «{0}», поэтому журнал наблюдения пользователя «{1}» отсюда не виден. Повторите проверку без прав администратора"
+msgstr "Verificarea rulează în numele utilizatorului „{0}”, de aceea jurnalul de monitorizare al utilizatorului „{1}” nu se vede de aici. Repetați verificarea fără drepturi de administrator"
+
+#: Watch/WatchStore.cs
+msgid "Старые записи наблюдения остались на диске: {0}"
+msgstr "Înregistrările vechi ale monitorizării au rămas pe disc: {0}"
+
+#: Watch/WatchStore.cs
+msgid "не удаляется старый журнал «{0}»"
+msgstr "jurnalul vechi „{0}” nu poate fi șters"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала не открылся"
+msgstr "fișierul jurnalului nu a putut fi deschis"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала испорчен"
+msgstr "fișierul jurnalului este deteriorat"
+
+#: Watch/WatchText.cs
+msgid "Проверка ПК: журнал наблюдения"
+msgstr "PC Check: jurnal de monitorizare"
+
+#: Watch/WatchText.cs
+msgid "Записан {0}. Хранится только на этом компьютере, дни старше {1} удаляются сами"
+msgstr "Înregistrat la {0}. Se păstrează doar pe acest computer, iar înregistrările mai vechi de {1} zile se șterg automat"
+
+#: Watch/WatchText.cs
+msgid "Программа смотрит раз в две секунды: то, что живёт меньше, могло сюда не попасть. Пароли в командах заменены звёздочками, насколько программа смогла их узнать"
+msgstr "Programul verifică o dată la două secunde: ce durează mai puțin ar putea să nu fi ajuns aici. Parolele din comenzi sunt înlocuite cu asteriscuri, în măsura în care programul le-a putut recunoaște"
+
+#: Watch/WatchText.cs
+msgid "Записей пока нет"
+msgstr "Încă nu există intrări"
+
+#: Watch/WatchText.cs
+msgid "{0}, наблюдение шло {1}"
+msgstr "{0}, monitorizarea a durat {1}"
+
+#: Watch/WatchText.cs
+msgid "экран был заблокирован"
+msgstr "ecranul era blocat"
+
+#: Watch/WatchText.cs
+msgid "Выходили в интернет, пока вас не было"
+msgstr "S-au conectat la internet cât timp ați lipsit"
+
+#: Watch/WatchText.cs
+msgid "Все программы: {0}"
+msgstr "Toate programele: {0}"
+
+#: Watch/WatchText.cs
+msgid "запусков: {0}"
+msgstr "porniri: {0}"
+
+#: Watch/WatchText.cs
+msgid "запущена раньше"
+msgstr "pornit mai devreme"
+
+#: Watch/WatchText.cs
+msgid "без подписи"
+msgstr "fără semnătură"
+
+#: Watch/WatchText.cs
+msgid "подпись проверить не удалось"
+msgstr "semnătura nu a putut fi verificată"
+
+#: Watch/WatchText.cs
+msgid "команда запуска не видна"
+msgstr "comanda de pornire nu se vede"
+
+#: Watch/Watcher.cs
+msgid "часть времени Windows не отвечала: {0}"
+msgstr "o parte din timp Windows nu a răspuns: {0}"
+
+#: Watch/Watcher.cs
+msgid "автозапуск и защиту сравнить не удалось: {0}"
+msgstr "pornirea automată și protecția nu au putut fi comparate: {0}"

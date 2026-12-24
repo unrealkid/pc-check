@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using PcCheck.Checks;
 using static PcCheck.Model.Lang;
 
@@ -42,6 +43,10 @@ namespace PcCheck.Model
             }
         }
 
+        /// <summary>Заглавными буквами. Греческий при этом теряет ударения, а конечную сигму Windows сама не меняет.</summary>
+        internal static string Capitals(string text) =>
+            Regex.Replace(text.Normalize(NormalizationForm.FormD), @"(?<=\p{IsGreek})\u0301", "").Normalize(NormalizationForm.FormC).ToUpperInvariant().Replace('ς', 'Σ');
+
         public static string Build(ScanReport report)
         {
             Snapshot s = report.Snapshot;
@@ -60,7 +65,7 @@ namespace PcCheck.Model
             {
                 var items = report.Results.SelectMany(r => r.Findings.Where(f => f.Level == level).Select(f => new { Check = r, Finding = f })).ToList();
                 if (items.Count == 0) continue;
-                text.AppendLine().AppendLine(LevelName(level).ToUpperInvariant());
+                text.AppendLine().AppendLine(Capitals(LevelName(level)));
                 foreach (var item in items)
                 {
                     text.AppendLine().AppendLine("[" + item.Check.Title + "] " + item.Finding.Title);

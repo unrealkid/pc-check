@@ -14,7 +14,9 @@ namespace PcCheck.Setup
     {
         public const string Owner = "unrealkid";
         public const string Home = "https://github.com/" + Owner + "/pc-check";
-        public const string LatestAddress = "https://api.github.com/repos/" + Owner + "/pc-check/releases/latest";
+
+        /// <summary>Хранилище названо номером, а не именем: освободившееся имя на GitHub может занять кто угодно, а номер не повторяется.</summary>
+        public const string LatestAddress = "https://api.github.com/repositories/1509456283/releases/latest";
 
         private const string DownloadRoot = Home + "/releases/download/";
         private const string HashPrefix = "sha256:";

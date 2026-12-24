@@ -1847,7 +1847,7 @@ msgstr "Windows prend les adresses des sites dans un autre fichier hosts"
 
 #: Checks/ProtectionChecks.cs
 msgid "Место этого файла сменили в реестре Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"
-msgstr "L’emplacement de ce fichier a été modifié dans les paramètres de Windows. On dissimule ainsi le détournement de sites : il n’apparaît pas dans le fichier hosts habituel"
+msgstr "L’emplacement de ce fichier a été modifié dans le Registre Windows. On dissimule ainsi le détournement de sites : il n’apparaît pas dans le fichier hosts habituel"
 
 #: Checks/ProtectionChecks.cs
 msgid "Подмены адресов сайтов нет"

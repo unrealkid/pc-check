@@ -44,6 +44,13 @@ namespace PcCheck.Tests
         [InlineData("remote-tools", "tasks")]
         public void Check_waits_for_everything_it_reads(string check, string step) => Assert.Contains(step, CheckList.All.Single(c => c.Id == check).Needs);
 
+        [Theory]
+        [InlineData("Κίνδυνος", "ΚΙΝΔΥΝΟΣ")]
+        [InlineData("Не проверено", "НЕ ПРОВЕРЕНО")]
+        [InlineData("К сведению: й", "К СВЕДЕНИЮ: Й")]
+        [InlineData("À vérifier", "À VÉRIFIER")]
+        public void Capital_letters_follow_the_language(string text, string expected) => Assert.Equal(expected, ReportText.Capitals(text));
+
         [Fact]
         public void Unread_list_does_not_prove_that_a_remote_tool_is_closed()
         {
