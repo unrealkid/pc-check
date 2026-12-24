@@ -208,12 +208,18 @@ namespace PcCheck.Tests
         [Fact]
         public async Task Stop_does_not_wait_for_a_slow_step()
         {
+            // Шаг стоит, пока его не отпустят: если бы остановка ждала его, он успел бы закончить сам.
             using (var stop = new CancellationTokenSource(200))
             {
-                var clock = Stopwatch.StartNew();
-                await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
-                    new Scanner(Path.GetTempPath()).RunSteps(null, stop.Token, new KeyValuePair<string, Action>("медленный", () => Thread.Sleep(4000))));
-                Assert.True(clock.ElapsedMilliseconds < 2000);
+                var release = new ManualResetEventSlim();
+                bool finished = false;
+                await Assert.ThrowsAnyAsync<OperationCanceledException>(() => new Scanner(Path.GetTempPath()).RunSteps(null, stop.Token, new KeyValuePair<string, Action>("медленный", () =>
+                {
+                    release.Wait(TimeSpan.FromSeconds(20));
+                    finished = true;
+                })));
+                Assert.False(finished);
+                release.Set();
             }
         }
     }

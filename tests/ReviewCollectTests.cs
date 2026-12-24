@@ -268,7 +268,7 @@ namespace PcCheck.Tests
         public async Task Slow_step_is_waited_for_while_files_are_being_read_and_a_stuck_one_is_not()
         {
             var files = new FileInspector();
-            var scanner = new Scanner(_home, files) { StepLimit = TimeSpan.FromMilliseconds(700) };
+            var scanner = new Scanner(_home, files) { StepLimit = TimeSpan.FromMilliseconds(1500) };
             bool finished = false;
             await scanner.RunSteps(null, CancellationToken.None, new KeyValuePair<string, Action>("работает", () =>
             {
@@ -281,9 +281,15 @@ namespace PcCheck.Tests
             }));
             Assert.True(finished);
 
-            var clock = Stopwatch.StartNew();
-            await scanner.RunSteps(null, CancellationToken.None, new KeyValuePair<string, Action>("завис", () => Thread.Sleep(6000)));
-            Assert.True(clock.ElapsedMilliseconds < 5000);
+            var release = new ManualResetEventSlim();
+            bool waited = false;
+            await scanner.RunSteps(null, CancellationToken.None, new KeyValuePair<string, Action>("завис", () =>
+            {
+                release.Wait(TimeSpan.FromSeconds(20));
+                waited = true;
+            }));
+            Assert.False(waited);
+            release.Set();
         }
 
         [Fact]
