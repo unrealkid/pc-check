@@ -23,12 +23,12 @@ namespace PcCheck.Collect
             foreach (Entry entry in Read(snapshot, "rdplog", sessions, "(EventID=21 or EventID=25)", null, Month))
             {
                 bool remote = IsRemote(entry["Address"]);
-                found.Add(new JournalFact { Kind = remote ? JournalKind.RemoteDesktopLogon : JournalKind.LocalLogon, When = entry.When, User = entry["User"], Address = remote ? entry["Address"] : null });
+                found.Add(new JournalFact { Kind = remote ? JournalKind.RemoteDesktopLogon : JournalKind.LocalLogon, When = entry.When, User = entry["User"], Address = remote ? Plain(entry["Address"]) : null });
             }
 
             foreach (Entry entry in Read(snapshot, "rdplog", "Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational", "(EventID=1149)", null, Month))
                 if (IsRemote(entry["Param3"]))
-                    found.Add(new JournalFact { Kind = JournalKind.RemoteDesktopLogon, When = entry.When, User = entry["Param1"], Address = entry["Param3"] });
+                    found.Add(new JournalFact { Kind = JournalKind.RemoteDesktopLogon, When = entry.When, User = entry["Param1"], Address = Plain(entry["Param3"]), Unconfirmed = true });
             snapshot.AddJournal(found);
 
             // Сюда Windows пишет и обычный вход хозяина, поэтому пустым этот журнал сам по себе не бывает.
@@ -97,10 +97,10 @@ namespace PcCheck.Collect
             var found = new List<JournalFact>();
             foreach (Entry entry in Read(snapshot, "security", "Security", "(EventID=4624)", "Data[@Name='LogonType']='10' or Data[@Name='LogonType']='3'", Month, 10000))
                 if (IsRemote(entry["IpAddress"]))
-                    found.Add(new JournalFact { Kind = JournalKind.NetworkLogon, When = entry.When, User = entry["TargetUserName"], Address = entry["IpAddress"], Text = entry["LogonType"] });
+                    found.Add(new JournalFact { Kind = JournalKind.NetworkLogon, When = entry.When, User = entry["TargetUserName"], Address = Plain(entry["IpAddress"]), Text = entry["LogonType"] });
             foreach (Entry entry in Read(snapshot, "security", "Security", "(EventID=4625)", null, Month, 10000))
                 if (IsRemote(entry["IpAddress"]))
-                    found.Add(new JournalFact { Kind = JournalKind.FailedLogon, When = entry.When, User = entry["TargetUserName"], Address = entry["IpAddress"] });
+                    found.Add(new JournalFact { Kind = JournalKind.FailedLogon, When = entry.When, User = entry["TargetUserName"], Address = Plain(entry["IpAddress"]) });
             foreach (Entry entry in Read(snapshot, "security", "Security", "(EventID=1102)", null, Month))
                 found.Add(new JournalFact { Kind = JournalKind.LogCleared, When = entry.When, User = entry["SubjectUserName"], Text = "Security" });
             foreach (Entry entry in Read(snapshot, "security", "Security", "(EventID=4720)", null, Month))
@@ -117,6 +117,9 @@ namespace PcCheck.Collect
             if (ip.IsIPv4MappedToIPv6) ip = ip.MapToIPv4();
             return !IPAddress.IsLoopback(ip) && !ip.Equals(IPAddress.Any) && !ip.Equals(IPAddress.IPv6Any);
         }
+
+        /// <summary>Один и тот же адрес Windows пишет то обычным, то завёрнутым в IPv6: ::ffff:192.168.1.5.</summary>
+        internal static string Plain(string address) => IPAddress.TryParse((address ?? "").Trim(), out IPAddress ip) && ip.IsIPv4MappedToIPv6 ? ip.MapToIPv4().ToString() : address;
 
         /// <summary>Старые записи Windows стирает по мере заполнения. За что журнал уже не отвечает, должно быть видно в выводе.</summary>
         private static bool RememberStart(Snapshot snapshot, string step, string log)

@@ -59,12 +59,12 @@ namespace PcCheck.Checks
             new KnownTool("Supremo", @"^supremo", true),
             new KnownTool("AeroAdmin", @"^aeroadmin", true),
             new KnownTool("DWService", @"^(dwagent|dwagsvc|dwservice)", true),
-            new KnownTool("UltraVNC", @"^(ultravnc|winvnc)", true),
+            new KnownTool("UltraVNC", @"^(ultravnc|winvnc(?!4))", true),
             new KnownTool("TightVNC", @"^(tightvnc|tvnserver)", true),
             new KnownTool("RealVNC", @"^(vncserver|realvnc|winvnc4|vnc server)"),
             new KnownTool("TigerVNC", @"^(tigervnc|winvnc4)"),
             new KnownTool("Zoho Assist", @"^(zohours|zoho assist|za_connect)", true),
-            new KnownTool("LogMeIn, GoTo", @"^(logmein|lmiguardian|gotoassist|g2a|goto resolve|gotoresolve)", true),
+            new KnownTool("LogMeIn, GoTo", @"^(logmein(?!.?hamachi)|lmiguardian|gotoassist|g2a|goto resolve|gotoresolve)", true),
             new KnownTool("ISL Light", @"^(isllight|isl light|islalwayson)", true),
             new KnownTool("Getscreen.me", @"^getscreen"),
             new KnownTool("Ассистент", @"^(assistant_service|ассистент$|ассистент \d)"),
@@ -114,8 +114,12 @@ namespace PcCheck.Checks
             3333, 3334, 4444, 5555, 5730, 6666, 7777, 9999, 10128, 10343, 13333, 13531, 14433, 14444, 20128, 33333, 45560, 45700,
         };
 
+        /// <summary>
+        /// Редкие слова узнаются по началу имени. Обычными словами называют и игры, и честные программы,
+        /// поэтому такое имя должно совпасть целиком: warzone2100.exe и quasar-app.exe трояну не принадлежат.
+        /// </summary>
         public static readonly Regex TrojanName = new Regex(
-            @"^(remcos|asyncrat|asyncclient|quasar|dcrat|njrat|xworm|venomrat|darkcomet|nanocore|netwire|orcusrat|warzone|limerat|lokibot|redline|lumma|vidar|raccoonstealer|gh0st|poisonivy|cobaltstrike|meterpreter|havoc|sliver|sectoprat|pulsarrat)",
+            @"^((remcos|asyncrat|dcrat(?!e)|njrat|xworm|venomrat|darkcomet|nanocore|orcusrat|limerat|lokibot|raccoonstealer|gh0st|poisonivy|cobaltstrike|meterpreter|sectoprat|pulsarrat)|((asyncclient|netwire|warzone|redline|lumma(c2)?|vidar|havoc|sliver|quasar)([ ._-]?(rat|stealer))?|(havoc|sliver|quasar)[ ._-]?(client|server))( ?\(\d+\))?(\.exe)?$)",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>Драйверы, которые дают программе полный доступ к железу. Нужны и мониторингу, и майнерам.</summary>
@@ -123,9 +127,9 @@ namespace PcCheck.Checks
             @"(winring0|inpoutx64|inpout32|rtcore64|gdrv|dbutil|physmem|kprocesshacker|procexp15[0-2]|aswarpot|zemana)",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-        /// <summary>Библиотеки, которые сами создают код в памяти: .NET, сценарии, драйверы видеокарт.</summary>
+        /// <summary>Библиотеки, которые сами создают код в памяти: .NET, сценарии, драйверы видеокарт, запуск обычных программ на ARM.</summary>
         public static readonly Regex Compiler = new Regex(
-            @"^(clr|clrjit|coreclr|mrt\w*|jscript\w*|vbscript|chakra\w*|edgehtml|mshtml|v8\w*|mozjs\w*|jvm|mono\w*|python\w*|lua\w*|d3d10warp|nvwgf\w*|nvd3d\w*|nvoglv\w*|nvopencl\w*|nvcuda\w*|ati\w*|amd\w*|igd\w*|igc\w*|ig\w+icd\w*|opengl32sw|libglesv2)\.dll$",
+            @"^(clr|clrjit|coreclr|mrt\w*|jscript\w*|vbscript|chakra\w*|edgehtml|mshtml|v8\w*|mozjs\w*|jvm|mono\w*|python\w*|lua\w*|d3d10warp|nvwgf\w*|nvd3d\w*|nvoglv\w*|nvopencl\w*|nvcuda\w*|ati\w*|amd\w*|igd\w*|igc\w*|ig\w+icd\w*|opengl32sw|libglesv2|xtajit\w*)\.dll$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>Браузеры: в них лежат пароли, поэтому чужой код целится сюда.</summary>
@@ -158,8 +162,14 @@ namespace PcCheck.Checks
             @"^(msmpeng|mpcmdrun|mssense|nissrv|securityhealth\w*|smartscreen|mrt|avp\w*|ekrn|egui|avast\w*|avgui|avguard|bdagent|dwengine|dwscanner|mbam\w*|hitmanpro\w*|autoruns\w*|360\w*|cureit\w*|kvrt|adwcleaner\w*)\.exe$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
+        /// <summary>
+        /// Сайты антивирусов и узлы, с которых обновляются Windows, Защитник и сами антивирусы. Остальные поддомены не считаются:
+        /// блокировщики слежки честно закрывают vortex.data.microsoft.com, watson и сбор статистики.
+        /// </summary>
         public static readonly Regex ProtectedSite = new Regex(
-            @"(^|\.)(kaspersky\.(com|ru)|drweb\.(com|ru)|virustotal\.com|malwarebytes\.com|eset\.(com|ru)|esetnod32\.ru|avast\.(com|ru)|avg\.com|avira\.com|bitdefender\.com|mcafee\.com|norton\.com|sophos\.com|360totalsecurity\.com|windowsupdate\.com|update\.microsoft\.com|(www\.)?microsoft\.com|support\.microsoft\.com|defender\.microsoft\.com|wdcp\.microsoft\.com|wdcpalt\.microsoft\.com|smartscreen\.microsoft\.com|safezone\.cc|virusinfo\.info|cyberforum\.ru)$",
+            @"^(((www|support|help|free|forum|downloads?|updates?|upgrade|liveupdate)\.)?(kaspersky\.(com|ru)|drweb\.(com|ru)|virustotal\.com|malwarebytes\.com|eset\.(com|ru)|esetnod32\.ru|avast\.(com|ru)|avg\.com|avira\.com|bitdefender\.com|mcafee\.com|norton\.com|sophos\.com|360totalsecurity\.com|safezone\.cc|virusinfo\.info|cyberforum\.ru)"
+            + @"|([\w-]+\.)?upd\.kaspersky\.com|dnl-\d+\.geo\.kaspersky\.com|downloads\d*\.kaspersky-labs\.com|(update|download)\.geo\.drweb\.com|um\d+\.eset\.com|([\w-]+\.)*u\.avcdn\.net|([\w-]+\.)*avira-update\.com|[\w-]*cdn[\w-]*\.mbamupdates\.com|sirius\.mwbsys\.com|liveupdate\.symantec(liveupdate)?\.com|update\.nai\.com|(d\d\.)?sophosupd\.(com|net)"
+            + @"|((www|support|download|windowsupdate|definitionupdates|ntservicepack|defender)\.)?microsoft\.com|([\w-]+\.)*windowsupdate\.com|(?!statsfe)([\w-]+\.)*update\.microsoft\.com|([\w-]+\.)*delivery\.mp\.microsoft\.com|([\w-]+\.)*(wdcp|wdcpalt|wd|smartscreen)\.microsoft\.com)$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         public static readonly Regex PersonalSite = new Regex(

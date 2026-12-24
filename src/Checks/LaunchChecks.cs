@@ -112,7 +112,7 @@ namespace PcCheck.Checks
             {
                 Level = recent ? Level.Warning : Level.Info,
                 Title = F($"Раньше запускалась программа удалённого доступа: {tool.Title}"),
-                Why = T("Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь"),
+                Why = s.Failed.ContainsKey("processes") ? T("Через неё можно видеть экран и управлять мышью") : T("Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь"),
                 Advice = T("Вспомните, вы ли её открывали и кому давали код для подключения"),
                 FilePath = launch.Path,
             }.With(Where(launch), launch.When == null ? T("Когда: Windows не записала") : F($"Последний запуск: {Words.Date(launch.When.Value)}")));

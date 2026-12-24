@@ -114,7 +114,7 @@ namespace PcCheck.Checks
                 DateTime? last = latest.When;
                 bool active = group.Any(t => t.Active == true);
                 bool unknown = !active && latest.Active == null;
-                bool mild = Regex.IsMatch(latest.Name ?? "", @"^(HackTool|PUA|PUADlManager|PUABundler|App|Program):", RegexOptions.IgnoreCase);
+                bool mild = Regex.IsMatch(latest.Name ?? "", @"^(HackTool|PUA|PUADlManager|PUABundler|App|Program):", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
                 bool recent = last != null && last > s.TakenAt.AddDays(-60);
                 r.Findings.Add(new Finding
                 {
@@ -126,7 +126,7 @@ namespace PcCheck.Checks
                         : unknown ? T("Защитник помнит эту находку, но не сообщает, чем она кончилась") : T("Угроза обезврежена, но важно понять, откуда она взялась"),
                     Advice = active ? T("Откройте Безопасность Windows и выполните предложенное действие. Если файл вам не нужен, удалите его") : T("Вспомните, что вы скачивали или открывали в этот день"),
                 }.With(last == null ? null : F($"Когда: {Words.Date(last.Value)}"))
-                    .With(latest.Resources.Take(6).Select(x => F($"Где: {Judgement.Short(Regex.Replace(x, @"^[a-z]+:_", ""), 300)}")).ToArray()));
+                    .With(latest.Resources.Take(6).Select(x => F($"Где: {Secrets.Short(Regex.Replace(x, @"^[a-z]+:_", ""), 300)}")).ToArray()));
             }
             if (!s.Defender.Available) NoAnswer(s, r);
             r.Summary = T("Защитник Windows не находил угроз");
@@ -140,7 +140,7 @@ namespace PcCheck.Checks
         /// </summary>
         private static Identity OfUnwanted(ThreatFact threat)
         {
-            List<string> files = threat.Resources.Select(x => Regex.Match(x, @"^[a-z]+:_([a-z]:\\[^|>:]+?)(->|\||$)", RegexOptions.IgnoreCase)).Select(m => m.Success ? m.Groups[1].Value : null)
+            List<string> files = threat.Resources.Select(x => Regex.Match(x, @"^[a-z]+:_([a-z]:\\[^|>:]+?)(->|\||$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)).Select(m => m.Success ? m.Groups[1].Value : null)
                 .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(f => f, StringComparer.OrdinalIgnoreCase).ToList();
             return files.Count == 0 || files.Contains(null) ? null : new Identity(threat.Name, files.ToArray()) { Files = files.ToArray(), WithoutOpening = true };
         }
@@ -217,7 +217,7 @@ namespace PcCheck.Checks
         {
             foreach (string proxy in s.Settings.Proxies.Distinct())
             {
-                bool local = Regex.IsMatch(proxy, @"(127\.0\.0\.1|localhost|\[::1\])", RegexOptions.IgnoreCase);
+                bool local = Regex.IsMatch(proxy, @"(127\.0\.0\.1|localhost|\[::1\])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
                 r.Findings.Add(new Finding
                 {
                     Level = local ? Level.Info : Level.Warning,
@@ -225,7 +225,7 @@ namespace PcCheck.Checks
                     Why = local ? T("Обычно это VPN или блокировщик рекламы") : T("Владелец сервера видит, какие сайты вы открываете"),
                     Identity = new Identity("прокси|" + proxy),
                     Advice = local ? T("Если у вас нет VPN, найдите, какая программа это включила") : T("Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"),
-                }.With(F($"Прокси: {StoredText.Shown(proxy)}")));
+                }.With(F($"Прокси: {StoredText.Shown(Secrets.Hide(proxy))}")));
             }
             if (s.Settings.ForcedExtensions.Count > 0)
                 r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Расширения браузера установлены принудительно"), Why = T("Их нельзя удалить обычным способом. Так ставят расширения на работе, и так же делают рекламные вирусы"), Advice = T("Если компьютер личный, проверьте эти расширения в браузере"), Identity = OfList("расширения", s.Settings.ForcedExtensions.Distinct()) }.With(s.Settings.ForcedExtensions.Distinct().Take(10).Select(StoredText.Shown).ToArray()));

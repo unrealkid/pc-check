@@ -28,7 +28,8 @@ namespace PcCheck.Collect
             if (file == null || file.MinerInside != null || !file.Unsigned || file.Remote) return;
             try
             {
-                file.MinerInside = AreIn(file.Path);
+                file.MinerInside = AreIn(file.Path, out bool whole);
+                file.SearchedPartly = !whole && file.MinerInside == false;
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
@@ -36,10 +37,16 @@ namespace PcCheck.Collect
             }
         }
 
-        public static bool AreIn(string path)
+        public static bool AreIn(string path) => AreIn(path, out _);
+
+        /// <param name="whole">Файл просмотрен до конца. Майнеры раздувают себя пустотой, чтобы большой файл не проверяли, поэтому начало смотрим всегда.</param>
+        private static bool AreIn(string path, out bool whole)
         {
             using (var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, Block, FileOptions.SequentialScan))
-                return file.Length <= Longest && AreIn(file);
+            {
+                whole = file.Length <= Longest;
+                return AreIn(file);
+            }
         }
 
         internal static bool AreIn(Stream file)
@@ -48,8 +55,10 @@ namespace PcCheck.Collect
             var method = new bool[Method.Length];
             var buffer = new byte[Overlap + Block];
             int kept = 0;
-            for (int read = file.Read(buffer, 0, Block); read > 0; read = file.Read(buffer, kept, Block))
+            long seen = 0;
+            for (int read = file.Read(buffer, 0, Block); read > 0 && seen < Longest; read = file.Read(buffer, kept, Block))
             {
+                seen += read;
                 int length = kept + read;
                 Mark(buffer, length, Pool, pool);
                 Mark(buffer, length, Method, method);

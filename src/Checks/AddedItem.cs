@@ -23,7 +23,7 @@ namespace PcCheck.Checks
             FileFacts file = entry?.Payload ?? entry?.File;
             return new Episode
             {
-                Kind = EpisodeKind.Added, From = s.TakenAt, Subject = file?.Path ?? i.Title, Severe = level == Level.Danger, Unsigned = file != null && file.Unsigned,
+                Kind = EpisodeKind.Added, From = s.TakenAt, Subject = file == null ? i.Title : Secrets.HideToKeep(file.Path), Severe = level == Level.Danger, Unsigned = file != null && file.Unsigned,
                 Detail = string.Join("\n", i.Kind, level, account && ChangeChecks.IsAdmin(i) ? 1 : 0, i.Title),
             };
         });

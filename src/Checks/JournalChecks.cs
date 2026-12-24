@@ -41,7 +41,7 @@ namespace PcCheck.Checks
                     Why = why ?? (remote ? T("Это программа для удалённого управления") : T("Файл службы лежит в необычном для программ месте")),
                     Advice = T("Если вы ничего не устанавливали в это время, запустите полную проверку антивируса"),
                     FilePath = j.File?.Path,
-                }.With(F($"Когда: {Words.Date(j.When)}"), F($"Команда: {Judgement.Short(j.Command, 300)}"), Judgement.SignatureText(j.File)));
+                }.With(F($"Когда: {Words.Date(j.When)}"), F($"Команда: {Secrets.Short(j.Command, 300)}"), Judgement.SignatureText(j.File)));
             }
             string since = Judgement.Since(s, r, "systemlog");
             if (ordinary.Count > 0)

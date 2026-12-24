@@ -15,14 +15,18 @@ namespace PcCheck.Checks
     /// <summary>Общие оценки, на которых держатся правила: место файла, вид команды, адрес, подпись.</summary>
     public static class Judgement
     {
+        /// <summary>Под этим номером Windows показывает своё ядро, файла у него нет.</summary>
+        internal const int Kernel = 4;
+
         private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
 
         private static readonly Regex Unusual = new Regex(
             @"(\\appdata\\local\\temp\\|\\windows\\temp\\|\\users\\public\\|\\\$recycle\.bin\\|\\perflogs\\|\\appdata\\locallow\\temp\\|\\windows\\(fonts|debug|help|ime|media|cursors)\\|\\(programdata|appdata\\roaming|appdata\\local|appdata\\locallow)\\[^\\]+$|^[a-z]:\\temp\\|^[a-z]:\\[^:]*:|^\\\\[?.]\\)", Options);
 
-        private static readonly Regex Profile = new Regex(@"(\\appdata\\|\\programdata\\|\\users\\[^\\]+\\(downloads|desktop|documents|music|videos|pictures)\\)", Options);
+        /// <summary>Сюда программа может записаться без разрешения. В папке самого пользователя это любое место, а не только загрузки.</summary>
+        private static readonly Regex Profile = new Regex(@"(\\appdata\\|\\programdata\\|\\users\\[^\\]+\\(downloads|desktop|documents|music|videos|pictures)\\|^[a-z]:\\users\\[^\\]+\\)", Options);
 
-        private static readonly Regex Encoded = new Regex(@"(?:^|\s)[-/]e(?:c|n|nc|nco\w*)?\s+[""']?([A-Za-z0-9+/=]{24,})", Options);
+        internal static readonly Regex Encoded = new Regex(@"(?:^|\s)[-/]e(?:c|n|nc|nco\w*)?\s+[""']?([A-Za-z0-9+/=]{24,})", Options);
         private static readonly Regex Download = new Regex(@"(downloadstring|downloadfile|downloaddata|invoke-webrequest|invoke-restmethod|\biwr\b|\birm\b|start-bitstransfer|net\.webclient|\bcurl\b|\bwget\b|\bfinger(\.exe)?\s+\S*@)", Options);
         private static readonly Regex Execute = new Regex(@"(\biex\b|invoke-expression|frombase64string|reflection\.assembly|\[assembly\]::load|start-process|\|\s*(powershell|pwsh|cmd)\b|&+\s*""?(start\s|[^&\s]*\\[^&]*\.(exe|bat|cmd|vbs|scr|msi)\b))", Options);
         private static readonly Regex HiddenWindow = new Regex(@"(?:^|\s)[-/]w(in\w*)?\s+(h(id\w*)?|1)\b", Options);
@@ -103,12 +107,12 @@ namespace PcCheck.Checks
             Match script = ScriptHost.IsMatch(name) ? ScriptPath.Match(text) : Match.Empty;
             if (script.Success && ZoneOf(script.Value) == Zone.Unusual)
             {
-                reason = F($"Запускается сценарий из необычного места: {script.Value}");
+                reason = F($"Запускается сценарий из необычного места: {Secrets.Hide(script.Value)}");
                 return Level.Warning;
             }
             if (script.Success && HiddenWindow.IsMatch(text) && ZoneOf(script.Value) == Zone.Profile)
             {
-                reason = F($"Сценарий запускается в невидимом окне: {script.Value}");
+                reason = F($"Сценарий запускается в невидимом окне: {Secrets.Hide(script.Value)}");
                 return Level.Warning;
             }
             return Level.Ok;
@@ -141,13 +145,15 @@ namespace PcCheck.Checks
         }
 
         /// <summary>Файл, который Windows не дала проверить, нельзя молча считать хорошим.</summary>
-        public static void NoteUnverified(CheckResult r, IEnumerable<FileFacts> files)
+        public static void NoteUnverified(CheckResult r, IEnumerable<FileFacts> files) => NoteUnverified(r, files.Where(f => f != null && f.Unverified).Select(f => FileName(f.Path)));
+
+        internal static void NoteUnverified(CheckResult r, IEnumerable<string> files)
         {
-            List<string> names = files.Where(f => f != null && f.Unverified).Select(f => FileName(f.Path)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            List<string> names = files.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (names.Count > 0) r.Note(F($"Не удалось проверить файлы: {Words.List(names)}"));
         }
 
-        private static string Decode(string value)
+        internal static string Decode(string value)
         {
             try
             {
@@ -176,6 +182,7 @@ namespace PcCheck.Checks
         public static bool IsPublic(string address)
         {
             if (!IPAddress.TryParse(address ?? "", out IPAddress ip)) return false;
+            if (ip.IsIPv4MappedToIPv6) ip = ip.MapToIPv4();
             if (IPAddress.IsLoopback(ip) || ip.Equals(IPAddress.Any) || ip.Equals(IPAddress.IPv6Any)) return false;
             byte[] b = ip.GetAddressBytes();
             if (b.Length == 16) return !ip.IsIPv6LinkLocal && !ip.IsIPv6SiteLocal && (b[0] & 0xFE) != 0xFC;
