@@ -3009,9 +3009,9 @@ msgstr "Šeit var sākt pilno pretvīrusu skenēšanu"
 msgid "Автономная проверка"
 msgstr "Bezsaistes skenēšana"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Atkārtot"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Atkārtot pārbaudi"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Notikumi"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Notiek Windows žurnālu lasīšana, tas prasīs dažas sekundes"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Mēģināt vēlreiz"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

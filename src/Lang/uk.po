@@ -3009,9 +3009,9 @@ msgstr "Тут можна запустити повну перевірку ан�
 msgid "Автономная проверка"
 msgstr "Автономне сканування"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Повторити"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Повторити перевірку"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Події"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Триває читання журналів Windows, це займе кілька секунд"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Повторити"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

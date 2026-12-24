@@ -3009,9 +3009,9 @@ msgstr "Aquí se inicia el examen completo del antivirus"
 msgid "Автономная проверка"
 msgstr "Examen sin conexión"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Repetir"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Repetir comprobación"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Eventos"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Leyendo los registros de eventos de Windows, tardará unos segundos"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Reintentar"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

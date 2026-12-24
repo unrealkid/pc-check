@@ -3009,9 +3009,9 @@ msgstr "De aici se pornește o scanare completă cu antivirusul"
 msgid "Автономная проверка"
 msgstr "Scanare offline"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Reîncercare"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Repetați verificarea"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Evenimente"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Se citesc jurnalele Windows, durează câteva secunde"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Reîncercare"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

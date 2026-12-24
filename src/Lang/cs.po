@@ -3009,9 +3009,9 @@ msgstr "Tady se spouští úplná kontrola antivirem"
 msgid "Автономная проверка"
 msgstr "Offline kontrola"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Zkusit znovu"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Zopakovat kontrolu"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Události"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Čtou se protokoly Windows, trvá to několik sekund"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Zkusit znovu"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

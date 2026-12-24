@@ -3009,9 +3009,9 @@ msgstr "Här startar du en fullständig virussökning"
 msgid "Автономная проверка"
 msgstr "Offlinesökning"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Gör om"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Gör om kontrollen"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Händelser"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Läser Windows-loggarna, det tar några sekunder"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Försök igen"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

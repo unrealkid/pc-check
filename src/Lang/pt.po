@@ -3009,9 +3009,9 @@ msgstr "Aqui pode iniciar uma análise completa com o antivírus"
 msgid "Автономная проверка"
 msgstr "Análise offline"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Repetir"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Repetir verificação"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Eventos"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "A ler os registos do Windows, demora alguns segundos"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Tentar novamente"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

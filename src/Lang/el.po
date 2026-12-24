@@ -3009,9 +3009,9 @@ msgstr "Από εδώ ξεκινά η πλήρης σάρωση με το antivi
 msgid "Автономная проверка"
 msgstr "Σάρωση εκτός σύνδεσης"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Επανάληψη"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Επανάληψη ελέγχου"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Συμβάντα"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Γίνεται ανάγνωση των αρχείων καταγραφής των Windows, θα διαρκέσει λίγα δευτερόλεπτα"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Επανάληψη"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

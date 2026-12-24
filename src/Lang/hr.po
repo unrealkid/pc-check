@@ -3009,9 +3009,9 @@ msgstr "Ovdje se pokreće potpuni antivirusni pregled"
 msgid "Автономная проверка"
 msgstr "Izvanmrežni pregled"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Ponovi"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Ponovi provjeru"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Događaji"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Čitanje zapisnika sustava Windows, potrajat će nekoliko sekundi"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Pokušaj ponovno"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

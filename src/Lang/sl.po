@@ -3009,9 +3009,9 @@ msgstr "Tukaj zaženete popoln pregled s protivirusnim programom"
 msgid "Автономная проверка"
 msgstr "Pregled brez povezave"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Poskusi znova"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Ponovi preverjanje"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Dogodki"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Branje dnevnikov sistema Windows, to traja nekaj sekund"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Poskusi znova"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

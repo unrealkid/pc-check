@@ -3009,9 +3009,9 @@ msgstr "Tutaj można uruchomić pełne skanowanie antywirusowe"
 msgid "Автономная проверка"
 msgstr "Skanowanie offline"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Ponów próbę"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Powtórz sprawdzanie"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Zdarzenia"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Trwa odczytywanie dzienników systemu Windows, zajmie to kilka sekund"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Ponów próbę"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

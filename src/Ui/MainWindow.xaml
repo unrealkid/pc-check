@@ -153,7 +153,7 @@
                     <Button Content="{Binding CopyText}" Style="{StaticResource PlainButton}" Click="CopyReport" Margin="0,0,8,8"/>
                     <Button Content="{ui:T 'Безопасность Windows'}" Style="{StaticResource PlainButton}" Click="OpenSecurity" Margin="0,0,8,8" ToolTip="{ui:T 'Здесь запускается полная проверка антивирусом'}"/>
                     <Button Content="{ui:T 'Автономная проверка'}" Style="{StaticResource PlainButton}" Click="StartOffline" Margin="0,0,8,8" IsEnabled="{Binding CanScanOffline}" ToolTip="{Binding OfflineHint}" ToolTipService.ShowOnDisabled="True"/>
-                    <Button Content="{ui:T 'Повторить'}" Style="{StaticResource PlainButton}" Click="StartLimited" Margin="0,0,0,8"/>
+                    <Button Content="{ui:T 'Повторить проверку'}" Style="{StaticResource PlainButton}" Click="StartLimited" Margin="0,0,0,8"/>
                 </WrapPanel>
             </StackPanel>
 

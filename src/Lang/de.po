@@ -3009,9 +3009,9 @@ msgstr "Hier starten Sie einen vollständigen Virenscan"
 msgid "Автономная проверка"
 msgstr "Offlineüberprüfung"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Wiederholen"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Prüfung wiederholen"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Ereignisse"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Windows-Protokolle werden gelesen, das dauert einige Sekunden"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Wiederholen"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

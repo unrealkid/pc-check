@@ -3009,9 +3009,9 @@ msgstr "Siit saab käivitada viirusetõrje täiskontrolli"
 msgid "Автономная проверка"
 msgstr "Ühenduseta kontroll"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Proovi uuesti"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Korda kontrolli"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Sündmused"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Loen Windowsi logisid, see võtab mõne sekundi"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Proovi uuesti"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

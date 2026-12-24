@@ -3009,9 +3009,9 @@ msgstr "Minn hawn tibda l-iskennjatura sħiħa bl-antivirus"
 msgid "Автономная проверка"
 msgstr "Skennjatura offline"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Erġa' pprova"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Erġa' agħmel il-verifika"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Avvenimenti"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Qed jinqraw ir-reġistri ta' Windows, dan jieħu ftit sekondi"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Erġa' pprova"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

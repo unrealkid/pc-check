@@ -3009,9 +3009,9 @@ msgstr "Hier start je een volledige antivirusscan"
 msgid "Автономная проверка"
 msgstr "Offline scan"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Opnieuw"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Controle herhalen"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Gebeurtenissen"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Windows-logboeken worden gelezen, dit duurt een paar seconden"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Opnieuw proberen"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

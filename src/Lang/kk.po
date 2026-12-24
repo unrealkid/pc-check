@@ -3009,9 +3009,9 @@ msgstr "Антивирустың толық тексеруі осы жерден
 msgid "Автономная проверка"
 msgstr "Офлайн сканерлеу"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Қайталау"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Тексеруді қайталау"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Оқиғалар"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Windows журналдары оқылып жатыр, бұл бірнеше секунд алады"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Қайталау"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"

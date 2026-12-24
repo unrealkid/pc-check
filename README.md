@@ -10,7 +10,7 @@ It only looks. It deletes nothing, changes no settings unless you ask, and sends
 
 37 checks, usually done in under a minute:
 
-- **Remote control.** Who is connected right now, about 40 known remote access programs (AnyDesk, TeamViewer, RustDesk, Remote Utilities and others), Remote Desktop and hidden viewing of the screen, open ways in, network sign-ins and password guessing, programs that can move the mouse.
+- **Remote control.** Who is connected right now, 50 known remote access programs (AnyDesk, TeamViewer, RustDesk, Remote Utilities and others), Remote Desktop and hidden viewing of the screen, open ways in, network sign-ins and password guessing, programs that can move the mouse.
 - **Miners.** Known and renamed miners, connections to mining pools, load that appears only while you are away, drivers that miners bring with them.
 - **Programs and startup.** Programs posing as Windows, hidden processes, code injected into other programs, startup apps, scheduled tasks, services, WMI subscriptions, replaced system files, commands pasted into the Run box.
 - **Windows protection.** Antivirus, its exclusions and what it has caught, firewall, redirected websites, proxy, forced browser extensions, accounts.
@@ -89,7 +89,7 @@ Uninstall it in Windows settings, "Installed apps". The uninstaller asks whether
 
 ## Languages
 
-All 24 official languages of the European Union, Russian, Ukrainian and Kazakh. The names of Windows pages are the ones Windows itself uses in each language. The translations were checked twice against the original, but not yet by native speakers. If something sounds wrong, open an issue or correct the file in [`src/Lang`](src/Lang): these are ordinary `.po` files.
+All 24 official languages of the European Union, Russian, Ukrainian and Kazakh. Each translation was checked a second time against the original, but not yet by native speakers. Names of Windows pages follow Windows itself where that could be confirmed, so in some languages a name may differ a little from what you see on the screen. If something sounds wrong, open an issue or correct the file in [`src/Lang`](src/Lang): these are ordinary `.po` files.
 
 ## Is the file genuine
 
@@ -117,7 +117,7 @@ The result is `src/bin/Release/net48/PcCheck.exe`.
 | `--watch` | Watching without the main window |
 | `--setup`, `--uninstall`, `--update` | Installer windows |
 
-`src/Collect` reads Windows, `src/Checks` judges what was read, `src/Watch` watches, `src/Setup` installs and updates, `src/Ui` shows. Rules and lists of programs are in `src/Checks`, and each rule has a test on an invented computer.
+`src/Collect` reads Windows, `src/Checks` judges what was read, `src/Watch` watches, `src/Setup` installs and updates, `src/Ui` shows. Rules and lists of programs are in `src/Checks`, and the tests try them on invented computers.
 
 ## License
 

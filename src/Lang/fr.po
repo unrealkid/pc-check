@@ -3009,9 +3009,9 @@ msgstr "C’est ici que se lance l’analyse antivirus complète"
 msgid "Автономная проверка"
 msgstr "Analyse hors connexion"
 
-#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
-msgid "Повторить"
-msgstr "Réessayer"
+#: Ui/MainWindow.xaml
+msgid "Повторить проверку"
+msgstr "Relancer la vérification"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
@@ -3140,6 +3140,10 @@ msgstr "Événements"
 #: Ui/PastWindow.xaml
 msgid "Читаю журналы Windows, это несколько секунд"
 msgstr "Lecture des journaux Windows, cela prend quelques secondes"
+
+#: Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Réessayer"
 
 #: Ui/Screen.cs
 msgid "{0}, требуют внимания: {1}"
