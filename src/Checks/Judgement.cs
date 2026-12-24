@@ -209,11 +209,11 @@ namespace PcCheck.Checks
 
         /// <summary>
         /// У IPv6 домашние устройства получают адреса того же вида, что и весь интернет. Общая у них первая половина,
-        /// а провайдер может её менять.
+        /// а провайдер может её менять. У Teredo первая половина одна на всех, кто выходит через тот же сервер, поэтому там она ничего не говорит.
         /// </summary>
         private static bool IsNeighbour(string address, string own) =>
             IPAddress.TryParse(address ?? "", out IPAddress a) && IPAddress.TryParse(own ?? "", out IPAddress b)
-            && a.AddressFamily == AddressFamily.InterNetworkV6 && b.AddressFamily == AddressFamily.InterNetworkV6
+            && a.AddressFamily == AddressFamily.InterNetworkV6 && b.AddressFamily == AddressFamily.InterNetworkV6 && !a.IsIPv6Teredo
             && a.GetAddressBytes().Take(8).SequenceEqual(b.GetAddressBytes().Take(8));
 
         public static bool IsOutside(ConnectionFact c) => IsPublic(c.RemoteAddress) && !IsNeighbour(c.RemoteAddress, c.LocalAddress);

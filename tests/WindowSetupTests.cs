@@ -80,7 +80,9 @@ namespace PcCheck.Tests
             Assert.Equal("Проверка ПК", w.State.Name);
             w.DesktopBox.IsChecked = false;
             Click(w.InstallButton);
-            Settle(() => w.State.Cells.Count(c => c.Level == Level.Ok) >= 20);
+            // Где анимация в Windows выключена, клетки до конца работы стоят на месте.
+            if (SystemParameters.ClientAreaAnimation) Settle(() => w.State.Cells.Count(c => c.Level == Level.Ok) >= 20);
+            else Assert.All(w.State.Cells, c => Assert.Null(c.Level));
             Shoot(w, "42-setup-working");
             w.Close();
             Assert.True(w.IsVisible);

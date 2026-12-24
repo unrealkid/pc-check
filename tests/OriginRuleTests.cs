@@ -40,6 +40,14 @@ namespace PcCheck.Tests
         }
 
         [Fact]
+        public void Strangers_behind_one_teredo_server_are_not_neighbours()
+        {
+            Snapshot s = With(x => x.OwnAddresses.Add("2001:0:338c:24f4:1::1"));
+            Assert.True(Judgement.IsOutside(s, "2001:0:338c:24f4:2::2"));
+            Assert.False(Judgement.IsOutside(s, Neighbour));
+        }
+
+        [Fact]
         public void History_does_not_call_a_device_at_home_a_stranger()
         {
             Level Of(string address) => Timeline.Build(With(s => s.AddJournal(new[] { Fact(JournalKind.NetworkLogon, address) }))).Single().Level;
