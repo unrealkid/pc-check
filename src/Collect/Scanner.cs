@@ -16,8 +16,6 @@ namespace PcCheck.Collect
     /// <summary>Запускает шаги сбора, а затем каждую проверку, как только готовы её данные.</summary>
     public sealed class Scanner
     {
-        private static readonly TimeSpan StepLimit = TimeSpan.FromSeconds(90);
-
         private readonly string _folder;
         private readonly Snapshot _snapshot = new Snapshot();
         private readonly FileInspector _files;
@@ -25,6 +23,9 @@ namespace PcCheck.Collect
         private readonly HashSet<string> _ready = new HashSet<string>();
         private readonly HashSet<string> _reported = new HashSet<string>();
         private readonly List<CheckResult> _results = new List<CheckResult>();
+
+        /// <summary>Сколько ждать шаг, пока ничего не происходит. На медленном диске тысячи файлов проверяются дольше, но это работа, а не зависание.</summary>
+        internal TimeSpan StepLimit { get; set; } = TimeSpan.FromSeconds(90);
 
         /// <param name="folder">Папка программы: оттуда берутся список с прошлой проверки, отметки «Я это знаю» и журнал наблюдения.</param>
         /// <param name="files">Сведения о файлах, если их кто-то уже копит. Иначе свои на один осмотр.</param>
@@ -66,6 +67,8 @@ namespace PcCheck.Collect
                 Step("toollogs", () => RemoteCollector.ToolLogs(_snapshot)),
                 Step("installed", () => RemoteCollector.Installed(_snapshot)),
                 Step("settings", () => ProtectionCollector.Settings(_snapshot)),
+                Step("hosts", () => ProtectionCollector.Hosts(_snapshot)),
+                Step("firewall", () => ProtectionCollector.Firewall(_snapshot)),
                 Step("devices", () => ProtectionCollector.DeviceUse(_snapshot)),
                 Step("defender", () => ProtectionCollector.Defender(_snapshot)));
 
@@ -75,6 +78,7 @@ namespace PcCheck.Collect
                 Step("memory", () => MemoryCollector.Memory(_snapshot, _files)),
                 Step("launches", () => LaunchCollector.Launches(_snapshot, _files)),
                 Step("network", () => ProcessCollector.Network(_snapshot)),
+                Step("dns", () => ProcessCollector.Sites(_snapshot)),
                 Step("run", () => AutostartCollector.RunEntries(_snapshot, _files)),
                 Step("services", () => ServiceCollector.Services(_snapshot, _files)),
                 Step("tasks", () => AutostartCollector.Tasks(_snapshot, _files)),
@@ -122,6 +126,8 @@ namespace PcCheck.Collect
                 Step("defender", () => ProtectionCollector.Defender(_snapshot)),
                 Step("defenderlog", () => JournalCollector.DefenderLog(_snapshot, age)),
             }.Select(RunStep));
+            // Не зная, работает ли другой антивирус, о выключенном Защитнике судить нельзя: он мог просто уступить место.
+            if (_snapshot.Defender.OthersUnread != null) _snapshot.Failed["defender"] = _snapshot.Defender.OthersUnread;
             return _snapshot;
         }
 
@@ -158,7 +164,10 @@ namespace PcCheck.Collect
         private async Task<string> RunStep(KeyValuePair<string, Action> step)
         {
             Task work = Task.Factory.StartNew(step.Value, CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
-            if (await Task.WhenAny(work, Task.Delay(StepLimit)) != work)
+            int inspected;
+            do inspected = _files.Inspected;
+            while (await Task.WhenAny(work, Task.Delay(StepLimit)) != work && _files.Inspected != inspected);
+            if (!work.IsCompleted)
             {
                 _snapshot.Failed[step.Key] = F($"Windows не ответила за отведённое время, секунд: {(int)StepLimit.TotalSeconds}");
                 return step.Key;

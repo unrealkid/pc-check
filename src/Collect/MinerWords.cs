@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using PcCheck.Model;
+using PcCheck.Native;
 
 namespace PcCheck.Collect
 {
@@ -38,7 +39,7 @@ namespace PcCheck.Collect
 
         public static bool AreIn(string path)
         {
-            using (var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, Block, FileOptions.SequentialScan))
+            using (var file = new FileStream(PathForm.Long(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, Block, FileOptions.SequentialScan))
                 return file.Length <= Longest && AreIn(file);
         }
 

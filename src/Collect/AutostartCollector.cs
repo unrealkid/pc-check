@@ -8,19 +8,25 @@ using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Win32;
 using PcCheck.Model;
+using PcCheck.Native;
 using static PcCheck.Model.Lang;
 
 namespace PcCheck.Collect
 {
     internal static class AutostartCollector
     {
+        private const string Run = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
+
         private static readonly string[] RunKeys =
         {
-            @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
+            Run,
             @"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce",
             @"SOFTWARE\Microsoft\Windows\CurrentVersion\RunServices",
             @"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run",
         };
+
+        /// <summary>Здесь диспетчер задач помнит, что человек выключил.</summary>
+        private const string Approved = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\";
 
         private const string UserWindows = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows";
 
@@ -34,6 +40,12 @@ namespace PcCheck.Collect
                 if (Environment.Is64BitOperatingSystem)
                     using (RegistryKey key = Hives.OpenMachine(path, true, _ => closed.Add(StoredText.Machine32 + path))) AddValues(found, key, StoredText.Machine32 + path);
             }
+            HashSet<string> Machine(string branch)
+            {
+                using (RegistryKey key = Hives.OpenMachine(Approved + branch, closed: _ => closed.Add(@"HKLM\" + Approved + branch))) return SwitchedOff(key);
+            }
+            SwitchOff(found, @"HKLM\" + Run, Machine("Run"));
+            SwitchOff(found, StoredText.Machine32 + Run, Machine("Run32"));
 
             string own;
             using (WindowsIdentity identity = WindowsIdentity.GetCurrent()) own = identity.User?.Value;
@@ -44,6 +56,10 @@ namespace PcCheck.Collect
                 snapshot.Note("run", T("Нет доступа к автозапуску другого вошедшего пользователя"));
                 snapshot.Closed[sid] = KnownKind.Autostart;
             });
+            HashSet<string> User(string sid, string branch)
+            {
+                using (RegistryKey key = Hives.OpenUser(sid, Approved + branch, _ => closed.Add(@"HKCU\" + Approved + branch))) return SwitchedOff(key);
+            }
             foreach (string sid in open)
             {
                 string home = sid != own && profiles.TryGetValue(sid, out string folder) ? folder : null;
@@ -53,18 +69,22 @@ namespace PcCheck.Collect
                 using (RegistryKey key = Hives.OpenUser(sid, UserWindows, _ => closed.Add(@"HKCU\" + UserWindows))) AddValues(found, key, @"HKCU\" + UserWindows, home, "Load", "Run");
                 using (RegistryKey key = Hives.OpenUser(sid, "Environment", _ => closed.Add(@"HKCU\Environment"))) AddValues(found, key, @"HKCU\Environment", home, "UserInitMprLogonScript");
                 foreach (AutostartFact entry in found.Skip(before)) entry.User = sid;
+                SwitchOff(found.Skip(before), @"HKCU\" + Run, User(sid, "Run"));
             }
+
+            AddFolder(found, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), snapshot, null, Machine("StartupFolder"));
+            foreach (string sid in profiles.Keys)
+                AddFolder(found, Path.Combine(profiles[sid], @"AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"), snapshot, profiles[sid],
+                    open.Contains(sid, StringComparer.OrdinalIgnoreCase) ? User(sid, "StartupFolder") : new HashSet<string>());
+
             foreach (string place in closed.Names) snapshot.Closed[place] = KnownKind.Autostart;
             closed.NoteIn(snapshot, "run");
             List<string> absent = profiles.Where(p => !loaded.Contains(p.Key, StringComparer.OrdinalIgnoreCase)).Select(p => Path.GetFileName(p.Value)).ToList();
             if (absent.Count > 0) snapshot.Note("run", F($"Не видно, что запускается у тех, кто сейчас не вошёл в Windows: {Checks.Words.List(absent)}"));
             foreach (string sid in profiles.Keys.Where(p => !loaded.Contains(p, StringComparer.OrdinalIgnoreCase))) snapshot.Closed[sid] = KnownKind.Autostart;
 
-            AddFolder(found, Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), snapshot);
-            foreach (string profile in profiles.Values)
-                AddFolder(found, Path.Combine(profile, @"AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup"), snapshot);
-
             Resolve(found, files);
+            NoteUnreadShortcuts(found);
             found.RemoveAll(e => OwnProgram.Is(e.File?.Path) && e.Arguments.Trim() == OwnProgram.WatchArgument);
             snapshot.RunEntries = found;
         }
@@ -80,7 +100,30 @@ namespace PcCheck.Collect
             }
         }
 
-        private static void AddFolder(List<AutostartFact> found, string folder, Snapshot snapshot)
+        private static void SwitchOff(IEnumerable<AutostartFact> entries, string location, HashSet<string> off)
+        {
+            foreach (AutostartFact entry in entries.Where(e => e.Location == location && off.Contains(e.Name))) entry.Disabled = true;
+        }
+
+        private static HashSet<string> SwitchedOff(RegistryKey approved) =>
+            new HashSet<string>((approved?.GetValueNames() ?? new string[0]).Where(n => IsOff(approved.GetValue(n))), StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Нечётный первый байт: запись выключена.</summary>
+        internal static bool IsOff(object value) => value is byte[] state && state.Length > 0 && (state[0] & 1) == 1;
+
+        /// <summary>
+        /// Если команда так и осталась самим ярлыком, прочитать его не вышло. Подписи у ярлыков не бывает,
+        /// поэтому он не «без подписи», а непроверенный.
+        /// </summary>
+        internal static void NoteUnreadShortcuts(List<AutostartFact> found)
+        {
+            foreach (AutostartFact entry in found.Where(e => e.Kind == AutostartKind.Folder && IsShortcut(e.File?.Path)))
+                entry.File = new FileFacts { Path = entry.File.Path, Exists = entry.File.Exists };
+        }
+
+        /// <param name="home">Чья это папка: %APPDATA% в ярлыке относится к её хозяину. null: папка общая.</param>
+        /// <param name="off">Файлы, чей запуск выключен.</param>
+        internal static void AddFolder(List<AutostartFact> found, string folder, Snapshot snapshot, string home, HashSet<string> off)
         {
             string[] items;
             try
@@ -100,27 +143,24 @@ namespace PcCheck.Collect
 
             foreach (string item in items.Where(i => !i.EndsWith("desktop.ini", StringComparison.OrdinalIgnoreCase)))
             {
-                string command = (item.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ? ShortcutTarget(item) : null) ?? "\"" + item + "\"";
-                found.Add(new AutostartFact { Kind = AutostartKind.Folder, Name = Path.GetFileNameWithoutExtension(item), Location = folder, Command = command });
+                string command = (IsShortcut(item) ? ShortcutTarget(item, home) : null) ?? "\"" + item + "\"";
+                found.Add(new AutostartFact { Kind = AutostartKind.Folder, Name = Path.GetFileNameWithoutExtension(item), Location = folder, Command = command, Disabled = off.Contains(Path.GetFileName(item)) });
             }
         }
 
-        private static string ShortcutTarget(string path)
+        private static bool IsShortcut(string path) => path != null && path.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase);
+
+        private static string ShortcutTarget(string path, string home)
         {
-            dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
             try
             {
-                dynamic link = shell.CreateShortcut(path);
-                string target = link.TargetPath;
-                return string.IsNullOrEmpty(target) ? null : "\"" + target + "\" " + link.Arguments;
+                Shortcut.Read(path, out string target, out string arguments);
+                return target.Length == 0 ? null : Hives.Expand("\"" + target + "\" " + arguments, home);
             }
-            catch (COMException)
+            catch (Exception error) when (error is COMException || error is IOException || error is UnauthorizedAccessException || error is ArgumentException || error is NotImplementedException)
             {
+                // Испорченный ярлык остаётся в списке сам и попадает в непроверенные файлы.
                 return null;
-            }
-            finally
-            {
-                Marshal.FinalReleaseComObject(shell);
             }
         }
 

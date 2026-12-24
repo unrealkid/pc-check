@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Management;
+using System.Runtime.InteropServices;
 
 namespace PcCheck.Collect
 {
@@ -17,6 +18,9 @@ namespace PcCheck.Collect
             }
             return result;
         }
+
+        /// <summary>Чем кончается вопрос к службе, которая остановлена, повреждена или не установлена.</summary>
+        public static bool IsRefusal(Exception error) => error is ManagementException || error is COMException || error is UnauthorizedAccessException;
 
         public static DateTime? Date(object value)
         {

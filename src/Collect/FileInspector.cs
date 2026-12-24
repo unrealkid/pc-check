@@ -19,6 +19,10 @@ namespace PcCheck.Collect
 
         private readonly ConcurrentDictionary<string, Entry> _cache = new ConcurrentDictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
         private readonly bool _lasting;
+        private int _inspected;
+
+        /// <summary>Сколько файлов уже дошло до проверки. Пока число растёт, медленный шаг работает, а не висит.</summary>
+        public int Inspected => Volatile.Read(ref _inspected);
 
         /// <param name="lasting">Работает часами. Файл проверяется заново, как только изменился, иначе подмену не заметить.</param>
         public FileInspector(bool lasting = false) => _lasting = lasting;
@@ -38,7 +42,7 @@ namespace PcCheck.Collect
             try
             {
                 if (LocalFiles.IsRemote(path)) return "";
-                var file = new FileInfo(path);
+                var file = new FileInfo(PathForm.Long(path));
                 return file.Exists ? file.Length + "|" + file.LastWriteTimeUtc.Ticks + "|" + file.CreationTimeUtc.Ticks : null;
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is SecurityException || error is NotSupportedException || error is ArgumentException)
@@ -76,37 +80,42 @@ namespace PcCheck.Collect
 
         private FileFacts Inspect(string path)
         {
+            Interlocked.Increment(ref _inspected);
             var facts = new FileFacts { Path = path, Remote = LocalFiles.IsRemote(path) };
             if (facts.Remote) return facts;
             try
             {
                 // FileInfo.Exists на закрытый файл отвечает «нет», поэтому сначала спрашиваем атрибуты: они различают эти случаи.
-                File.GetAttributes(path);
-                var info = new FileInfo(path);
+                string open = PathForm.Long(path);
+                File.GetAttributes(open);
+                var info = new FileInfo(open);
                 facts.Exists = info.Exists;
                 if (!info.Exists) return facts;
-                if ((info.Attributes & FileAttributes.ReparsePoint) != 0 && StorePackages.AliasTarget(path) is string target)
+                if ((info.Attributes & FileAttributes.ReparsePoint) != 0 && StorePackages.AliasTarget(open) is string target)
                 {
-                    path = facts.Path = target;
-                    info = new FileInfo(path);
+                    facts.Path = target;
+                    open = PathForm.Long(target);
+                    info = new FileInfo(open);
                     facts.Exists = info.Exists;
                     if (!info.Exists) return facts;
                 }
                 facts.HiddenFile = (info.Attributes & (FileAttributes.Hidden | FileAttributes.System)) != 0;
                 facts.Created = info.CreationTime;
-                FileVersionInfo version = FileVersionInfo.GetVersionInfo(path);
+                FileVersionInfo version = FileVersionInfo.GetVersionInfo(open);
                 facts.Description = Clean(version.FileDescription) ?? Clean(version.ProductName);
                 facts.OriginalName = Clean(version.OriginalFilename);
-                facts.Signature = Signatures.Verify(path, out string signer);
+                facts.Signature = Signatures.Verify(open, out string signer);
                 facts.Signer = signer;
                 if (facts.Signature == Signature.NotSigned) TrustPackage(facts);
             }
-            catch (UnauthorizedAccessException)
+            catch (Exception error) when (error is FileNotFoundException || error is DirectoryNotFoundException)
             {
-                facts.Unreadable = true;
+                facts.Exists = false;
             }
-            catch (Exception error) when (error is IOException || error is ArgumentException || error is NotSupportedException)
+            catch (Exception error) when (error is UnauthorizedAccessException || error is IOException || error is ArgumentException || error is NotSupportedException)
             {
+                // Отказ не значит, что файла нет: исчезнувший файл работающей программы считается следом вируса.
+                facts.Unreadable = true;
                 facts.Signature = Signature.Unknown;
             }
             return facts;

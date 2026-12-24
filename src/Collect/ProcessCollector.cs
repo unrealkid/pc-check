@@ -88,11 +88,10 @@ namespace PcCheck.Collect
             }
         }
 
-        public static void Network(Snapshot snapshot)
-        {
-            snapshot.Connections = SystemTables.Tcp();
-            snapshot.DnsNames = SystemTables.DnsNames();
-        }
+        public static void Network(Snapshot snapshot) => snapshot.Connections = SystemTables.Tcp();
+
+        /// <summary>Отдельный шаг: без службы DNS список сайтов не прочитать, а соединения видны и без неё.</summary>
+        public static void Sites(Snapshot snapshot) => snapshot.DnsNames = SystemTables.DnsNames();
 
         /// <summary>Средняя нагрузка за несколько секунд: разовый всплеск не должен выглядеть как майнер.</summary>
         public static void Load(Snapshot snapshot)

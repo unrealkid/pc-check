@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Win32;
 using PcCheck.Model;
 using PcCheck.Native;
@@ -63,6 +64,11 @@ namespace PcCheck.Collect
                         });
         }
 
+        private const int Shown = 8;
+
+        /// <summary>AnyDesk пишет в журнал и тех, кого не пустили: после даты и времени у них стоит REJECTED. Дальше идёт имя, которое выбирает сам гость.</summary>
+        private static readonly Regex Refused = new Regex(@"^Incoming\s+\S+\s+\S+\s+REJECTED(\s|$)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
         /// <summary>Журналы входящих подключений ведут сами программы удалённого доступа. Строки показываются как есть.</summary>
         public static void ToolLogs(Snapshot snapshot)
         {
@@ -81,21 +87,31 @@ namespace PcCheck.Collect
             const int tail = 64 * 1024;
             try
             {
-                if (!File.Exists(path)) return;
                 using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 {
                     if (stream.Length > tail) stream.Seek(-tail, SeekOrigin.End);
                     using (var reader = new StreamReader(stream, Encoding.UTF8, true))
                     {
-                        var lines = reader.ReadToEnd().Replace("\0", "").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).ToList();
-                        snapshot.RemoteToolLogs.Add(new RemoteToolLog { Tool = tool, Path = path, LastLines = lines.Skip(Math.Max(0, lines.Count - 8)).ToList() });
+                        snapshot.RemoteToolLogs.Add(Sort(tool, path, reader.ReadToEnd()));
                     }
                 }
             }
+            catch (Exception error) when (error is FileNotFoundException || error is DirectoryNotFoundException)
+            {
+                // Программы нет или к ней ни разу не подключались.
+            }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
             {
-                snapshot.Partial["toollogs"] = F($"Не прочитан журнал {tool}: {error.Message}");
+                snapshot.Note("toollogs", F($"Не прочитан журнал {tool}: {error.Message}"));
             }
         }
+
+        internal static RemoteToolLog Sort(string tool, string path, string text)
+        {
+            ILookup<bool, string> lines = text.Replace("\0", "").Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).ToLookup(l => tool == "AnyDesk" && Refused.IsMatch(l));
+            return new RemoteToolLog { Tool = tool, Path = path, LastLines = Last(lines[false]), Refused = Last(lines[true]) };
+        }
+
+        private static List<string> Last(IEnumerable<string> lines) => lines.Reverse().Take(Shown).Reverse().ToList();
     }
 }

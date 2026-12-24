@@ -25,6 +25,20 @@ namespace PcCheck.Native
             return Ordinary.IsMatch(rest) ? rest : path;
         }
 
+        /// <summary>
+        /// Вид для обращения к диску. Путь от 260 знаков без приставки Windows по умолчанию не открывает и отвечает, что файла нет.
+        /// Показывать и запоминать нужно прежний вид.
+        /// </summary>
+        public static string Long(string path)
+        {
+            const int limit = 260;
+            if (path == null || path.Length < limit) return path;
+            string plain = path.Replace('/', '\\');
+            if (Ordinary.IsMatch(plain)) return @"\\?\" + plain;
+            bool network = plain.StartsWith(@"\\", StringComparison.Ordinal) && !plain.StartsWith(@"\\?\", StringComparison.Ordinal) && !plain.StartsWith(@"\\.\", StringComparison.Ordinal);
+            return network ? @"\\?\UNC\" + plain.Substring(2) : path;
+        }
+
         /// <summary>Путь от ядра Windows точный, но без приставки: она добавляется, когда без неё он указал бы на другой файл.</summary>
         public static string FromKernel(string path) => path != null && path.Length > 1 && path[1] == ':' ? Plain(@"\\?\" + path) : path;
     }

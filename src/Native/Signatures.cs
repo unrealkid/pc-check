@@ -23,13 +23,8 @@ namespace PcCheck.Native
 
         public static Signature Verify(string path, out string signer)
         {
-            signer = null;
-            uint code = VerifyEmbedded(path);
-            if (code == 0)
-            {
-                signer = SignerName(path);
-                return Signature.Valid;
-            }
+            uint code = VerifyEmbedded(path, out signer);
+            if (code == 0) return Signature.Valid;
 
             if (code == TrustNoSignature || code == TrustFormUnknown || code == TrustProviderUnknown)
                 return VerifyByCatalog(path, out signer);
@@ -37,24 +32,22 @@ namespace PcCheck.Native
             if (code == TrustBadDigest)
             {
                 // Системный файл с устаревшей встроенной подписью может быть подтверждён каталогом.
-                if (VerifyByCatalog(path, out signer) == Signature.Valid) return Signature.Valid;
-                signer = SignerName(path);
-                return Signature.Changed;
+                if (VerifyByCatalog(path, out string confirmed) != Signature.Valid) return Signature.Changed;
+                signer = confirmed;
+                return Signature.Valid;
             }
 
-            if (code == FileUnreadable) return Signature.Unknown;
-            signer = SignerName(path);
-            return Signature.Untrusted;
+            return code == FileUnreadable ? Signature.Unknown : Signature.Untrusted;
         }
 
-        private static uint VerifyEmbedded(string path)
+        private static uint VerifyEmbedded(string path, out string signer)
         {
             var file = new FileInfoData { Size = (uint)Marshal.SizeOf(typeof(FileInfoData)), Path = path };
             IntPtr info = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(FileInfoData)));
             try
             {
                 Marshal.StructureToPtr(file, info, false);
-                return RunVerify(1, info);
+                return RunVerify(1, info, out signer);
             }
             finally
             {
@@ -76,9 +69,8 @@ namespace PcCheck.Native
                     {
                         string catalog = FindCatalog(admin, file, out byte[] hash);
                         if (catalog == null) continue;
-                        uint code = VerifyMember(admin, catalog, path, file, hash);
-                        if (code != 0) continue;
-                        signer = SignerName(catalog);
+                        if (VerifyMember(admin, catalog, path, file, hash, out string name) != 0) continue;
+                        signer = name;
                         return Signature.Valid;
                     }
                     finally
@@ -113,7 +105,7 @@ namespace PcCheck.Native
             }
         }
 
-        private static uint VerifyMember(IntPtr admin, string catalog, string path, SafeFileHandle file, byte[] hash)
+        private static uint VerifyMember(IntPtr admin, string catalog, string path, SafeFileHandle file, byte[] hash, out string signer)
         {
             IntPtr hashPointer = Marshal.AllocHGlobal(hash.Length);
             IntPtr info = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(CatalogMember)));
@@ -132,7 +124,7 @@ namespace PcCheck.Native
                     Admin = admin,
                 };
                 Marshal.StructureToPtr(member, info, false);
-                return RunVerify(2, info);
+                return RunVerify(2, info, out signer);
             }
             finally
             {
@@ -142,7 +134,7 @@ namespace PcCheck.Native
             }
         }
 
-        private static uint RunVerify(uint choice, IntPtr info)
+        private static uint RunVerify(uint choice, IntPtr info, out string signer)
         {
             var data = new TrustData
             {
@@ -156,16 +148,30 @@ namespace PcCheck.Native
             };
             Guid action = GenericVerify;
             uint result = WinVerifyTrust(new IntPtr(-1), ref action, ref data);
-            data.StateAction = 2;
-            WinVerifyTrust(new IntPtr(-1), ref action, ref data);
+            try
+            {
+                signer = SignerName(data.StateData);
+            }
+            finally
+            {
+                data.StateAction = 2;
+                WinVerifyTrust(new IntPtr(-1), ref action, ref data);
+            }
             return result;
         }
 
-        private static string SignerName(string path)
+        /// <summary>Имя берётся из самой проверки: .NET не открывает сертификат файла, путь к которому длиннее 260 знаков.</summary>
+        private static string SignerName(IntPtr state)
         {
+            IntPtr provider = state == IntPtr.Zero ? IntPtr.Zero : WTHelperProvDataFromStateData(state);
+            IntPtr signature = provider == IntPtr.Zero ? IntPtr.Zero : WTHelperGetProvSignerFromChain(provider, 0, false, 0);
+            IntPtr link = signature == IntPtr.Zero ? IntPtr.Zero : WTHelperGetProvCertFromChain(signature, 0);
+            // Перед указателем на сертификат стоит размер структуры, выровненный до указателя.
+            IntPtr found = link == IntPtr.Zero ? IntPtr.Zero : Marshal.ReadIntPtr(link, IntPtr.Size);
+            if (found == IntPtr.Zero) return null;
             try
             {
-                using (var certificate = new X509Certificate2(path))
+                using (var certificate = new X509Certificate2(found))
                     return certificate.GetNameInfo(X509NameType.SimpleName, false);
             }
             catch (System.Security.Cryptography.CryptographicException)
@@ -228,6 +234,15 @@ namespace PcCheck.Native
 
         [DllImport("wintrust.dll", ExactSpelling = true)]
         private static extern uint WinVerifyTrust(IntPtr window, ref Guid action, ref TrustData data);
+
+        [DllImport("wintrust.dll", ExactSpelling = true)]
+        private static extern IntPtr WTHelperProvDataFromStateData(IntPtr state);
+
+        [DllImport("wintrust.dll", ExactSpelling = true)]
+        private static extern IntPtr WTHelperGetProvSignerFromChain(IntPtr provider, uint signer, bool counterSigner, uint counterSignerIndex);
+
+        [DllImport("wintrust.dll", ExactSpelling = true)]
+        private static extern IntPtr WTHelperGetProvCertFromChain(IntPtr signer, uint certificate);
 
         [DllImport("wintrust.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern bool CryptCATAdminAcquireContext2(out IntPtr admin, IntPtr subsystem, string algorithm, IntPtr policy, uint flags);

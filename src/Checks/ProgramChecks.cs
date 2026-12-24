@@ -178,7 +178,7 @@ namespace PcCheck.Checks
         private static void Autostart(List<AutostartFact> entries, CheckResult r, string summary)
         {
             var ordinary = new List<string>();
-            foreach (AutostartFact entry in entries)
+            foreach (AutostartFact entry in entries.Where(e => !e.Disabled))
             {
                 Level level = Judgement.Command(entry.File?.Path ?? entry.Command, entry.Arguments, out string why, out string decoded);
                 bool plain = level == Level.Ok;
@@ -209,6 +209,15 @@ namespace PcCheck.Checks
                     Why = T("Лежат в обычных папках для программ. Просмотрите список: всё ли вам знакомо"),
                     Advice = T("Незнакомый файл проверьте на VirusTotal"),
                 }.With(ordinary.Distinct().OrderBy(x => x).Take(25).ToArray()));
+            List<AutostartFact> off = entries.Where(e => e.Disabled).ToList();
+            if (off.Count > 0)
+                r.Findings.Add(new Finding
+                {
+                    Level = Level.Info,
+                    Title = F($"Автозапуск выключен в диспетчере задач: {off.Count}"),
+                    Why = T("Эти программы остались в списке, но сами больше не запускаются"),
+                    Advice = T("Незнакомый файл проверьте на VirusTotal"),
+                }.With(off.Take(25).Select(e => StoredText.Shown(e.Name) + ": " + (e.File?.Path ?? Judgement.Short(Secrets.Hide(e.Command), 200))).ToArray()));
             Judgement.NoteUnverified(r, entries.SelectMany(e => new[] { e.File, e.Payload }));
             r.Summary = summary;
         }

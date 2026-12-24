@@ -9,15 +9,43 @@ namespace PcCheck.Native
     /// <summary>Ярлык Windows.</summary>
     internal static class Shortcut
     {
+        private const int Longest = 32768;
+
+        private static IShellLink New() => (IShellLink)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("00021401-0000-0000-C000-000000000046")));
+
         public static void Create(string path, string target, string description)
         {
-            var link = (IShellLink)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("00021401-0000-0000-C000-000000000046")));
+            IShellLink link = New();
             try
             {
                 link.SetPath(target);
                 link.SetWorkingDirectory(Path.GetDirectoryName(target));
                 link.SetDescription(description);
                 ((IPersistFile)link).Save(path, false);
+            }
+            finally
+            {
+                Marshal.FinalReleaseComObject(link);
+            }
+        }
+
+        /// <summary>
+        /// Что записано в ярлыке. Саму цель Windows при этом не ищет: ни на диске, ни в сети, ни с вопросом к человеку.
+        /// Пустая цель: ярлык ведёт не к файлу, а, например, к разделу настроек.
+        /// </summary>
+        public static void Read(string path, out string target, out string arguments)
+        {
+            const int asWritten = 4;
+            IShellLink link = New();
+            try
+            {
+                ((IPersistFile)link).Load(path, 0);
+                var text = new StringBuilder(Longest);
+                link.GetPath(text, Longest, IntPtr.Zero, asWritten);
+                target = text.ToString();
+                text.Clear();
+                link.GetArguments(text, Longest);
+                arguments = text.ToString();
             }
             finally
             {
