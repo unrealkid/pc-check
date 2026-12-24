@@ -41,7 +41,7 @@ namespace PcCheck.Checks
                     Identity = OfFile(process.File),
                 }.With(F($"Файл: {process.File.Path}"), Judgement.SignatureText(process.File)));
 
-            foreach (AutostartFact entry in s.RunEntries.Concat(s.Tasks).Concat(s.Services).Where(a => Catalog.MinerCommand.IsMatch(a.Command ?? "") || Catalog.MinerName.IsMatch(Judgement.FileName(a.File?.Path))))
+            foreach (AutostartFact entry in s.RunEntries.Where(e => !e.Disabled).Concat(s.Tasks).Concat(s.Services).Where(a => Catalog.MinerCommand.IsMatch(a.Command ?? "") || Catalog.MinerName.IsMatch(Judgement.FileName(a.File?.Path))))
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Danger,

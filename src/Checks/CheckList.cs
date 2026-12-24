@@ -90,7 +90,7 @@ namespace PcCheck.Checks
             new Check("input-tools", Remote, T("Кто может двигать мышь"), RemoteChecks.InputTools, "processes"),
 
             new Check("miner-programs", Miners, T("Известные майнеры"), MinerChecks.Programs, "processes", "run", "tasks", "services"),
-            new Check("miner-network", Miners, T("Связь с пулами"), MinerChecks.Network, "network", "processes"),
+            new Check("miner-network", Miners, T("Связь с пулами"), MinerChecks.Network, "network", "processes", "dns"),
             new Check("load", Miners, T("Нагрузка на процессор и видеокарту"), MinerChecks.Load, "load", "processes"),
             new Check("drivers", Miners, T("Драйверы"), MinerChecks.Drivers, "drivers"),
 
@@ -109,9 +109,9 @@ namespace PcCheck.Checks
             new Check("antivirus", Protection, T("Антивирус"), ProtectionChecks.Antivirus, "defender"),
             new Check("exclusions", Protection, T("Исключения антивируса"), ProtectionChecks.Exclusions, "defender"),
             new Check("threats", Protection, T("Найденные угрозы"), ProtectionChecks.Threats, "defender"),
-            new Check("firewall", Protection, T("Брандмауэр"), ProtectionChecks.Firewall, "settings"),
+            new Check("firewall", Protection, T("Брандмауэр"), ProtectionChecks.Firewall, "firewall"),
             new Check("restrictions", Protection, T("Запреты и обновления"), ProtectionChecks.Restrictions, "settings"),
-            new Check("hosts", Protection, T("Подмена сайтов"), ProtectionChecks.Hosts, "settings"),
+            new Check("hosts", Protection, T("Подмена сайтов"), ProtectionChecks.Hosts, "hosts"),
             new Check("proxy", Protection, T("Прокси и расширения браузера"), ProtectionChecks.Proxy, "settings"),
             new Check("accounts", Protection, T("Учётные записи"), ProtectionChecks.Accounts, "accounts"),
 

@@ -54,6 +54,7 @@ namespace PcCheck.Checks
                 }.With(d.LastFullScan == null ? T("Полная: не найдена") : F($"Полная: {Words.Date(d.LastFullScan.Value)}"),
                     d.LastQuickScan == null ? T("Быстрая: не найдена") : F($"Быстрая: {Words.Date(d.LastQuickScan.Value)}")));
 
+            if (d.OthersUnread != null) r.Note(d.OthersUnread);
             r.Summary = other.Length > 0 ? F($"Работает {other}") : T("Защитник Windows включён, базы свежие");
         }
 
@@ -147,14 +148,14 @@ namespace PcCheck.Checks
 
         public static void Firewall(Snapshot s, CheckResult r)
         {
-            if (s.Settings.FirewallOff.Count > 0)
+            if (s.Settings.FirewallStopped || s.Settings.FirewallOff.Count > 0)
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Warning,
                     Title = T("Брандмауэр Windows выключен"),
                     Why = T("Он закрывает компьютер от подключений снаружи. Иногда его заменяет другой антивирус"),
                     Advice = T("Включите: Безопасность Windows, Брандмауэр и безопасность сети"),
-                }.With(F($"Где выключен: {string.Join(", ", s.Settings.FirewallOff)}")));
+                }.With(s.Settings.FirewallStopped ? T("Служба брандмауэра Windows не работает") : F($"Где выключен: {string.Join(", ", s.Settings.FirewallOff)}")));
             r.Summary = T("Брандмауэр включён для всех сетей");
         }
 
@@ -167,8 +168,20 @@ namespace PcCheck.Checks
                 r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Windows не спрашивает разрешения на изменения"), Why = T("Контроль учётных записей выключен: любая программа может получить полные права без вопроса"), Advice = T("Найдите в поиске Windows «Изменение параметров контроля учётных записей» и поднимите ползунок") });
             if (s.Settings.UpdatesDisabled)
                 r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Обновления Windows отключены"), Why = T("Служба обновлений выключена. Это делают вручную, но и майнеры тоже"), Advice = T("Без обновлений старые дыры остаются открытыми. Включите службу «Центр обновления Windows»") });
+            if (s.Settings.UpdatesForbidden)
+                r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Обновления Windows отключены"), Why = T("Windows запрещено обновляться самой. Так настраивают вручную и на рабочих компьютерах, но так делают и майнеры"), Advice = T("Если компьютер личный, запустите автономную проверку Защитника Windows") }
+                    .With(@"HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU: NoAutoUpdate"));
+            if (s.Settings.UpdatesPausedUntil > s.TakenAt)
+                r.Findings.Add(new Finding
+                {
+                    // Сама Windows даёт остановить обновления недель на пять. Больше выходит только правкой реестра.
+                    Level = s.Settings.UpdatesPausedUntil > s.TakenAt.AddDays(60) ? Level.Warning : Level.Info,
+                    Title = F($"Обновления Windows остановлены до: {Words.Day(s.Settings.UpdatesPausedUntil.Value)}"),
+                    Why = T("Пока они остановлены, старые дыры остаются открытыми"),
+                    Advice = T("Если вы их не останавливали, возобновите: Параметры, Центр обновления Windows"),
+                });
             if (s.Settings.Closed.Count > 0) r.Note(Collect.ClosedPlaces.Text(s.Settings.Closed));
-            r.Summary = T("Запретов нет, Windows спрашивает разрешение и обновляется");
+            r.Summary = T("Запретов нет, Windows спрашивает разрешение, обновления не отключены");
         }
 
         public static void Hosts(Snapshot s, CheckResult r)
@@ -188,6 +201,8 @@ namespace PcCheck.Checks
                 r.Findings.Add(new Finding { Level = Level.Danger, Title = T("Закрыт доступ к антивирусам или обновлениям"), Why = T("В файле hosts записано, что эти сайты открывать нельзя. Так делают вирусы"), Advice = T("Удалите эти строки из файла hosts и запустите полную проверку антивируса") }.With(blocked.Distinct().Take(15).ToArray()));
             if (redirected.Count > 0)
                 r.Findings.Add(new Finding { Level = Level.Danger, Title = T("Известные сайты ведут на чужой адрес"), Why = T("Вместо настоящего сайта может открываться подделка, которая крадёт пароли"), Advice = T("Не вводите пароли на этих сайтах, пока не удалите строки из файла hosts") }.With(redirected.Distinct().Take(15).ToArray()));
+            if (s.Settings.HostsMoved != null)
+                r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Windows берёт адреса сайтов из другого файла hosts"), Why = T("Место этого файла сменили в параметрах Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"), Advice = T("Если компьютер личный, запустите автономную проверку Защитника Windows"), FilePath = s.Settings.HostsMoved }.With(F($"Файл: {s.Settings.HostsMoved}")));
             r.Summary = s.Settings.Hosts.Count == 0 ? T("Подмены адресов сайтов нет") : F($"Своих записей в hosts: {s.Settings.Hosts.Count}, антивирусы и известные сайты не затронуты");
         }
 
@@ -217,6 +232,7 @@ namespace PcCheck.Checks
         {
             foreach (string proxy in s.Settings.Proxies.Distinct())
             {
+                bool services = proxy.StartsWith(StoredText.Services, StringComparison.Ordinal);
                 bool local = Regex.IsMatch(proxy, @"(127\.0\.0\.1|localhost|\[::1\])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
                 r.Findings.Add(new Finding
                 {
@@ -224,13 +240,14 @@ namespace PcCheck.Checks
                     Title = local ? T("Интернет идёт через программу на этом компьютере") : T("Интернет идёт через чужой сервер"),
                     Why = local ? T("Обычно это VPN или блокировщик рекламы") : T("Владелец сервера видит, какие сайты вы открываете"),
                     Identity = new Identity("прокси|" + proxy),
-                    Advice = local ? T("Если у вас нет VPN, найдите, какая программа это включила") : T("Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"),
+                    Advice = local ? T("Если у вас нет VPN, найдите, какая программа это включила")
+                        : services ? T("Если вы не настраивали прокси, откройте командную строку от имени администратора и выполните: netsh winhttp reset proxy") : T("Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"),
                 }.With(F($"Прокси: {StoredText.Shown(Secrets.Hide(proxy))}")));
             }
             if (s.Settings.ForcedExtensions.Count > 0)
                 r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Расширения браузера установлены принудительно"), Why = T("Их нельзя удалить обычным способом. Так ставят расширения на работе, и так же делают рекламные вирусы"), Advice = T("Если компьютер личный, проверьте эти расширения в браузере"), Identity = OfList("расширения", s.Settings.ForcedExtensions.Distinct()) }.With(s.Settings.ForcedExtensions.Distinct().Take(10).Select(StoredText.Shown).ToArray()));
             if (s.Settings.Closed.Count > 0) r.Note(Collect.ClosedPlaces.Text(s.Settings.Closed));
-            r.Summary = T("Прокси и навязанных расширений браузера нет");
+            r.Summary = T("Прокси нет, списки принудительных расширений пусты. Проверены Chrome, Edge, Яндекс Браузер и Brave");
         }
     }
 }

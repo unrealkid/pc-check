@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Eventing.Reader;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text.RegularExpressions;
+using System.Xml;
 using System.Xml.Linq;
 using PcCheck.Model;
 using static PcCheck.Model.Lang;
@@ -76,6 +78,8 @@ namespace PcCheck.Collect
             foreach (Entry entry in Read(snapshot, "defenderlog", log, "(EventID=5007)", null, (long)age.TotalMilliseconds, 5000))
                 if (ExclusionIn(entry["New Value"]) is string exclusion) found.Add(new JournalFact { Kind = JournalKind.ExclusionAdded, When = entry.When, Text = exclusion });
             snapshot.AddJournal(found);
+            // Если журнал закрыт, это обрывает шаг: иначе он выглядел бы пустым.
+            RememberStart(snapshot, "defenderlog", log);
         }
 
         /// <summary>Новое значение настройки выглядит так: HKLM\SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths\C:\Games = 0x0.</summary>
@@ -140,41 +144,72 @@ namespace PcCheck.Collect
             }
         }
 
-        private static List<Entry> Read(Snapshot snapshot, string step, string log, string system, string data, long age, int limit = 400)
+        internal static List<Entry> Read(Snapshot snapshot, string step, string log, string system, string data, long age, int limit = 400)
         {
             string query = "*[System[" + system + " and TimeCreated[timediff(@SystemTime) <= " + age + "]]" + (data == null ? "" : " and EventData[" + data + "]") + "]";
             var result = new List<Entry>();
             try
             {
                 using (var reader = new EventLogReader(new EventLogQuery(log, PathType.LogName, query) { ReverseDirection = true }))
-                {
-                    for (EventRecord record = reader.ReadEvent(); record != null; record = reader.ReadEvent())
-                        using (record)
-                        {
-                            if (result.Count == limit)
-                            {
-                                snapshot.Note(step, F($"Записей в журнале слишком много, просмотрено последних: {limit}"));
-                                break;
-                            }
-                            result.Add(new Entry(record));
-                        }
-                }
+                    Take(snapshot, step, result, reader.ReadEvent, record => new Entry(record.TimeCreated ?? DateTime.MinValue, record.ToXml()), limit);
             }
             catch (EventLogNotFoundException)
             {
                 // В домашних редакциях журнала сервера удалённых рабочих столов может не быть.
             }
+            catch (Exception error) when (error is EventLogException || error is UnauthorizedAccessException)
+            {
+                snapshot.Note(step, F($"Не прочитан журнал {log}: {error.Message.Trim()}"));
+            }
             return result;
         }
 
-        private sealed class Entry
+        /// <summary>Нечитаемая запись пропускается, но не молча. Если обрывается само чтение, прочитанное остаётся в <paramref name="result"/>.</summary>
+        internal static void Take<TRecord, TEntry>(Snapshot snapshot, string step, List<TEntry> result, Func<TRecord> next, Func<TRecord, TEntry> read, int limit) where TRecord : class, IDisposable
         {
+            int bad = 0;
+            try
+            {
+                for (TRecord record = next(); record != null; record = next())
+                    using (record)
+                    {
+                        if (result.Count == limit)
+                        {
+                            snapshot.Note(step, F($"Записей в журнале слишком много, просмотрено последних: {limit}"));
+                            break;
+                        }
+                        try
+                        {
+                            result.Add(read(record));
+                        }
+                        catch (Exception error) when (error is XmlException || error is EventLogException)
+                        {
+                            bad++;
+                        }
+                    }
+            }
+            finally
+            {
+                if (bad > 0) snapshot.Note(step, F($"Не прочитано записей журнала: {bad}"));
+            }
+        }
+
+        internal sealed class Entry
+        {
+            /// <summary>Имя в записи о неудачном входе задаёт тот, кто входит. Недопустимым в XML знаком он иначе прятал бы свою попытку.</summary>
+            private static readonly Regex Forbidden = new Regex(@"[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]", RegexOptions.CultureInvariant);
+
+            /// <summary>Тот же знак, записанный кодом вида &amp;#x1;.</summary>
+            private static readonly XmlReaderSettings AnyCharacters = new XmlReaderSettings { CheckCharacters = false, IgnoreWhitespace = true, DtdProcessing = DtdProcessing.Prohibit };
+
             private readonly Dictionary<string, string> _values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-            public Entry(EventRecord record)
+            public Entry(DateTime when, string xml)
             {
-                When = record.TimeCreated ?? DateTime.MinValue;
-                foreach (XElement body in XElement.Parse(record.ToXml()).Elements().Where(e => e.Name.LocalName == "EventData" || e.Name.LocalName == "UserData"))
+                When = when;
+                XElement root;
+                using (XmlReader reader = XmlReader.Create(new StringReader(Forbidden.Replace(xml, "\uFFFD")), AnyCharacters)) root = XElement.Load(reader);
+                foreach (XElement body in root.Elements().Where(e => e.Name.LocalName == "EventData" || e.Name.LocalName == "UserData"))
                     foreach (XElement item in body.Descendants().Where(e => !e.HasElements))
                         _values[item.Attribute("Name")?.Value ?? item.Name.LocalName] = item.Value;
             }

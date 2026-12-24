@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using PcCheck.Native;
 
 namespace PcCheck.Collect
 {
@@ -9,7 +10,7 @@ namespace PcCheck.Collect
     /// </summary>
     public static class LocalFiles
     {
-        public static bool Exists(string path) => !IsRemote(path) && File.Exists(path);
+        public static bool Exists(string path) => !IsRemote(path) && File.Exists(PathForm.Long(path));
 
         public static bool IsRemote(string path)
         {

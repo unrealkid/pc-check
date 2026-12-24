@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
+using PcCheck.Native;
 
 namespace PcCheck.Collect
 {
@@ -10,7 +11,7 @@ namespace PcCheck.Collect
     {
         public static string Of(string path)
         {
-            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+            using (var stream = new FileStream(PathForm.Long(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
             using (SHA256 algorithm = SHA256.Create())
                 return Text(algorithm.ComputeHash(stream));
         }
@@ -25,7 +26,7 @@ namespace PcCheck.Collect
         {
             try
             {
-                var file = new FileInfo(path);
+                var file = new FileInfo(PathForm.Long(path));
                 return file.Length.ToString(CultureInfo.InvariantCulture) + " " + file.LastWriteTimeUtc.Ticks.ToString(CultureInfo.InvariantCulture);
             }
             catch (FileNotFoundException)

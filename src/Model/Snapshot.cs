@@ -30,7 +30,7 @@ namespace PcCheck.Model
         /// <summary>Файл слишком большой: внутри просмотрено только начало, и слов майнера там нет.</summary>
         public bool SearchedPartly { get; set; }
 
-        /// <summary>Файл есть, но Windows не дала его открыть.</summary>
+        /// <summary>Windows не дала посмотреть на файл. Считать его исчезнувшим нельзя, даже если <see cref="Exists"/> молчит.</summary>
         public bool Unreadable { get; set; }
 
         public bool Unverified => Unreadable || (Exists && Signature == Signature.Unknown);
@@ -120,6 +120,9 @@ namespace PcCheck.Model
         public FileFacts Payload { get; set; }
         public bool Hidden { get; set; }
         public bool Running { get; set; }
+
+        /// <summary>Запуск выключен в диспетчере задач: запись осталась, но не работает.</summary>
+        public bool Disabled { get; set; }
     }
 
     public sealed class DriverFact
@@ -178,6 +181,9 @@ namespace PcCheck.Model
         public string Tool { get; set; }
         public string Path { get; set; }
         public List<string> LastLines { get; set; } = new List<string>();
+
+        /// <summary>Последние попытки, которым отказали. Это не подключения.</summary>
+        public List<string> Refused { get; set; } = new List<string>();
     }
 
     public sealed class DefenderFacts
@@ -196,6 +202,9 @@ namespace PcCheck.Model
         public List<string> DisablingPolicies { get; } = new List<string>();
         public List<ThreatFact> Threats { get; } = new List<ThreatFact>();
         public List<string> OtherActiveAntivirus { get; } = new List<string>();
+
+        /// <summary>Почему не прочитался список других антивирусов. null: прочитался. Пустой список тогда ничего не значит.</summary>
+        public string OthersUnread { get; set; }
     }
 
     public sealed class ThreatFact
@@ -255,8 +264,21 @@ namespace PcCheck.Model
         public bool UacSilent { get; set; }
         public List<string> BlockedTools { get; } = new List<string>();
         public List<string> FirewallOff { get; } = new List<string>();
+
+        /// <summary>Служба брандмауэра не работает, поэтому он выключен для всех сетей.</summary>
+        public bool FirewallStopped { get; set; }
+
         public bool UpdatesDisabled { get; set; }
+
+        /// <summary>Политика запрещает Windows обновляться самой.</summary>
+        public bool UpdatesForbidden { get; set; }
+
+        public DateTime? UpdatesPausedUntil { get; set; }
         public List<string> Hosts { get; } = new List<string>();
+
+        /// <summary>Откуда Windows берёт hosts, если не из своей папки. null: из своей.</summary>
+        public string HostsMoved { get; set; }
+
         public List<string> Proxies { get; } = new List<string>();
         public List<string> ForcedExtensions { get; } = new List<string>();
         public List<string> RunDialogHistory { get; } = new List<string>();

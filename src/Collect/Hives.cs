@@ -62,8 +62,11 @@ namespace PcCheck.Collect
         {
             if (home == null) return key?.GetValue(name)?.ToString();
             string text = key?.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames)?.ToString();
-            return text == null ? null : Environment.ExpandEnvironmentVariables(Variable.Replace(text, m => home + Folders[m.Groups[1].Value]));
+            return Expand(text, home);
         }
+
+        public static string Expand(string text, string home) =>
+            text == null ? null : Environment.ExpandEnvironmentVariables(home == null ? text : Variable.Replace(text, m => home + Folders[m.Groups[1].Value]));
 
         private static readonly Dictionary<string, string> Folders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {

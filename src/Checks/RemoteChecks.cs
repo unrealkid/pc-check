@@ -33,13 +33,14 @@ namespace PcCheck.Checks
             foreach (KnownTool tool in Catalog.RemoteTools)
             {
                 List<ProcessFact> running = s.Processes.Where(p => Judgement.Matches(tool, p.Name, p.File?.OriginalName, p.File?.Description)).ToList();
-                List<AutostartFact> automatic = s.Services.Concat(s.RunEntries).Concat(s.Tasks)
+                List<AutostartFact> listed = s.Services.Concat(s.RunEntries).Concat(s.Tasks)
                     .Where(a => Judgement.Matches(tool, a.Name, a.Location, Judgement.FileName(a.File?.Path), a.File?.OriginalName)).ToList();
+                List<AutostartFact> automatic = listed.Where(a => !a.Disabled).ToList();
                 InstalledProgram installed = s.Installed.FirstOrDefault(i => Judgement.Matches(tool, i.Name));
-                if (running.Count == 0 && automatic.Count == 0 && installed == null) continue;
+                if (running.Count == 0 && listed.Count == 0 && installed == null) continue;
 
                 bool live = running.Count > 0 || automatic.Count > 0;
-                string path = running.Select(p => p.Path).Concat(automatic.Select(a => a.File?.Path)).FirstOrDefault(p => p != null);
+                string path = running.Select(p => p.Path).Concat(listed.Select(a => a.File?.Path)).FirstOrDefault(p => p != null);
                 var finding = new Finding
                 {
                     Level = !live ? Level.Info : tool.OftenAbused || Judgement.ZoneOf(path) == Zone.Unusual ? Level.Danger : Level.Warning,
@@ -138,6 +139,16 @@ namespace PcCheck.Checks
                         : T("Все они из вашей сети. Чаще всего это своё устройство, которое помнит старый пароль, но подбор пароля выглядит так же"),
                     Advice = stranger ? T("Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль") : T("Проверьте, знакомо ли вам устройство с этим адресом"),
                 }.With(F($"Адреса: {string.Join(", ", failed.GroupBy(j => j.Address).OrderByDescending(g => g.Count()).Take(5).Select(g => g.First().Address))}"), F($"Последняя попытка: {Words.Date(failed.Max(j => j.When))}")));
+
+            foreach (RemoteToolLog log in s.RemoteToolLogs.Where(l => l.Refused.Count > 0))
+                r.Findings.Add(new Finding
+                {
+                    Level = Level.Info,
+                    Title = F($"Через {log.Tool} пытались подключиться, но доступ не получили"),
+                    Why = T("Программа сама ведёт журнал подключений. Ниже его последние строки: время и номер того, кто подключался"),
+                    Advice = T("Сверьте даты с теми днями, когда вы сами просили помощи"),
+                    FilePath = log.Path,
+                }.With(log.Refused.Select(l => Judgement.Short(l, 200)).ToArray()));
 
             foreach (RemoteToolLog log in s.RemoteToolLogs.Where(l => l.LastLines.Count > 0))
                 r.Findings.Add(new Finding

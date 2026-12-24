@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using PcCheck.Model;
+using PcCheck.Native;
 
 namespace PcCheck.Collect
 {
@@ -42,7 +43,7 @@ namespace PcCheck.Collect
         /// <param name="whole">Файл просмотрен до конца. Майнеры раздувают себя пустотой, чтобы большой файл не проверяли, поэтому начало смотрим всегда.</param>
         private static bool AreIn(string path, out bool whole)
         {
-            using (var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, Block, FileOptions.SequentialScan))
+            using (var file = new FileStream(PathForm.Long(path), FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, Block, FileOptions.SequentialScan))
             {
                 whole = file.Length <= Longest;
                 return AreIn(file);
