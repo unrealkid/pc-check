@@ -377,7 +377,7 @@ msgstr "A Windows Remote Desktop session was open, address {0}"
 msgid "Работала программа удалённого доступа: {0}"
 msgstr "A remote access program was running: {0}"
 
-#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/RemoteChecks.cs
 msgid "Через неё можно видеть экран и управлять мышью"
 msgstr "It lets someone see the screen and control the mouse"
 
@@ -417,7 +417,7 @@ msgstr "File: {0}, no publisher signature"
 msgid "Файл: {0}, подпись проверить не удалось"
 msgstr "File: {0}, the signature could not be checked"
 
-#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs Checks/RemoteChecks.cs
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs Checks/ProtectionChecks.cs Checks/RemoteChecks.cs
 msgid "Файл: {0}"
 msgstr "File: {0}"
 
@@ -453,7 +453,7 @@ msgstr "The port alone proves nothing, but the program has no confirmed publishe
 msgid "Проверьте файл на VirusTotal"
 msgstr "Check the file on VirusTotal"
 
-#: Checks/EpisodeChecks.cs
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
 msgid "удалённый рабочий стол"
 msgstr "Remote Desktop"
 
@@ -469,15 +469,15 @@ msgstr "Someone connected to the computer from your network: {0}"
 msgid "Другие компьютеры соединялись с программой {0}. Так работают игры и раздачи"
 msgstr "Other computers connected to the program {0}. Games and file sharing work this way"
 
-#: Checks/EpisodeChecks.cs
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
 msgid "К компьютеру подключались из интернета через {0}"
 msgstr "Someone connected to the computer from the internet through {0}"
 
-#: Checks/EpisodeChecks.cs
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
 msgid "К компьютеру подключались из вашей сети через {0}"
 msgstr "Someone connected to the computer from your network through {0}"
 
-#: Checks/EpisodeChecks.cs
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
 msgid "Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же"
 msgstr "This way in is used to control the computer or run commands on it. Even a failed attempt looks the same"
 
@@ -509,7 +509,7 @@ msgstr "This is how miners that hide from the owner behave."
 msgid "У программы нет подписи издателя"
 msgstr "The program has no publisher signature"
 
-#: Checks/EpisodeChecks.cs
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
 msgid "Подпись программы проверить не удалось"
 msgstr "The program's signature could not be checked"
 
@@ -1178,6 +1178,14 @@ msgid "Процессор: {0} %, видеокарта: не измерена"
 msgstr "Processor: {0}%, graphics card: not measured"
 
 #: Checks/MinerChecks.cs
+msgid "Это сама Windows и её драйверы. Так бывает при обновлении, проверке антивирусом и копировании файлов"
+msgstr "This is Windows itself and its drivers. It happens during updates, antivirus scans and file copying"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} сильно грузит компьютер"
+msgstr "The program with process number {0} puts a heavy load on the computer"
+
+#: Checks/MinerChecks.cs
 msgid "Программа с номером {0} грузила компьютер и закрылась во время проверки"
 msgstr "The program with number {0} kept the computer busy and closed during the check"
 
@@ -1337,6 +1345,10 @@ msgstr "Restart the computer and run the check again. If this line appears again
 msgid "Кто запустил: {0}"
 msgstr "Started by: {0}"
 
+#: Checks/ProgramChecks.cs Collect/ProcessCollector.cs
+msgid "номер {0}"
+msgstr "number {0}"
+
 #: Checks/ProgramChecks.cs
 msgid "{0} подключена к интернету, подписи издателя нет"
 msgstr "{0} is connected to the internet, no publisher signature"
@@ -1424,6 +1436,26 @@ msgstr "Start by themselves and are not signed by a publisher: {0}"
 #: Checks/ProgramChecks.cs
 msgid "Лежат в обычных папках для программ. Просмотрите список: всё ли вам знакомо"
 msgstr "They are in the usual folders for programs. Look through the list: do you recognise everything"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами, но файл на диске не найден: {0}"
+msgstr "Start by themselves, but the file was not found on the disk: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Обычно это остатки удалённых программ. Но так выглядит и файл на сетевом диске, который отсюда не виден: такой файл не проверен"
+msgstr "Usually these are leftovers of removed programs. But a file on a network drive that cannot be seen from here looks the same: such a file was not checked"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программу вы удалили, всё в порядке. Незнакомую запись покажите специалисту"
+msgstr "If you removed the program, everything is fine. Show an unfamiliar entry to a specialist"
+
+#: Checks/ProgramChecks.cs
+msgid "Автозапуск выключен в диспетчере задач: {0}"
+msgstr "Startup turned off in Task Manager: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Эти программы остались в списке, но сами больше не запускаются"
+msgstr "These programs are still in the list, but no longer start by themselves"
 
 #: Checks/ProgramChecks.cs
 msgid "Вместе со входом в Windows запускается лишнее"
@@ -1718,6 +1750,10 @@ msgid "Включите: Безопасность Windows, Брандмауэр 
 msgstr "Turn it on: Windows Security, Firewall & network protection"
 
 #: Checks/ProtectionChecks.cs
+msgid "Служба брандмауэра Windows не работает"
+msgstr "The Windows Firewall service is not running"
+
+#: Checks/ProtectionChecks.cs
 msgid "Где выключен: {0}"
 msgstr "Where it is off: {0}"
 
@@ -1762,8 +1798,24 @@ msgid "Без обновлений старые дыры остаются отк
 msgstr "Without updates old holes stay open. Turn on the \"Windows Update\" service"
 
 #: Checks/ProtectionChecks.cs
-msgid "Запретов нет, Windows спрашивает разрешение и обновляется"
-msgstr "Nothing is forbidden, Windows asks for permission and keeps itself updated"
+msgid "Windows запрещено обновляться самой. Так настраивают вручную и на рабочих компьютерах, но так делают и майнеры"
+msgstr "Windows is not allowed to update by itself. People set this by hand and on work computers, but miners do it too"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows остановлены до: {0}"
+msgstr "Windows updates are paused until: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Пока они остановлены, старые дыры остаются открытыми"
+msgstr "While they are paused, old security holes stay open"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы их не останавливали, возобновите: Параметры, Центр обновления Windows"
+msgstr "If you did not pause them, resume them: Settings, Windows Update"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запретов нет, Windows спрашивает разрешение, обновления не отключены"
+msgstr "No restrictions, Windows asks for permission, updates are not turned off"
 
 #: Checks/ProtectionChecks.cs
 msgid "Закрыт доступ к антивирусам или обновлениям"
@@ -1788,6 +1840,14 @@ msgstr "A fake that steals passwords may open instead of the real website"
 #: Checks/ProtectionChecks.cs
 msgid "Не вводите пароли на этих сайтах, пока не удалите строки из файла hosts"
 msgstr "Do not enter passwords on these websites until you delete the lines from the hosts file"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows берёт адреса сайтов из другого файла hosts"
+msgstr "Windows takes website addresses from a different hosts file"
+
+#: Checks/ProtectionChecks.cs
+msgid "Место этого файла сменили в реестре Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"
+msgstr "The location of this file was changed in the Windows registry. This hides redirected websites: the usual hosts file does not show them"
 
 #: Checks/ProtectionChecks.cs
 msgid "Подмены адресов сайтов нет"
@@ -1894,6 +1954,10 @@ msgid "Если у вас нет VPN, найдите, какая програм�
 msgstr "If you have no VPN, find out which program turned this on"
 
 #: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, откройте командную строку от имени администратора и выполните: netsh winhttp reset proxy"
+msgstr "If you did not set up a proxy, open the command prompt as administrator and run: netsh winhttp reset proxy"
+
+#: Checks/ProtectionChecks.cs
 msgid "Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"
 msgstr "If you did not set up a proxy, turn it off: Settings, Network & internet, Proxy"
 
@@ -1914,8 +1978,8 @@ msgid "Если компьютер личный, проверьте эти ра�
 msgstr "If the computer is your own, check these extensions in the browser"
 
 #: Checks/ProtectionChecks.cs
-msgid "Прокси и навязанных расширений браузера нет"
-msgstr "No proxy and no forced browser extensions"
+msgid "Прокси нет, списки принудительных расширений пусты. Проверены Chrome, Edge, Яндекс Браузер и Brave"
+msgstr "No proxy, the lists of forced extensions are empty. Checked: Chrome, Edge, Yandex Browser and Brave"
 
 #: Checks/RemoteChecks.cs
 msgid "Прямо сейчас к компьютеру подключены удалённо"
@@ -2042,16 +2106,12 @@ msgid "Программа: системная"
 msgstr "Program: system"
 
 #: Checks/RemoteChecks.cs
+msgid "Программа: неизвестна"
+msgstr "Program: unknown"
+
+#: Checks/RemoteChecks.cs
 msgid "SSH, Telnet, VNC, Radmin и WinRM не принимают подключений из сети"
 msgstr "SSH, Telnet, VNC, Radmin and WinRM do not accept connections from the network"
-
-#: Checks/RemoteChecks.cs
-msgid "На компьютер заходили через удалённый рабочий стол из интернета"
-msgstr "Someone got into the computer through Remote Desktop from the internet"
-
-#: Checks/RemoteChecks.cs
-msgid "На компьютер заходили через удалённый рабочий стол из домашней сети"
-msgstr "Someone got into the computer through Remote Desktop from the home network"
 
 #: Checks/RemoteChecks.cs
 msgid "Вход по сети из интернета"
@@ -2062,16 +2122,68 @@ msgid "Вход по сети из домашней сети"
 msgstr "Network sign-in from the home network"
 
 #: Checks/RemoteChecks.cs
-msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
-msgstr "During such a session another person sees the screen and controls the computer"
-
-#: Checks/RemoteChecks.cs
 msgid "Обычно так открывают общие папки с другого устройства в той же сети"
 msgstr "This is usually how shared folders are opened from another device on the same network"
 
 #: Checks/RemoteChecks.cs
 msgid "Проверьте, знакомо ли вам устройство с этим адресом"
 msgstr "Check whether you know the device with this address"
+
+#: Checks/RemoteChecks.cs
+msgid "Кто-то подбирает пароль по сети"
+msgstr "Someone is guessing the password over the network"
+
+#: Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Неудачные попытки войти по сети: {0}"
+msgstr "Failed attempts to sign in over the network: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За 30 дней неудачных попыток входа: {0}"
+msgstr "Failed sign-in attempts in 30 days: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Все они из вашей сети. Чаще всего это своё устройство, которое помнит старый пароль, но подбор пароля выглядит так же"
+msgstr "All of them come from your network. Most often it is your own device that remembers an old password, but password guessing looks the same"
+
+#: Checks/RemoteChecks.cs
+msgid "Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль"
+msgstr "Turn off Remote Desktop if you do not need it, and set a long password"
+
+#: Checks/RemoteChecks.cs
+msgid "Последняя попытка: {0}"
+msgstr "Last attempt: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} пытались подключиться, но доступ не получили"
+msgstr "Someone tried to connect through {0} but was not given access"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа сама ведёт журнал подключений. Ниже его последние строки: время и номер того, кто подключался"
+msgstr "The program keeps its own connection log. Below are its last lines: the time and the number of whoever connected"
+
+#: Checks/RemoteChecks.cs
+msgid "Сверьте даты с теми днями, когда вы сами просили помощи"
+msgstr "Compare the dates with the days when you asked for help yourself"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} подключались к этому компьютеру"
+msgstr "Someone connected to this computer through {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Никто не заходил на компьютер по сети"
+msgstr "Nobody got into the computer over the network"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из интернета"
+msgstr "Someone got into the computer through Remote Desktop from the internet"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из домашней сети"
+msgstr "Someone got into the computer through Remote Desktop from the home network"
+
+#: Checks/RemoteChecks.cs
+msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
+msgstr "During such a session another person sees the screen and controls the computer"
 
 #: Checks/RemoteChecks.cs
 msgid "Пользователь: {0}"
@@ -2084,38 +2196,6 @@ msgstr "Times in 30 days: {0}"
 #: Checks/RemoteChecks.cs
 msgid "Последний раз: {0}"
 msgstr "Last time: {0}"
-
-#: Checks/RemoteChecks.cs
-msgid "Кто-то подбирает пароль по сети"
-msgstr "Someone is guessing the password over the network"
-
-#: Checks/RemoteChecks.cs
-msgid "За 30 дней неудачных попыток входа: {0}"
-msgstr "Failed sign-in attempts in 30 days: {0}"
-
-#: Checks/RemoteChecks.cs
-msgid "Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль"
-msgstr "Turn off Remote Desktop if you do not need it, and set a long password"
-
-#: Checks/RemoteChecks.cs
-msgid "Последняя попытка: {0}"
-msgstr "Last attempt: {0}"
-
-#: Checks/RemoteChecks.cs
-msgid "Через {0} подключались к этому компьютеру"
-msgstr "Someone connected to this computer through {0}"
-
-#: Checks/RemoteChecks.cs
-msgid "Программа сама ведёт журнал подключений. Ниже его последние строки: время и номер того, кто подключался"
-msgstr "The program keeps its own connection log. Below are its last lines: the time and the number of whoever connected"
-
-#: Checks/RemoteChecks.cs
-msgid "Сверьте даты с теми днями, когда вы сами просили помощи"
-msgstr "Compare the dates with the days when you asked for help yourself"
-
-#: Checks/RemoteChecks.cs
-msgid "Никто не заходил на компьютер по сети"
-msgstr "Nobody got into the computer over the network"
 
 #: Checks/RemoteChecks.cs
 msgid "{0} может двигать мышь за вас"
@@ -2196,10 +2276,6 @@ msgstr "Network sign-in: {0}"
 #: Checks/Timeline.cs
 msgid "Адрес: {0}, раз: {1}"
 msgstr "Address: {0}, times: {1}"
-
-#: Checks/Timeline.cs
-msgid "Неудачные попытки войти по сети: {0}"
-msgstr "Failed attempts to sign in over the network: {0}"
 
 #: Checks/Timeline.cs
 msgid "Имена: {0}"
@@ -2325,7 +2401,7 @@ msgstr "Watching has lasted only {0}, that is too little for a conclusion"
 msgid "Подозрительного нет. Дней наблюдения: {0}, время: {1}"
 msgstr "Nothing suspicious. Days of watching: {0}, time: {1}"
 
-#: Checks/WatchChecks.cs
+#: Checks/WatchChecks.cs Ui/SettingsState.cs
 msgid "Сейчас наблюдение выключено"
 msgstr "Watching is off at the moment"
 
@@ -2433,9 +2509,17 @@ msgstr "The Windows system log is empty or turned off"
 msgid "Журнал безопасности Windows пуст или выключен"
 msgstr "The Windows security log is empty or turned off"
 
+#: Collect/JournalCollector.cs Collect/RemoteCollector.cs
+msgid "Не прочитан журнал {0}: {1}"
+msgstr "The {0} log was not read: {1}"
+
 #: Collect/JournalCollector.cs
 msgid "Записей в журнале слишком много, просмотрено последних: {0}"
 msgstr "There are too many entries in the log, the most recent were looked through: {0}"
+
+#: Collect/JournalCollector.cs
+msgid "Не прочитано записей журнала: {0}"
+msgstr "Log entries not read: {0}"
 
 #: Collect/KnownStore.cs
 msgid "Вы отмечали это знакомым {0}, но сейчас не удалось проверить, прежний ли это файл"
@@ -2522,10 +2606,6 @@ msgid "Windows не показала, откуда запущены: {0}"
 msgstr "Windows did not show where these were run from: {0}"
 
 #: Collect/ProcessCollector.cs
-msgid "номер {0}"
-msgstr "number {0}"
-
-#: Collect/ProcessCollector.cs
 msgid "Не из общего списка, а рассмотреть Windows не дала: {0}. Чаще всего это уже закрытые программы"
 msgstr "Not from the general list, and Windows did not allow a closer look: {0}. Most often these are programs that have already closed"
 
@@ -2542,12 +2622,20 @@ msgid "Windows не отдала данные о загрузке видеока
 msgstr "Windows did not provide graphics card load data"
 
 #: Collect/ProtectionCollector.cs
+msgid "Windows не назвала установленные антивирусы: {0}"
+msgstr "Windows did not name the installed antivirus programs: {0}"
+
+#: Collect/ProtectionCollector.cs
 msgid "Защитник Windows не ответил: {0}"
 msgstr "Microsoft Defender did not respond: {0}"
 
 #: Collect/ProtectionCollector.cs
 msgid "Угроза {0}"
 msgstr "Threat {0}"
+
+#: Collect/ProtectionCollector.cs Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать файл: {0}"
+msgstr "The file could not be read: {0}"
 
 #: Collect/ProtectionCollector.cs
 msgid "Диспетчер задач"
@@ -2584,10 +2672,6 @@ msgstr "public network"
 #: Collect/ProtectionCollector.cs
 msgid "общедоступная сеть (используется сейчас)"
 msgstr "public network (in use now)"
-
-#: Collect/RemoteCollector.cs
-msgid "Не прочитан журнал {0}: {1}"
-msgstr "The {0} log was not read: {1}"
 
 #: Collect/Scanner.cs
 msgid "Windows не ответила за отведённое время, секунд: {0}"
@@ -2722,6 +2806,10 @@ msgid "Сценарий: {0}"
 msgstr "Script: {0}"
 
 #: Model/StoredText.cs
+msgid "Службы Windows: {0}"
+msgstr "Windows services: {0}"
+
+#: Model/StoredText.cs
 msgid "Яндекс Браузер: {0}"
 msgstr "Yandex Browser: {0}"
 
@@ -2812,6 +2900,14 @@ msgstr "GitHub did not respond in the time allowed, seconds: {0}"
 #: Setup/SetupWork.cs
 msgid "Настройки и наблюдение изменить не удалось: {0}"
 msgstr "The settings and watching could not be changed: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Это окно открыто от имени «{0}», а за компьютером «{1}». Откройте его обычным способом: права администратора Windows спросит сама"
+msgstr "This window was opened as “{0}”, but the person at the computer is “{1}”. Open it the usual way: Windows itself will ask for administrator rights"
+
+#: Setup/SetupWork.cs
+msgid "Программу уже устанавливает, обновляет или удаляет другое окно. Дождитесь его"
+msgstr "Another window is already installing, updating or removing the program. Wait for it to finish"
 
 #: Setup/SetupWork.cs
 msgid "Windows не дала права администратора"
@@ -2921,6 +3017,10 @@ msgstr "Try again"
 msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
 msgstr "Windows did not give administrator rights. You can check without them, but some of the checks will be skipped"
 
+#: Ui/MainWindow.xaml.cs Ui/WatchState.cs
+msgid "Не удалось открыть программу"
+msgstr "The program could not be opened"
+
 #: Ui/MainWindow.xaml.cs
 msgid "Не удалось прочитать настройки: {0}"
 msgstr "The settings could not be read: {0}"
@@ -2964,10 +3064,6 @@ msgstr "The folder could not be opened"
 #: Ui/MainWindow.xaml.cs
 msgid "Не удалось открыть сайт VirusTotal"
 msgstr "The VirusTotal website could not be opened"
-
-#: Ui/MainWindow.xaml.cs
-msgid "Не удалось прочитать файл: {0}"
-msgstr "The file could not be read: {0}"
 
 #: Ui/MainWindow.xaml.cs
 msgid "Не удалось снять отметку"
@@ -3453,10 +3549,6 @@ msgstr "The startup setting could not be changed"
 msgid "Не удалось открыть журнал"
 msgstr "The log could not be opened"
 
-#: Ui/WatchState.cs
-msgid "Не удалось открыть программу"
-msgstr "The program could not be opened"
-
 #: Ui/WatchTray.cs
 msgid "Проверка ПК: идёт наблюдение"
 msgstr "PC Check: watching"
@@ -3465,7 +3557,7 @@ msgstr "PC Check: watching"
 msgid "Наблюдение остановилось из-за ошибки"
 msgstr "Watching stopped because of an error"
 
-#: Ui/WatchWindow.xaml
+#: Ui/WatchWindow.xaml Watch/WatchNews.cs
 msgid "Странное за сегодня"
 msgstr "Strange today"
 
@@ -3563,7 +3655,7 @@ msgstr "PC Check: watch log"
 
 #: Watch/WatchText.cs
 msgid "Записан {0}. Хранится только на этом компьютере, дни старше {1} удаляются сами"
-msgstr "Recorded {0}. It is kept only on this computer, days older than {1} are deleted automatically"
+msgstr "Recorded {0}. It is kept only on this computer, entries older than {1} days are deleted automatically"
 
 #: Watch/WatchText.cs
 msgid "Программа смотрит раз в две секунды: то, что живёт меньше, могло сюда не попасть. Пароли в командах заменены звёздочками, насколько программа смогла их узнать"
@@ -3594,8 +3686,8 @@ msgid "запусков: {0}"
 msgstr "launches: {0}"
 
 #: Watch/WatchText.cs
-msgid "работала до наблюдения"
-msgstr "was running before watching started"
+msgid "запущена раньше"
+msgstr "started earlier"
 
 #: Watch/WatchText.cs
 msgid "без подписи"

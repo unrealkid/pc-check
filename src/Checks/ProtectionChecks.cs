@@ -202,7 +202,7 @@ namespace PcCheck.Checks
             if (redirected.Count > 0)
                 r.Findings.Add(new Finding { Level = Level.Danger, Title = T("Известные сайты ведут на чужой адрес"), Why = T("Вместо настоящего сайта может открываться подделка, которая крадёт пароли"), Advice = T("Не вводите пароли на этих сайтах, пока не удалите строки из файла hosts") }.With(redirected.Distinct().Take(15).ToArray()));
             if (s.Settings.HostsMoved != null)
-                r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Windows берёт адреса сайтов из другого файла hosts"), Why = T("Место этого файла сменили в параметрах Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"), Advice = T("Если компьютер личный, запустите автономную проверку Защитника Windows"), FilePath = s.Settings.HostsMoved }.With(F($"Файл: {s.Settings.HostsMoved}")));
+                r.Findings.Add(new Finding { Level = Level.Warning, Title = T("Windows берёт адреса сайтов из другого файла hosts"), Why = T("Место этого файла сменили в реестре Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"), Advice = T("Если компьютер личный, запустите автономную проверку Защитника Windows"), FilePath = s.Settings.HostsMoved }.With(F($"Файл: {s.Settings.HostsMoved}")));
             r.Summary = s.Settings.Hosts.Count == 0 ? T("Подмены адресов сайтов нет") : F($"Своих записей в hosts: {s.Settings.Hosts.Count}, антивирусы и известные сайты не затронуты");
         }
 

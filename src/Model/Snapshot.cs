@@ -36,7 +36,10 @@ namespace PcCheck.Model
         public bool Unverified => Unreadable || (Exists && Signature == Signature.Unknown);
         public bool Trusted => Signature == Signature.Valid;
         public bool Unsigned => Exists && Signature != Signature.Valid && Signature != Signature.Unknown;
-        public bool ByMicrosoft => Trusted && Signer != null && Signer.StartsWith("Microsoft", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>Драйверы других фирм подписывает «Microsoft Windows Hardware Compatibility Publisher», но пишет их не Microsoft.</summary>
+        public bool ByMicrosoft => Trusted && Signer != null && Signer.StartsWith("Microsoft", StringComparison.OrdinalIgnoreCase)
+            && Signer.IndexOf("Compatibility", StringComparison.OrdinalIgnoreCase) < 0;
     }
 
     public sealed class ProcessFact

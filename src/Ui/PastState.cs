@@ -127,8 +127,8 @@ namespace PcCheck.Ui
             IsLoading = false;
             var notes = new List<string>();
             if (!s.Elevated) notes.Add(T("Входы по сети и новые учётные записи Windows показывает только администратору: они появятся здесь после полной проверки"));
-            foreach (KeyValuePair<string, string> gap in s.Failed)
-                if (Sources.Contains(gap.Key)) notes.Add(F($"Прочитано не всё: {Lower(gap.Value)}"));
+            foreach (KeyValuePair<string, string> gap in s.Failed.Concat(s.Partial))
+                if (Sources.Contains(gap.Key) || (s.Elevated && gap.Key == "security")) notes.Add(F($"Прочитано не всё: {Lower(gap.Value)}"));
             Note = notes.Count == 0 ? null : Glue(string.Join("\n", notes));
             Arrange();
         }

@@ -129,6 +129,33 @@ namespace PcCheck.Tests
             Assert.Equal(2, Past(s => both(s, @"D:\Games")).Count);
         }
 
+        [Theory]
+        [InlineData(true, true)]
+        [InlineData(false, false)]
+        public void Gaps_in_the_logs_are_named(bool admin, bool security)
+        {
+            Snapshot s = Sample.CleanPc();
+            s.Elevated = admin;
+            s.Note("systemlog", "Не прочитано записей журнала: 3");
+            s.Note("security", "Журнал безопасности Windows пуст или выключен");
+            s.Note("network", "Соединения прочитаны не все");
+            var state = new Ui.PastState();
+            state.Fill(s, new List<PastEvent>());
+            string note = state.Note.Replace('\u00a0', ' ');
+            Assert.Contains("записей журнала: 3", note);
+            Assert.DoesNotContain("оединения", note);
+            // Без прав администратора о журнале безопасности сказано отдельно и другими словами.
+            Assert.Equal(security, note.Contains("безопасности"));
+        }
+
+        [Theory]
+        [InlineData("Microsoft Windows", true)]
+        [InlineData("Microsoft Corporation", true)]
+        [InlineData("Microsoft Windows Hardware Compatibility Publisher", false)]
+        [InlineData("Intel Corporation", false)]
+        public void Driver_of_another_company_is_not_a_file_of_microsoft(string signer, bool expected) =>
+            Assert.Equal(expected, new FileFacts { Exists = true, Signature = Signature.Valid, Signer = signer }.ByMicrosoft);
+
         [Fact]
         public void Old_events_are_left_out()
         {
