@@ -35,6 +35,7 @@ namespace PcCheck.Ui
         public MainWindow(bool startNow, bool elevated, IWatchControl watch = null, KnownStore known = null, string notice = null, UpdateState updates = null)
         {
             InitializeComponent();
+            Fit.ToScreen(this);
             _screen = new Screen(elevated, updates) { Notice = notice };
             DataContext = _screen;
             _watch = watch ?? new WatchControl(OwnFolder.Default);
@@ -63,9 +64,12 @@ namespace PcCheck.Ui
                 Process.Start(new ProcessStartInfo(OwnProgram.Path, OwnProgram.ScanArgument + " " + OwnProgram.LanguageArgument + " " + Code) { UseShellExecute = true, Verb = "runas" })?.Dispose();
                 Close();
             }
-            catch (Win32Exception error) when (error.NativeErrorCode == CancelledByUser)
+            catch (Win32Exception error)
             {
-                _screen.Notice = T("Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена");
+                // Кроме отказа хозяина бывают запрет политикой, блокировка антивирусом и вынутая флешка.
+                _screen.Notice = error.NativeErrorCode == CancelledByUser
+                    ? T("Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена")
+                    : T("Не удалось открыть программу") + ": " + error.Message;
             }
         }
 
@@ -179,9 +183,10 @@ namespace PcCheck.Ui
             {
                 _screen.Notice = Screen.OfflineAnswer(await Task.Run(() => _screen.NeedsElevation ? AskForOfflineScan() : OfflineScan.Start()));
             }
-            catch (Win32Exception error) when (error.NativeErrorCode == CancelledByUser)
+            catch (Win32Exception error)
             {
-                _screen.Notice = T("Windows не дала права администратора, без них автономная проверка не начнётся");
+                _screen.Notice = error.NativeErrorCode == CancelledByUser ? T("Windows не дала права администратора, без них автономная проверка не начнётся")
+                    : T("Не удалось открыть программу") + ": " + error.Message;
             }
         }
 
@@ -239,9 +244,16 @@ namespace PcCheck.Ui
 
         private void ShowFile(object sender, RoutedEventArgs e)
         {
-            string path = ((FindingCard)((FrameworkElement)sender).DataContext).FilePath;
+            string path = OnDisk(((FindingCard)((FrameworkElement)sender).DataContext).FilePath);
             if (!File.Exists(path)) _screen.Notice = F($"Файла уже нет на диске: {path}");
             else Attempt(T("Не удалось открыть папку"), () => Shell.ShowInFolder(path));
+        }
+
+        /// <summary>Файл бывает спрятан внутри другого: «письмо.txt:program.exe». В папке виден только внешний.</summary>
+        internal static string OnDisk(string path)
+        {
+            int inside = path.IndexOf(':', Math.Min(path.Length, path.StartsWith(@"\\", StringComparison.Ordinal) ? 6 : 2));
+            return inside < 0 ? path : path.Substring(0, inside);
         }
 
         private async void CheckFile(object sender, RoutedEventArgs e)
@@ -256,7 +268,7 @@ namespace PcCheck.Ui
                     card.MarkSiteOpened();
                 });
             }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            catch (Exception error) when (KnownStore.IsUnreadable(error))
             {
                 _screen.Notice = F($"Не удалось прочитать файл: {error.Message}");
             }

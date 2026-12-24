@@ -20,6 +20,9 @@ namespace PcCheck.Tests
     /// </summary>
     public partial class WindowTests
     {
+        /// <summary>Столько места остаётся от экрана 1366 на 768 при масштабе 150 %.</summary>
+        private static readonly Size SmallScreen = new Size(911, 472);
+
         private static void Gallery()
         {
             string asked = Environment.GetEnvironmentVariable("PCCHECK_LANGUAGE");
@@ -34,9 +37,17 @@ namespace PcCheck.Tests
                 cut.AddRange(Cut((FrameworkElement)window.Content).Select(t => part + ": " + t));
             }
 
+            void LookSmall(Window window, string part)
+            {
+                Fit.To(window, SmallScreen);
+                Look(window, part + "-tight");
+                Assert.True(window.ActualHeight < SmallScreen.Height + 1 && window.ActualWidth < SmallScreen.Width + 1, $"{part}: окно {window.ActualWidth} на {window.ActualHeight} не помещается на небольшой экран");
+            }
+
             try
             {
                 Window(true, 1120, 760, w => Look(w, "start"));
+                Window(false, 1120, 760, w => LookSmall(w, "start"));
                 Window(false, 880, 600, w =>
                 {
                     Look(w, "start-small");
@@ -63,22 +74,31 @@ namespace PcCheck.Tests
 
                 foreach (bool on in new[] { false, true })
                     Panel(new FakeWatch { IsRunning = on }, on, name + "watch", w => Look(w, on ? "watch-on" : "watch-off"));
+                Panel(Alarmed(), true, name + "watch", w =>
+                {
+                    Look(w, "watch-strange");
+                    LookSmall(w, "watch-strange");
+                });
                 foreach (AskWindow question in new[] { AskWindow.OfflineScan() })
                 {
                     Place(question);
                     question.Show();
                     Look(question, "question");
+                    LookSmall(question, "question");
                     question.Close();
                 }
                 PastPanel(() => Task.FromResult(Lived()), name + "past", w =>
                 {
                     Settle(() => w.State.IsReady);
                     Look(w, "past", 2);
+                    w.Width = w.MinWidth;
+                    Look(w, "past-narrow");
                 });
                 var settings = new SettingsWindow(new Collect.Settings(System.IO.Path.GetTempPath()), new FakeWatch(), new UpdateState(new FakeReleases()), true, () => { });
                 Place(settings);
                 settings.Show();
                 Look(settings, "settings");
+                LookSmall(settings, "settings");
                 settings.Close();
 
                 Steps(new FakeSetup(), SetupTask.Install, w => w.InstallButton, (w, part) => Look(w, "setup" + part, part == "" ? 2 : 1));
@@ -106,6 +126,9 @@ namespace PcCheck.Tests
             SetupWindow window = Setup(work, task);
             window.LanguageList.SelectedItem = window.State.Languages.First(l => l.Code == Lang.Code);
             look(window, "");
+            Fit.To(window, SmallScreen);
+            look(window, "-tight");
+            Assert.True(window.ActualHeight < SmallScreen.Height + 1);
             Click(start(window));
             Settle(() => window.State.IsDone);
             look(window, "-done");

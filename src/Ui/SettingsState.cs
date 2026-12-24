@@ -20,7 +20,7 @@ namespace PcCheck.Ui
         private readonly bool _hasResults;
         private Language _language;
         private string _notice;
-        private bool _busy;
+        private bool _busy, _watched, _watchStopped;
 
         internal SettingsState(Settings settings, IWatchControl watch, UpdateState updates, bool hasResults, Action restart)
         {
@@ -83,10 +83,17 @@ namespace PcCheck.Ui
                 {
                     _settings.Language = code;
                     // Значок у часов живёт отдельно и говорил бы на прежнем языке до перезагрузки.
-                    if (_watch.IsRunning && _watch.Obstacle == null)
+                    if (_watch.Obstacle == null)
                     {
-                        _watch.Stop();
-                        _watch.Start();
+                        if (_watch.IsRunning)
+                        {
+                            _watched = true;
+                            _watch.Stop();
+                            _watchStopped = true;
+                        }
+                        // Прошлая попытка могла остановить наблюдение и не включить его снова.
+                        if (_watched) _watch.Start();
+                        _watched = _watchStopped = false;
                     }
                     _restart();
                 });
@@ -95,7 +102,7 @@ namespace PcCheck.Ui
             catch (Exception error) when (WatchControl.IsExpected(error))
             {
                 _busy = false;
-                Notice = F($"Не удалось сменить язык: {error.Message}");
+                Notice = F($"Не удалось сменить язык: {error.Message}") + (_watchStopped ? ". " + T("Сейчас наблюдение выключено") : "");
                 return false;
             }
         }

@@ -6,17 +6,18 @@
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         Background="{DynamicResource Page}" Foreground="{DynamicResource Primary}"
         FontFamily="{DynamicResource TextFont}" FontSize="14" Language="{x:Static ui:T.Speech}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
     <Border Padding="24,20,24,24">
     <StackPanel>
         <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition/></Grid.ColumnDefinitions>
             <ui:Mark Level="{Binding Level}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Text="{Binding Headline}" FontFamily="{StaticResource TitleFont}" FontSize="22" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            <ui:LiveText Grid.Column="1" Text="{Binding Headline}" FontFamily="{StaticResource TitleFont}" FontSize="22" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
         </Grid>
         <TextBlock Text="{Binding Lead}" TextWrapping="Wrap" LineHeight="22" Margin="0,8,0,0"/>
         <Border Background="{StaticResource Sheet}" BorderBrush="{StaticResource Hairline}" BorderThickness="1" CornerRadius="12" Margin="0,16,0,8" Visibility="{Binding HasStrange, Converter={StaticResource Show}}">
-            <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" Focusable="False">
-                <ItemsControl ItemsSource="{Binding Strange}" Focusable="False" Margin="16,12,4,4" AutomationProperties.Name="{ui:T 'Странное за сегодня'}">
+            <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" Focusable="True" FocusVisualStyle="{StaticResource FocusRing}" AutomationProperties.Name="{ui:T 'Странное за сегодня'}">
+                <ItemsControl ItemsSource="{Binding Strange}" Focusable="False" Margin="16,12,4,4">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate DataType="{x:Type ui:StrangeEvent}">
                             <Grid Margin="0,0,0,8">
@@ -33,7 +34,7 @@
         <TextBlock Text="{Binding Explanation}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" LineHeight="22" Margin="0,8,0,0"/>
 
         <Border Background="{StaticResource WarningFill}" CornerRadius="8" Padding="16,12" Margin="0,16,0,0" Visibility="{Binding HasNotice, Converter={StaticResource Show}}">
-            <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+            <ui:LiveText Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
         </Border>
 
         <WrapPanel Margin="0,20,0,0">
@@ -54,4 +55,5 @@
         </Border>
     </StackPanel>
     </Border>
+    </ScrollViewer>
 </Window>

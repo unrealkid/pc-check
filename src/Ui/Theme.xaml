@@ -96,12 +96,16 @@
     </Style>
 
     <Style TargetType="Button" x:Key="SideButton" BasedOn="{StaticResource PlainButton}">
-        <Setter Property="Padding" Value="12,0"/>
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="MinHeight" Value="36"/>
+        <Setter Property="Padding" Value="12,6"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="Shape" CornerRadius="8" Background="Transparent" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter VerticalAlignment="Center"/>
+                        <ContentPresenter VerticalAlignment="Center">
+                            <ContentPresenter.Resources><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style></ContentPresenter.Resources>
+                        </ContentPresenter>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shape" Property="Background" Value="{StaticResource Pressed}"/></Trigger>

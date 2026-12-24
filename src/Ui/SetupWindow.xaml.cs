@@ -14,6 +14,7 @@ namespace PcCheck.Ui
         internal SetupWindow(ISetupWork work, SetupTask task)
         {
             InitializeComponent();
+            Fit.ToScreen(this);
             State = new SetupState(work, task);
             DataContext = State;
             _pace.Tick += (_, __) => State.Advance();

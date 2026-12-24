@@ -42,6 +42,9 @@ namespace PcCheck.Watch
 
         /// <summary>null и тогда, когда Windows не отдала данные о видеокарте.</summary>
         public Dictionary<int, double> Gpu { get; set; }
+
+        /// <summary>Чего в этих показаниях не хватает: готовая фраза. null: всё на месте.</summary>
+        public string Problem { get; set; }
     }
 
     /// <summary>Снимает показания с Windows. Нагрузка меряется реже остального: на это уходит больше сил.</summary>
@@ -76,7 +79,15 @@ namespace PcCheck.Watch
             if (_turn++ % SamplesPerLoad == 0)
             {
                 MeasureLoad(sample, times);
-                sample.DnsNames = SystemTables.DnsNames();
+                try
+                {
+                    sample.DnsNames = SystemTables.DnsNames();
+                }
+                catch (InvalidOperationException error)
+                {
+                    // Службу «DNS-клиент» отключают и твики, и вирусы. Остальные показания от неё не зависят.
+                    sample.Problem = error.Message;
+                }
             }
             return sample;
         }

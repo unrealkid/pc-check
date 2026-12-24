@@ -36,6 +36,8 @@ Windows 10 (version 1903 or newer) or Windows 11. Nothing else is needed.
 2. Windows may say that the publisher is unknown: the program has no paid digital signature. Choose "More info", then "Run anyway". How to make sure the file is genuine is described [below](#is-the-file-genuine).
 3. Choose the language and press "Install".
 
+The installer puts the program in `Program Files`, where only an administrator can replace it. That is the safer place for a full check, which runs with administrator rights.
+
 To check someone else's computer without installing anything, take `PcCheck-….zip`: `PcCheck.exe` from it runs from any folder or a USB drive.
 
 ![Choosing the language in the installer](docs/setup.png)
@@ -61,11 +63,13 @@ A history of the last days gathered from the Windows logs, traces of launches an
 
 ## Updates
 
-When a new version is out, a line with an "Update" button appears in the program. It downloads the archive from this repository, compares its SHA-256 with the one GitHub publishes, checks the product and version of the program inside and only then replaces itself. If anything does not match, the old version stays. Looking for updates can be turned off in the settings.
+When a new version is out, a line with an "Update" button appears in the program. It downloads the archive from this repository, compares its SHA-256 with the one GitHub publishes, checks the product and version of the program inside and only then replaces itself. If anything does not match, the old version stays.
+
+These checks protect against a damaged or swapped download. They do not protect against someone taking over this GitHub account: by updating you trust it, as with any program that updates itself.
 
 ## What goes over the network
 
-Only the request to GitHub for the number of the latest version and the download of an update. The button "Check on VirusTotal" opens a website in your browser and passes on the fingerprint of the file, not the file.
+When it opens, the program asks GitHub for the number of the latest version, and downloads an update only when you press the button. The request says nothing about your computer, and it can be turned off in the settings. The button "Check on VirusTotal" opens a website in your browser and passes on the fingerprint of the file, not the file.
 
 ## What it cannot do
 

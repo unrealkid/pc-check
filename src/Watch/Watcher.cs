@@ -17,6 +17,7 @@ namespace PcCheck.Watch
         private static readonly TimeSpan SaveEvery = TimeSpan.FromMinutes(1);
 
         private readonly WatchJournal _journal;
+        private readonly WatchNews _news;
         private readonly WaitHandle _stop;
 
         /// <summary>Подпись проверяется один раз, пока файл не изменился: иначе частые запуски грузили бы компьютер.</summary>
@@ -27,15 +28,13 @@ namespace PcCheck.Watch
         public Watcher(string folder, WaitHandle stop)
         {
             _journal = new WatchJournal(folder);
-            _journal.Failed += text => Failed?.Invoke(text);
+            _journal.Failed += text => Tell(Judgement.Short(text, 250));
+            _news = new WatchNews(folder);
             _stop = stop;
         }
 
-        /// <summary>Случилось важное. Приходит из потока наблюдения.</summary>
-        public event Action<Episode> Noticed;
-
-        /// <summary>С журналом что-то не так: готовая фраза для хозяина.</summary>
-        public event Action<string> Failed;
+        /// <summary>Готовая фраза для хозяина: замечено странное или что-то не так с журналом. Приходит из потока наблюдения.</summary>
+        public event Action<string> Said;
 
         /// <summary>Наблюдение закончилось. null: по просьбе хозяина, иначе ошибка.</summary>
         public event Action<Exception> Finished;
@@ -49,6 +48,11 @@ namespace PcCheck.Watch
 
         /// <summary>Windows закрывается: даёт дописать журнал, но не держит выключение.</summary>
         public void WaitForEnd(TimeSpan limit) => _thread?.Join(limit);
+
+        private void Tell(string text)
+        {
+            if (text != null) Said?.Invoke(text);
+        }
 
         private void Run()
         {
@@ -73,7 +77,7 @@ namespace PcCheck.Watch
             recorder.Noticed += e =>
             {
                 urgent |= WatchChecks.Judge(e).Level >= Level.Warning;
-                Noticed?.Invoke(e);
+                Tell(_news.Add(e, DateTime.Now));
             };
             recorder.DayFinished += _journal.Finish;
             _journal.Forget();
@@ -86,7 +90,9 @@ namespace PcCheck.Watch
                 {
                     try
                     {
-                        recorder.Accept(sampler.Take());
+                        WatchSample sample = sampler.Take();
+                        recorder.Accept(sample);
+                        if (sample.Problem != null) recorder.Complain(sample.When, sample.Problem);
                     }
                     catch (Exception error) when (error is Win32Exception || error is InvalidOperationException || WatchJournal.IsTrouble(error))
                     {
@@ -95,10 +101,13 @@ namespace PcCheck.Watch
                     List<Episode> news = changes.Take(DateTime.Now, out string problem);
                     foreach (Episode change in news) recorder.Accept(change, DateTime.Now);
                     if (problem != null) recorder.Complain(DateTime.Now, F($"автозапуск и защиту сравнить не удалось: {problem}"));
+                    Tell(_news.Due(DateTime.Now));
                     if (!urgent && DateTime.UtcNow - last < SaveEvery && DateTime.UtcNow >= last) continue;
                     urgent = false;
                     _journal.Save(recorder.Day);
                     last = DateTime.UtcNow;
+                    // Часовой пояс .NET запоминает при запуске. Без этого после переезда журнал шёл бы по прежнему времени.
+                    TimeZoneInfo.ClearCachedData();
                 } while (!_stop.WaitOne(Step));
             _journal.Save(recorder.Day);
         }

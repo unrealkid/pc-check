@@ -195,6 +195,6 @@ namespace PcCheck.Collect
 
         private static string Print(params string[] parts) => FilePrint.Of(Encoding.UTF8.GetBytes(OwnFolder.Line(parts)));
 
-        private static bool IsUnreadable(Exception error) => error is IOException || error is UnauthorizedAccessException || error is ArgumentException || error is NotSupportedException;
+        internal static bool IsUnreadable(Exception error) => error is IOException || error is UnauthorizedAccessException || error is ArgumentException || error is NotSupportedException;
     }
 }

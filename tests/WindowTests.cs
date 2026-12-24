@@ -247,14 +247,18 @@ namespace PcCheck.Tests
                 Assert.Contains("загрузку видеокарты", w.State.Notice.Replace('\u00A0', ' '));
             });
 
-            var alarmed = new FakeWatch { IsRunning = true };
-            alarmed.Today.SavedAt = DateTime.Now;
-            foreach (int minutes in new[] { 90, 30 }) alarmed.Today.Episodes.Add(new Episode { Kind = EpisodeKind.Load, Subject = @"C:\Users\Мария\AppData\Local\Temp\host.exe", From = DateTime.Now.AddMinutes(-minutes), To = DateTime.Now.AddMinutes(10 - minutes), Unsigned = true, Cpu = 72 });
-            alarmed.Today.Episodes.Add(new Episode { Kind = EpisodeKind.RemoteSession, Subject = "Мария", Detail = "203.0.113.9", From = DateTime.Now.AddMinutes(-50), To = DateTime.Now.AddMinutes(-40) });
+            FakeWatch alarmed = Alarmed();
             Panel(alarmed, true, "31-watch-strange", w =>
             {
                 Assert.Equal(2, w.State.Strange.Count);
+                Assert.StartsWith("Сегодня записано", w.State.Lead.Replace('\u00A0', ' '));
                 Assert.DoesNotContain("Ничего странного", w.State.Lead.Replace('\u00A0', ' '));
+                List<StrangeEvent> before = w.State.Strange;
+                w.State.Renew();
+                Assert.Same(before, w.State.Strange);
+                alarmed.Today.Episodes.Add(new Episode { Kind = EpisodeKind.Protection, Subject = "", From = DateTime.Now, To = DateTime.Now });
+                w.State.Renew();
+                Assert.Equal(3, w.State.Strange.Count);
             });
 
             AskWindow question = AskWindow.OfflineScan();
@@ -264,6 +268,16 @@ namespace PcCheck.Tests
             Assert.True(question.RefuseButton.IsCancel);
             Assert.False(question.AcceptButton.IsDefault);
             question.Close();
+        }
+
+        private static FakeWatch Alarmed()
+        {
+            var watch = new FakeWatch { IsRunning = true };
+            watch.Today.SavedAt = DateTime.Now;
+            watch.Today.Programs.Add(new WatchedProgram { Path = @"C:\Windows\explorer.exe", First = DateTime.Now, Last = DateTime.Now });
+            foreach (int minutes in new[] { 90, 30 }) watch.Today.Episodes.Add(new Episode { Kind = EpisodeKind.Load, Subject = $@"C:\Users\{Sample.Person}\AppData\Local\Temp\host.exe", From = DateTime.Now.AddMinutes(-minutes), To = DateTime.Now.AddMinutes(10 - minutes), Unsigned = true, Cpu = 72 });
+            watch.Today.Episodes.Add(new Episode { Kind = EpisodeKind.RemoteSession, Subject = Sample.Person, Detail = "203.0.113.9", From = DateTime.Now.AddMinutes(-50), To = DateTime.Now.AddMinutes(-40) });
+            return watch;
         }
 
         private static void Panel(FakeWatch watch, bool fromTray, string name, Action<WatchWindow> act)
@@ -301,12 +315,13 @@ namespace PcCheck.Tests
         private sealed class FakeWatch : IWatchControl
         {
             public string Failure { get; set; }
+            public string StartFailure { get; set; }
             public bool IsRunning { get; set; }
             public bool StartsWithWindows { get; private set; }
             public string Obstacle { get; set; }
             public string AutostartObstacle { get; set; }
             public WatchDay Today { get; } = new WatchDay { Watched = TimeSpan.FromMinutes(195) };
-            public void Start() => Do(() => IsRunning = true);
+            public void Start() => Do(() => IsRunning = StartFailure == null ? true : throw new IOException(StartFailure));
             public void Stop() => Do(() => IsRunning = false);
             public void SetAutostart(bool on) => Do(() => StartsWithWindows = on);
 

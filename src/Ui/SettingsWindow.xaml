@@ -6,6 +6,7 @@
         UseLayoutRounding="True" SnapsToDevicePixels="True"
         Background="{DynamicResource Page}" Foreground="{DynamicResource Primary}"
         FontFamily="{DynamicResource TextFont}" FontSize="14" Language="{x:Static ui:T.Speech}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
     <Border Padding="24,20,24,24">
     <StackPanel>
         <TextBlock Text="{ui:T 'Настройки'}" FontFamily="{StaticResource TitleFont}" FontSize="22"/>
@@ -32,13 +33,14 @@
             <Button DockPanel.Dock="Right" Content="{ui:T 'Проверить сейчас'}" Style="{StaticResource PlainButton}" Click="Look" IsEnabled="{Binding Updates.IsIdle}" VerticalAlignment="Center" Margin="16,0,0,0"/>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{Binding VersionText}"/>
-                <TextBlock Text="{Binding Updates.Status}" Foreground="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="{Binding Updates.HasStatus, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+                <ui:LiveText Text="{Binding Updates.Status}" Foreground="{StaticResource Secondary}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="{Binding Updates.HasStatus, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
             </StackPanel>
         </DockPanel>
 
         <Border Background="{StaticResource WarningFill}" CornerRadius="8" Padding="16,12" Margin="0,16,0,0" Visibility="{Binding HasNotice, Converter={StaticResource Show}}">
-            <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+            <ui:LiveText Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
         </Border>
     </StackPanel>
     </Border>
+    </ScrollViewer>
 </Window>

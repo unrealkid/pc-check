@@ -43,7 +43,7 @@ namespace PcCheck
                 // У наблюдения свой цикл сообщений, Shutdown его не останавливает.
                 if (watch) application.Dispatcher.InvokeShutdown();
             };
-            if (watch) return WatchTray.Run(application, OwnFolder.Default);
+            if (watch) return WatchTray.Run(application, OwnFolder.Default, problem);
             if (AskedSetup(arguments) is SetupTask task) return application.Run(new SetupWindow(new SetupWork(), task));
 
             var window = new MainWindow(arguments.Contains(OwnProgram.ScanArgument), Scanner.IsElevated, notice: problem);

@@ -10,6 +10,7 @@ namespace PcCheck.Ui
         private AskWindow(string question, string accept, params string[] paragraphs)
         {
             InitializeComponent();
+            Fit.ToScreen(this);
             Question.Text = Observable.Glue(question);
             AcceptButton.Content = accept;
             Paragraphs.ItemsSource = paragraphs.Select(Observable.Glue).ToList();

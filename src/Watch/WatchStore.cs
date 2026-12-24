@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using PcCheck.Checks;
 using PcCheck.Collect;
 using PcCheck.Model;
 using static PcCheck.Model.Lang;
@@ -116,11 +117,14 @@ namespace PcCheck.Watch
                             foreach (string problem in f.Skip(2).Where(p => p.Length > 0)) day.Note(problem);
                             break;
                         case "событие":
-                            day.Episodes.Add(new Episode
+                            var episode = new Episode
                             {
                                 Kind = (EpisodeKind)Enum.Parse(typeof(EpisodeKind), f[1]), From = Time(f[2]), To = Time(f[3]), Subject = f[4], Detail = f[5],
                                 Unsigned = f[6] == "1", ByMicrosoft = f[7] == "1", Cpu = Number(f[8]), Gpu = Number(f[9]), StoppedOnReturn = f[10] == "1", Severe = f[11] == "1", Unverified = f[12] == "1",
-                            });
+                            };
+                            // Файл лежит в профиле, и поправить его может кто угодно. Событие, которое нельзя оценить, уронило бы окно.
+                            WatchChecks.Judge(episode);
+                            day.Episodes.Add(episode);
                             break;
                         case "программа":
                             var program = new WatchedProgram { Path = f[1], First = Time(f[2]), Last = Time(f[3]), Starts = int.Parse(f[4], CultureInfo.InvariantCulture), Unsigned = f[5] == "1", OnlineAway = f[6] == "1", Unverified = f[7] == "1", HiddenCommand = f[8] == "1" };

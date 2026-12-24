@@ -43,7 +43,12 @@ namespace PcCheck.Watch
             if (_looking != null && _looking.IsCompleted)
             {
                 if (_looking.IsFaulted) problem = _looking.Exception.GetBaseException().Message.Trim();
-                else news = Compare(_looking.Result);
+                else
+                {
+                    news = Compare(_looking.Result);
+                    // Шаг, который не удался, сам ничего не сравнит: без этой строки журнал молчал бы о пробеле.
+                    if (_looking.Result.Failed.Count > 0) problem = string.Join("; ", _looking.Result.Failed.Values.Select(v => v.Trim()).Distinct());
+                }
                 _looking = null;
             }
             // Часы могли перевести назад.
@@ -53,6 +58,9 @@ namespace PcCheck.Watch
             _looking = Task.Run(() => _collect(now - _looked + Settling));
             return news;
         }
+
+        /// <summary>Сейчас ничего не читается.</summary>
+        internal bool IsIdle => _looking == null;
 
         internal List<Episode> Compare(Snapshot s)
         {
@@ -73,7 +81,8 @@ namespace PcCheck.Watch
             if (off == true && _off == false && !news.Any(e => e.Kind == EpisodeKind.Protection && e.Subject.Length == 0))
                 news.Add(new Episode { Kind = EpisodeKind.Protection, Subject = "", From = s.TakenAt });
             _off = off;
-            _looked = s.TakenAt;
+            // Непрочитанный журнал Защитника в следующий раз читается с того же места, иначе новое исключение пропало бы навсегда.
+            if (!s.Failed.ContainsKey("defenderlog")) _looked = s.TakenAt;
             return news;
         }
     }

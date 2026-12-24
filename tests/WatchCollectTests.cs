@@ -99,7 +99,7 @@ namespace PcCheck.Tests
             {
                 Exception failure = null;
                 var watcher = new Watcher(occupied, stop);
-                watcher.Failed += _ => failed.Set();
+                watcher.Said += _ => failed.Set();
                 watcher.Finished += error =>
                 {
                     failure = error;
@@ -128,7 +128,7 @@ namespace PcCheck.Tests
             {
                 Exception failure = null;
                 var watcher = new Watcher(_folder, stop);
-                watcher.Failed += said.Add;
+                watcher.Said += said.Add;
                 watcher.Finished += error =>
                 {
                     failure = error;
@@ -140,7 +140,8 @@ namespace PcCheck.Tests
                 Assert.True(finished.WaitOne(30000));
                 Assert.Null(failure);
             }
-            Assert.Contains("watch 2020-01-01.txt", Assert.Single(said));
+            // Наблюдение настоящее, поэтому рядом могут оказаться слова о том, что запущено на этом компьютере.
+            Assert.Single(said, text => text.Contains("watch 2020-01-01.txt"));
         }
 
         [Theory]

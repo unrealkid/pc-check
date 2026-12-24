@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation.Peers;
 using System.Windows.Media;
+using PcCheck.Checks;
 using PcCheck.Model;
 
 namespace PcCheck.Ui
@@ -31,6 +33,20 @@ namespace PcCheck.Ui
 
             var pen = new Pen(ink, 1.75) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
             drawing.DrawGeometry(null, pen, Geometry.Parse(Sign(Level.Value).ToString(CultureInfo.InvariantCulture)));
+        }
+
+        protected override AutomationPeer OnCreateAutomationPeer() => new Spoken(this);
+
+        /// <summary>Рисунок для экранного диктора: он называет уровень словом.</summary>
+        private sealed class Spoken : FrameworkElementAutomationPeer
+        {
+            private readonly Mark _mark;
+
+            public Spoken(Mark mark) : base(mark) => _mark = mark;
+
+            protected override string GetNameCore() => _mark.Level == null ? "" : ReportText.LevelName(_mark.Level.Value);
+            protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Image;
+            protected override string GetClassNameCore() => nameof(Mark);
         }
 
         private static string Sign(Level level)

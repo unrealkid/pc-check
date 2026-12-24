@@ -24,6 +24,9 @@ namespace PcCheck.Watch
         private readonly Func<string, FileFacts> _inspect;
         private readonly Func<int, string> _commandOf;
         private readonly Dictionary<string, Known> _programs = new Dictionary<string, Known>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Программы, которые запустились при наблюдении. Полночь начинает новый день журнала, но они продолжают работать.</summary>
+        private readonly HashSet<string> _started = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         private readonly Dictionary<string, Episode> _episodes = new Dictionary<string, Episode>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Heat> _heat = new Dictionary<string, Heat>(StringComparer.OrdinalIgnoreCase);
         private List<string> _suspects = new List<string>();
@@ -125,10 +128,14 @@ namespace PcCheck.Watch
             {
                 // Файл могли подменить между запусками.
                 if (known) Look(program, path);
-                if (started && _last != null) program.Row.Starts++;
+                if (started && _last != null)
+                {
+                    program.Row.Starts++;
+                    _started.Add(path);
+                }
                 Command(id, path, program, sample.When, started && _last != null);
             }
-            if (program.Tool != null) Touch(EpisodeKind.RemoteTool, path, program.Tool.Name, sample.When, program.File, program.Row.Starts > 0);
+            if (program.Tool != null) Touch(EpisodeKind.RemoteTool, path, program.Tool.Name, sample.When, program.File, _started.Contains(path));
             if (program.Trait == Trait.Miner) Touch(EpisodeKind.Miner, path, "", sample.When, program.File);
             else if (program.Trait != Trait.None) Touch(EpisodeKind.Disguise, path, program.Trait.ToString(), sample.When, program.File);
         }
@@ -145,6 +152,7 @@ namespace PcCheck.Watch
                 }
                 Day.Programs.Add(row = new WatchedProgram { Path = path, First = when });
             }
+            if (row.Starts > 0) _started.Add(path);
             var program = new Known { Row = row };
             Look(program, path);
             return _programs[path] = program;
@@ -176,7 +184,8 @@ namespace PcCheck.Watch
 
             // Команды одной программы складываются в одно событие: редакторы кода запускают такие десятками.
             bool severe = level == Level.Danger;
-            Touch(EpisodeKind.Command, path, "", when, program.File, true, e =>
+            Episode enriched = null;
+            bool isNew = Touch(EpisodeKind.Command, path, "", when, program.File, true, e =>
             {
                 e.Severe = severe;
                 string text = Judgement.Short(Secrets.Hide(command), 300);
@@ -184,7 +193,10 @@ namespace PcCheck.Watch
                 if (all.Contains(text) || all.Count > MaxCommands) return;
                 all.Add(all.Count == MaxCommands ? T("и другие, они не записаны") : text);
                 e.Detail = string.Join("\n", all);
+                enriched = e;
             }, severe ? "severe" : "odd", severe);
+            // Ещё одна опасная команда той же программы попала в начатое событие, а хозяин слышал только о первой.
+            if (severe && !isNew && enriched != null) Noticed?.Invoke(enriched);
         }
 
         private void Connections(WatchSample sample)
@@ -200,7 +212,7 @@ namespace PcCheck.Watch
                     program.Row.OnlineAway |= sample.Idle >= AwayAfter && !IsShown(sample, path);
                     if (Catalog.MiningPorts.Contains(c.RemotePort) && !program.File.Trusted) Online(EpisodeKind.Pool, path, c, sample.When, program.File);
                     // Во временных папках живут и установщики. Сказать сразу стоит, только когда такая программа выходит в интернет.
-                    if (program.File.Unsigned && program.Row.Starts > 0 && Judgement.ZoneOf(path) == Zone.Unusual) Online(EpisodeKind.Stranger, path, c, sample.When, program.File);
+                    if (program.File.Unsigned && _started.Contains(path) && Judgement.ZoneOf(path) == Zone.Unusual) Online(EpisodeKind.Stranger, path, c, sample.When, program.File);
                 }
 
                 // Внутри дома к компьютеру подключаются телевизор и телефон, поэтому там важны только порты удалённого доступа.
@@ -298,7 +310,8 @@ namespace PcCheck.Watch
         /// <summary>Продолжает начатое событие или открывает новое, если прошлое закончилось давно.</summary>
         /// <param name="variety">Чем различаются события одного вида у одной программы.</param>
         /// <param name="always">Записать, даже если таких событий уже слишком много.</param>
-        private void Touch(EpisodeKind kind, string subject, string detail, DateTime when, FileFacts file = null, bool tell = true, Action<Episode> update = null, string variety = null, bool always = false)
+        /// <returns>true: началось новое событие.</returns>
+        private bool Touch(EpisodeKind kind, string subject, string detail, DateTime when, FileFacts file = null, bool tell = true, Action<Episode> update = null, string variety = null, bool always = false)
         {
             string id = kind + "|" + subject + (variety == null ? "" : "|" + variety);
             bool known = _episodes.TryGetValue(id, out Episode episode) && when - episode.To <= SameEpisode && when >= episode.From;
@@ -308,7 +321,7 @@ namespace PcCheck.Watch
                 if (!always && Day.Episodes.Count(e => e.Kind == kind) >= MaxEpisodes)
                 {
                     Day.Note(F($"Слишком много однотипных событий за день, записаны только первые: {MaxEpisodes}"));
-                    return;
+                    return false;
                 }
                 episode = new Episode
                 {
@@ -321,6 +334,7 @@ namespace PcCheck.Watch
             episode.To = when;
             update?.Invoke(episode);
             if (!known && tell) Noticed?.Invoke(episode);
+            return !known;
         }
 
         private sealed class Known

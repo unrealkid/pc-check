@@ -30,6 +30,8 @@ namespace PcCheck.Collect
         /// <param name="files">Сведения о файлах, если их кто-то уже копит. Иначе свои на один осмотр.</param>
         public Scanner(string folder, FileInspector files = null)
         {
+            // Часовой пояс .NET запоминает при запуске, а программа могла простоять открытой всю дорогу.
+            TimeZoneInfo.ClearCachedData();
             _folder = folder;
             _files = files ?? new FileInspector();
             _known = new KnownStore(folder, AdminFolder.Default);

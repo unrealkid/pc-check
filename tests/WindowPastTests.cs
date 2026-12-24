@@ -86,6 +86,12 @@ namespace PcCheck.Tests
             return s;
         }
 
+        private static bool Wait(Task<bool> work)
+        {
+            Settle(() => work.IsCompleted);
+            return work.Result;
+        }
+
         private static void PastPanel(Func<Task<Snapshot>> read, string name, Action<PastWindow> act)
         {
             var window = new PastWindow(read);
@@ -125,8 +131,29 @@ namespace PcCheck.Tests
                 Settle(() => w.State.HasNotice);
                 Assert.True(w.State.IsIdle);
                 Assert.Equal(0, opened);
+                Assert.DoesNotContain("наблюдение выключено", w.State.Notice.Replace('\u00A0', ' '));
                 Shoot(w, "30-settings-failed");
                 w.Close();
+
+                // Остановилось, но включиться не смогло: повторное нажатие обязано его вернуть.
+                var stuck = new FakeWatch { IsRunning = true, StartFailure = "нет ответа" };
+                SettingsWindow again = Create(stuck);
+                again.Show();
+                Assert.False(Wait(again.State.Apply()));
+                Assert.False(stuck.IsRunning);
+                Assert.Contains("наблюдение выключено", again.State.Notice.Replace('\u00A0', ' '));
+                stuck.StartFailure = null;
+                Assert.True(Wait(again.State.Apply()));
+                Assert.True(stuck.IsRunning);
+                Assert.Equal(1, opened);
+                opened = 0;
+                again.Close();
+
+                SettingsWindow idle = Create(new FakeWatch());
+                Assert.True(Wait(idle.State.Apply()));
+                Assert.Equal(1, opened);
+                opened = 0;
+                idle.Close();
 
                 SettingsWindow second = Create(new FakeWatch { IsRunning = true });
                 second.Dispatcher.BeginInvoke(new Action(() =>

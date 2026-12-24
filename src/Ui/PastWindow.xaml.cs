@@ -19,6 +19,7 @@ namespace PcCheck.Ui
         public PastWindow(Func<Task<Snapshot>> read)
         {
             InitializeComponent();
+            Fit.ToScreen(this);
             _read = read;
             PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
             Loaded += async (_, __) => await Read();
@@ -36,6 +37,7 @@ namespace PcCheck.Ui
                 window = new PastWindow(read) { Owner = owner, WindowStartupLocation = owner == null ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner };
                 window.Show();
             }
+            if (window.WindowState == WindowState.Minimized) window.WindowState = WindowState.Normal;
             window.Activate();
         }
 

@@ -34,9 +34,9 @@
         <StackPanel Margin="24,24,24,12">
             <TextBlock Text="{ui:T 'Что было на компьютере'}" FontFamily="{StaticResource TitleFont}" FontSize="24" TextWrapping="Wrap"/>
             <TextBlock Text="{Binding Lead}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" LineHeight="22" Margin="0,4,0,0"/>
-            <DockPanel Margin="0,16,0,0" LastChildFill="False" Visibility="{Binding IsReady, Converter={StaticResource Show}}">
-                <ListBox x:Name="FilterList" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" ItemContainerStyle="{StaticResource SectionRow}" Style="{StaticResource PlainList}" AutomationProperties.Name="{ui:T 'Какие события показать'}">
-                    <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+            <WrapPanel Margin="0,16,0,0" Visibility="{Binding IsReady, Converter={StaticResource Show}}">
+                <ListBox x:Name="FilterList" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" ItemContainerStyle="{StaticResource SectionRow}" Style="{StaticResource PlainList}" Margin="0,0,16,0" AutomationProperties.Name="{ui:T 'Какие события показать'}">
+                    <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
                     <ListBox.ItemTemplate>
                         <DataTemplate DataType="{x:Type ui:PastFilter}">
                             <StackPanel Orientation="Horizontal">
@@ -46,8 +46,10 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding ShowsOrdinary}" VerticalAlignment="Center" Margin="16,0,0,0" Content="{ui:T 'Показывать обычные запуски программ'}"/>
-            </DockPanel>
+                <CheckBox Style="{StaticResource Tick}" IsChecked="{Binding ShowsOrdinary}" Margin="0,8,0,8" AutomationProperties.Name="{ui:T 'Показывать обычные запуски программ'}">
+                    <TextBlock Text="{ui:T 'Показывать обычные запуски программ'}" TextWrapping="Wrap"/>
+                </CheckBox>
+            </WrapPanel>
             <TextBlock Text="{Binding Note}" Foreground="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="{Binding HasNote, Converter={StaticResource Show}}"/>
         </StackPanel>
 
@@ -61,10 +63,10 @@
                         </ControlTemplate>
                     </ListBox.Template>
                 </ListBox>
-                <TextBlock Text="{ui:T 'Читаю журналы Windows, это несколько секунд'}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" Margin="24,20" Visibility="{Binding IsLoading, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
-                <TextBlock Text="{Binding Filter.Empty}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" LineHeight="22" MaxWidth="560" HorizontalAlignment="Left" Margin="24,20" Visibility="{Binding IsEmpty, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+                <ui:LiveText Text="{ui:T 'Читаю журналы Windows, это несколько секунд'}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" Margin="24,20" Visibility="{Binding IsLoading, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
+                <ui:LiveText Text="{Binding Filter.Empty}" Foreground="{StaticResource Secondary}" TextWrapping="Wrap" LineHeight="22" MaxWidth="560" HorizontalAlignment="Left" Margin="24,20" Visibility="{Binding IsEmpty, Converter={StaticResource Show}}" AutomationProperties.LiveSetting="Polite"/>
                 <StackPanel Margin="24,20" Visibility="{Binding HasProblem, Converter={StaticResource Show}}">
-                    <TextBlock Text="{Binding Problem}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+                    <ui:LiveText Text="{Binding Problem}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
                     <Button Content="{ui:T 'Повторить'}" Style="{StaticResource PlainButton}" Click="Retry" HorizontalAlignment="Left" Margin="0,16,0,0"/>
                 </StackPanel>
             </Grid>

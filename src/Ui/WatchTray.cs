@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Threading;
@@ -19,17 +18,10 @@ namespace PcCheck.Ui
     /// <summary>Процесс наблюдения: значок у часов, окно по щелчку и уведомления о важном.</summary>
     internal sealed class WatchTray : IDisposable
     {
-        private static readonly TimeSpan Quiet = TimeSpan.FromMinutes(2);
-
-        /// <summary>О чём можно молчать, если файл отмечен «Я это знаю». Чужой вход, команды и выключенная защита сюда не входят.</summary>
-        private static readonly HashSet<EpisodeKind> OfFile = new HashSet<EpisodeKind> { EpisodeKind.Load, EpisodeKind.Miner, EpisodeKind.Disguise, EpisodeKind.Pool, EpisodeKind.Stranger, EpisodeKind.Added };
-
         private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
         private readonly string _folder;
         private readonly EventWaitHandle _stop;
         private readonly NotifyIcon _icon;
-        private readonly HashSet<string> _told = new HashSet<string>();
-        private DateTime _lastTold;
         private WatchWindow _window;
         private bool _over;
         private int _code;
@@ -47,7 +39,8 @@ namespace PcCheck.Ui
         }
 
         /// <summary>Работает, пока не попросят остановиться. Второй раз в том же сеансе не запускается.</summary>
-        public static int Run(Application application, string folder)
+        /// <param name="problem">Что не удалось при запуске программы.</param>
+        public static int Run(Application application, string folder, string problem)
         {
             EventWaitHandle stop;
             bool first;
@@ -68,8 +61,7 @@ namespace PcCheck.Ui
                 using (var tray = new WatchTray(folder, stop))
                 {
                     var watcher = new Watcher(folder, stop);
-                    watcher.Noticed += tray.Tell;
-                    watcher.Failed += tray.Say;
+                    watcher.Said += tray.Say;
                     watcher.Finished += error => tray._dispatcher.BeginInvoke(new Action(() => tray.Finish(error)));
                     SystemEvents.SessionEnded += (_, __) =>
                     {
@@ -78,6 +70,7 @@ namespace PcCheck.Ui
                         watcher.WaitForEnd(TimeSpan.FromSeconds(3));
                     };
                     watcher.Start();
+                    if (problem != null) tray.Say(Judgement.Short(problem, 250));
                     // Application.Run закрыл бы программу уже на вопрос «можно ли выключаться», и отменённая перезагрузка тихо выключала бы наблюдение.
                     Dispatcher.Run();
                     if (tray._over) return tray._code;
@@ -102,34 +95,7 @@ namespace PcCheck.Ui
             _window.Activate();
         }
 
-        /// <summary>Об одном и том же говорит раз в день. Мелкие предупреждения не идут подряд, все они есть в журнале.</summary>
-        private void Tell(Episode episode)
-        {
-            Finding finding = WatchChecks.Judge(episode);
-            if (finding.Level < Level.Warning || finding.Level == Level.Warning && OfFile.Contains(episode.Kind) && IsKnown(finding.FilePath)) return;
-            DateTime now = DateTime.Now;
-            if (finding.Level == Level.Warning && now - _lastTold < Quiet && now >= _lastTold) return;
-            if (!_told.Add(now.ToString("yyyyMMdd") + finding.Level + finding.Title)) return;
-            _lastTold = now;
-            Say(finding.Title + ". " + finding.Why);
-        }
-
-        private bool IsKnown(string path)
-        {
-            if (path == null) return false;
-            var known = new KnownStore(_folder, AdminFolder.Default);
-            try
-            {
-                known.Load(false);
-            }
-            catch (Exception error) when (error is InvalidDataException || error is IOException || error is UnauthorizedAccessException)
-            {
-                // Испорченный список не повод молчать. То, что прочиталось, уже загружено, а о поломке скажет проверка.
-            }
-            return known.KnowsFile(path);
-        }
-
-        private void Say(string text) => _dispatcher.BeginInvoke(new Action(() => _icon.ShowBalloonTip(15000, T("Наблюдение"), Judgement.Short(text, 250), ToolTipIcon.Warning)));
+        private void Say(string text) => _dispatcher.BeginInvoke(new Action(() => _icon.ShowBalloonTip(15000, T("Наблюдение"), text, ToolTipIcon.Warning)));
 
         private void Finish(Exception error)
         {

@@ -43,7 +43,7 @@ namespace PcCheck.Watch
 
             yield return "  " + F($"Все программы: {day.Programs.Count}");
             foreach (WatchedProgram p in day.Programs.OrderBy(p => p.First).ThenBy(p => p.Path))
-                yield return "    " + Span(p.First, p.Last) + "  " + p.Path + (p.Starts > 1 ? ", " + F($"запусков: {p.Starts}") : p.Starts == 0 ? ", " + T("работала до наблюдения") : "") + Sign(p);
+                yield return "    " + Span(p.First, p.Last) + "  " + p.Path + (p.Starts > 1 ? ", " + F($"запусков: {p.Starts}") : p.Starts == 0 ? ", " + T("запущена раньше") : "") + Sign(p);
         }
 
         private static string Sign(WatchedProgram p) =>

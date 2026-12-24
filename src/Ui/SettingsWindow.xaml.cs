@@ -16,6 +16,7 @@ namespace PcCheck.Ui
         internal SettingsWindow(Settings settings, IWatchControl watch, UpdateState updates, bool hasResults, Action restart = null)
         {
             InitializeComponent();
+            Fit.ToScreen(this);
             State = new SettingsState(settings, watch, updates, hasResults, restart ?? OpenAgain);
             DataContext = State;
             PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && State.IsIdle) Close(); };

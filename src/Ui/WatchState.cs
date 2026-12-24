@@ -68,6 +68,11 @@ namespace PcCheck.Ui
 
         public void Refresh()
         {
+            Read();
+            Changed();
+        }
+
+        private void Read() =>
             Try(T("Не удалось узнать, работает ли наблюдение"), () =>
             {
                 _obstacle = _control.Obstacle;
@@ -75,10 +80,22 @@ namespace PcCheck.Ui
                 IsRunning = _control.IsRunning;
                 StartsWithWindows = _control.StartsWithWindows;
                 _today = _control.Today;
-                Strange = _today.Episodes.Select(e => new { e.To, Finding = WatchChecks.Judge(e) }).Where(x => x.Finding.Level >= Level.Warning).GroupBy(x => x.Finding.Title)
+                List<StrangeEvent> strange = _today.Episodes.Select(e => new { e.To, Finding = WatchChecks.Judge(e) }).Where(x => x.Finding.Level >= Level.Warning).GroupBy(x => x.Finding.Title)
                     .Select(g => g.OrderByDescending(x => x.To).First()).OrderByDescending(x => x.To)
                     .Select(x => new StrangeEvent { Level = x.Finding.Level, Time = Words.Time(x.To), Title = Glue(x.Finding.Title) }).ToList();
+                // Тот же список не пересоздаётся: иначе обновление по часам сбивало бы прокрутку.
+                if (!strange.Select(Key).SequenceEqual(Strange.Select(Key))) Strange = strange;
             });
+
+        private static string Key(StrangeEvent e) => e.Level + e.Time + e.Title;
+
+        /// <summary>По часам, пока окно открыто. Сообщение о прошлой неудаче остаётся, пока хозяин не сделает что-нибудь ещё.</summary>
+        public void Renew()
+        {
+            if (_busy) return;
+            string problem = _problem;
+            Read();
+            _problem = _problem ?? problem;
             Changed();
         }
 
