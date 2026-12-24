@@ -199,7 +199,7 @@ msgstr "Майнерлер"
 
 #: Checks/CheckList.cs
 msgid "Программы и автозапуск"
-msgstr "Бағдарламалар және автоіске қосу"
+msgstr "Бағдарламалар, автоіске қосу"
 
 #: Checks/CheckList.cs
 msgid "Защита Windows"

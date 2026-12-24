@@ -199,7 +199,7 @@ msgstr "Kriptobányászok"
 
 #: Checks/CheckList.cs
 msgid "Программы и автозапуск"
-msgstr "Programok és automatikus indítás"
+msgstr "Programok és indításuk"
 
 #: Checks/CheckList.cs
 msgid "Защита Windows"

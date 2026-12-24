@@ -1,0 +1,3710 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: ga\n"
+
+#: Checks/Catalog.cs
+msgid "Удалённый рабочий стол Chrome"
+msgstr "Chrome Remote Desktop"
+
+#: Checks/Catalog.cs
+msgid "Быстрая помощь Windows"
+msgstr "Windows Quick Assist"
+
+#: Checks/Catalog.cs
+msgid "Удалённый помощник Windows"
+msgstr "Windows Remote Assistance"
+
+#: Checks/Catalog.cs
+msgid "Служба PsExec появляется, когда на компьютере удалённо выполняли команды."
+msgstr "Bíonn an tseirbhís PsExec le feiceáil nuair a ritheadh orduithe go cianda ar an ríomhaire."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Если ему разрешено управление компьютером, он сам двигает мышь и открывает окна."
+msgstr "Cúntóir intleachta saorga. Má tá cead aige an ríomhaire a rialú, bogann sé an luch agus osclaíonn sé fuinneoga uaidh féin."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Может сам запускать программы и команды, а с разрешения и управлять окнами."
+msgstr "Cúntóir intleachta saorga. Is féidir leis ríomhchláir agus orduithe a rith uaidh féin agus, le cead, fuinneoga a rialú freisin."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Режим агента может сам работать в окнах и браузере."
+msgstr "Cúntóir intleachta saorga. Is féidir lena mhód gníomhaire oibriú i bhfuinneoga agus sa bhrabhsálaí uaidh féin."
+
+#: Checks/Catalog.cs
+msgid "Выполняет сценарии, которые нажимают клавиши и двигают мышь."
+msgstr "Ritheann sé scripteanna a bhrúnn eochracha agus a bhogann an luch."
+
+#: Checks/Catalog.cs
+msgid "Выполняет записанные действия с мышью и окнами."
+msgstr "Déanann sé gníomhartha taifeadta leis an luch agus le fuinneoga."
+
+#: Checks/Catalog.cs
+msgid "Запись макросов"
+msgstr "Taifeadán macraí"
+
+#: Checks/Catalog.cs
+msgid "Повторяет записанные движения мыши."
+msgstr "Athdhéanann sé gluaiseachtaí luiche a taifeadadh."
+
+#: Checks/Catalog.cs
+msgid "Мышь без границ"
+msgstr "Mouse Without Borders"
+
+#: Checks/Catalog.cs
+msgid "Одна мышь на несколько компьютеров: курсором можно управлять с соседнего."
+msgstr "Luch amháin do roinnt ríomhairí: is féidir an cúrsóir a rialú ón ríomhaire taobh leis seo."
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в автозагрузке"
+msgstr "Nua sa tosú uathoibríoch"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в планировщике заданий"
+msgstr "Nua sa Sceidealóir Tascanna"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое среди служб"
+msgstr "Nua i measc na seirbhísí"
+
+#: Checks/ChangeChecks.cs
+msgid "Новые установленные программы"
+msgstr "Ríomhchláir nuashuiteáilte"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в учётных записях"
+msgstr "Nua sna cuntais úsáideora"
+
+#: Checks/ChangeChecks.cs
+msgid "автозагрузка"
+msgstr "tosú uathoibríoch"
+
+#: Checks/ChangeChecks.cs
+msgid "планировщик заданий"
+msgstr "Sceidealóir Tascanna"
+
+#: Checks/ChangeChecks.cs
+msgid "службы"
+msgstr "seirbhísí"
+
+#: Checks/ChangeChecks.cs
+msgid "установленные программы"
+msgstr "ríomhchláir shuiteáilte"
+
+#: Checks/ChangeChecks.cs
+msgid "учётные записи"
+msgstr "cuntais úsáideora"
+
+#: Checks/ChangeChecks.cs
+msgid "Сравнить пока не с чем"
+msgstr "Níl aon rud ann fós le cur i gcomparáid leis"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере с правами администратора"
+msgstr "Is í seo an chéad seiceáil ar an ríomhaire seo le cearta riarthóra"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере"
+msgstr "Is í seo an chéad seiceáil ar an ríomhaire seo"
+
+#: Checks/ChangeChecks.cs
+msgid "Повторите проверку через несколько дней: здесь появится всё, что добавилось в автозапуск, программы и учётные записи"
+msgstr "Rith an tseiceáil arís i gceann cúpla lá: feicfidh tú anseo gach rud a cuireadh leis an tosú uathoibríoch, leis na ríomhchláir agus leis na cuntais"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Через новую или усиленную учётную запись можно вернуться на компьютер, даже если вы сменили свой пароль"
+msgstr "Trí chuntas nua, nó trí chuntas ar tugadh tuilleadh ceart dó, is féidir le duine filleadh ar an ríomhaire fiú má tá do phasfhocal athraithe agat"
+
+#: Checks/ChangeChecks.cs
+msgid "При прошлых проверках этого не было. Сверьте с тем, что вы ставили и обновляли"
+msgstr "Ní raibh sé seo ann sna seiceálacha roimhe seo. Cuir i gcomparáid é leis na rudaí a shuiteáil agus a nuashonraigh tú"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз список прочитался не весь, поэтому часть могла быть и раньше"
+msgstr "Níor léadh an liosta ina iomláine an uair dheireanach, mar sin d’fhéadfadh cuid de seo a bheith ann cheana"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Если вы никого не добавляли, отключите интернет и удалите лишнего: Параметры, Учётные записи"
+msgstr "Murar chuir tú aon duine leis, dícheangail ón idirlíon agus bain an cuntas nár cheart dó a bheith ann: Socruithe, Cuntais"
+
+#: Checks/ChangeChecks.cs
+msgid "Незнакомое найдите в других разделах отчёта: там написано, что это за файл"
+msgstr "Má fheiceann tú rud nach n-aithníonn tú, aimsigh i rannóga eile den tuarascáil é: deirtear ansin cén cineál comhaid é"
+
+#: Checks/ChangeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "И ещё {0}"
+msgstr "Agus {0} eile"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз не прочиталось, сравнить не с чем: {0}"
+msgstr "Níorbh fhéidir iad seo a léamh an uair dheireanach, mar sin níl aon rud ann le cur i gcomparáid leo: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "Нового в автозапуске, программах и учётных записях нет. Прошлая проверка: {0}"
+msgstr "Níl aon rud nua sa tosú uathoibríoch, sna ríomhchláir ná sna cuntais. An tseiceáil roimhe seo: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "без подписи издателя"
+msgstr "gan síniú foilsitheora"
+
+#: Checks/ChangeChecks.cs
+msgid "изменились параметры запуска"
+msgstr "athraíodh na paraiméadair lainseála"
+
+#: Checks/ChangeChecks.cs
+msgid "раньше было: {0}"
+msgstr "roimhe seo: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "замечено {0}"
+msgstr "tugadh faoi deara é: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "включена"
+msgstr "cumasaithe"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена"
+msgstr "díchumasaithe"
+
+#: Checks/ChangeChecks.cs
+msgid "включена, администратор"
+msgstr "cumasaithe, riarthóir"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена, администратор"
+msgstr "díchumasaithe, riarthóir"
+
+#: Checks/CheckList.cs
+msgid "Посмотреть не удалось"
+msgstr "Níorbh fhéidir breathnú air"
+
+#: Checks/CheckList.cs
+msgid "Ошибка программы: {0}, {1}"
+msgstr "Earráid sa ríomhchlár: {0}, {1}"
+
+#: Checks/CheckList.cs
+msgid "Проверено не полностью, в видимой части чисто"
+msgstr "Seiceáil neamhiomlán, tá an chuid a bhí le feiceáil glan"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml
+msgid "Что нового"
+msgstr "Cad atá nua"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Удалённое управление"
+msgstr "Cianrialú"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Майнеры"
+msgstr "Mianadóirí"
+
+#: Checks/CheckList.cs
+msgid "Программы и автозапуск"
+msgstr "Ríomhchláir agus tosú"
+
+#: Checks/CheckList.cs
+msgid "Защита Windows"
+msgstr "Cosaint Windows"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Следы и журналы"
+msgstr "Rianta agus logaí"
+
+#: Checks/CheckList.cs
+msgid "Новое с прошлых проверок"
+msgstr "Nua ó na seiceálacha roimhe seo"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml Ui/Screen.cs Ui/WatchTray.cs Ui/WatchWindow.xaml
+msgid "Наблюдение"
+msgstr "Faireachán"
+
+#: Checks/CheckList.cs
+msgid "Кто подключён сейчас"
+msgstr "Cé atá ceangailte anois"
+
+#: Checks/CheckList.cs
+msgid "Программы удалённого доступа"
+msgstr "Ríomhchláir chianrochtana"
+
+#: Checks/CheckList.cs
+msgid "Удалённый рабочий стол"
+msgstr "Deasc Chianda"
+
+#: Checks/CheckList.cs
+msgid "Открытые входы в компьютер"
+msgstr "Bealaí oscailte isteach sa ríomhaire"
+
+#: Checks/CheckList.cs
+msgid "Входы по сети за 30 дней"
+msgstr "Síniú isteach tríd an líonra le 30 lá anuas"
+
+#: Checks/CheckList.cs
+msgid "Кто может двигать мышь"
+msgstr "Cad atá in ann an luch a bhogadh"
+
+#: Checks/CheckList.cs
+msgid "Известные майнеры"
+msgstr "Mianadóirí aitheanta"
+
+#: Checks/CheckList.cs
+msgid "Связь с пулами"
+msgstr "Ceangal le linnte mianadóireachta"
+
+#: Checks/CheckList.cs
+msgid "Нагрузка на процессор и видеокарту"
+msgstr "Ualach ar an bpróiseálaí agus ar an gcárta grafaice"
+
+#: Checks/CheckList.cs
+msgid "Драйверы"
+msgstr "Tiománaithe"
+
+#: Checks/CheckList.cs
+msgid "Подделки под Windows"
+msgstr "Ríomhchláir bhréige Windows"
+
+#: Checks/CheckList.cs
+msgid "Подозрительные программы"
+msgstr "Ríomhchláir amhrasacha"
+
+#: Checks/CheckList.cs
+msgid "Спрятанные процессы"
+msgstr "Próisis fholaithe"
+
+#: Checks/CheckList.cs
+msgid "Чужой код внутри программ"
+msgstr "Cód ón taobh amuigh i ríomhchláir"
+
+#: Checks/CheckList.cs
+msgid "Кто выходит в интернет"
+msgstr "Cad atá ag dul ar líne"
+
+#: Checks/CheckList.cs
+msgid "Автозагрузка"
+msgstr "Tosú uathoibríoch"
+
+#: Checks/CheckList.cs
+msgid "Планировщик заданий"
+msgstr "Sceidealóir Tascanna"
+
+#: Checks/CheckList.cs
+msgid "Службы"
+msgstr "Seirbhísí"
+
+#: Checks/CheckList.cs
+msgid "Подмена системных программ"
+msgstr "Malartú ríomhchlár córais"
+
+#: Checks/CheckList.cs
+msgid "Скрытые запуски по событиям"
+msgstr "Lainseálacha folaithe arna spreagadh ag imeachtaí"
+
+#: Checks/CheckList.cs
+msgid "Команды из окна «Выполнить»"
+msgstr "Orduithe ón mbosca “Rith”"
+
+#: Checks/CheckList.cs
+msgid "Антивирус"
+msgstr "Clár frithvíreas"
+
+#: Checks/CheckList.cs
+msgid "Исключения антивируса"
+msgstr "Eisiaimh an chláir fhrithvíreas"
+
+#: Checks/CheckList.cs
+msgid "Найденные угрозы"
+msgstr "Bagairtí a aimsíodh"
+
+#: Checks/CheckList.cs
+msgid "Брандмауэр"
+msgstr "Balla dóiteáin"
+
+#: Checks/CheckList.cs
+msgid "Запреты и обновления"
+msgstr "Srianta agus nuashonruithe"
+
+#: Checks/CheckList.cs
+msgid "Подмена сайтов"
+msgstr "Atreorú suíomhanna gréasáin"
+
+#: Checks/CheckList.cs
+msgid "Прокси и расширения браузера"
+msgstr "Seachfhreastalaí agus eisínteachtaí brabhsálaí"
+
+#: Checks/CheckList.cs
+msgid "Учётные записи"
+msgstr "Cuntais úsáideora"
+
+#: Checks/CheckList.cs
+msgid "Недавние запуски"
+msgstr "Lainseálacha le déanaí"
+
+#: Checks/CheckList.cs
+msgid "Очистка журналов"
+msgstr "Glanadh logaí"
+
+#: Checks/CheckList.cs
+msgid "Новые службы"
+msgstr "Seirbhísí nua"
+
+#: Checks/CheckList.cs
+msgid "Новые пользователи"
+msgstr "Úsáideoirí nua"
+
+#: Checks/CheckList.cs
+msgid "Камера и микрофон"
+msgstr "Ceamara agus micreafón"
+
+#: Checks/CheckList.cs
+msgid "Включения компьютера"
+msgstr "Nuair a cuireadh an ríomhaire ar siúl"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Mura n-aithníonn tú an ríomhchlár, seiceáil an comhad ar VirusTotal agus rith scan as líne Microsoft Defender"
+
+#: Checks/EpisodeChecks.cs
+msgid "Кто-то работал на компьютере удалённо: {0}"
+msgstr "D’oibrigh duine éigin ar an ríomhaire go cianda: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows"
+msgstr "Bhí seisiún oscailte i Windows tríd an Deasc Chianda"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows, адрес {0}"
+msgstr "Bhí seisiún oscailte i Windows tríd an Deasc Chianda, seoladh {0}"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Работала программа удалённого доступа: {0}"
+msgstr "Bhí ríomhchlár cianrochtana ag rith: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью"
+msgstr "Ligeann sé do dhuine an scáileán a fheiceáil agus an luch a rialú"
+
+#: Checks/EpisodeChecks.cs
+msgid "Запускалась подозрительная команда: {0}"
+msgstr "Ritheadh ordú amhrasach: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она похожа на то, как вирусы скачивают себя или отключают защиту"
+msgstr "Tá sé cosúil leis na horduithe a úsáideann víris chun iad féin a íoslódáil nó chun an chosaint a chasadh as"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она скрыта от глаз или запускает сценарий из необычного места"
+msgstr "Tá sé i bhfolach nó ritheann sé script ó áit neamhghnách"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Команда: {0}"
+msgstr "Ordú: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа без подписи из необычного места вышла в интернет: {0}"
+msgstr "Chuaigh ríomhchlár gan síniú ó áit neamhghnách ar líne: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/WatchChecks.cs
+msgid "Временные и общие папки: любимое место вирусов, но так работают и некоторые установщики"
+msgstr "Is maith le víris fillteáin shealadacha agus fillteáin chomhroinnte, ach oibríonn roinnt suiteálaithe mar seo freisin"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Если это не вы и не человек, которому вы разрешили доступ, отключите интернет и смените пароли с другого устройства"
+msgstr "Mura tusa a bhí ann, ná duine ar thug tú rochtain dó, dícheangail ón idirlíon agus athraigh do phasfhocail ó ghléas eile"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, без подписи издателя"
+msgstr "Comhad: {0}, gan síniú foilsitheora"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, подпись проверить не удалось"
+msgstr "Comhad: {0}, níorbh fhéidir an síniú a sheiceáil"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs Checks/ProtectionChecks.cs Checks/RemoteChecks.cs
+msgid "Файл: {0}"
+msgstr "Comhad: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Адрес: {0}"
+msgstr "Seoladh: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не ставили эту программу, запустите полную проверку антивируса"
+msgstr "Mura tusa a shuiteáil an ríomhchlár seo, rith scan iomlán frithvíreas"
+
+#: Checks/EpisodeChecks.cs
+msgid "Компьютер обращался к сайту для майнинга: {0}"
+msgstr "Rinne an ríomhaire teagmháil le suíomh gréasáin mianadóireachta: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Этот адрес недавно запрашивала какая-то программа или браузер"
+msgstr "D’iarr ríomhchlár éigin nó brabhsálaí an seoladh seo le déanaí"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не открывали этот сайт сами, на компьютере может быть скрытый майнер"
+msgstr "Mura tusa féin a d’oscail an suíomh seo, d’fhéadfadh mianadóir folaithe a bheith ar an ríomhaire"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "{0} подключена к порту, который любят майнеры"
+msgstr "Tá {0} ceangailte le port is maith le mianadóirí a úsáid"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Порт сам по себе ничего не доказывает, но у программы нет подтверждённой подписи издателя"
+msgstr "Ní cruthúnas ar aon rud é an port leis féin, ach níl síniú foilsitheora deimhnithe ar an ríomhchlár"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal"
+msgstr "Seiceáil an comhad ar VirusTotal"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "удалённый рабочий стол"
+msgstr "Deasc Chianda"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из интернета: {0}"
+msgstr "Rinneadh ceangal leis an ríomhaire ón idirlíon: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из вашей сети: {0}"
+msgstr "Rinneadh ceangal leis an ríomhaire ó do líonra: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Другие компьютеры соединялись с программой {0}. Так работают игры и раздачи"
+msgstr "Cheangail ríomhairí eile leis an ríomhchlár {0}. Is mar sin a oibríonn cluichí agus comhroinnt comhad"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из интернета через {0}"
+msgstr "Rinneadh ceangal leis an ríomhaire ón idirlíon, bealach isteach: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из вашей сети через {0}"
+msgstr "Rinneadh ceangal leis an ríomhaire ó do líonra, bealach isteach: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же"
+msgstr "Úsáidtear an bealach isteach seo chun an ríomhaire a rialú nó chun orduithe a rith air. Bíonn an chuma chéanna fiú ar iarracht ar theip uirthi"
+
+#: Checks/EpisodeChecks.cs
+msgid "Порт: {0}, адреса: {1}"
+msgstr "Port: {0}, seoltaí: {1}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Порт: {0}"
+msgstr "Port: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас и затихла, когда вы вернулись"
+msgstr "Chuir {0} ualach ar an ríomhaire fad a bhí tú as láthair agus chiúnaigh sé nuair a d’fhill tú"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас"
+msgstr "Chuir {0} ualach ar an ríomhaire fad a bhí tú as láthair"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Эта системная программа обычно почти ничего не делает. Долгая нагрузка бывает, когда внутри неё прячется майнер"
+msgstr "De ghnáth is beag a dhéanann an ríomhchlár córais seo. Tarlaíonn ualach fada nuair a bhíonn mianadóir i bhfolach istigh ann"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так ведут себя майнеры, которые прячутся от хозяина."
+msgstr "Is nós le mianadóirí a cheileann iad féin ar an úinéir oibriú mar seo."
+
+#: Checks/EpisodeChecks.cs
+msgid "У программы нет подписи издателя"
+msgstr "Níl síniú foilsitheora ar an ríomhchlár"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Подпись программы проверить не удалось"
+msgstr "Níorbh fhéidir síniú an ríomhchláir a sheiceáil"
+
+#: Checks/EpisodeChecks.cs
+msgid "Windows сама обслуживает компьютер, когда за ним никого нет"
+msgstr "Déanann Windows cothabháil ar an ríomhaire uaidh féin nuair nach mbíonn aon duine ag obair air"
+
+#: Checks/EpisodeChecks.cs
+msgid "Для обновлений, обработки видео и резервных копий это нормально"
+msgstr "Is gnáthrud é seo le nuashonruithe, le próiseáil físeán agus le cúltacaí"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: {1} %"
+msgstr "Próiseálaí: {0}%, cárta grafaice: {1}%"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись администратора: {0}"
+msgstr "Cuntas riarthóra nua nó athraithe: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись: {0}"
+msgstr "Cuntas nua nó athraithe: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась служба: {0}"
+msgstr "Seirbhís nua nó athraithe: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилось или изменилось задание планировщика: {0}"
+msgstr "Tasc sceidealta nua nó athraithe: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Новое в автозагрузке: {0}"
+msgstr "Nua sa tosú uathoibríoch: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так закрепляются вирусы: программа запускается сама, а её файл или команда выглядят опасно"
+msgstr "Is mar seo a chuireann víris fúthu ar ríomhaire: tosaíonn an ríomhchlár uaidh féin, agus tá cuma chontúirteach ar a chomhad nó ar a ordú"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа теперь запускается сама, а подтвердить её издателя не удалось"
+msgstr "Tosaíonn an ríomhchlár uaidh féin anois, agus níorbh fhéidir a fhoilsitheoir a dheimhniú"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так делают многие программы при установке и обновлении"
+msgstr "Déanann go leor ríomhchlár é seo nuair a shuiteáiltear nó nuair a nuashonraítear iad"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs
+msgid "Если вы ничего не устанавливали в это время, запустите полную проверку антивируса"
+msgstr "Mura raibh aon rud á shuiteáil agat ag an am sin, rith scan iomlán frithvíreas"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Защита Windows в реальном времени выключилась"
+msgstr "Casadh as cosaint fíor-ama Windows"
+
+#: Checks/EpisodeChecks.cs
+msgid "Пока она выключена, вирус может запуститься незаметно"
+msgstr "Fad atá sí casta as, is féidir le víreas tosú gan fhios duit"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не выключали её сами, включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Mura tusa a chas as í, cas air arís í: Slándáil Windows, Cosaint ar víris agus bagairtí"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Антивирусу запретили проверять: {0}"
+msgstr "Cuireadh cosc ar an gclár frithvíreas é seo a sheiceáil: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/ProtectionChecks.cs
+msgid "Майнеры и трояны добавляют такие исключения, чтобы их не нашли"
+msgstr "Cuireann mianadóirí agus capaill Thraíocha eisiaimh mar seo leis ionas nach n-aimseofar iad"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файлы в этом месте он больше не проверяет"
+msgstr "Ní sheiceálann sé comhaid san áit seo a thuilleadh"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не добавляли это исключение сами, удалите его: Безопасность Windows, Защита от вирусов и угроз, Исключения"
+msgstr "Mura tusa a chuir an t-eisiamh seo leis, bain é: Slándáil Windows, Cosaint ar víris agus bagairtí, Eisiaimh"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы Windows очищали"
+msgstr "Glanadh logaí Windows"
+
+#: Checks/JournalChecks.cs
+msgid "Так заметают следы. Но их чистят и программы для очистки компьютера"
+msgstr "Is mar sin a cheiltear rianta. Ach glanann ríomhchláir a dhéanann glantachán ar an ríomhaire iad freisin"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не запускали чистильщик в это время, отнеситесь к этому серьёзно"
+msgstr "Mura raibh ríomhchlár glantacháin ag rith agat ag an am sin, caith go dáiríre leis seo"
+
+#: Checks/JournalChecks.cs
+msgid "журнал не указан"
+msgstr "níl an loga sonraithe"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы никто не очищал"
+msgstr "Níor ghlan aon duine na logaí"
+
+#: Checks/JournalChecks.cs
+msgid "Появилась подозрительная служба: {0}"
+msgstr "Seirbhís amhrasach nua: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Это программа для удалённого управления"
+msgstr "Is ríomhchlár cianrialaithe é seo"
+
+#: Checks/JournalChecks.cs
+msgid "Файл службы лежит в необычном для программ месте"
+msgstr "Tá comhad na seirbhíse in áit nach mbíonn ríomhchláir de ghnáth"
+
+#: Checks/JournalChecks.cs Checks/ProtectionChecks.cs
+msgid "Когда: {0}"
+msgstr "Cathain: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Установлено служб и драйверов: {0}"
+msgstr "Seirbhísí agus tiománaithe a suiteáladh: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Их добавляют обычные установщики программ и игр"
+msgstr "Is iad gnáthshuiteálaithe ríomhchlár agus cluichí a chuireann leis iad"
+
+#: Checks/JournalChecks.cs
+msgid "Сверьте даты с тем, что вы ставили"
+msgstr "Cuir na dátaí i gcomparáid leis na rudaí a shuiteáil tú"
+
+#: Checks/JournalChecks.cs
+msgid "Новых служб не появлялось"
+msgstr "Níor cuireadh aon seirbhís nua leis"
+
+#: Checks/JournalChecks.cs Checks/Timeline.cs
+msgid "Создана учётная запись: {0}"
+msgstr "Cruthaíodh cuntas: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому-то выдали права администратора"
+msgstr "Tugadh cearta riarthóra do dhuine éigin"
+
+#: Checks/JournalChecks.cs
+msgid "Чужую запись создают, чтобы вернуться на компьютер позже"
+msgstr "Cruthaítear cuntas breise chun filleadh ar an ríomhaire níos déanaí"
+
+#: Checks/JournalChecks.cs
+msgid "Если это сделали не вы, отключите запись и смените свой пароль"
+msgstr "Mura tusa a rinne é seo, díchumasaigh an cuntas agus athraigh do phasfhocal"
+
+#: Checks/JournalChecks.cs
+msgid "Кто сделал: {0}"
+msgstr "Cé a rinne é: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому: {0}"
+msgstr "Tugadh do: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Новых учётных записей и администраторов не появлялось"
+msgstr "Níor cuireadh aon chuntas ná riarthóir nua leis"
+
+#: Checks/JournalChecks.cs
+msgid "Камера используется прямо сейчас"
+msgstr "Tá an ceamara in úsáid díreach anois"
+
+#: Checks/JournalChecks.cs
+msgid "Микрофон используется прямо сейчас"
+msgstr "Tá an micreafón in úsáid díreach anois"
+
+#: Checks/JournalChecks.cs
+msgid "Её включила программа, указанная ниже"
+msgstr "Is é an ríomhchlár thíos a chuir ar siúl é"
+
+#: Checks/JournalChecks.cs
+msgid "Его включила программа, указанная ниже"
+msgstr "Is é an ríomhchlár thíos a chuir ar siúl é"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не в звонке и ничего не записываете, закройте эту программу"
+msgstr "Mura bhfuil glao ar siúl agat agus mura bhfuil aon rud á thaifeadadh agat, dún an ríomhchlár seo"
+
+#: Checks/JournalChecks.cs Checks/MemoryChecks.cs Checks/RemoteChecks.cs
+msgid "Программа: {0}"
+msgstr "Ríomhchlár: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "С какого времени: {0}"
+msgstr "In úsáid ó: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кто последним включал камеру и микрофон"
+msgstr "Na ríomhchláir dheireanacha a d’úsáid an ceamara agus an micreafón"
+
+#: Checks/JournalChecks.cs
+msgid "Список ведёт сама Windows"
+msgstr "Is é Windows féin a choinníonn an liosta"
+
+#: Checks/JournalChecks.cs
+msgid "Незнакомая программа в списке: повод проверить её на VirusTotal"
+msgstr "Má tá ríomhchlár ar an liosta nach n-aithníonn tú, is fiú é a sheiceáil ar VirusTotal"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, камера: {1}"
+msgstr "{0}, ceamara: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, микрофон: {1}"
+msgstr "{0}, micreafón: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "Камеру и микрофон никто не включал"
+msgstr "Níor cuireadh an ceamara ná an micreafón ar siúl"
+
+#: Checks/JournalChecks.cs
+msgid "Когда компьютер включался за неделю"
+msgstr "Nuair a cuireadh an ríomhaire ar siúl le seachtain anuas"
+
+#: Checks/JournalChecks.cs
+msgid "Помогает понять, работал ли он без вас"
+msgstr "Cabhraíonn sé seo leat a fheiceáil an raibh sé ag obair agus tú as láthair"
+
+#: Checks/JournalChecks.cs
+msgid "Сравните с тем, когда вы сами были за компьютером"
+msgstr "Cuir é seo i gcomparáid leis na hamanna a raibh tú féin ag an ríomhaire"
+
+#: Checks/JournalChecks.cs
+msgid "За неделю компьютер не включали и не будили"
+msgstr "Níor cuireadh an ríomhaire ar siúl ná níor dúisíodh é le seachtain anuas"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, включён"
+msgstr "{0}, cuireadh ar siúl é"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна"
+msgstr "{0}, dhúisigh sé ó chodladh"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна: {1}"
+msgstr "{0}, dhúisigh sé ó chodladh: {1}"
+
+#: Checks/Judgement.cs
+msgid "Команда открывает страницу из интернета как программу"
+msgstr "Osclaíonn an t-ordú leathanach ón idirlíon amhail is gur ríomhchlár é"
+
+#: Checks/Judgement.cs
+msgid "Команда загружает компонент из интернета"
+msgstr "Lódálann an t-ordú comhpháirt ón idirlíon"
+
+#: Checks/Judgement.cs
+msgid "Системная программа запускает сценарий вместо библиотеки"
+msgstr "Ritheann ríomhchlár córais script in ionad leabharlainne"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает или распаковывает скрытый файл"
+msgstr "Íoslódálann nó díphacálann an t-ordú comhad folaithe"
+
+#: Checks/Judgement.cs
+msgid "Команда скрытно скачивает файл"
+msgstr "Íoslódálann an t-ordú comhad faoi rún"
+
+#: Checks/Judgement.cs
+msgid "Команда устанавливает программу прямо из интернета"
+msgstr "Suiteálann an t-ordú ríomhchlár díreach ón idirlíon"
+
+#: Checks/Judgement.cs
+msgid "Файл на другом компьютере, программа его не открывала"
+msgstr "Tá an comhad ar ríomhaire eile, níor oscail PC Check é"
+
+#: Checks/Judgement.cs
+msgid "Windows не дала открыть файл"
+msgstr "Níor cheadaigh Windows an comhad a oscailt"
+
+#: Checks/Judgement.cs
+msgid "Файла нет на диске"
+msgstr "Níl an comhad ar an diosca"
+
+#: Checks/Judgement.cs
+msgid "Подпись не удалось прочитать"
+msgstr "Níorbh fhéidir an síniú a léamh"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: есть"
+msgstr "Síniú phacáiste an fheidhmchláir: tá sé ann"
+
+#: Checks/Judgement.cs
+msgid "Подпись: есть"
+msgstr "Síniú: tá sé ann"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: {0}"
+msgstr "Síniú phacáiste an fheidhmchláir: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подпись: {0}"
+msgstr "Síniú: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подписи издателя нет"
+msgstr "Níl síniú foilsitheora ann"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи"
+msgstr "Athraíodh an comhad tar éis é a shíniú"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи ({0})"
+msgstr "Athraíodh an comhad tar éis é a shíniú ({0})"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows"
+msgstr "Níl an síniú deimhnithe ag Windows"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows ({0})"
+msgstr "Níl an síniú deimhnithe ag Windows ({0})"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает код из интернета и сразу запускает его"
+msgstr "Íoslódálann an t-ordú cód ón idirlíon agus ritheann sé láithreach é"
+
+#: Checks/Judgement.cs
+msgid "Команда ослабляет защиту Windows"
+msgstr "Lagaíonn an t-ordú cosaint Windows"
+
+#: Checks/Judgement.cs
+msgid "Команда запускает файл с чужого сервера в интернете"
+msgstr "Ritheann an t-ordú comhad ó fhreastalaí le duine eile ar an idirlíon"
+
+#: Checks/Judgement.cs
+msgid "Содержимое команды закодировано, чтобы его нельзя было прочитать сразу"
+msgstr "Tá ábhar an ordaithe ionchódaithe ionas nach féidir é a léamh láithreach"
+
+#: Checks/Judgement.cs
+msgid "Запускается сценарий из необычного места: {0}"
+msgstr "Ritear script ó áit neamhghnách: {0}"
+
+#: Checks/Judgement.cs
+msgid "Сценарий запускается в невидимом окне: {0}"
+msgstr "Ritear script i bhfuinneog dhofheicthe: {0}"
+
+#: Checks/Judgement.cs
+msgid "Windows не показала команды запуска: {0}"
+msgstr "Níor thaispeáin Windows na horduithe lainseála: {0}"
+
+#: Checks/Judgement.cs
+msgid "Просмотрено 30 дней"
+msgstr "Breathnaíodh siar ar 30 lá"
+
+#: Checks/Judgement.cs
+msgid "Журнал начинается только с {0}, более старых записей в нём нет"
+msgstr "Ní théann an loga siar ach go dtí an {0}, níl aon iontráil níos sine ann"
+
+#: Checks/Judgement.cs
+msgid "Записи есть с {0}, раньше журнал не помнит"
+msgstr "Tá iontrálacha ann ón {0} i leith, níl aon rud roimhe sin sa loga"
+
+#: Checks/Judgement.cs
+msgid "Не удалось проверить файлы: {0}"
+msgstr "Comhaid nárbh fhéidir a sheiceáil: {0}"
+
+#: Checks/Judgement.cs
+msgid "{0} и ещё {1}"
+msgstr "{0} agus {1} eile"
+
+#: Checks/LaunchChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника: она работает до загрузки Windows, и спрятаться от неё труднее"
+msgstr "Dícheangail ón idirlíon agus rith scan as líne Microsoft Defender: oibríonn sé sula dtosaíonn Windows, agus is deacra dul i bhfolach air"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: номер {0}"
+msgstr "Tá ríomhchlár i bhfolach ar Windows: uimhir {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: {0}"
+msgstr "Tá ríomhchlár i bhfolach ar Windows: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Она работает, но её нет в общем списке процессов. Диспетчер задач и антивирус её тоже не видят"
+msgstr "Tá sé ag rith, ach níl sé ar liosta ginearálta na bpróiseas. Ní fheiceann an Bainisteoir Tascanna ná an clár frithvíreas é ach an oiread"
+
+#: Checks/LaunchChecks.cs
+msgid "Номер процесса: {0}"
+msgstr "Uimhir an phróisis: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Найден след программы-невидимки r77"
+msgstr "Fuarthas rian den ríomhchlár dofheicthe r77"
+
+#: Checks/LaunchChecks.cs
+msgid "Она прячет файлы, процессы и записи автозапуска. С ней часто ходят скрытые майнеры"
+msgstr "Ceileann sé comhaid, próisis agus iontrálacha sa tosú uathoibríoch. Is minic a thagann mianadóirí folaithe in éineacht leis"
+
+#: Checks/LaunchChecks.cs
+msgid "Все работающие процессы есть в общем списке Windows"
+msgstr "Tá gach próiseas atá ag rith ar liosta ginearálta Windows"
+
+#: Checks/LaunchChecks.cs Checks/MinerChecks.cs
+msgid "Имя программы совпадает с известным майнером"
+msgstr "Is ionann ainm an ríomhchláir agus ainm mianadóra aitheanta"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Имя совпадает с известным трояном"
+msgstr "Tá an t-ainm céanna ar chapall Traíoch aitheanta"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Программа прикидывается документом или картинкой: у файла два расширения"
+msgstr "Ligeann an ríomhchlár air gur doiciméad nó pictiúr é: tá dhá iarmhír ar an gcomhad"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя как у программы Windows, но запускали её из другого места"
+msgstr "Is ionann an t-ainm agus ainm ríomhchláir de chuid Windows, ach is ó áit eile a ritheadh é"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускалась опасная программа: {0}"
+msgstr "Ritheadh ríomhchlár contúirteach: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она может быть закрыта"
+msgstr "D’fhéadfadh sé a bheith dúnta anois"
+
+#: Checks/LaunchChecks.cs
+msgid "Если вы не запускали её сами, проверьте компьютер полной проверкой антивируса"
+msgstr "Mura tusa a rith é, seiceáil an ríomhaire le scan iomlán frithvíreas"
+
+#: Checks/LaunchChecks.cs
+msgid "Откуда известно: {0}"
+msgstr "Foinse an eolais: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Недавно запускались программы без подписи из необычных мест: {0}"
+msgstr "Ritheadh ríomhchláir gan síniú ó áiteanna neamhghnácha le déanaí: {0}"
+
+#: Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "Незнакомый файл проверьте на VirusTotal"
+msgstr "Má tá comhad ann nach n-aithníonn tú, seiceáil ar VirusTotal é"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускались из временных папок и уже удалены: {0}"
+msgstr "Ritheadh ó fhillteáin shealadacha iad agus tá siad scriosta cheana: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Обычно это установщики и обновления: они убирают за собой. Вирусы стирают себя так же"
+msgstr "De ghnáth is suiteálaithe agus nuashonruithe iad seo: glanann siad suas ina ndiaidh féin. Scriosann víris iad féin ar an gcaoi chéanna"
+
+#: Checks/LaunchChecks.cs
+msgid "Сверьте даты с тем, что вы устанавливали"
+msgstr "Cuir na dátaí i gcomparáid leis na rudaí a bhí á suiteáil agat"
+
+#: Checks/LaunchChecks.cs
+msgid "Просмотрено программ, которые запускали раньше: {0}, опасных нет"
+msgstr "Breathnaíodh ar ríomhchláir a ritheadh roimhe seo: {0}, níl aon cheann díobh contúirteach"
+
+#: Checks/LaunchChecks.cs
+msgid "Раньше запускалась программа удалённого доступа: {0}"
+msgstr "Ritheadh ríomhchlár cianrochtana roimhe seo: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь"
+msgstr "Tá sé dúnta anois. Tríd an ríomhchlár seo, d’fhéadfadh duine eile an scáileán a fheiceáil agus an luch a bhogadh"
+
+#: Checks/LaunchChecks.cs
+msgid "Вспомните, вы ли её открывали и кому давали код для подключения"
+msgstr "Déan iarracht cuimhneamh an tusa a d’oscail é agus cé dó ar thug tú an cód ceangail"
+
+#: Checks/LaunchChecks.cs
+msgid "Когда: Windows не записала"
+msgstr "Cathain: níor thaifead Windows é"
+
+#: Checks/LaunchChecks.cs
+msgid "Последний запуск: {0}"
+msgstr "An lainseáil dheireanach: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя файла: {0}"
+msgstr "Ainm an chomhaid: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Запустите автономную проверку Защитника Windows: она смотрит до загрузки Windows, когда чужой код ещё не работает"
+msgstr "Rith scan as líne Microsoft Defender: féachann sé ar an ríomhaire sula dtosaíonn Windows, nuair nach mbíonn cód ón taobh amuigh ag rith fós"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужие файлы без подписи внутри программ: {0}"
+msgstr "Comhaid ón taobh amuigh, gan síniú, i ríomhchláir: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Так работают дополнения: архиватор в меню Проводника, счётчик кадров в игре. Просмотрите список: всё ли вам знакомо"
+msgstr "Is mar seo a oibríonn breiseáin: clár cartlannaithe i roghchlár an Taiscéalaí Comhad, áiritheoir frámaí i gcluiche. Féach tríd an liosta: an aithníonn tú gach rud ann"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}"
+msgstr "Níl aon chód ón taobh amuigh le feiceáil. Ríomhchláir a seiceáladh: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}, ещё {1} Windows охраняет сама"
+msgstr "Níl aon chód ón taobh amuigh le feiceáil. Ríomhchláir a seiceáladh: {0}, agus {1} eile atá faoi chosaint ag Windows féin"
+
+#: Checks/MemoryChecks.cs
+msgid "Под именем {0} работает другой код"
+msgstr "Tá cód eile ag rith faoin ainm {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое"
+msgstr "Tá an ríomhchlár ag rith, ach níl a chomhad féin sa chuimhne. Tosaíonn víris gnáthríomhchlár agus cuireann siad ábhar eile in áit a bhfuil ann"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое. Изредка так устроена защита игр от взлома"
+msgstr "Tá an ríomhchlár ag rith, ach níl a chomhad féin sa chuimhne. Tosaíonn víris gnáthríomhchlár agus cuireann siad ábhar eile in áit a bhfuil ann. Go hannamh, is mar sin a chosnaítear cluichí ar haceáil"
+
+#: Checks/MemoryChecks.cs
+msgid "Не удалось проверить файлы на диске без буквы: {0}"
+msgstr "Níorbh fhéidir comhaid ar thiomántán gan litir a sheiceáil: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "В программе {0} работает файл, которого нет на диске: {1}"
+msgstr "Tá comhad nach bhfuil ar an diosca ag rith sa ríomhchlár {0}: {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Проверить такой файл нельзя. Вирусы стирают себя с диска и остаются в памяти, изредка то же бывает после обновления или когда вынули флешку"
+msgstr "Ní féidir comhad mar sin a sheiceáil. Scriosann víris iad féin den diosca agus fanann siad sa chuimhne. Go hannamh, tarlaíonn an rud céanna tar éis nuashonraithe nó nuair a bhaintear méaróg USB amach"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри {0} есть код, которого нет ни в одном файле"
+msgstr "Laistigh den ríomhchlár {0} tá cód nach bhfuil in aon chomhad"
+
+#: Checks/MemoryChecks.cs
+msgid "Так прячется вирус, который не оставляет файла на диске. Антивирусы и программы, меняющие вид Windows, делают то же самое"
+msgstr "Is mar seo a théann víreas nach bhfágann comhad ar an diosca i bhfolach. Déanann cláir fhrithvíreas agus ríomhchláir a athraíonn cuma Windows an rud céanna"
+
+#: Checks/MemoryChecks.cs
+msgid "Размер кода без файла: {0} КБ"
+msgstr "Méid an chóid gan chomhad: {0} KB"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа подписана, а файл рядом с ней нет, и всё это лежит в необычном для программ месте. Вирусы кладут свою библиотеку рядом с чужой честной программой"
+msgstr "Tá an ríomhchlár sínithe, ach tá an comhad taobh leis gan síniú, agus tá siad araon in áit nach mbíonn ríomhchláir de ghnáth. Cuireann víris a leabharlann féin taobh le ríomhchlár macánta de chuid duine eile"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл загружен с другого компьютера в сети"
+msgstr "Lódáladh an comhad ó ríomhaire eile ar an líonra"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в необычном для программ месте. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Níl an comhad sínithe ag foilsitheoir, agus tá sé in áit nach mbíonn ríomhchláir de ghnáth. Goidtear pasfhocail mar seo, ach is mar seo a oibríonn ríomhchláir a athraíonn cuma Windows freisin"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в папке пользователя, куда программа может записаться без разрешения. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Níl an comhad sínithe ag foilsitheoir, agus tá sé i bhfillteán úsáideora, áit ar féidir le ríomhchlár scríobh gan chead. Goidtear pasfhocail mar seo, ach is mar seo a oibríonn ríomhchláir a athraíonn cuma Windows freisin"
+
+#: Checks/MemoryChecks.cs
+msgid "{0}: {1}, изменён после подписи"
+msgstr "{0}: {1}, athraithe tar éis a shínithe"
+
+#: Checks/MemoryChecks.cs
+msgid "В программу {0} загружен чужой файл {1}"
+msgstr "Lódáladh an comhad {1} ón taobh amuigh isteach sa ríomhchlár {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Если вы не ставили такое дополнение, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Mura tusa a shuiteáil breiseán mar seo, seiceáil an comhad ar VirusTotal agus rith scan as líne Microsoft Defender"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри программы: {0}"
+msgstr "Laistigh den ríomhchlár: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не майните сами, проверьте компьютер полной проверкой антивируса и удалите найденный файл"
+msgstr "Mura tusa atá i mbun mianadóireachta, seiceáil an ríomhaire le scan iomlán frithvíreas agus scrios an comhad a aimsíodh"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер работает сейчас: {0}"
+msgstr "Tá mianadóir ag rith anois: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "В команде запуска указаны настройки добычи криптовалюты"
+msgstr "Tá socruithe mianadóireachta criptea-airgeadra san ordú lainseála"
+
+#: Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal. Если это программа для майнинга, которую вы ставили сами, отметьте её знакомой"
+msgstr "Seiceáil an comhad ar VirusTotal. Más ríomhchlár mianadóireachta é a shuiteáil tú féin, marcáil é mar rud a aithníonn tú"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер в автозапуске: {0}"
+msgstr "Mianadóir sa tosú uathoibríoch: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Он будет запускаться снова после каждой перезагрузки"
+msgstr "Tosóidh sé arís tar éis gach atosaithe"
+
+#: Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Где записан: {0}"
+msgstr "Áit a bhfuil sé cláraithe: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Майнеров нет. Проверено процессов: {0}, просмотрен автозапуск"
+msgstr "Níl aon mhianadóir ann. Próisis a seiceáladh: {0}, breathnaíodh ar an tosú uathoibríoch freisin"
+
+#: Checks/MinerChecks.cs
+msgid "Компьютер обращался к сайтам для майнинга"
+msgstr "Rinne an ríomhaire teagmháil le suíomhanna gréasáin mianadóireachta"
+
+#: Checks/MinerChecks.cs
+msgid "Эти адреса недавно запрашивала какая-то программа или браузер"
+msgstr "D’iarr ríomhchlár éigin nó brabhsálaí na seoltaí seo le déanaí"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не открывали эти сайты сами, на компьютере может быть скрытый майнер"
+msgstr "Mura tusa féin a d’oscail na suíomhanna seo, d’fhéadfadh mianadóir folaithe a bheith ar an ríomhaire"
+
+#: Checks/MinerChecks.cs
+msgid "Неизвестная программа подключена к порту, который любят майнеры"
+msgstr "Tá ríomhchlár anaithnid ceangailte le port is maith le mianadóirí a úsáid"
+
+#: Checks/MinerChecks.cs
+msgid "Адрес: {0}:{1}"
+msgstr "Seoladh: {0}:{1}"
+
+#: Checks/MinerChecks.cs
+msgid "Соединений с пулами для майнинга не видно"
+msgstr "Níl aon cheangal le linnte mianadóireachta le feiceáil"
+
+#: Checks/MinerChecks.cs
+msgid "{0} сильно грузит компьютер"
+msgstr "Cuireann {0} ualach trom ar an ríomhaire"
+
+#: Checks/MinerChecks.cs
+msgid "Для игр, монтажа и браузера с видео это нормально"
+msgstr "Is gnáthrud é seo le cluichí, le heagarthóireacht físe agus le físeáin sa bhrabhsálaí"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в необычном для программ месте"
+msgstr "Níl síniú foilsitheora ar an ríomhchlár, agus tá sé in áit nach mbíonn ríomhchláir de ghnáth"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Níl síniú foilsitheora ar an ríomhchlár, agus tá sé i bhfillteán úsáideora, áit ar féidir le ríomhchlár scríobh gan chead"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку. Если нагрузка осталась, запустите полную проверку антивируса"
+msgstr "Dún gach ríomhchlár, fan cúpla nóiméad agus rith an tseiceáil arís. Má tá an t-ualach ann fós, rith scan iomlán frithvíreas"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы ничего тяжёлого не запускали, проверьте, что это за программа"
+msgstr "Mura raibh aon rud trom ag rith agat, faigh amach cén ríomhchlár é seo"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор занят на {0} %, работает много программ сразу"
+msgstr "Tá {0}% den phróiseálaí in úsáid, tá go leor ríomhchlár ag obair in éineacht"
+
+#: Checks/MinerChecks.cs
+msgid "Ни одна из них не выделяется. Но майнер в такой нагрузке легко не заметить"
+msgstr "Níl aon cheann díobh feiceálach thar an gcuid eile. Ach is furasta gan mianadóir a thabhairt faoi deara in ualach mar seo"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку"
+msgstr "Dún gach ríomhchlár, fan cúpla nóiméad agus rith an tseiceáil arís"
+
+#: Checks/MinerChecks.cs
+msgid "{0} %: номер {1}"
+msgstr "{0}%: uimhir {1}"
+
+#: Checks/MinerChecks.cs
+msgid "Скрытой нагрузки нет, процессор занят на {0} %. Майнер может включаться, только когда вы отошли"
+msgstr "Níl aon ualach folaithe ann, tá {0}% den phróiseálaí in úsáid. D’fhéadfadh mianadóir gan tosú ach nuair a bhíonn tú imithe ón ríomhaire"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: не измерена"
+msgstr "Próiseálaí: {0}%, cárta grafaice: níor tomhaiseadh"
+
+#: Checks/MinerChecks.cs
+msgid "Это сама Windows и её драйверы. Так бывает при обновлении, проверке антивирусом и копировании файлов"
+msgstr "Windows féin agus a chuid tiománaithe atá i gceist anseo. Tarlaíonn sé seo le linn nuashonruithe, le linn scanta frithvíreas agus nuair a bhíonn comhaid á gcóipeáil"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} сильно грузит компьютер"
+msgstr "Cuireann an ríomhchlár leis an uimhir phróisis {0} ualach trom ar an ríomhaire"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} грузила компьютер и закрылась во время проверки"
+msgstr "Chuir an ríomhchlár leis an uimhir phróisis {0} ualach ar an ríomhaire agus dhún sé le linn na seiceála"
+
+#: Checks/MinerChecks.cs
+msgid "{0} грузила компьютер и закрылась во время проверки"
+msgstr "Chuir {0} ualach ar an ríomhaire agus dhún sé le linn na seiceála"
+
+#: Checks/MinerChecks.cs
+msgid "Она лежит в необычном для программ месте. Так ведут себя майнеры, которые прячутся от проверок"
+msgstr "Tá sé in áit nach mbíonn ríomhchláir de ghnáth. Is nós le mianadóirí a théann i bhfolach ar sheiceálacha oibriú mar seo"
+
+#: Checks/MinerChecks.cs
+msgid "Чаще всего программа просто закончила работу. Но так поступают и майнеры, которые прячутся от проверок"
+msgstr "An chuid is mó den am, níl i gceist ach gur chríochnaigh an ríomhchlár a chuid oibre. Ach déanann mianadóirí a théann i bhfolach ar sheiceálacha an rud céanna"
+
+#: Checks/MinerChecks.cs
+msgid "Повторите проверку, когда компьютер ничем не занят. Если это повторится, запустите автономную проверку Защитника Windows"
+msgstr "Rith an tseiceáil arís nuair nach mbíonn an ríomhaire gnóthach. Má tharlaíonn sé arís, rith scan as líne Microsoft Defender"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер с полным доступом к железу: {0}"
+msgstr "Tiománaí a bhfuil rochtain iomlán aige ar na crua-earraí: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Его ставят программы для разгона, подсветки и температуры. Майнеры берут с собой такой же"
+msgstr "Is ríomhchláir le haghaidh róchlogála, soilsithe agus teochta a shuiteálann é. Tugann mianadóirí tiománaí den chineál céanna leo"
+
+#: Checks/MinerChecks.cs
+msgid "Если у вас есть MSI Afterburner, OpenRGB или похожая программа, это она"
+msgstr "Má tá MSI Afterburner, OpenRGB nó ríomhchlár cosúil leo agat, is leis an ríomhchlár sin é"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер без подтверждённой подписи: {0}"
+msgstr "Tiománaí gan síniú deimhnithe: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Windows обычно не загружает такие драйверы. Драйвер работает с полными правами и может прятать другие программы"
+msgstr "De ghnáth ní lódálann Windows tiománaithe mar seo. Oibríonn tiománaí le lánchearta agus is féidir leis ríomhchláir eile a cheilt"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер работает, а файла на диске нет: {0}"
+msgstr "Tá an tiománaí ag rith, ach níl a chomhad ar an diosca: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Так бывает после удаления или обновления программы, пока компьютер не перезагрузили. Но так прячут и чужие драйверы"
+msgstr "Tarlaíonn sé seo tar éis ríomhchlár a bhaint nó a nuashonrú, go dtí go n-atosaítear an ríomhaire. Ach is mar seo a cheiltear tiománaithe ón taobh amuigh freisin"
+
+#: Checks/MinerChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если драйвер останется в списке, запустите автономную проверку Защитника Windows"
+msgstr "Atosaigh an ríomhaire agus rith an tseiceáil arís. Má fhanann an tiománaí ar an liosta, rith scan as líne Microsoft Defender"
+
+#: Checks/MinerChecks.cs
+msgid "Проверено драйверов: {0}, подозрительных нет"
+msgstr "Tiománaithe a seiceáladh: {0}, níl aon cheann amhrasach"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверьте файл на VirusTotal. Если программа вам незнакома, запустите полную проверку антивируса"
+msgstr "Seiceáil an comhad ar VirusTotal. Mura n-aithníonn tú an ríomhchlár, rith scan iomlán frithvíreas"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выдаёт себя за программу Windows"
+msgstr "Ligeann {0} air gur ríomhchlár de chuid Windows é"
+
+#: Checks/ProgramChecks.cs
+msgid "Системный файл не подписан Microsoft, его могли подменить"
+msgstr "Níl an comhad córais sínithe ag Microsoft, d’fhéadfadh sé gur cuireadh comhad eile ina áit"
+
+#: Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Настоящий файл с таким именем лежит в папке Windows, а этот запущен из другого места"
+msgstr "Tá an fíorchomhad leis an ainm seo i bhfillteán Windows, ach is ó áit eile a ritheadh an ceann seo"
+
+#: Checks/ProgramChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника Windows"
+msgstr "Dícheangail ón idirlíon agus rith scan as líne Microsoft Defender"
+
+#: Checks/ProgramChecks.cs
+msgid "Системные программы запущены из своих папок и подписаны Microsoft"
+msgstr "Ritheadh na ríomhchláir chórais óna bhfillteáin féin agus tá siad sínithe ag Microsoft"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в необычном для программ месте"
+msgstr "Tá an comhad i bhfolach, gan síniú, agus in áit nach mbíonn ríomhchláir de ghnáth"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Tá an comhad i bhfolach, gan síniú, agus i bhfillteán úsáideora, áit ar féidir le ríomhchlár scríobh gan chead"
+
+#: Checks/ProgramChecks.cs
+msgid "У программы нет подтверждённой подписи издателя, она лежит в необычном для программ месте"
+msgstr "Níl síniú foilsitheora deimhnithe ar an ríomhchlár, agus tá sé in áit nach mbíonn ríomhchláir de ghnáth"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл изменили после того, как издатель его подписал. Так бывает у взломанных программ и у вирусов"
+msgstr "Athraíodh an comhad tar éis don fhoilsitheoir é a shíniú. Tarlaíonn sé seo le ríomhchláir ar briseadh a gcosaint agus le víris"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительная программа"
+msgstr "{0}: ríomhchlár amhrasach"
+
+#: Checks/ProgramChecks.cs
+msgid "Работают программы без подписи издателя: {0}"
+msgstr "Ríomhchláir gan síniú foilsitheora atá ag rith: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Подписи часто нет у небольших и самодельных программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Is minic nach mbíonn síniú ar ríomhchláir bheaga ná ar ríomhchláir a rinneadh sa bhaile. Féach tríd an liosta: an aithníonn tú gach rud ann"
+
+#: Checks/ProgramChecks.cs
+msgid "Все запущенные программы подписаны издателями"
+msgstr "Tá gach ríomhchlár atá ag rith sínithe ag a fhoilsitheoir"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в необычном для программ месте"
+msgstr "Ritheann sé an comhad {0}: tá an comhad gan síniú agus in áit nach mbíonn ríomhchláir de ghnáth"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Ritheann sé an comhad {0}: tá an comhad gan síniú agus i bhfillteán úsáideora, áit ar féidir le ríomhchlár scríobh gan chead"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выполняет подозрительную команду"
+msgstr "Tá ordú amhrasach á rith ag {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Посмотрите, какая программа её запустила. Если она вам незнакома, запустите полную проверку антивируса"
+msgstr "Féach cén ríomhchlár a thosaigh é. Mura n-aithníonn tú an ríomhchlár sin, rith scan iomlán frithvíreas"
+
+#: Checks/ProgramChecks.cs
+msgid "Расшифровка: {0}"
+msgstr "Díchódaithe: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} запущена с другого компьютера"
+msgstr "Ritheadh {0} ó ríomhaire eile"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} работает, а её файла на диске нет"
+msgstr "Tá {0} ag rith, ach níl a chomhad ar an diosca"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл программы лежит не на этом диске, а в сети"
+msgstr "Níl comhad an ríomhchláir ar an diosca seo, ach ar an líonra"
+
+#: Checks/ProgramChecks.cs
+msgid "Так бывает, когда программа обновилась на ходу. Вирусы стирают свой файл нарочно, чтобы его не нашли"
+msgstr "Tarlaíonn sé seo nuair a nuashonraíonn ríomhchlár é féin agus é ag rith. Scriosann víris a gcomhad d’aon ghnó ionas nach n-aimseofar é"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы не открывали программы из общей папки, закройте её и запустите полную проверку антивируса"
+msgstr "Mura raibh ríomhchláir á n-oscailt agat ó fhillteán comhroinnte, dún an ríomhchlár seo agus rith scan iomlán frithvíreas"
+
+#: Checks/ProgramChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если строка появится снова, запустите автономную проверку Защитника Windows"
+msgstr "Atosaigh an ríomhaire agus rith an tseiceáil arís. Má fheictear an líne seo arís, rith scan as líne Microsoft Defender"
+
+#: Checks/ProgramChecks.cs
+msgid "Кто запустил: {0}"
+msgstr "Tosaithe ag: {0}"
+
+#: Checks/ProgramChecks.cs Collect/ProcessCollector.cs
+msgid "номер {0}"
+msgstr "uimhir {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} подключена к интернету, подписи издателя нет"
+msgstr "Tá {0} ceangailte leis an idirlíon, níl síniú foilsitheora air"
+
+#: Checks/ProgramChecks.cs
+msgid "Так работают многие небольшие программы и игры"
+msgstr "Is iomaí ríomhchlár agus cluiche beag a oibríonn mar seo"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в необычном для программ месте и прямо сейчас обменивается данными"
+msgstr "Tá an ríomhchlár in áit nach mbíonn ríomhchláir de ghnáth, agus tá sé ag malartú sonraí díreach anois"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в папке пользователя, куда программа может записаться без разрешения, и прямо сейчас обменивается данными"
+msgstr "Tá an ríomhchlár i bhfillteán úsáideora, áit ar féidir le ríomhchlár scríobh gan chead, agus tá sé ag malartú sonraí díreach anois"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal"
+msgstr "Mura n-aithníonn tú an ríomhchlár, seiceáil an comhad ar VirusTotal"
+
+#: Checks/ProgramChecks.cs Checks/RemoteChecks.cs
+msgid "Адреса: {0}"
+msgstr "Seoltaí: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "В интернет сейчас выходят программ: {0}, все подписаны издателями"
+msgstr "Ríomhchláir ar líne faoi láthair: {0}, gach ceann sínithe ag a fhoilsitheoir"
+
+#: Checks/ProgramChecks.cs
+msgid "Записей в автозапуске: {0}, подозрительных нет"
+msgstr "Iontrálacha sa tosú uathoibríoch: {0}, níl aon cheann amhrasach"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено служб: {0}, подозрительных нет"
+msgstr "Seirbhísí a seiceáladh: {0}, níl aon cheann amhrasach"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытое задание: {0}"
+msgstr "Tasc folaithe: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "У задания удалены сведения о правах, поэтому его не видно в планировщике. Так прячутся вирусы"
+msgstr "Scriosadh an t-eolas faoi cheadanna an taisc, agus mar sin ní fheictear sa Sceidealóir Tascanna é. Téann víris i bhfolach mar seo"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите полную проверку антивируса и покажите отчёт специалисту"
+msgstr "Rith scan iomlán frithvíreas agus taispeáin an tuarascáil do shaineolaí"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание: {0}"
+msgstr "Tasc: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено заданий планировщика: {0}, подозрительных нет"
+msgstr "Tascanna sceidealta a seiceáladh: {0}, níl aon cheann amhrasach"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, а её файл лежит на другом компьютере в сети"
+msgstr "Tosaíonn an ríomhchlár uaidh féin, ach tá a chomhad ar ríomhaire eile ar an líonra"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в необычном для программ месте"
+msgstr "Tosaíonn an ríomhchlár uaidh féin, níl sé sínithe agus tá sé in áit nach mbíonn ríomhchláir de ghnáth"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Tosaíonn an ríomhchlár uaidh féin, níl sé sínithe agus tá sé i bhfillteán úsáideora, áit ar féidir le ríomhchlár scríobh gan chead"
+
+#: Checks/ProgramChecks.cs
+msgid "Библиотека системной службы не подписана издателем"
+msgstr "Níl leabharlann na seirbhíse córais sínithe ag foilsitheoir"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительный автозапуск"
+msgstr "{0}: tosú uathoibríoch amhrasach"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание помечено как скрытое"
+msgstr "Tá an tasc marcáilte mar thasc folaithe"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами и не подписаны издателем: {0}"
+msgstr "Tosaíonn siad uathu féin agus níl siad sínithe ag foilsitheoir: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Лежат в обычных папках для программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Tá siad sna gnáthfhillteáin do ríomhchláir. Féach tríd an liosta: an aithníonn tú gach rud ann"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами, но файл на диске не найден: {0}"
+msgstr "Tosaíonn siad uathu féin, ach níor aimsíodh an comhad ar an diosca: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Обычно это остатки удалённых программ. Но так выглядит и файл на сетевом диске, который отсюда не виден: такой файл не проверен"
+msgstr "De ghnáth is iarsmaí ríomhchlár a baineadh iad seo. Ach bíonn an chuma chéanna ar chomhad ar thiomántán líonra nach bhfuil le feiceáil as seo: níor seiceáladh comhad mar sin"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программу вы удалили, всё в порядке. Незнакомую запись покажите специалисту"
+msgstr "Más tusa a bhain an ríomhchlár, tá gach rud i gceart. Mura n-aithníonn tú iontráil, taispeáin do shaineolaí í"
+
+#: Checks/ProgramChecks.cs
+msgid "Автозапуск выключен в диспетчере задач: {0}"
+msgstr "Tosú uathoibríoch casta as sa Bhainisteoir Tascanna: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Эти программы остались в списке, но сами больше не запускаются"
+msgstr "Tá na ríomhchláir seo ar an liosta fós, ach ní thosaíonn siad uathu féin a thuilleadh"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместе со входом в Windows запускается лишнее"
+msgstr "Tosaíonn rud breise in éineacht leis an síniú isteach i Windows"
+
+#: Checks/ProgramChecks.cs
+msgid "Параметр {0} должен содержать только {1}"
+msgstr "Níor cheart ach {1} a bheith sa luach {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Запуск {0} заблокирован"
+msgstr "Tá bac ar lainseáil an ríomhchláir {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместо {0} запускается другая программа"
+msgstr "Tosaíonn ríomhchlár eile in ionad an ríomhchláir {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Так открывают командную строку прямо с экрана входа, без пароля"
+msgstr "Is mar seo a osclaítear leid ordaithe díreach ón scáileán sínithe isteach, gan phasfhocal"
+
+#: Checks/ProgramChecks.cs
+msgid "Это программа защиты. Вирусы не дают таким запускаться"
+msgstr "Is ríomhchlár cosanta é seo. Ní ligeann víris dá leithéid tosú"
+
+#: Checks/ProgramChecks.cs
+msgid "Так программы для настройки Windows отключают лишнее, например сбор статистики"
+msgstr "Úsáideann ríomhchláir a choigeartaíonn Windows é seo chun rudaí neamhriachtanacha a chasadh as, mar shampla bailiú staitisticí"
+
+#: Checks/ProgramChecks.cs
+msgid "Такую подмену делают и полезные программы, например Process Explorer вместо диспетчера задач"
+msgstr "Déanann ríomhchláir úsáideacha malartú mar seo freisin: mar shampla, tosaíonn Process Explorer san áit a dtosódh an Bainisteoir Tascanna"
+
+#: Checks/ProgramChecks.cs
+msgid "Посторонняя библиотека загружается во все программы"
+msgstr "Lódáiltear leabharlann ón taobh amuigh i ngach ríomhchlár"
+
+#: Checks/ProgramChecks.cs
+msgid "Через этот параметр чужой код попадает в каждое окно"
+msgstr "Tríd an luach seo téann cód ón taobh amuigh isteach i ngach fuinneog"
+
+#: Checks/ProgramChecks.cs
+msgid "Подменён системный файл {0}"
+msgstr "Cuireadh comhad eile in áit an chomhaid chórais {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл не подписан Microsoft"
+msgstr "Níl an comhad sínithe ag Microsoft"
+
+#: Checks/ProgramChecks.cs
+msgid "На самом деле это {0}. Так открывают командную строку с экрана входа, без пароля"
+msgstr "Is é {0} atá ann i ndáiríre. Is mar seo a osclaítear leid ordaithe ón scáileán sínithe isteach, gan phasfhocal"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы ставили такую программу, всё в порядке"
+msgstr "Má shuiteáil tú ríomhchlár mar seo, tá gach rud i gceart"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите автономную проверку Защитника Windows и покажите отчёт специалисту"
+msgstr "Rith scan as líne Microsoft Defender agus taispeáin an tuarascáil do shaineolaí"
+
+#: Checks/ProgramChecks.cs
+msgid "Значение: {0}"
+msgstr "Luach: {0}"
+
+#: Checks/ProgramChecks.cs Checks/ProtectionChecks.cs
+msgid "Где: {0}"
+msgstr "Áit: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Вход в Windows и системные кнопки не подменены"
+msgstr "Níor malartaíodh an síniú isteach i Windows ná cnaipí an chórais"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытый запуск по событию: {0}"
+msgstr "Lainseáil fholaithe arna spreagadh ag imeacht: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана в служебной базе Windows, её не видно в автозагрузке. На домашних компьютерах так делают почти только вирусы"
+msgstr "Tá an t-ordú i bhfolach i mbunachar sonraí inmheánach de chuid Windows, agus ní fheictear sa tosú uathoibríoch é. Ar ríomhairí baile, is beag nach iad víris amháin a dhéanann é seo"
+
+#: Checks/ProgramChecks.cs
+msgid "Покажите команду специалисту или запустите полную проверку антивируса"
+msgstr "Taispeáin an t-ordú do shaineolaí nó rith scan iomlán frithvíreas"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытых запусков по событиям нет"
+msgstr "Níl aon lainseáil fholaithe ann arna spreagadh ag imeachtaí"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана от глаз или прикидывается проверкой «я не робот»"
+msgstr "Tá an t-ordú i bhfolach nó ligeann sé air gur seiceáil “Ní róbat mé” é"
+
+#: Checks/ProgramChecks.cs
+msgid "В окно «Выполнить» вставляли опасную команду"
+msgstr "Greamaíodh ordú contúirteach sa bhosca “Rith”"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}. Частая уловка: поддельная проверка «я не робот» просит нажать Win+R и вставить текст"
+msgstr "{0}. Cleas coitianta: iarrann seiceáil bhréige “Ní róbat mé” ort Win+R a bhrú agus téacs a ghreamú"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы это делали, считайте пароли в браузере украденными: смените их с другого устройства и выйдите из всех сеансов"
+msgstr "Má rinne tú é seo, glac leis gur goideadh na pasfhocail sa bhrabhsálaí: athraigh iad ó ghléas eile agus sínigh amach as gach seisiún"
+
+#: Checks/ProgramChecks.cs
+msgid "История окна «Выполнить» пуста"
+msgstr "Tá stair an bhosca “Rith” folamh"
+
+#: Checks/ProgramChecks.cs
+msgid "Команд в истории: {0}, опасных нет"
+msgstr "Orduithe sa stair: {0}, níl aon cheann contúirteach"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитнику Windows пытались запретить работать"
+msgstr "Rinneadh iarracht cosc a chur ar Microsoft Defender oibriú"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита включена. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Tá an cosc scríofa i socruithe Windows, ach tá an chosaint casta air faoi láthair. Is iad víris, uirlisí gníomhachtaithe gan cheadúnas agus ríomhchláir chun Windows a chumrú a fhágann ann é"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита не отвечает. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Tá an cosc scríofa i socruithe Windows, agus níl an chosaint ag freagairt faoi láthair. Is iad víris, uirlisí gníomhachtaithe gan cheadúnas agus ríomhchláir chun Windows a chumrú a fhágann ann é"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали Защитник сами, запустите полную проверку"
+msgstr "Mura tusa a chas Microsoft Defender as, rith scan iomlán"
+
+#: Checks/ProtectionChecks.cs
+msgid "Параметры: {0}"
+msgstr "Socruithe: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows выключен политикой"
+msgstr "Tá Microsoft Defender casta as ag beartas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Кто-то запретил Защитнику работать. Это делают вирусы, активаторы и программы для отключения защиты"
+msgstr "Chuir duine éigin cosc ar Microsoft Defender oibriú. Déanann víris, uirlisí gníomhachtaithe gan cheadúnas agus ríomhchláir a chasann cosaint as é seo"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали его сами, запустите автономную проверку Защитника или загрузочный диск с антивирусом"
+msgstr "Mura tusa a chas as é, rith scan as líne Microsoft Defender nó úsáid diosca bútála a bhfuil clár frithvíreas air"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус не работает"
+msgstr "Níl an clár frithvíreas ag obair"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защита в реальном времени выключена, другого антивируса Windows не видит"
+msgstr "Tá an chosaint fíor-ama casta as, agus ní fheiceann Windows aon chlár frithvíreas eile"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Cas an chosaint air: Slándáil Windows, Cosaint ar víris agus bagairtí"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус давно не обновлялся"
+msgstr "Tá tamall fada ann ó nuashonraíodh an clár frithvíreas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Базам дней: {0}. Новых угроз он не знает"
+msgstr "Aois na sainmhínithe víreas, laethanta: {0}. Níl eolas ag an gclár ar bhagairtí nua"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и нажмите «Проверить наличие обновлений»"
+msgstr "Oscail Slándáil Windows agus brúigh “Seiceáil an bhfuil nuashonruithe ar fáil”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полной проверки антивирусом давно не было"
+msgstr "Tá tamall fada ann ó rinneadh scan iomlán frithvíreas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая проверка смотрит только основные места, полная просматривает все файлы"
+msgstr "Ní fhéachann scan tapa ach ar na príomháiteanna. Téann scan iomlán trí na comhaid go léir"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запустите её на ночь: Безопасность Windows, Параметры сканирования, Полное сканирование"
+msgstr "Rith thar oíche é: Slándáil Windows, Roghanna scanta, Scan iomlán"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: не найдена"
+msgstr "Iomlán: níor aimsíodh ceann"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: {0}"
+msgstr "Iomlán: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: не найдена"
+msgstr "Tapa: níor aimsíodh ceann"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: {0}"
+msgstr "Tapa: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Работает {0}"
+msgstr "Tá {0} ag obair"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows включён, базы свежие"
+msgstr "Tá Microsoft Defender casta air, tá na sainmhínithe víreas cothrom le dáta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Эти сведения есть только в самом антивирусе: {0}"
+msgstr "Níl an t-eolas seo ach sa chlár frithvíreas féin: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не ответил"
+msgstr "Níor fhreagair Microsoft Defender"
+
+#: Checks/ProtectionChecks.cs Collect/JournalCollector.cs Collect/ServiceCollector.cs
+msgid "Нужны права администратора"
+msgstr "Tá cearta riarthóra de dhíth"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирусу запрещено смотреть в опасные места"
+msgstr "Tá cosc ar an gclár frithvíreas féachaint in áiteanna contúirteacha"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите исключения, которые не добавляли сами, и запустите полную проверку"
+msgstr "Bain aon eisiamh nach tusa a chuir leis agus rith scan iomlán"
+
+#: Checks/ProtectionChecks.cs
+msgid "У антивируса есть исключения: {0}"
+msgstr "Tá eisiaimh ag an gclár frithvíreas: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Файлы в этих местах он не проверяет"
+msgstr "Ní sheiceálann sé comhaid sna háiteanna seo"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, вы ли их добавили. Ненужные удалите в Безопасности Windows"
+msgstr "Seiceáil an tusa a chuir leis iad. Mura bhfuil gá agat le cuid acu, bain iad i Slándáil Windows"
+
+#: Checks/ProtectionChecks.cs
+msgid "Исключений у антивируса нет"
+msgstr "Níl aon eisiamh ag an gclár frithvíreas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус поймал: {0}"
+msgstr "Ghabh an clár frithvíreas: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Нежелательная программа не удалена: {0}"
+msgstr "Ríomhchlár gan iarraidh nár baineadh: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза не обезврежена: {0}"
+msgstr "Bagairt nár neodraíodh: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это не троян: так Защитник помечает установщики с рекламой, активаторы, взломщики игр и навязчивые программы"
+msgstr "De ghnáth ní capall Traíoch é seo: is mar seo a mharcálann Microsoft Defender suiteálaithe le fógraí, uirlisí gníomhachtaithe gan cheadúnas, uirlisí a bhriseann cosaint cluichí agus ríomhchláir a bhíonn ag cur isteach ort"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows считает, что эта угроза ещё на компьютере"
+msgstr "Measann Microsoft Defender go bhfuil an bhagairt seo ar an ríomhaire fós"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник помнит эту находку, но не сообщает, чем она кончилась"
+msgstr "Is cuimhin le Microsoft Defender an t-aimsiú seo, ach ní deir sé cad a tharla don bhagairt sa deireadh"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза обезврежена, но важно понять, откуда она взялась"
+msgstr "Neodraíodh an bhagairt, ach tá sé tábhachtach a thuiscint cad as ar tháinig sí"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и выполните предложенное действие. Если файл вам не нужен, удалите его"
+msgstr "Oscail Slándáil Windows agus déan an gníomh a mholtar. Mura bhfuil an comhad uait, scrios é"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вспомните, что вы скачивали или открывали в этот день"
+msgstr "Déan iarracht cuimhneamh ar na rudaí a d’íoslódáil nó a d’oscail tú an lá sin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не находил угроз"
+msgstr "Níor aimsigh Microsoft Defender aon bhagairt"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр Windows выключен"
+msgstr "Tá balla dóiteáin Windows casta as"
+
+#: Checks/ProtectionChecks.cs
+msgid "Он закрывает компьютер от подключений снаружи. Иногда его заменяет другой антивирус"
+msgstr "Cuireann sé bac ar cheangail leis an ríomhaire ón taobh amuigh. Uaireanta glacann clár frithvíreas eile a áit"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Брандмауэр и безопасность сети"
+msgstr "Cas air é: Slándáil Windows, Cosaint balla dóiteáin agus líonra"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба брандмауэра Windows не работает"
+msgstr "Níl an tseirbhís do bhalla dóiteáin Windows ag obair"
+
+#: Checks/ProtectionChecks.cs
+msgid "Где выключен: {0}"
+msgstr "Casta as anseo: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр включён для всех сетей"
+msgstr "Tá an balla dóiteáin casta air do gach líonra"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрещены системные инструменты"
+msgstr "Tá cosc curtha ar uirlisí córais"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вирусы отключают их, чтобы их не нашли и не закрыли. На рабочем компьютере это мог сделать администратор"
+msgstr "Casann víris na huirlisí seo as ionas nach n-aimseofar ná nach ndúnfar iad féin. Ar ríomhaire oibre, d’fhéadfadh sé gurbh é an riarthóir a rinne é"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, запустите автономную проверку Защитника Windows"
+msgstr "Más leat féin an ríomhaire, rith scan as líne Microsoft Defender"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows не спрашивает разрешения на изменения"
+msgstr "Ní iarrann Windows cead sula ndéantar athruithe"
+
+#: Checks/ProtectionChecks.cs
+msgid "Контроль учётных записей выключен: любая программа может получить полные права без вопроса"
+msgstr "Tá Rialúchán Cuntais Úsáideoirí casta as: is féidir le haon ríomhchlár lánchearta a fháil gan cheist"
+
+#: Checks/ProtectionChecks.cs
+msgid "Найдите в поиске Windows «Изменение параметров контроля учётных записей» и поднимите ползунок"
+msgstr "I gcuardach Windows, aimsigh na socruithe do “Rialúchán Cuntais Úsáideoirí” (UAC) agus bog an sleamhnán suas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows отключены"
+msgstr "Tá nuashonruithe Windows casta as"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба обновлений выключена. Это делают вручную, но и майнеры тоже"
+msgstr "Tá an tseirbhís nuashonruithe díchumasaithe. Déanann daoine é seo de láimh, ach déanann mianadóirí é freisin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Без обновлений старые дыры остаются открытыми. Включите службу «Центр обновления Windows»"
+msgstr "Gan nuashonruithe, fanann seanphoill slándála ar oscailt. Cumasaigh an tseirbhís “Windows Update”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows запрещено обновляться самой. Так настраивают вручную и на рабочих компьютерах, но так делают и майнеры"
+msgstr "Tá cosc ar Windows é féin a nuashonrú. Socraítear é seo de láimh agus ar ríomhairí oibre, ach déanann mianadóirí amhlaidh freisin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows остановлены до: {0}"
+msgstr "Tá nuashonruithe Windows ar sos go dtí an {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Пока они остановлены, старые дыры остаются открытыми"
+msgstr "Fad atá siad ar sos, fanann seanphoill slándála ar oscailt"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы их не останавливали, возобновите: Параметры, Центр обновления Windows"
+msgstr "Mura tusa a chuir ar sos iad, cuir ar siúl arís iad: Socruithe, Windows Update"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запретов нет, Windows спрашивает разрешение, обновления не отключены"
+msgstr "Níl aon chosc ann, iarrann Windows cead, níl na nuashonruithe casta as"
+
+#: Checks/ProtectionChecks.cs
+msgid "Закрыт доступ к антивирусам или обновлениям"
+msgstr "Tá bac ar rochtain ar chláir fhrithvíreas nó ar nuashonruithe"
+
+#: Checks/ProtectionChecks.cs
+msgid "В файле hosts записано, что эти сайты открывать нельзя. Так делают вирусы"
+msgstr "Tá sé scríofa sa chomhad hosts nach bhfuil na suíomhanna seo le hoscailt. Déanann víris é seo"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите эти строки из файла hosts и запустите полную проверку антивируса"
+msgstr "Scrios na línte seo as an gcomhad hosts agus rith scan iomlán frithvíreas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Известные сайты ведут на чужой адрес"
+msgstr "Treoraítear suíomhanna aitheanta chuig seoladh nach leo"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вместо настоящего сайта может открываться подделка, которая крадёт пароли"
+msgstr "D’fhéadfadh suíomh bréige a ghoideann pasfhocail oscailt in áit an fhíorshuímh"
+
+#: Checks/ProtectionChecks.cs
+msgid "Не вводите пароли на этих сайтах, пока не удалите строки из файла hosts"
+msgstr "Ná hiontráil pasfhocail ar na suíomhanna seo go dtí go scriosfaidh tú na línte as an gcomhad hosts"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows берёт адреса сайтов из другого файла hosts"
+msgstr "Faigheann Windows seoltaí na suíomhanna gréasáin as comhad hosts eile"
+
+#: Checks/ProtectionChecks.cs
+msgid "Место этого файла сменили в реестре Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"
+msgstr "Athraíodh áit an chomhaid seo i gclárlann Windows. Is mar seo a cheiltear atreorú suíomhanna gréasáin: ní fheictear sa ghnáthchomhad hosts é"
+
+#: Checks/ProtectionChecks.cs
+msgid "Подмены адресов сайтов нет"
+msgstr "Níl aon suíomh gréasáin á atreorú"
+
+#: Checks/ProtectionChecks.cs
+msgid "Своих записей в hosts: {0}, антивирусы и известные сайты не затронуты"
+msgstr "Iontrálacha saincheaptha sa chomhad hosts: {0}, níl aon tionchar acu ar chláir fhrithvíreas ná ar shuíomhanna aitheanta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служебная запись программы Codex: {0}"
+msgstr "Cuntas seirbhíse an ríomhchláir Codex: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Помощник с ИИ Codex создаёт её, чтобы выполнять команды с урезанными правами. Прав администратора у неё нет"
+msgstr "Cruthaíonn an cúntóir intleachta saorga Codex é chun orduithe a rith le cearta laghdaithe. Níl cearta riarthóra aige"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не ставили Codex, отключите эту запись"
+msgstr "Mura tusa a shuiteáil Codex, díchumasaigh an cuntas seo"
+
+#: Checks/ProtectionChecks.cs
+msgid "Скрытая учётная запись: {0}"
+msgstr "Cuntas folaithe: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа, но у неё полные права"
+msgstr "Ní fheictear ar an scáileán sínithe isteach é, ach tá lánchearta aige"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа"
+msgstr "Ní fheictear ar an scáileán sínithe isteach é"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы или ваша программа её не создавали, отключите запись и смените свой пароль"
+msgstr "Murar chruthaigh tú féin ná ríomhchlár de do chuid é, díchumasaigh an cuntas agus athraigh do phasfhocal"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена гостевая запись"
+msgstr "Tá an cuntas aoi cumasaithe"
+
+#: Checks/ProtectionChecks.cs
+msgid "По ней можно зайти без пароля. По умолчанию она выключена"
+msgstr "Ligeann sé do dhuine síniú isteach gan phasfhocal. De réir réamhshocraithe, tá sé díchumasaithe"
+
+#: Checks/ProtectionChecks.cs
+msgid "Выключите запись «Гость»"
+msgstr "Díchumasaigh an cuntas aoi (“Guest”)"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена встроенная запись администратора"
+msgstr "Tá an cuntas riarthóra ionsuite cumasaithe"
+
+#: Checks/ProtectionChecks.cs
+msgid "По умолчанию она выключена. На неё не действуют запросы разрешений"
+msgstr "De réir réamhshocraithe, tá sé díchumasaithe. Ní bhaineann iarrataí ar chead leis"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не включали её сами, выключите"
+msgstr "Mura tusa a chumasaigh é, díchumasaigh é"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: нет локальных записей"
+msgstr "Cuntais ar féidir síniú isteach leo: níl aon chuntas áitiúil ann"
+
+#: Checks/ProtectionChecks.cs
+msgid "{0} (администратор)"
+msgstr "{0} (riarthóir)"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: {0}"
+msgstr "Cuntais ar féidir síniú isteach leo: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Администраторов несколько: {0}"
+msgstr "Tá níos mó ná riarthóir amháin ann: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "У каждого из них полные права на компьютере"
+msgstr "Tá lánchearta ar an ríomhaire ag gach duine díobh"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, всех ли вы знаете"
+msgstr "Seiceáil an aithníonn tú gach duine díobh"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через программу на этом компьютере"
+msgstr "Téann an t-idirlíon trí ríomhchlár ar an ríomhaire seo"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через чужой сервер"
+msgstr "Téann an t-idirlíon trí fhreastalaí le duine eile"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это VPN или блокировщик рекламы"
+msgstr "De ghnáth is VPN nó blocálaí fógraí é seo"
+
+#: Checks/ProtectionChecks.cs
+msgid "Владелец сервера видит, какие сайты вы открываете"
+msgstr "Feiceann úinéir an fhreastalaí na suíomhanna a osclaíonn tú"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если у вас нет VPN, найдите, какая программа это включила"
+msgstr "Mura bhfuil VPN agat, faigh amach cén ríomhchlár a chuir é seo ar siúl"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, откройте командную строку от имени администратора и выполните: netsh winhttp reset proxy"
+msgstr "Mura tusa a shocraigh seachfhreastalaí, oscail an leid ordaithe mar riarthóir agus rith: netsh winhttp reset proxy"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"
+msgstr "Mura tusa a shocraigh seachfhreastalaí, cas as é: Socruithe, Líonra agus idirlíon, Seachfhreastalaí"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси: {0}"
+msgstr "Seachfhreastalaí: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Расширения браузера установлены принудительно"
+msgstr "Suiteáladh eisínteachtaí brabhsálaí go héigeantach"
+
+#: Checks/ProtectionChecks.cs
+msgid "Их нельзя удалить обычным способом. Так ставят расширения на работе, и так же делают рекламные вирусы"
+msgstr "Ní féidir iad a bhaint ar an ngnáthbhealach. Suiteálann fostóirí eisínteachtaí mar seo, agus déanann víris fógraíochta amhlaidh freisin"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, проверьте эти расширения в браузере"
+msgstr "Más leat féin an ríomhaire, seiceáil na heisínteachtaí seo sa bhrabhsálaí"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси нет, списки принудительных расширений пусты. Проверены Chrome, Edge, Яндекс Браузер и Brave"
+msgstr "Níl seachfhreastalaí ann, agus tá liostaí na n-eisínteachtaí a suiteáladh go héigeantach folamh. Seiceáladh Chrome, Edge, Yandex Browser agus Brave"
+
+#: Checks/RemoteChecks.cs
+msgid "Прямо сейчас к компьютеру подключены удалённо"
+msgstr "Tá duine éigin ceangailte leis an ríomhaire go cianda díreach anois"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый сеанс отключён, но не завершён"
+msgstr "Tá seisiún cianda dícheangailte, ach níl deireadh curtha leis"
+
+#: Checks/RemoteChecks.cs
+msgid "Открыт сеанс удалённого рабочего стола Windows под именем {0}"
+msgstr "Tá seisiún oscailte i Windows tríd an Deasc Chianda faoin ainm {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: неизвестен"
+msgstr "Ríomhaire: anaithnid"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: {0}"
+msgstr "Ríomhaire: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: никого"
+msgstr "Níl aon seisiún cianda Windows ann, agus níl aon duine ag an ríomhaire"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: {0}"
+msgstr "Níl aon seisiún cianda Windows ann, duine ag an ríomhaire: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: работает сейчас"
+msgstr "{0}: ag rith anois"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: запускается вместе с Windows"
+msgstr "{0}: tosaíonn sé in éineacht le Windows"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: установлена, но не запущена"
+msgstr "{0}: suiteáilte, ach níl sé ag rith"
+
+#: Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью. Такие программы часто ставят скрытно"
+msgstr "Ligeann sé do dhuine an scáileán a fheiceáil agus an luch a rialú. Is minic a shuiteáiltear ríomhchláir mar seo faoi rún"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы её не ставили и никого не просили подключиться, удалите её и смените пароли с другого устройства"
+msgstr "Mura tusa a shuiteáil é agus murar iarr tú ar aon duine ceangal, bain é agus athraigh do phasfhocail ó ghléas eile"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: время неизвестно"
+msgstr "Am tosaithe: anaithnid"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: {0}"
+msgstr "Am tosaithe: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Автозапуск: {0}"
+msgstr "Tosú uathoibríoch: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Установлена: {0}"
+msgstr "Suiteáilte: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Известных программ удалённого доступа нет. Проверено по списку: {0}"
+msgstr "Níl aon ríomhchlár cianrochtana aitheanta ann. Líon na ríomhchlár ar an liosta seiceála: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За экраном разрешено следить без спроса"
+msgstr "Tá sé ceadaithe faire ar an scáileán gan cead a iarraidh"
+
+#: Checks/RemoteChecks.cs
+msgid "Включено скрытое подключение к вашему сеансу с управлением мышью"
+msgstr "Tá ceangal folaithe le do sheisiún cumasaithe, agus is féidir an luch a rialú tríd"
+
+#: Checks/RemoteChecks.cs
+msgid "Включён скрытый просмотр вашего экрана"
+msgstr "Tá amharc folaithe ar do scáileán cumasaithe"
+
+#: Checks/RemoteChecks.cs
+msgid "На домашнем компьютере такой настройки быть не должно. На рабочем спросите системного администратора"
+msgstr "Níor cheart don socrú seo a bheith ar ríomhaire baile. Ar ríomhaire oibre, cuir ceist ar riarthóir an chórais"
+
+#: Checks/RemoteChecks.cs
+msgid "Параметр Shadow в {0}"
+msgstr "An luach Shadow, áit: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows включён"
+msgstr "Tá Deasc Chianda Windows casta air"
+
+#: Checks/RemoteChecks.cs
+msgid "К компьютеру можно подключиться по сети даже без пароля"
+msgstr "Is féidir ceangal leis an ríomhaire tríd an líonra fiú gan phasfhocal"
+
+#: Checks/RemoteChecks.cs
+msgid "Тот, кто знает пароль, может подключиться к компьютеру по сети. По умолчанию это выключено"
+msgstr "Is féidir le haon duine a bhfuil an pasfhocal aige ceangal leis an ríomhaire tríd an líonra. De réir réamhshocraithe, tá sé seo casta as"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы этим не пользуетесь, выключите: Параметры, Система, Удалённый рабочий стол"
+msgstr "Mura n-úsáideann tú é seo, cas as é: Socruithe, Córas, Deasc Chianda (Remote Desktop)"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows выключен"
+msgstr "Tá Deasc Chianda Windows casta as"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер ждёт подключений по {0}"
+msgstr "Tá an ríomhaire ag fanacht le ceangail tríd an tseirbhís {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} можно зайти на компьютер с другого устройства и выполнять команды"
+msgstr "Tríd an tseirbhís {0} is féidir teacht isteach sa ríomhaire ó ghléas eile agus orduithe a rith"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы это не настраивали, отключите соответствующую службу"
+msgstr "Mura tusa a chumraigh é seo, díchumasaigh an tseirbhís lena mbaineann sé"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: системная"
+msgstr "Ríomhchlár: de chuid an chórais"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: неизвестна"
+msgstr "Ríomhchlár: anaithnid"
+
+#: Checks/RemoteChecks.cs
+msgid "SSH, Telnet, VNC, Radmin и WinRM не принимают подключений из сети"
+msgstr "Ní ghlacann SSH, Telnet, VNC, Radmin ná WinRM le ceangail ón líonra"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из интернета"
+msgstr "Síniú isteach tríd an líonra, ón idirlíon"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из домашней сети"
+msgstr "Síniú isteach tríd an líonra, ón líonra baile"
+
+#: Checks/RemoteChecks.cs
+msgid "Обычно так открывают общие папки с другого устройства в той же сети"
+msgstr "De ghnáth is mar seo a osclaítear fillteáin chomhroinnte ó ghléas eile ar an líonra céanna"
+
+#: Checks/RemoteChecks.cs
+msgid "Проверьте, знакомо ли вам устройство с этим адресом"
+msgstr "Seiceáil an aithníonn tú an gléas a bhfuil an seoladh seo aige"
+
+#: Checks/RemoteChecks.cs
+msgid "Кто-то подбирает пароль по сети"
+msgstr "Tá duine éigin ag iarraidh an pasfhocal a thomhas tríd an líonra"
+
+#: Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Неудачные попытки войти по сети: {0}"
+msgstr "Iarrachtaí síniú isteach tríd an líonra ar theip orthu: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За 30 дней неудачных попыток входа: {0}"
+msgstr "Iarrachtaí síniú isteach ar theip orthu le 30 lá anuas: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Все они из вашей сети. Чаще всего это своё устройство, которое помнит старый пароль, но подбор пароля выглядит так же"
+msgstr "Is ó do líonra féin a tháinig siad go léir. An chuid is mó den am, is gléas de do chuid féin é a bhfuil seanphasfhocal i gcuimhne aige, ach bíonn an chuma chéanna ar dhuine ag iarraidh an pasfhocal a thomhas"
+
+#: Checks/RemoteChecks.cs
+msgid "Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль"
+msgstr "Cas an Deasc Chianda as mura bhfuil gá agat léi, agus socraigh pasfhocal fada"
+
+#: Checks/RemoteChecks.cs
+msgid "Последняя попытка: {0}"
+msgstr "An iarracht dheireanach: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} пытались подключиться, но доступ не получили"
+msgstr "Rinneadh iarracht ceangal tríd an ríomhchlár {0}, ach níor tugadh rochtain"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа сама ведёт журнал подключений. Ниже его последние строки: время и номер того, кто подключался"
+msgstr "Coinníonn an ríomhchlár a loga féin de na ceangail. Thíos tá na línte deireanacha: an t-am agus uimhir an té a cheangail"
+
+#: Checks/RemoteChecks.cs
+msgid "Сверьте даты с теми днями, когда вы сами просили помощи"
+msgstr "Cuir na dátaí i gcomparáid leis na laethanta ar iarr tú féin cabhair"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} подключались к этому компьютеру"
+msgstr "Rinneadh ceangal leis an ríomhaire seo tríd an ríomhchlár {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Никто не заходил на компьютер по сети"
+msgstr "Ní dheachaigh aon duine isteach sa ríomhaire tríd an líonra"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из интернета"
+msgstr "Chuaigh duine éigin isteach sa ríomhaire ón idirlíon tríd an Deasc Chianda"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из домашней сети"
+msgstr "Chuaigh duine éigin isteach sa ríomhaire ón líonra baile tríd an Deasc Chianda"
+
+#: Checks/RemoteChecks.cs
+msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
+msgstr "Le linn seisiúin mar seo bíonn duine eile ag féachaint ar an scáileán agus ag rialú an ríomhaire"
+
+#: Checks/RemoteChecks.cs
+msgid "Пользователь: {0}"
+msgstr "Úsáideoir: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Сколько раз за 30 дней: {0}"
+msgstr "Cé mhéad uair le 30 lá anuas: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Последний раз: {0}"
+msgstr "An uair dheireanach: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0} может двигать мышь за вас"
+msgstr "Is féidir le {0} an luch a bhogadh ar do shon"
+
+#: Checks/RemoteChecks.cs
+msgid "Вспомните, работала ли эта программа, когда вам показалось, что компьютером управляют"
+msgstr "Déan iarracht cuimhneamh an raibh an ríomhchlár seo ag rith nuair a cheap tú go raibh duine éigin ag rialú an ríomhaire"
+
+#: Checks/RemoteChecks.cs
+msgid "Программ, которые сами двигают мышь, не запущено"
+msgstr "Níl aon ríomhchlár a bhogann an luch uaidh féin ag rith"
+
+#: Checks/Secrets.cs
+msgid "команда не записана: не удалось проверить, есть ли в ней пароль"
+msgstr "níor taifeadadh an t-ordú: níorbh fhéidir a sheiceáil an bhfuil pasfhocal ann"
+
+#: Checks/Timeline.cs
+msgid "Компьютер включился"
+msgstr "Cuireadh an ríomhaire ar siúl"
+
+#: Checks/Timeline.cs
+msgid "Компьютер выключился"
+msgstr "Múchadh an ríomhaire"
+
+#: Checks/Timeline.cs
+msgid "Компьютер уснул"
+msgstr "Chuaigh an ríomhaire a chodladh"
+
+#: Checks/Timeline.cs
+msgid "Компьютер проснулся"
+msgstr "Dhúisigh an ríomhaire"
+
+#: Checks/Timeline.cs
+msgid "Что разбудило: {0}"
+msgstr "An rud a dhúisigh é: {0}"
+
+#: Checks/Timeline.cs
+msgid "В прошлый раз компьютер выключился аварийно"
+msgstr "Múchadh an ríomhaire gan choinne an uair dheireanach"
+
+#: Checks/Timeline.cs
+msgid "Пропало питание, система зависла или её выключили кнопкой"
+msgstr "Theip ar an leictreachas, reoigh an córas nó múchadh leis an gcnaipe é"
+
+#: Checks/Timeline.cs
+msgid "Вход в Windows: {0}"
+msgstr "Síniú isteach i Windows: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защита Windows в реальном времени включилась"
+msgstr "Casadh air cosaint fíor-ama Windows"
+
+#: Checks/Timeline.cs
+msgid "Очистили журнал Windows: {0}"
+msgstr "Glanadh loga Windows: {0}"
+
+#: Checks/Timeline.cs
+msgid "Кто: {0}"
+msgstr "Cé: {0}"
+
+#: Checks/Timeline.cs
+msgid "Выданы права администратора: {0}"
+msgstr "Tugadh cearta riarthóra: {0}"
+
+#: Checks/Timeline.cs
+msgid "Установлена служба или драйвер: {0}"
+msgstr "Suiteáladh seirbhís nó tiománaí: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход через удалённый рабочий стол: {0}"
+msgstr "Síniú isteach tríd an Deasc Chianda: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход по сети: {0}"
+msgstr "Síniú isteach tríd an líonra: {0}"
+
+#: Checks/Timeline.cs
+msgid "Адрес: {0}, раз: {1}"
+msgstr "Seoladh: {0}, cé mhéad uair: {1}"
+
+#: Checks/Timeline.cs
+msgid "Имена: {0}"
+msgstr "Ainmneacha: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защитник Windows нашёл угрозу: {0}"
+msgstr "D’aimsigh Microsoft Defender bagairt: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включалась камера: {0}"
+msgstr "Cuireadh an ceamara ar siúl: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включался микрофон: {0}"
+msgstr "Cuireadh an micreafón ar siúl: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}"
+msgstr "Ritheadh ríomhchlár: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}, раз: {1}"
+msgstr "Ritheadh ríomhchlár: {0}, cé mhéad uair: {1}"
+
+#: Checks/Timeline.cs
+msgid "{0}, без подписи издателя"
+msgstr "{0}, gan síniú foilsitheora"
+
+#: Checks/Timeline.cs
+msgid "Вас не было, экран был заблокирован"
+msgstr "Bhí tú as láthair, bhí an scáileán faoi ghlas"
+
+#: Checks/Timeline.cs Watch/WatchText.cs
+msgid "Вас не было за компьютером"
+msgstr "Ní raibh tú ag an ríomhaire"
+
+#: Checks/Traits.cs
+msgid "Работал майнер: {0}"
+msgstr "Bhí mianadóir ag rith: {0}"
+
+#: Checks/Traits.cs
+msgid "Похоже на переименованный майнер: {0}"
+msgstr "Cosúil le mianadóir athainmnithe: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускался троян: {0}"
+msgstr "Ritheadh capall Traíoch: {0}"
+
+#: Checks/Traits.cs
+msgid "Программа выдаёт себя за часть Windows: {0}"
+msgstr "Ligeann ríomhchlár air gur cuid de Windows é: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускалась подозрительная программа: {0}"
+msgstr "Ritheadh ríomhchlár amhrasach: {0}"
+
+#: Checks/Traits.cs
+msgid "Название или команда совпадают с известными программами для добычи криптовалюты"
+msgstr "Tá an t-ainm nó an t-ordú ag teacht le ríomhchláir mhianadóireachta criptea-airgeadra atá aitheanta"
+
+#: Checks/Traits.cs
+msgid "Подписи издателя нет, а внутри файла есть слова, по которым узнают майнеры: адреса пулов и способы добычи"
+msgstr "Níl síniú foilsitheora ann, agus tá focail sa chomhad a sceitheann ar mhianadóirí: seoltaí linnte agus modhanna mianadóireachta"
+
+#: Checks/Traits.cs
+msgid "Файл скрыт от глаз, не подписан и лежит там, куда программа может записаться без разрешения"
+msgstr "Tá an comhad i bhfolach, gan síniú, agus in áit ar féidir le ríomhchlár scríobh gan chead"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал наблюдения пока пуст или принадлежит другому пользователю"
+msgstr "Tá an loga faireacháin folamh fós nó is le húsáideoir eile é"
+
+#: Checks/WatchChecks.cs Ui/WatchState.cs
+msgid "Наблюдение выключено"
+msgstr "Níl an faireachán ar siúl"
+
+#: Checks/WatchChecks.cs
+msgid "Проверка видит только то, что работает сейчас. Майнер, который включается без вас, и короткое чужое подключение она может не застать"
+msgstr "Ní fheiceann seiceáil ach an rud atá ag rith anois. D’fhéadfadh mianadóir a thosaíonn agus tú as láthair, nó ceangal gairid ón taobh amuigh, dul i ngan fhios di"
+
+#: Checks/WatchChecks.cs
+msgid "Нажмите «Наблюдение» слева внизу и включите его на несколько дней, потом повторите проверку"
+msgstr "Brúigh “Faireachán” ag an mbun ar chlé, cuir ar siúl é ar feadh cúpla lá, ansin rith an tseiceáil arís"
+
+#: Checks/WatchChecks.cs
+msgid "всего раз: {0}"
+msgstr "cé mhéad uair san iomlán: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Замечено при наблюдении, похоже на обычную работу: {0}"
+msgstr "Tugadh faoi deara le linn an fhaireacháin, cosúil le gnáthobair: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Игры, раздачи и обслуживание Windows ведут себя так же. Просмотрите список: всё ли вам знакомо"
+msgstr "Bíonn cluichí, comhroinnt comhad agus cothabháil Windows mar an gcéanna. Féach tríd an liosta: an aithníonn tú gach rud ann"
+
+#: Checks/WatchChecks.cs
+msgid "Подробности есть в журнале наблюдения: кнопка «Наблюдение» слева внизу"
+msgstr "Tá na mionsonraí sa loga faireacháin: an cnaipe “Faireachán” ag an mbun ar chlé"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал за {0}: {1}"
+msgstr "Loga an lae {0}: {1}"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет"
+msgstr "Tá an faireachán ar siúl, ach níl aon iontráil nua sa loga"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет, последняя сделана {0}"
+msgstr "Tá an faireachán ar siúl, ach níl aon iontráil nua sa loga, an ceann deireanach: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Если вы включили его только что, повторите проверку через несколько минут"
+msgstr "Má tá tú díreach tar éis é a chur ar siúl, rith an tseiceáil arís i gceann cúpla nóiméad"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение шло всего {0}, для вывода этого мало"
+msgstr "Níor mhair an faireachán ach {0}, ní leor é sin le teacht ar chonclúid"
+
+#: Checks/WatchChecks.cs
+msgid "Подозрительного нет. Дней наблюдения: {0}, время: {1}"
+msgstr "Níl aon rud amhrasach ann. Laethanta faireacháin: {0}, am: {1}"
+
+#: Checks/WatchChecks.cs Ui/SettingsState.cs
+msgid "Сейчас наблюдение выключено"
+msgstr "Níl an faireachán ar siúl faoi láthair"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы без подписи из необычных мест"
+msgstr "Le linn an fhaireacháin ritheadh ríomhchláir gan síniú ó áiteanna neamhghnácha"
+
+#: Checks/WatchChecks.cs
+msgid "Без вас выходили в интернет программы без подписи"
+msgstr "Chuaigh ríomhchláir gan síniú ar líne agus tú as láthair"
+
+#: Checks/WatchChecks.cs
+msgid "Многие честные программы обходятся без подписи. Важно, знакомы ли они вам"
+msgstr "Bíonn go leor ríomhchlár macánta gan síniú. Is é is tábhachtaí an aithníonn tú iad"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы, чью подпись проверить не удалось"
+msgstr "Le linn an fhaireacháin ritheadh ríomhchláir nárbh fhéidir a síniú a sheiceáil"
+
+#: Checks/WatchChecks.cs
+msgid "Файл закрыт от чтения, уже стёрт или лежит на другом компьютере. Стирают за собой и установщики, и вирусы"
+msgstr "Ní féidir an comhad a léamh, tá sé scriosta cheana nó tá sé ar ríomhaire eile. Scriosann suiteálaithe agus víris araon iad féin"
+
+#: Checks/WatchChecks.cs
+msgid "Не удалось проверить подпись у программ из журнала: {0}"
+msgstr "Ríomhchláir sa loga nárbh fhéidir a síniú a sheiceáil: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении не видны команды запуска, программы закрылись слишком быстро или защищены Windows: {0}"
+msgstr "Níorbh fhéidir orduithe lainseála a fheiceáil le linn an fhaireacháin, dhún na ríomhchláir róthapa nó tá siad faoi chosaint ag Windows: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0}, последний раз {1}"
+msgstr "{0}, an uair dheireanach: {1}"
+
+#: Checks/WatchChecks.cs
+msgid "выходила в интернет без вас: {0}"
+msgstr "chuaigh sé ar líne agus tú as láthair: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0} ч {1} мин"
+msgstr "{0} u {1} nóim"
+
+#: Checks/WatchChecks.cs
+msgid "{0} мин"
+msgstr "{0} nóim"
+
+#: Collect/AdminFolder.cs
+msgid "папку {0} создал кто-то без прав администратора, запись отменена"
+msgstr "chruthaigh duine gan cearta riarthóra an fillteán {0}, níor scríobhadh aon rud"
+
+#: Collect/AdminFolder.cs
+msgid "не удалось закрыть папку {0} от посторонних: {1}"
+msgstr "níorbh fhéidir an fillteán {0} a dhúnadh ar dhaoine eile: {1}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к автозапуску другого вошедшего пользователя"
+msgstr "Níl rochtain ar thosú uathoibríoch úsáideora eile atá sínithe isteach"
+
+#: Collect/AutostartCollector.cs
+msgid "Не видно, что запускается у тех, кто сейчас не вошёл в Windows: {0}"
+msgstr "Ní féidir a fheiceáil cad a thosaíonn do na daoine nach bhfuil sínithe isteach i Windows anois: {0}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к папке автозапуска другого пользователя"
+msgstr "Níl rochtain ar fhillteán tosaithe úsáideora eile"
+
+#: Collect/AutostartCollector.cs
+msgid "Без прав администратора видны не все задания"
+msgstr "Gan cearta riarthóra, ní féidir na tascanna go léir a fheiceáil"
+
+#: Collect/AutostartCollector.cs
+msgid "Не прочитано заданий: {0}"
+msgstr "Tascanna nár léadh: {0}"
+
+#: Collect/ClosedPlaces.cs
+msgid "настройки другого вошедшего пользователя"
+msgstr "socruithe úsáideora eile atá sínithe isteach"
+
+#: Collect/ClosedPlaces.cs
+msgid "Windows не дала прочитать: {0}"
+msgstr "Níor cheadaigh Windows é seo a léamh: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список полной проверки мог подменить кто угодно, он не учитывается"
+msgstr "d’fhéadfadh duine ar bith liosta eile a chur in áit liosta na seiceála iomláine, ní chuirtear san áireamh é"
+
+#: Collect/HistoryStore.cs
+msgid "Один из двух списков для сравнения не прочитался: {0}"
+msgstr "Níorbh fhéidir ceann den dá liosta atá le cur i gcomparáid a léamh: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список с прошлой проверки испорчен, сравнение начнётся заново"
+msgstr "tá damáiste déanta do liosta na seiceála roimhe seo, tosóidh an chomparáid as an nua"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал сеансов Windows пуст или выключен"
+msgstr "Tá loga seisiún Windows folamh nó casta as"
+
+#: Collect/JournalCollector.cs
+msgid "Системный журнал Windows пуст или выключен"
+msgstr "Tá loga córais Windows folamh nó casta as"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал безопасности Windows пуст или выключен"
+msgstr "Tá loga slándála Windows folamh nó casta as"
+
+#: Collect/JournalCollector.cs Collect/RemoteCollector.cs
+msgid "Не прочитан журнал {0}: {1}"
+msgstr "Níor léadh an loga {0}: {1}"
+
+#: Collect/JournalCollector.cs
+msgid "Записей в журнале слишком много, просмотрено последних: {0}"
+msgstr "Tá an iomarca iontrálacha sa loga, breathnaíodh ar na cinn is déanaí: {0}"
+
+#: Collect/JournalCollector.cs
+msgid "Не прочитано записей журнала: {0}"
+msgstr "Iontrálacha loga nár léadh: {0}"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но сейчас не удалось проверить, прежний ли это файл"
+msgstr "Mharcáil tú é seo ar an {0} mar rud a aithníonn tú, ach níorbh fhéidir a sheiceáil anois an é an comhad céanna é"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор файл изменился"
+msgstr "Mharcáil tú é seo ar an {0} mar rud a aithníonn tú, ach athraíodh an comhad ó shin"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор запись изменилась"
+msgstr "Mharcáil tú é seo ar an {0} mar rud a aithníonn tú, ach athraíodh an iontráil ó shin"
+
+#: Collect/KnownStore.cs
+msgid "файл не прочитался, и узнать его в следующий раз будет нельзя. {0}"
+msgstr "níorbh fhéidir an comhad a léamh, agus ní bheifí in ann é a aithint an chéad uair eile. {0}"
+
+#: Collect/KnownStore.cs
+msgid "отметку поставили при полной проверке, снять её может только администратор"
+msgstr "cuireadh an marc seo leis le linn seiceála iomláine, ní féidir ach le riarthóir é a bhaint"
+
+#: Collect/KnownStore.cs
+msgid "отметки полной проверки мог подменить кто угодно, они не учитываются"
+msgstr "d’fhéadfadh duine ar bith marcanna eile a chur in áit mharcanna na seiceála iomláine, ní chuirtear san áireamh iad"
+
+#: Collect/KnownStore.cs
+msgid "список того, что вы отметили знакомым, испорчен. Отметьте пункты ещё раз"
+msgstr "tá damáiste déanta do liosta na nithe a mharcáil tú mar rudaí a aithníonn tú. Marcáil na míreanna arís"
+
+#: Collect/KnownStore.cs
+msgid "Файл лежит на другом компьютере, программа его не открывает"
+msgstr "Tá an comhad ar ríomhaire eile, ní osclaíonn PC Check é"
+
+#: Collect/LaunchCollector.cs
+msgid "меню и рабочий стол"
+msgstr "roghchlár agus deasc"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал совместимости"
+msgstr "loga comhoiriúnachta"
+
+#: Collect/LaunchCollector.cs
+msgid "список названий программ"
+msgstr "liosta ainmneacha ríomhchlár"
+
+#: Collect/LaunchCollector.cs
+msgid "Без прав администратора не видны фоновые запуски, только то, что открывали через рабочий стол и меню"
+msgstr "Gan cearta riarthóra, ní fheictear lainseálacha sa chúlra. Ní fheictear ach na rudaí a osclaíodh tríd an deasc agus tríd an roghchlár"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал фоновых запусков"
+msgstr "loga lainseálacha sa chúlra"
+
+#: Collect/LaunchCollector.cs
+msgid "папка Prefetch"
+msgstr "an fillteán Prefetch"
+
+#: Collect/LaunchCollector.cs
+msgid "Папку Prefetch прочитать не удалось"
+msgstr "Níorbh fhéidir an fillteán Prefetch a léamh"
+
+#: Collect/MemoryCollector.cs
+msgid "Windows не дала заглянуть внутрь: {0}"
+msgstr "Níor cheadaigh Windows féachaint laistigh: {0}"
+
+#: Collect/MemoryCollector.cs
+msgid "Без прав администратора не видно, что внутри у части программ. Таких программ: {0}"
+msgstr "Gan cearta riarthóra, ní féidir a fheiceáil cad atá laistigh de chuid de na ríomhchláir. Líon na ríomhchlár sin: {0}"
+
+#: Collect/OwnFolder.cs
+msgid "{0} ведёт в другое место, запись отменена"
+msgstr "{0}: treoraíonn sé chuig áit eile, níor scríobhadh aon rud"
+
+#: Collect/OwnFolder.cs
+msgid "{0} подменили во время записи, запись отменена"
+msgstr "{0}: cuireadh fillteán eile ina áit le linn an scríofa, níor scríobhadh aon rud"
+
+#: Collect/OwnProgram.cs Ui/AskWindow.xaml Ui/MainWindow.xaml
+msgid "Проверка ПК"
+msgstr "PC Check"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не показала, откуда запущены: {0}"
+msgstr "Níor thaispeáin Windows cad as ar ritheadh iad seo: {0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Не из общего списка, а рассмотреть Windows не дала: {0}. Чаще всего это уже закрытые программы"
+msgstr "Próisis nach bhfuil ar an liosta ginearálta agus nár cheadaigh Windows breathnú orthu: {0}. An chuid is mó den am, is ríomhchláir iad atá dúnta cheana"
+
+#: Collect/ProcessCollector.cs
+msgid "Раздел реестра: HKLM\\{0}"
+msgstr "Eochair chlárlainne: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Запись реестра: HKLM\\{0}"
+msgstr "Luach clárlainne: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не отдала данные о загрузке видеокарты"
+msgstr "Níor thug Windows sonraí faoi ualach an chárta grafaice"
+
+#: Collect/ProtectionCollector.cs
+msgid "Windows не назвала установленные антивирусы: {0}"
+msgstr "Níor thug Windows ainmneacha na gclár frithvíreas atá suiteáilte: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Защитник Windows не ответил: {0}"
+msgstr "Níor fhreagair Microsoft Defender: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Угроза {0}"
+msgstr "Bagairt {0}"
+
+#: Collect/ProtectionCollector.cs Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать файл: {0}"
+msgstr "Níorbh fhéidir an comhad a léamh: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Диспетчер задач"
+msgstr "Bainisteoir Tascanna"
+
+#: Collect/ProtectionCollector.cs
+msgid "Редактор реестра"
+msgstr "Eagarthóir na clárlainne"
+
+#: Collect/ProtectionCollector.cs
+msgid "Командная строка"
+msgstr "Leid ordaithe"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть"
+msgstr "líonra fearainn"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть (используется сейчас)"
+msgstr "líonra fearainn (in úsáid anois)"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть"
+msgstr "líonra príobháideach"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть (используется сейчас)"
+msgstr "líonra príobháideach (in úsáid anois)"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть"
+msgstr "líonra poiblí"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть (используется сейчас)"
+msgstr "líonra poiblí (in úsáid anois)"
+
+#: Collect/Scanner.cs
+msgid "Windows не ответила за отведённое время, секунд: {0}"
+msgstr "Níor fhreagair Windows san am a ceadaíodh, soicindí: {0}"
+
+#: Collect/Scanner.cs
+msgid "Ошибка чтения: {0}"
+msgstr "Earráid léimh: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть опасные признаки: {0}"
+msgstr "Tá comharthaí contúirte ann: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть что проверить: {0}"
+msgstr "Tá rud éigin le seiceáil: {0}"
+
+#: Model/ReportText.cs
+msgid "В проверенной части только знакомое вам"
+msgstr "Sa chuid a seiceáladh níl ann ach rudaí a aithníonn tú"
+
+#: Model/ReportText.cs
+msgid "Найдено только знакомое вам"
+msgstr "Níor aimsíodh ach rudaí a aithníonn tú"
+
+#: Model/ReportText.cs
+msgid "В проверенной части чисто"
+msgstr "Tá an chuid a seiceáladh glan"
+
+#: Model/ReportText.cs
+msgid "Следов взлома не найдено"
+msgstr "Níor aimsíodh aon rian de bhriseadh isteach"
+
+#: Model/ReportText.cs
+msgid "Отмечено вами как знакомое: {0}"
+msgstr "Marcáilte agat mar rudaí a aithníonn tú: {0}"
+
+#: Model/ReportText.cs
+msgid "Часть проверок неполная, они отмечены отдельно"
+msgstr "Tá cuid de na seiceálacha neamhiomlán, tá siad marcáilte ar leith"
+
+#: Model/ReportText.cs
+msgid "Так выглядят вирусы, майнеры и чужое управление. Начните с красных строк: в каждой написано, что делать"
+msgstr "Seo an chuma a bhíonn ar víris, ar mhianadóirí agus ar rialú ón taobh amuigh. Tosaigh leis na línte dearga: deir gach ceann acu cad atá le déanamh"
+
+#: Model/ReportText.cs
+msgid "Это ещё не взлом. Так бывает и у обычных программ, поэтому решает одно: знакомо ли вам то, что написано ниже"
+msgstr "Ní briseadh isteach é seo fós. Tarlaíonn sé le gnáthríomhchláir freisin, mar sin níl ach rud amháin a shocraíonn an scéal: an aithníonn tú a bhfuil scríofa thíos"
+
+#: Model/ReportText.cs
+msgid "Часть проверок пропущена, поэтому вывод неполный"
+msgstr "Fágadh cuid de na seiceálacha ar lár, mar sin níl an chonclúid iomlán"
+
+#: Model/ReportText.cs
+msgid "Явных признаков нет. Это не полная гарантия: хорошо спрятанный вирус может обмануть любую программу внутри Windows"
+msgstr "Níl aon chomhartha soiléir ann. Ní ráthaíocht iomlán é sin: is féidir le víreas atá ceilte go maith dallamullóg a chur ar aon ríomhchlár laistigh de Windows"
+
+#: Model/ReportText.cs
+msgid "Опасно"
+msgstr "Contúirt"
+
+#: Model/ReportText.cs
+msgid "Проверьте"
+msgstr "Seiceáil é seo"
+
+#: Model/ReportText.cs
+msgid "К сведению"
+msgstr "Mar eolas"
+
+#: Model/ReportText.cs
+msgid "Не проверено"
+msgstr "Gan seiceáil"
+
+#: Model/ReportText.cs
+msgid "Чисто"
+msgstr "Glan"
+
+#: Model/ReportText.cs
+msgid "Проверка ПК: отчёт"
+msgstr "PC Check: tuarascáil"
+
+#: Model/ReportText.cs
+msgid "Дата: {0}"
+msgstr "Dáta: {0}"
+
+#: Model/ReportText.cs
+msgid "Компьютер: {0}, пользователь: {1}"
+msgstr "Ríomhaire: {0}, úsáideoir: {1}"
+
+#: Model/ReportText.cs
+msgid "Система: {0}"
+msgstr "Córas: {0}"
+
+#: Model/ReportText.cs
+msgid "Права администратора: да"
+msgstr "Cearta riarthóra: tá"
+
+#: Model/ReportText.cs
+msgid "Права администратора: нет, часть проверок пропущена"
+msgstr "Cearta riarthóra: níl, fágadh cuid de na seiceálacha ar lár"
+
+#: Model/ReportText.cs
+msgid "Время проверки, секунд: {0}"
+msgstr "Am a thóg an tseiceáil, soicindí: {0}"
+
+#: Model/ReportText.cs
+msgid "Что делать: {0}"
+msgstr "Cad atá le déanamh: {0}"
+
+#: Model/ReportText.cs
+msgid "Вы отметили это знакомым: {0}"
+msgstr "Mharcáil tú é seo mar rud a aithníonn tú: {0}"
+
+#: Model/ReportText.cs
+msgid "ВСЕ ПРОВЕРКИ"
+msgstr "GACH SEICEÁIL"
+
+#: Model/ReportText.cs Watch/WatchText.cs
+msgid "Пробел: {0}"
+msgstr "Bearna: {0}"
+
+#: Model/StoredText.cs
+msgid "(без имени)"
+msgstr "(gan ainm)"
+
+#: Model/StoredText.cs
+msgid "HKLM (32-бит)\\{0}"
+msgstr "HKLM (32 giotán)\\{0}"
+
+#: Model/StoredText.cs
+msgid "Сценарий: {0}"
+msgstr "Script: {0}"
+
+#: Model/StoredText.cs
+msgid "Службы Windows: {0}"
+msgstr "Seirbhísí Windows: {0}"
+
+#: Model/StoredText.cs
+msgid "Яндекс Браузер: {0}"
+msgstr "Yandex Browser: {0}"
+
+#: Native/FilePlace.cs
+msgid "Windows не назвала место файла"
+msgstr "Níor dúirt Windows cá bhfuil an comhad"
+
+#: Native/SystemTables.cs
+msgid "Таблица соединений меняется быстрее, чем читается"
+msgstr "Athraíonn tábla na gceangal níos tapúla ná mar is féidir é a léamh"
+
+#: Native/SystemTables.cs
+msgid "имя неизвестно"
+msgstr "ainm anaithnid"
+
+#: Native/SystemTables.cs
+msgid "Windows не отдала список недавних адресов"
+msgstr "Níor thug Windows liosta na seoltaí is déanaí"
+
+#: Program.cs
+msgid "Программа остановилась из-за ошибки"
+msgstr "Stop an ríomhchlár mar gheall ar earráid"
+
+#: Program.cs
+msgid "Не удалось перенести записи прежней версии: {0}"
+msgstr "Níorbh fhéidir taifid an leagain roimhe seo a bhogadh: {0}"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве нет программы"
+msgstr "níl an ríomhchlár sa chartlann a íoslódáladh"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве другая программа или другая версия"
+msgstr "ríomhchlár eile nó leagan eile atá sa chartlann a íoslódáladh"
+
+#: Setup/Release.cs
+msgid "GitHub ответил непонятно"
+msgstr "thug GitHub freagra nárbh fhéidir a thuiscint"
+
+#: Setup/Release.cs
+msgid "в выпуске {0} нет файла {1}"
+msgstr "níl an comhad {1} san eisiúint {0}"
+
+#: Setup/Release.cs
+msgid "файл {0} лежит не там, где должен"
+msgstr "níl an comhad {0} san áit ar cheart dó a bheith"
+
+#: Setup/Release.cs
+msgid "у файла {0} странный размер"
+msgstr "tá méid aisteach ar an gcomhad {0}"
+
+#: Setup/Release.cs
+msgid "GitHub не прислал отпечаток файла {0}, без него обновление не проверить"
+msgstr "níor sheol GitHub méarlorg an chomhaid {0}, agus ní féidir an nuashonrú a sheiceáil gan é"
+
+#: Setup/Releases.cs
+msgid "на GitHub пока нет выпусков"
+msgstr "níl aon eisiúint ar GitHub fós"
+
+#: Setup/Releases.cs
+msgid "скачанный файл не совпал с выпуском на GitHub, обновление отменено"
+msgstr "níorbh ionann an comhad a íoslódáladh agus an eisiúint ar GitHub, cuireadh an nuashonrú ar ceal"
+
+#: Setup/Releases.cs
+msgid "GitHub отправил на чужой адрес: {0}"
+msgstr "rinne GitHub atreorú chuig seoladh nach leis: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub слишком много раз отправил на другой адрес"
+msgstr "rinne GitHub atreorú chuig seoladh eile an iomarca uaireanta"
+
+#: Setup/Releases.cs
+msgid "GitHub ответил кодом {0}"
+msgstr "d’fhreagair GitHub leis an gcód {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub прислал больше, чем обещал"
+msgstr "sheol GitHub níos mó ná mar a gheall sé"
+
+#: Setup/Releases.cs
+msgid "нет связи с GitHub: {0}"
+msgstr "níl aon cheangal le GitHub: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub не ответил за отведённое время, секунд: {0}"
+msgstr "níor fhreagair GitHub san am a ceadaíodh, soicindí: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Настройки и наблюдение изменить не удалось: {0}"
+msgstr "Níorbh fhéidir na socruithe agus an faireachán a athrú: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Это окно открыто от имени «{0}», а за компьютером «{1}». Откройте его обычным способом: права администратора Windows спросит сама"
+msgstr "Osclaíodh an fhuinneog seo in ainm an úsáideora “{0}”, ach is é an t-úsáideoir “{1}” atá ag an ríomhaire. Oscail ar an ngnáthbhealach í: iarrfaidh Windows féin cearta riarthóra"
+
+#: Setup/SetupWork.cs
+msgid "Программу уже устанавливает, обновляет или удаляет другое окно. Дождитесь его"
+msgstr "Tá an ríomhchlár á shuiteáil, á nuashonrú nó á bhaint cheana féin i bhfuinneog eile. Fan go dtí go mbeidh sé sin críochnaithe"
+
+#: Setup/SetupWork.cs
+msgid "Windows не дала права администратора"
+msgstr "Níor thug Windows cearta riarthóra"
+
+#: Setup/SetupWork.cs
+msgid "код ошибки {0}"
+msgstr "cód earráide {0}"
+
+#: Setup/Updater.cs Ui/UpdateState.cs
+msgid "Последняя версия уже стоит"
+msgstr "Tá an leagan is déanaí suiteáilte cheana"
+
+#: Ui/AskWindow.xaml
+msgid "Не сейчас"
+msgstr "Ní anois"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить компьютер и проверить его до запуска Windows?"
+msgstr "Ar mhaith leat an ríomhaire a atosú agus é a scanadh sula dtosaíonn Windows?"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить и проверить"
+msgstr "Atosaigh agus scan"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Автономная проверка Защитника смотрит компьютер, пока Windows ещё не запущена: спрятанный вирус в это время не работает. Компьютер перезагрузится почти сразу и будет занят около 15 минут."
+msgstr "Féachann scan as líne Microsoft Defender ar an ríomhaire sula mbíonn Windows ag rith: ní bhíonn víreas folaithe ag obair ag an am sin. Atosóidh an ríomhaire beagnach láithreach agus beidh sé gnóthach ar feadh thart ar 15 nóiméad."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Сохраните файлы и закройте программы. Если диск зашифрован BitLocker, Windows может спросить ключ восстановления: сначала проверьте, что он у вас есть."
+msgstr "Sábháil do chomhaid agus dún do chuid ríomhchlár. Má tá an diosca criptithe le BitLocker, d’fhéadfadh Windows an eochair aisghabhála a iarraidh: cinntigh ar dtús go bhfuil sí agat."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Что нашлось, будет написано в «Безопасности Windows»: «Защита от вирусов и угроз», «Журнал защиты»."
+msgstr "Feicfidh tú a bhfuarthas i “Slándáil Windows”: “Cosaint ar víris agus bagairtí”, “Stair chosanta”."
+
+#: Ui/MainWindow.xaml
+msgid "Подробности"
+msgstr "Mionsonraí"
+
+#: Ui/MainWindow.xaml
+msgid "Что делать:"
+msgstr "Cad atá le déanamh:"
+
+#: Ui/MainWindow.xaml
+msgid "Показать файл"
+msgstr "Taispeáin an comhad"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить на VirusTotal"
+msgstr "Seiceáil ar VirusTotal"
+
+#: Ui/MainWindow.xaml
+msgid "Откроется сайт в браузере. Уйдёт только отпечаток файла, не сам файл"
+msgstr "Osclófar suíomh gréasáin sa bhrabhsálaí. Ní sheolfar ach méarlorg an chomhaid, ní an comhad féin"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/WatchWindow.xaml
+msgid "Что было на компьютере"
+msgstr "Cad a tharla ar an ríomhaire"
+
+#: Ui/MainWindow.xaml Ui/SettingsWindow.xaml
+msgid "Настройки"
+msgstr "Socruithe"
+
+#: Ui/MainWindow.xaml
+msgid "Разделы проверки"
+msgstr "Rannóga na seiceála"
+
+#: Ui/MainWindow.xaml
+msgid "Обновить"
+msgstr "Nuashonraigh"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить без прав администратора"
+msgstr "Seiceáil gan cearta riarthóra"
+
+#: Ui/MainWindow.xaml Ui/WatchState.cs
+msgid "Остановить"
+msgstr "Stop"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить всё с правами администратора"
+msgstr "Seiceáil gach rud le cearta riarthóra"
+
+#: Ui/MainWindow.xaml
+msgid "Сохранить отчёт"
+msgstr "Sábháil an tuarascáil"
+
+#: Ui/MainWindow.xaml
+msgid "Безопасность Windows"
+msgstr "Slándáil Windows"
+
+#: Ui/MainWindow.xaml
+msgid "Здесь запускается полная проверка антивирусом"
+msgstr "Is anseo a thosaítear scan iomlán frithvíreas"
+
+#: Ui/MainWindow.xaml
+msgid "Автономная проверка"
+msgstr "Scan as líne"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Triail arís"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
+msgstr "Níor thug Windows cearta riarthóra. Is féidir seiceáil a dhéanamh gan iad, ach fágfar cuid de na seiceálacha ar lár"
+
+#: Ui/MainWindow.xaml.cs Ui/WatchState.cs
+msgid "Не удалось открыть программу"
+msgstr "Níorbh fhéidir an ríomhchlár a oscailt"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки: {0}"
+msgstr "Níorbh fhéidir na socruithe a léamh: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить список для следующего сравнения: {0}"
+msgstr "Níorbh fhéidir an liosta don chéad chomparáid eile a shábháil: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки"
+msgstr "Níorbh fhéidir na socruithe a léamh"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора, без них автономная проверка не начнётся"
+msgstr "Níor thug Windows cearta riarthóra, agus ní thosóidh an scan as líne gan iad"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Куда сохранить отчёт"
+msgstr "Cá sábhálfar an tuarascáil"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Текстовый файл"
+msgstr "Téacschomhad"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось сохранить отчёт"
+msgstr "Níorbh fhéidir an tuarascáil a shábháil"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось скопировать отчёт"
+msgstr "Níorbh fhéidir an tuarascáil a chóipeáil"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Файла уже нет на диске: {0}"
+msgstr "Níl an comhad ar an diosca a thuilleadh: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть папку"
+msgstr "Níorbh fhéidir an fillteán a oscailt"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть сайт VirusTotal"
+msgstr "Níorbh fhéidir suíomh VirusTotal a oscailt"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось снять отметку"
+msgstr "Níorbh fhéidir an marc a bhaint"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить отметку"
+msgstr "Níorbh fhéidir an marc a shábháil"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть {0}"
+msgstr "Níorbh fhéidir {0} a oscailt"
+
+#: Ui/PastState.cs Ui/PastWindow.xaml
+msgid "Без вас"
+msgstr "I d’éagmais"
+
+#: Ui/PastState.cs
+msgid "Всё"
+msgstr "Gach rud"
+
+#: Ui/PastState.cs
+msgid "За это время записей нет"
+msgstr "Níl aon iontráil ann don tréimhse seo"
+
+#: Ui/PastState.cs
+msgid "Здесь будет то, что началось, пока за компьютером никого не было. Это знает только наблюдение: пока оно выключено, список пуст"
+msgstr "Feicfear anseo rudaí a thosaigh nuair nach raibh aon duine ag an ríomhaire. Is ón bhfaireachán amháin a thagann an t-eolas seo: fad nach bhfuil sé ar siúl, beidh an liosta folamh"
+
+#: Ui/PastState.cs
+msgid "Странное"
+msgstr "Rudaí aisteacha"
+
+#: Ui/PastState.cs
+msgid "Ничего странного за это время не записано"
+msgstr "Níor taifeadadh aon rud aisteach le linn na tréimhse seo"
+
+#: Ui/PastState.cs
+msgid "Журналы Windows, следы запусков и записи наблюдения, дней: {0}"
+msgstr "Logaí Windows, rianta lainseálacha agus taifid faireacháin, laethanta: {0}"
+
+#: Ui/PastState.cs
+msgid "Входы по сети и новые учётные записи Windows показывает только администратору: они появятся здесь после полной проверки"
+msgstr "Ní thaispeánann Windows síniú isteach tríd an líonra ná cuntais nua ach do riarthóir: feicfidh tú anseo iad tar éis seiceála iomláine"
+
+#: Ui/PastState.cs
+msgid "Прочитано не всё: {0}"
+msgstr "Níor léadh gach rud: {0}"
+
+#: Ui/PastState.cs
+msgid "Историю прочитать не удалось: {0}"
+msgstr "Níorbh fhéidir an stair a léamh: {0}"
+
+#: Ui/PastState.cs
+msgid "Сегодня"
+msgstr "Inniu"
+
+#: Ui/PastState.cs
+msgid "Вчера"
+msgstr "Inné"
+
+#: Ui/PastWindow.xaml
+msgid "Какие события показать"
+msgstr "Cé na himeachtaí atá le taispeáint"
+
+#: Ui/PastWindow.xaml
+msgid "Показывать обычные запуски программ"
+msgstr "Taispeáin gnáthlainseálacha ríomhchlár"
+
+#: Ui/PastWindow.xaml Watch/WatchText.cs
+msgid "События"
+msgstr "Imeachtaí"
+
+#: Ui/PastWindow.xaml
+msgid "Читаю журналы Windows, это несколько секунд"
+msgstr "Logaí Windows á léamh, tógfaidh sé cúpla soicind"
+
+#: Ui/Screen.cs
+msgid "{0}, требуют внимания: {1}"
+msgstr "{0}, aire de dhíth: {1}"
+
+#: Ui/Screen.cs
+msgid "Снова предупреждать"
+msgstr "Tabhair rabhadh dom arís"
+
+#: Ui/Screen.cs
+msgid "Я это знаю"
+msgstr "Aithním é seo"
+
+#: Ui/Screen.cs
+msgid "Пункт вернётся в «Требует внимания»"
+msgstr "Fillfidh an mhír ar “Aire de dhíth”"
+
+#: Ui/Screen.cs
+msgid "Пункт уйдёт из «Требует внимания». Если файл или запись изменится, предупреждение вернётся"
+msgstr "Fágfaidh an mhír “Aire de dhíth”. Má athraíonn an comhad nó an iontráil, tiocfaidh an rabhadh ar ais"
+
+#: Ui/Screen.cs
+msgid "Вы отметили это знакомым {0}. Если файл или запись изменится, предупреждение вернётся"
+msgstr "Mharcáil tú é seo ar an {0} mar rud a aithníonn tú. Má athraíonn an comhad nó an iontráil, tiocfaidh an rabhadh ar ais"
+
+#: Ui/Screen.cs
+msgid "Снять отметку можно после проверки с правами администратора"
+msgstr "Is féidir an marc a bhaint tar éis seiceála le cearta riarthóra"
+
+#: Ui/Screen.cs
+msgid "Сайт открылся в браузере. Вверху страницы видно, сколько антивирусов считают файл опасным. «Item not found» значит, что этот файл там ещё не проверяли: это не «вирус» и не «чисто», решает, знаком ли он вам"
+msgstr "Tá an suíomh oscailte sa bhrabhsálaí. Ag barr an leathanaigh feictear cé mhéad clár frithvíreas a mheasann go bhfuil an comhad contúirteach. Ciallaíonn “Item not found” nár seiceáladh an comhad seo ansin fós: ní hionann é sin agus “víreas” ná “glan”, is é is tábhachtaí an aithníonn tú é"
+
+#: Ui/Screen.cs
+msgid "Не удалось посмотреть: {0}"
+msgstr "Níorbh fhéidir breathnú air: {0}"
+
+#: Ui/Screen.cs
+msgid "Требует внимания"
+msgstr "Aire de dhíth"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой. Если отчёт нужен, сначала сохраните его"
+msgstr "Dúnfar an ríomhchlár agus osclófar an leagan nua. Má tá an tuarascáil uait, sábháil ar dtús í"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой"
+msgstr "Dúnfar an ríomhchlár agus osclófar an leagan nua"
+
+#: Ui/Screen.cs
+msgid "Начать проверку"
+msgstr "Tosaigh seiceáil"
+
+#: Ui/Screen.cs
+msgid "Начать полную проверку"
+msgstr "Tosaigh seiceáil iomlán"
+
+#: Ui/Screen.cs
+msgid "Скопировано"
+msgstr "Cóipeáilte"
+
+#: Ui/Screen.cs
+msgid "Скопировать"
+msgstr "Cóipeáil"
+
+#: Ui/Screen.cs
+msgid "Проверим, нет ли чужого доступа и майнеров"
+msgstr "Féachaimis an bhfuil rochtain ón taobh amuigh nó mianadóirí ann"
+
+#: Ui/Screen.cs
+msgid "Идёт проверка"
+msgstr "Seiceáil ar siúl"
+
+#: Ui/Screen.cs
+msgid "Каждая клетка ниже: одна проверка. Обычно все вместе занимают меньше минуты"
+msgstr "Is ionann gach cearnóg thíos agus seiceáil amháin. De ghnáth tógann siad go léir le chéile níos lú ná nóiméad"
+
+#: Ui/Screen.cs
+msgid "Готово {0} из {1}. Компьютером можно пользоваться, но лучше ничего тяжёлого не запускать"
+msgstr "Déanta: {0} as {1}. Is féidir leat an ríomhaire a úsáid, ach is fearr gan aon rud trom a rith"
+
+#: Ui/Screen.cs
+msgid "Программа только смотрит: ничего не удаляет и не меняет настройки без вашей просьбы. Сведения о компьютере она никуда не отправляет, в интернет выходит только узнать о новой версии, и это можно выключить в настройках. Если что-то найдётся, она объяснит, что это и что делать."
+msgstr "Ní dhéanann an ríomhchlár ach féachaint: ní scriosann sé aon rud agus ní athraíonn sé socruithe mura n-iarrann tú air. Ní sheolann sé eolas faoin ríomhaire áit ar bith, ní théann sé ar líne ach chun a fháil amach an bhfuil leagan nua ann, agus is féidir é sin a chasadh as sna socruithe. Má aimsíonn sé rud éigin, míneoidh sé cad é féin agus cad atá le déanamh."
+
+#: Ui/Screen.cs
+msgid "Все файлы подряд она не проверяет, это делает антивирус. Здесь видно, кто управляет компьютером, что запущено, что прячется или уже закрылось, что запускается само и что отключено в защите. У себя программа запоминает список автозапуска, программ и учётных записей, чтобы в следующий раз показать новое."
+msgstr "Ní sheiceálann sé gach comhad, sin obair an chláir fhrithvíreas. Anseo feicfidh tú cé atá ag rialú an ríomhaire, cad atá ag rith, cad atá i bhfolach nó dúnta cheana, cad a thosaíonn uaidh féin agus cad atá casta as sa chosaint. Coinníonn an ríomhchlár a liosta féin den tosú uathoibríoch, de na ríomhchláir agus de na cuntais, chun na rudaí nua a thaispeáint an chéad uair eile."
+
+#: Ui/Screen.cs
+msgid "Майнер может включаться, только когда вас нет, а чужое подключение длится минуты. Для этого есть «Наблюдение» слева внизу: включите его, и о подозрительном программа сообщит сразу."
+msgstr "D’fhéadfadh mianadóir gan tosú ach nuair a bhíonn tú as láthair, agus ní mhaireann ceangal ón taobh amuigh ach cúpla nóiméad. Sin an fáth a bhfuil “Faireachán” ann, ag an mbun ar chlé: cuir ar siúl é, agus inseoidh an ríomhchlár duit láithreach faoi aon rud amhrasach."
+
+#: Ui/Screen.cs
+msgid "Для полной проверки Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи. Без прав администратора часть проверок будет пропущена, об этом будет написано."
+msgstr "Le haghaidh seiceála iomláine, iarrfaidh Windows cead agus déarfaidh sé go bhfuil an foilsitheoir anaithnid: níl síniú digiteach íoctha ag an ríomhchlár. Gan cearta riarthóra, fágfar cuid de na seiceálacha ar lár, agus cuirfear é sin in iúl duit."
+
+#: Ui/Screen.cs
+msgid "В отчёте есть имена программ и папок. Показывайте его только тем, кому доверяете"
+msgstr "Tá ainmneacha ríomhchlár agus fillteán sa tuarascáil. Ná taispeáin í ach do dhaoine a bhfuil muinín agat astu"
+
+#: Ui/Screen.cs
+msgid "Права администратора есть"
+msgstr "Ag rith le cearta riarthóra"
+
+#: Ui/Screen.cs
+msgid "Запущена без прав администратора"
+msgstr "Ag rith gan cearta riarthóra"
+
+#: Ui/Screen.cs
+msgid "Неизвестно"
+msgstr "Anaithnid"
+
+#: Ui/Screen.cs
+msgid "Включено"
+msgstr "Ar siúl"
+
+#: Ui/Screen.cs
+msgid "Выключено"
+msgstr "Casta as"
+
+#: Ui/Screen.cs
+msgid "Защитник проверит компьютер до запуска Windows. Понадобится перезагрузка, перед ней программа спросит"
+msgstr "Scanfaidh Microsoft Defender an ríomhaire sula dtosaíonn Windows. Beidh atosú de dhíth, agus cuirfidh an ríomhchlár ceist ort roimhe sin"
+
+#: Ui/Screen.cs
+msgid "Защитник Windows выключен или его заменяет другой антивирус"
+msgstr "Tá Microsoft Defender casta as nó tá clár frithvíreas eile ina áit"
+
+#: Ui/Screen.cs
+msgid "Защитник согласился на автономную проверку. Компьютер сейчас перезагрузится"
+msgstr "Ghlac Microsoft Defender leis an iarratas ar scan as líne. Atosóidh an ríomhaire anois"
+
+#: Ui/Screen.cs
+msgid "Защитник не начал автономную проверку, код {0}. Так бывает, когда работает другой антивирус или отключена среда восстановления Windows. Попробуйте начать её сами: «Безопасность Windows», «Защита от вирусов и угроз», «Параметры сканирования»"
+msgstr "Níor thosaigh Microsoft Defender an scan as líne, cód {0}. Tarlaíonn sé seo nuair a bhíonn clár frithvíreas eile ag obair nó nuair a bhíonn timpeallacht aisghabhála Windows casta as. Bain triail as é a thosú tú féin: “Slándáil Windows”, “Cosaint ar víris agus bagairtí”, “Roghanna scanta”"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: ничего опасного и подозрительного не нашлось. Подробности по каждой проверке есть в разделах слева"
+msgstr "Níl aon rud anseo: níor aimsíodh aon rud contúirteach ná amhrasach. Tá mionsonraí gach seiceála sna rannóga ar chlé"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: всё, что нашлось, вы отметили знакомым. Снять отметку можно в разделах слева"
+msgstr "Níl aon rud anseo: mharcáil tú gach rud a aimsíodh mar rud a aithníonn tú. Is féidir an marc a bhaint sna rannóga ar chlé"
+
+#: Ui/Screen.cs
+msgid "То, что вы отметили знакомым, осталось в разделах слева. Там отметку можно снять"
+msgstr "Tá na rudaí a mharcáil tú mar rudaí a aithníonn tú sna rannóga ar chlé fós. Is féidir an marc a bhaint ansin"
+
+#: Ui/SettingsState.cs
+msgid "Открываю заново"
+msgstr "Á oscailt arís"
+
+#: Ui/SettingsState.cs
+msgid "Открыть заново"
+msgstr "Oscail arís"
+
+#: Ui/SettingsState.cs
+msgid "Чтобы сменить язык, программа откроется заново."
+msgstr "Chun an teanga a athrú, osclófar an ríomhchlár arís."
+
+#: Ui/SettingsState.cs
+msgid "Результаты этой проверки закроются: если они нужны, сначала сохраните отчёт."
+msgstr "Dúnfar torthaí na seiceála seo: má tá siad uait, sábháil an tuarascáil ar dtús."
+
+#: Ui/SettingsState.cs
+msgid "Программа спросит у GitHub номер последней версии. Сведения о компьютере она не передаёт"
+msgstr "Iarrfaidh an ríomhchlár uimhir an leagain is déanaí ar GitHub. Ní sheolann sé eolas faoin ríomhaire"
+
+#: Ui/SettingsState.cs Ui/SetupState.cs
+msgid "Версия {0}"
+msgstr "Leagan {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сохранить настройку: {0}"
+msgstr "Níorbh fhéidir an socrú a shábháil: {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сменить язык: {0}"
+msgstr "Níorbh fhéidir an teanga a athrú: {0}"
+
+#: Ui/SettingsWindow.xaml
+msgid "Язык"
+msgstr "Teanga"
+
+#: Ui/SettingsWindow.xaml
+msgid "Узнавать о новых версиях"
+msgstr "Faigh amach faoi leaganacha nua"
+
+#: Ui/SettingsWindow.xaml
+msgid "Проверить сейчас"
+msgstr "Seiceáil anois"
+
+#: Ui/SetupState.cs
+msgid "Выберите язык"
+msgstr "Roghnaigh teanga"
+
+#: Ui/SetupState.cs
+msgid "Удалить программу?"
+msgstr "Ar mhaith leat an ríomhchlár a bhaint?"
+
+#: Ui/SetupState.cs
+msgid "Устанавливаю"
+msgstr "Á shuiteáil"
+
+#: Ui/SetupState.cs
+msgid "Обновляю"
+msgstr "Á nuashonrú"
+
+#: Ui/SetupState.cs
+msgid "Удаляю"
+msgstr "Á bhaint"
+
+#: Ui/SetupState.cs
+msgid "Программа установлена"
+msgstr "Tá an ríomhchlár suiteáilte"
+
+#: Ui/SetupState.cs
+msgid "Программа обновлена"
+msgstr "Tá an ríomhchlár nuashonraithe"
+
+#: Ui/SetupState.cs
+msgid "Программа удалена"
+msgstr "Tá an ríomhchlár bainte"
+
+#: Ui/SetupState.cs
+msgid "Установить не получилось"
+msgstr "Theip ar an tsuiteáil"
+
+#: Ui/SetupState.cs
+msgid "Обновить не получилось"
+msgstr "Theip ar an nuashonrú"
+
+#: Ui/SetupState.cs
+msgid "Удалить не получилось"
+msgstr "Níorbh fhéidir an ríomhchlár a bhaint"
+
+#: Ui/SetupState.cs
+msgid "С компьютера уйдут программа, ярлыки и наблюдение"
+msgstr "Bainfear an ríomhchlár, na haicearraí agus an faireachán den ríomhaire"
+
+#: Ui/SetupState.cs
+msgid "Эта версия уже стоит, она будет установлена заново"
+msgstr "Tá an leagan seo suiteáilte cheana, suiteálfar arís é"
+
+#: Ui/SetupState.cs
+msgid "Сейчас стоит версия {0}, вместо неё будет {1}"
+msgstr "Leagan {0} atá ann anois, cuirfear leagan {1} ina áit"
+
+#: Ui/SetupState.cs
+msgid "Это займёт несколько секунд"
+msgstr "Tógfaidh sé seo cúpla soicind"
+
+#: Ui/SetupState.cs
+msgid "Спрашиваю у GitHub последнюю версию"
+msgstr "An leagan is déanaí á iarraidh ar GitHub"
+
+#: Ui/SetupState.cs
+msgid "Скачано {0:P0}"
+msgstr "Íoslódáilte: {0:P0}"
+
+#: Ui/SetupState.cs
+msgid "Она есть в меню «Пуск». Что она проверит:"
+msgstr "Tá sé sa roghchlár “Tosaigh”. Cad a sheiceálfaidh sé:"
+
+#: Ui/SetupState.cs
+msgid "Наблюдать за компьютером"
+msgstr "Déan faireachán ar an ríomhaire"
+
+#: Ui/SetupState.cs
+msgid "Значок у часов включается вместе с Windows и предупреждает о майнере или чужом входе"
+msgstr "Tosaíonn deilbhín in aice leis an gclog in éineacht le Windows, agus tugann sé rabhadh duit faoi mhianadóir nó má thagann duine eile isteach sa ríomhaire"
+
+#: Ui/SetupState.cs
+msgid "Ярлык на рабочем столе"
+msgstr "Aicearra ar an deasc"
+
+#: Ui/SetupState.cs
+msgid "Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи"
+msgstr "Iarrfaidh Windows cead agus déarfaidh sé go bhfuil an foilsitheoir anaithnid: níl síniú digiteach íoctha ag an ríomhchlár"
+
+#: Ui/SetupState.cs
+msgid "Удалить и записи программы"
+msgstr "Bain taifid an ríomhchláir freisin"
+
+#: Ui/SetupState.cs
+msgid "Журнал наблюдения, отметки «Я это знаю» и настройки"
+msgstr "An loga faireacháin, na marcanna “Aithním é seo” agus na socruithe"
+
+#: Ui/SetupState.cs
+msgid "Установить"
+msgstr "Suiteáil"
+
+#: Ui/SetupState.cs
+msgid "Удалить"
+msgstr "Bain"
+
+#: Ui/SetupState.cs
+msgid "Открыть"
+msgstr "Oscail"
+
+#: Ui/SetupState.cs
+msgid "Отмена"
+msgstr "Cealaigh"
+
+#: Ui/SetupState.cs
+msgid "Закрыть"
+msgstr "Dún"
+
+#: Ui/SetupState.cs
+msgid "Вы отменили обновление, программа осталась прежней"
+msgstr "Chealaigh tú an nuashonrú, níor athraíodh an ríomhchlár"
+
+#: Ui/UpdateState.cs
+msgid "Вышла версия {0}"
+msgstr "Tá leagan {0} ar fáil"
+
+#: Ui/UpdateState.cs
+msgid "Спрашиваю у GitHub"
+msgstr "Ag fiafraí de GitHub"
+
+#: Ui/UpdateState.cs
+msgid "Узнать о новой версии не удалось: {0}"
+msgstr "Níorbh fhéidir a fháil amach an bhfuil leagan nua ann: {0}"
+
+#: Ui/UpdateState.cs
+msgid "Обновление не началось: {0}"
+msgstr "Níor thosaigh an nuashonrú: {0}"
+
+#: Ui/WatchState.cs
+msgid "Наблюдение включено"
+msgstr "Tá an faireachán ar siúl"
+
+#: Ui/WatchState.cs
+msgid "Проверка видит только то, что происходит сейчас. Наблюдение помнит и то, что было без вас"
+msgstr "Ní fheiceann seiceáil ach an rud atá ag tarlú anois. Cuimhníonn an faireachán freisin ar an méid a tharla agus tú as láthair"
+
+#: Ui/WatchState.cs
+msgid "Последняя запись сделана в {0}. Если за несколько минут не появится новая, остановите наблюдение и включите снова"
+msgstr "Rinneadh an iontráil dheireanach ag {0}. Mura bhfeictear ceann nua i gceann cúpla nóiméad, stop an faireachán agus cuir ar siúl arís é"
+
+#: Ui/WatchState.cs
+msgid "Первые записи появятся через минуту. Если их нет дольше пяти минут, журнал не записывается: остановите наблюдение и включите снова"
+msgstr "Feicfidh tú na chéad iontrálacha i gceann nóiméid. Mura mbíonn aon cheann ann tar éis níos mó ná cúig nóiméad, níl an loga á scríobh: stop an faireachán agus cuir ar siúl arís é"
+
+#: Ui/WatchState.cs
+msgid "Сегодня записано {0}, программ замечено: {1}"
+msgstr "Taifeadta inniu: {0}, ríomhchláir a tugadh faoi deara: {1}"
+
+#: Ui/WatchState.cs
+msgid "Ничего странного"
+msgstr "Níl aon rud aisteach ann"
+
+#: Ui/WatchState.cs
+msgid "Программа сидит у часов и записывает, что запускалось, что выходило в интернет и что нагружало компьютер, пока вас не было. Сообщает только о подозрительном: о майнере, чужом подключении, выключенной защите."
+msgstr "Fanann an ríomhchlár in aice leis an gclog agus taifeadann sé cad a ritheadh, cad a chuaigh ar líne agus cad a chuir ualach ar an ríomhaire fad a bhí tú as láthair. Ní chuireann sé in iúl duit ach rudaí amhrasacha: mianadóir, ceangal ón taobh amuigh, cosaint a casadh as."
+
+#: Ui/WatchState.cs
+msgid "Журнал хранится только на этом компьютере, дней: {0}. Пароли в командах программа старается скрыть."
+msgstr "Ní choinnítear an loga ach ar an ríomhaire seo, laethanta: {0}. Déanann an ríomhchlár iarracht pasfhocail in orduithe a cheilt."
+
+#: Ui/WatchState.cs
+msgid "Если значка у часов не видно, он спрятан под стрелкой."
+msgstr "Mura bhfeiceann tú an deilbhín in aice leis an gclog, tá sé i bhfolach faoin tsaighead."
+
+#: Ui/WatchState.cs
+msgid "После перезагрузки наблюдение включится само"
+msgstr "Tosóidh an faireachán uaidh féin tar éis atosaithe"
+
+#: Ui/WatchState.cs
+msgid "Без этой отметки после перезагрузки наблюдение придётся включать снова"
+msgstr "Gan an tic seo, beidh ort an faireachán a chur ar siúl arís tar éis atosaithe"
+
+#: Ui/WatchState.cs
+msgid "Сегодня в журнале есть пробелы: {0}"
+msgstr "Tá bearnaí i loga an lae inniu: {0}"
+
+#: Ui/WatchState.cs
+msgid "Включается"
+msgstr "Á chur ar siúl"
+
+#: Ui/WatchState.cs
+msgid "Включить наблюдение"
+msgstr "Cuir an faireachán ar siúl"
+
+#: Ui/WatchState.cs
+msgid "Останавливается"
+msgstr "Á stopadh"
+
+#: Ui/WatchState.cs
+msgid "Не удалось узнать, работает ли наблюдение"
+msgstr "Níorbh fhéidir a fháil amach an bhfuil an faireachán ag obair"
+
+#: Ui/WatchState.cs
+msgid "Не удалось включить наблюдение"
+msgstr "Níorbh fhéidir an faireachán a chur ar siúl"
+
+#: Ui/WatchState.cs
+msgid "Не удалось остановить наблюдение"
+msgstr "Níorbh fhéidir an faireachán a stopadh"
+
+#: Ui/WatchState.cs
+msgid "Не удалось изменить автозапуск"
+msgstr "Níorbh fhéidir an tosú uathoibríoch a athrú"
+
+#: Ui/WatchState.cs
+msgid "Не удалось открыть журнал"
+msgstr "Níorbh fhéidir an loga a oscailt"
+
+#: Ui/WatchTray.cs
+msgid "Проверка ПК: идёт наблюдение"
+msgstr "PC Check: faireachán ar siúl"
+
+#: Ui/WatchTray.cs
+msgid "Наблюдение остановилось из-за ошибки"
+msgstr "Stop an faireachán mar gheall ar earráid"
+
+#: Ui/WatchWindow.xaml Watch/WatchNews.cs
+msgid "Странное за сегодня"
+msgstr "Rudaí aisteacha inniu"
+
+#: Ui/WatchWindow.xaml
+msgid "Проверить компьютер"
+msgstr "Seiceáil an ríomhaire"
+
+#: Ui/WatchWindow.xaml
+msgid "Открыть журнал"
+msgstr "Oscail an loga"
+
+#: Ui/WatchWindow.xaml
+msgid "Включать вместе с Windows"
+msgstr "Tosaigh in éineacht le Windows"
+
+#: Watch/WatchControl.cs
+msgid "Программа сейчас работает от имени «{0}», а за компьютером «{1}». Откройте её обычным способом, без прав администратора, и управляйте наблюдением оттуда"
+msgstr "Tá an ríomhchlár ag rith anois in ainm an úsáideora “{0}”, ach is é an t-úsáideoir “{1}” atá ag an ríomhaire. Oscail ar an ngnáthbhealach é, gan cearta riarthóra, agus rialaigh an faireachán as sin"
+
+#: Watch/WatchControl.cs
+msgid "Программа открыта с флешки или из сети: пропадёт этот диск, оборвётся и наблюдение. Скопируйте её на диск компьютера и откройте оттуда"
+msgstr "Osclaíodh an ríomhchlár ó mhéaróg USB nó ón líonra: má imíonn an tiomántán sin, stopfaidh an faireachán freisin. Cóipeáil an ríomhchlár chuig diosca an ríomhaire agus oscail ansin é"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не ответило за отведённое время, секунд: {0}"
+msgstr "níor fhreagair an faireachán san am a ceadaíodh, soicindí: {0}"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не закрылось за отведённое время, секунд: {0}"
+msgstr "níor dhún an faireachán san am a ceadaíodh, soicindí: {0}"
+
+#: Watch/WatchControl.cs
+msgid "рабочий стол Windows не отвечает"
+msgstr "níl deasc Windows ag freagairt"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал наблюдения не записывается"
+msgstr "Níl an loga faireacháin á scríobh"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал за {0} пока не записан"
+msgstr "Níor scríobhadh loga an lae {0} fós"
+
+#: Watch/WatchJournal.cs
+msgid "Старые записи остались на диске"
+msgstr "Tá seaniontrálacha fós ar an diosca"
+
+#: Watch/WatchRecorder.cs
+msgid "{0}, компьютер {1}"
+msgstr "{0}, ríomhaire {1}"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много разных программ, записаны только первые: {0}"
+msgstr "Tá an iomarca ríomhchlár éagsúil ann, níor taifeadadh ach na cinn tosaigh: {0}"
+
+#: Watch/WatchRecorder.cs
+msgid "и другие, они не записаны"
+msgstr "agus cinn eile, níor taifeadadh iad"
+
+#: Watch/WatchRecorder.cs
+msgid "Windows не отдаёт загрузку видеокарты"
+msgstr "Ní thugann Windows sonraí faoi ualach an chárta grafaice"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много однотипных событий за день, записаны только первые: {0}"
+msgstr "Bhí an iomarca imeachtaí den chineál céanna in aon lá amháin, níor taifeadadh ach na cinn tosaigh: {0}"
+
+#: Watch/WatchStore.cs
+msgid "прежняя запись этого дня отложена в файл «{0}»"
+msgstr "cuireadh seantaifead an lae seo i leataobh sa chomhad “{0}”"
+
+#: Watch/WatchStore.cs
+msgid "Проверка идёт от имени «{0}», поэтому журнал наблюдения пользователя «{1}» отсюда не виден. Повторите проверку без прав администратора"
+msgstr "Tá an tseiceáil ag rith in ainm an úsáideora “{0}”, mar sin ní féidir loga faireacháin an úsáideora “{1}” a fheiceáil as seo. Rith an tseiceáil arís gan cearta riarthóra"
+
+#: Watch/WatchStore.cs
+msgid "Старые записи наблюдения остались на диске: {0}"
+msgstr "Tá seantaifid faireacháin fós ar an diosca: {0}"
+
+#: Watch/WatchStore.cs
+msgid "не удаляется старый журнал «{0}»"
+msgstr "ní féidir an seanloga “{0}” a scriosadh"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала не открылся"
+msgstr "níorbh fhéidir comhad an loga a oscailt"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала испорчен"
+msgstr "tá damáiste déanta do chomhad an loga"
+
+#: Watch/WatchText.cs
+msgid "Проверка ПК: журнал наблюдения"
+msgstr "PC Check: loga faireacháin"
+
+#: Watch/WatchText.cs
+msgid "Записан {0}. Хранится только на этом компьютере, дни старше {1} удаляются сами"
+msgstr "Taifeadta ar an {0}. Ní choinnítear é ach ar an ríomhaire seo, scriostar go huathoibríoch laethanta atá níos sine ná {1} lá"
+
+#: Watch/WatchText.cs
+msgid "Программа смотрит раз в две секунды: то, что живёт меньше, могло сюда не попасть. Пароли в командах заменены звёздочками, насколько программа смогла их узнать"
+msgstr "Féachann an ríomhchlár gach dhá shoicind: d’fhéadfadh sé nár taifeadadh anseo aon rud a mhair níos lú ná sin. Cuireadh réiltíní in áit na bpasfhocal sna horduithe, sa mhéid gur éirigh leis an ríomhchlár iad a aithint"
+
+#: Watch/WatchText.cs
+msgid "Записей пока нет"
+msgstr "Níl aon iontráil ann fós"
+
+#: Watch/WatchText.cs
+msgid "{0}, наблюдение шло {1}"
+msgstr "{0}, mhair an faireachán {1}"
+
+#: Watch/WatchText.cs
+msgid "экран был заблокирован"
+msgstr "bhí an scáileán faoi ghlas"
+
+#: Watch/WatchText.cs
+msgid "Выходили в интернет, пока вас не было"
+msgstr "Ríomhchláir a chuaigh ar líne agus tú as láthair"
+
+#: Watch/WatchText.cs
+msgid "Все программы: {0}"
+msgstr "Gach ríomhchlár: {0}"
+
+#: Watch/WatchText.cs
+msgid "запусков: {0}"
+msgstr "lainseálacha: {0}"
+
+#: Watch/WatchText.cs
+msgid "запущена раньше"
+msgstr "tosaithe roimhe sin"
+
+#: Watch/WatchText.cs
+msgid "без подписи"
+msgstr "gan síniú"
+
+#: Watch/WatchText.cs
+msgid "подпись проверить не удалось"
+msgstr "níorbh fhéidir an síniú a sheiceáil"
+
+#: Watch/WatchText.cs
+msgid "команда запуска не видна"
+msgstr "níl an t-ordú lainseála le feiceáil"
+
+#: Watch/Watcher.cs
+msgid "часть времени Windows не отвечала: {0}"
+msgstr "cuid den am níor fhreagair Windows: {0}"
+
+#: Watch/Watcher.cs
+msgid "автозапуск и защиту сравнить не удалось: {0}"
+msgstr "níorbh fhéidir comparáid a dhéanamh ar an tosú uathoibríoch ná ar an gcosaint: {0}"

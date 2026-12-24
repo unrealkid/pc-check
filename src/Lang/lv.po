@@ -1,0 +1,3710 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: lv\n"
+
+#: Checks/Catalog.cs
+msgid "Удалённый рабочий стол Chrome"
+msgstr "Chrome attālā darbvirsma"
+
+#: Checks/Catalog.cs
+msgid "Быстрая помощь Windows"
+msgstr "Windows Quick Assist (Attālā palīdzība)"
+
+#: Checks/Catalog.cs
+msgid "Удалённый помощник Windows"
+msgstr "Windows attālā palīdzība"
+
+#: Checks/Catalog.cs
+msgid "Служба PsExec появляется, когда на компьютере удалённо выполняли команды."
+msgstr "Pakalpojums PsExec parādās, ja datorā ir attālināti izpildītas komandas."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Если ему разрешено управление компьютером, он сам двигает мышь и открывает окна."
+msgstr "Mākslīgā intelekta palīgs. Ja tam ir atļauts vadīt datoru, tas pats kustina peli un atver logus."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Может сам запускать программы и команды, а с разрешения и управлять окнами."
+msgstr "Mākslīgā intelekta palīgs. Tas pats var palaist programmas un komandas, bet ar atļauju arī vadīt logus."
+
+#: Checks/Catalog.cs
+msgid "Помощник с ИИ. Режим агента может сам работать в окнах и браузере."
+msgstr "Mākslīgā intelekta palīgs. Aģenta režīmā tas pats var strādāt logos un pārlūkā."
+
+#: Checks/Catalog.cs
+msgid "Выполняет сценарии, которые нажимают клавиши и двигают мышь."
+msgstr "Šī programma izpilda skriptus, kas spiež taustiņus un kustina peli."
+
+#: Checks/Catalog.cs
+msgid "Выполняет записанные действия с мышью и окнами."
+msgstr "Šī programma izpilda ierakstītas darbības ar peli un logiem."
+
+#: Checks/Catalog.cs
+msgid "Запись макросов"
+msgstr "Makro ierakstītājs"
+
+#: Checks/Catalog.cs
+msgid "Повторяет записанные движения мыши."
+msgstr "Šī programma atkārto ierakstītas peles kustības."
+
+#: Checks/Catalog.cs
+msgid "Мышь без границ"
+msgstr "Mouse Without Borders"
+
+#: Checks/Catalog.cs
+msgid "Одна мышь на несколько компьютеров: курсором можно управлять с соседнего."
+msgstr "Viena pele vairākiem datoriem: kursoru var vadīt no blakus esošā datora."
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в автозагрузке"
+msgstr "Kas jauns startēšanas programmās"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в планировщике заданий"
+msgstr "Kas jauns uzdevumu plānotājā"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое среди служб"
+msgstr "Kas jauns pakalpojumos"
+
+#: Checks/ChangeChecks.cs
+msgid "Новые установленные программы"
+msgstr "Jaunas instalētās programmas"
+
+#: Checks/ChangeChecks.cs
+msgid "Новое в учётных записях"
+msgstr "Kas jauns lietotāju kontos"
+
+#: Checks/ChangeChecks.cs
+msgid "автозагрузка"
+msgstr "startēšanas programmas"
+
+#: Checks/ChangeChecks.cs
+msgid "планировщик заданий"
+msgstr "uzdevumu plānotājs"
+
+#: Checks/ChangeChecks.cs
+msgid "службы"
+msgstr "pakalpojumi"
+
+#: Checks/ChangeChecks.cs
+msgid "установленные программы"
+msgstr "instalētās programmas"
+
+#: Checks/ChangeChecks.cs
+msgid "учётные записи"
+msgstr "lietotāju konti"
+
+#: Checks/ChangeChecks.cs
+msgid "Сравнить пока не с чем"
+msgstr "Pagaidām nav ar ko salīdzināt"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере с правами администратора"
+msgstr "Šī ir pirmā pārbaude šajā datorā ar administratora tiesībām"
+
+#: Checks/ChangeChecks.cs
+msgid "Это первая проверка на этом компьютере"
+msgstr "Šī ir pirmā pārbaude šajā datorā"
+
+#: Checks/ChangeChecks.cs
+msgid "Повторите проверку через несколько дней: здесь появится всё, что добавилось в автозапуск, программы и учётные записи"
+msgstr "Atkārtojiet pārbaudi pēc dažām dienām: šeit parādīsies viss, kas būs nācis klāt automātiskajā startēšanā, programmās un kontos"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Через новую или усиленную учётную запись можно вернуться на компьютер, даже если вы сменили свой пароль"
+msgstr "Ar jaunu kontu vai kontu, kam piešķirtas plašākas tiesības, datorā var atgriezties pat tad, ja nomainījāt savu paroli"
+
+#: Checks/ChangeChecks.cs
+msgid "При прошлых проверках этого не было. Сверьте с тем, что вы ставили и обновляли"
+msgstr "Iepriekšējās pārbaudēs tā nebija. Salīdziniet ar to, ko instalējāt un atjauninājāt"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз список прочитался не весь, поэтому часть могла быть и раньше"
+msgstr "Iepriekšējā reizē sarakstu neizdevās nolasīt pilnībā, tāpēc daļa no tā varēja būt jau agrāk"
+
+#: Checks/ChangeChecks.cs Checks/EpisodeChecks.cs
+msgid "Если вы никого не добавляли, отключите интернет и удалите лишнего: Параметры, Учётные записи"
+msgstr "Ja nevienu nepievienojāt, atvienojiet datoru no interneta un noņemiet lieko kontu: Iestatījumi, Konti"
+
+#: Checks/ChangeChecks.cs
+msgid "Незнакомое найдите в других разделах отчёта: там написано, что это за файл"
+msgstr "Ja kaut ko nepazīstat, sameklējiet to citās pārskata sadaļās: tur ir rakstīts, kas tas ir par failu"
+
+#: Checks/ChangeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "И ещё {0}"
+msgstr "Un vēl {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "В прошлый раз не прочиталось, сравнить не с чем: {0}"
+msgstr "Iepriekšējā reizē neizdevās nolasīt, nav ar ko salīdzināt: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "Нового в автозапуске, программах и учётных записях нет. Прошлая проверка: {0}"
+msgstr "Automātiskajā startēšanā, programmās un kontos nekā jauna nav. Iepriekšējā pārbaude: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "без подписи издателя"
+msgstr "bez izdevēja paraksta"
+
+#: Checks/ChangeChecks.cs
+msgid "изменились параметры запуска"
+msgstr "mainījušies palaišanas parametri"
+
+#: Checks/ChangeChecks.cs
+msgid "раньше было: {0}"
+msgstr "iepriekš bija: {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "замечено {0}"
+msgstr "pamanīts {0}"
+
+#: Checks/ChangeChecks.cs
+msgid "включена"
+msgstr "iespējots"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена"
+msgstr "atspējots"
+
+#: Checks/ChangeChecks.cs
+msgid "включена, администратор"
+msgstr "iespējots, administrators"
+
+#: Checks/ChangeChecks.cs
+msgid "отключена, администратор"
+msgstr "atspējots, administrators"
+
+#: Checks/CheckList.cs
+msgid "Посмотреть не удалось"
+msgstr "Neizdevās apskatīt"
+
+#: Checks/CheckList.cs
+msgid "Ошибка программы: {0}, {1}"
+msgstr "Programmas kļūda: {0}, {1}"
+
+#: Checks/CheckList.cs
+msgid "Проверено не полностью, в видимой части чисто"
+msgstr "Nav pārbaudīts pilnībā, redzamajā daļā viss tīrs"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml
+msgid "Что нового"
+msgstr "Kas jauns"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Удалённое управление"
+msgstr "Attālā vadība"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Майнеры"
+msgstr "Kriptoracēji"
+
+#: Checks/CheckList.cs
+msgid "Программы и автозапуск"
+msgstr "Programmas un startēšana"
+
+#: Checks/CheckList.cs
+msgid "Защита Windows"
+msgstr "Windows aizsardzība"
+
+#: Checks/CheckList.cs Ui/SetupState.cs
+msgid "Следы и журналы"
+msgstr "Pēdas un žurnāli"
+
+#: Checks/CheckList.cs
+msgid "Новое с прошлых проверок"
+msgstr "Kas jauns kopš iepriekšējām pārbaudēm"
+
+#: Checks/CheckList.cs Ui/MainWindow.xaml Ui/Screen.cs Ui/WatchTray.cs Ui/WatchWindow.xaml
+msgid "Наблюдение"
+msgstr "Uzraudzība"
+
+#: Checks/CheckList.cs
+msgid "Кто подключён сейчас"
+msgstr "Kas pašlaik ir pieslēdzies"
+
+#: Checks/CheckList.cs
+msgid "Программы удалённого доступа"
+msgstr "Attālās piekļuves programmas"
+
+#: Checks/CheckList.cs
+msgid "Удалённый рабочий стол"
+msgstr "Attālā darbvirsma"
+
+#: Checks/CheckList.cs
+msgid "Открытые входы в компьютер"
+msgstr "Atvērtas ieejas datorā"
+
+#: Checks/CheckList.cs
+msgid "Входы по сети за 30 дней"
+msgstr "Pierakstīšanās pa tīklu pēdējās 30 dienās"
+
+#: Checks/CheckList.cs
+msgid "Кто может двигать мышь"
+msgstr "Kas var kustināt peli"
+
+#: Checks/CheckList.cs
+msgid "Известные майнеры"
+msgstr "Zināmi kriptoracēji"
+
+#: Checks/CheckList.cs
+msgid "Связь с пулами"
+msgstr "Savienojumi ar ieguves pūliem"
+
+#: Checks/CheckList.cs
+msgid "Нагрузка на процессор и видеокарту"
+msgstr "Procesora un videokartes noslodze"
+
+#: Checks/CheckList.cs
+msgid "Драйверы"
+msgstr "Draiveri"
+
+#: Checks/CheckList.cs
+msgid "Подделки под Windows"
+msgstr "Viltotas Windows programmas"
+
+#: Checks/CheckList.cs
+msgid "Подозрительные программы"
+msgstr "Aizdomīgas programmas"
+
+#: Checks/CheckList.cs
+msgid "Спрятанные процессы"
+msgstr "Paslēpti procesi"
+
+#: Checks/CheckList.cs
+msgid "Чужой код внутри программ"
+msgstr "Svešs kods programmās"
+
+#: Checks/CheckList.cs
+msgid "Кто выходит в интернет"
+msgstr "Kas pieslēdzas internetam"
+
+#: Checks/CheckList.cs
+msgid "Автозагрузка"
+msgstr "Startēšanas programmas"
+
+#: Checks/CheckList.cs
+msgid "Планировщик заданий"
+msgstr "Uzdevumu plānotājs"
+
+#: Checks/CheckList.cs
+msgid "Службы"
+msgstr "Pakalpojumi"
+
+#: Checks/CheckList.cs
+msgid "Подмена системных программ"
+msgstr "Aizstātas sistēmas programmas"
+
+#: Checks/CheckList.cs
+msgid "Скрытые запуски по событиям"
+msgstr "Notikumu izraisīta slēpta palaišana"
+
+#: Checks/CheckList.cs
+msgid "Команды из окна «Выполнить»"
+msgstr "Komandas no palaišanas lodziņa (Win+R)"
+
+#: Checks/CheckList.cs
+msgid "Антивирус"
+msgstr "Pretvīrusu programma"
+
+#: Checks/CheckList.cs
+msgid "Исключения антивируса"
+msgstr "Pretvīrusu programmas izņēmumi"
+
+#: Checks/CheckList.cs
+msgid "Найденные угрозы"
+msgstr "Atrastie apdraudējumi"
+
+#: Checks/CheckList.cs
+msgid "Брандмауэр"
+msgstr "Ugunsmūris"
+
+#: Checks/CheckList.cs
+msgid "Запреты и обновления"
+msgstr "Aizliegumi un atjauninājumi"
+
+#: Checks/CheckList.cs
+msgid "Подмена сайтов"
+msgstr "Pāradresētas tīmekļa vietnes"
+
+#: Checks/CheckList.cs
+msgid "Прокси и расширения браузера"
+msgstr "Starpniekserveris un pārlūka paplašinājumi"
+
+#: Checks/CheckList.cs
+msgid "Учётные записи"
+msgstr "Lietotāju konti"
+
+#: Checks/CheckList.cs
+msgid "Недавние запуски"
+msgstr "Nesen palaistās programmas"
+
+#: Checks/CheckList.cs
+msgid "Очистка журналов"
+msgstr "Žurnālu notīrīšana"
+
+#: Checks/CheckList.cs
+msgid "Новые службы"
+msgstr "Jauni pakalpojumi"
+
+#: Checks/CheckList.cs
+msgid "Новые пользователи"
+msgstr "Jauni lietotāji"
+
+#: Checks/CheckList.cs
+msgid "Камера и микрофон"
+msgstr "Kamera un mikrofons"
+
+#: Checks/CheckList.cs
+msgid "Включения компьютера"
+msgstr "Datora ieslēgšanas reizes"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Ja programmu nepazīstat, pārbaudiet failu vietnē VirusTotal un veiciet Microsoft Defender bezsaistes skenēšanu"
+
+#: Checks/EpisodeChecks.cs
+msgid "Кто-то работал на компьютере удалённо: {0}"
+msgstr "Kāds datorā strādāja attālināti: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows"
+msgstr "Bija atvērta Windows attālās darbvirsmas sesija"
+
+#: Checks/EpisodeChecks.cs
+msgid "Был открыт сеанс удалённого рабочего стола Windows, адрес {0}"
+msgstr "Bija atvērta Windows attālās darbvirsmas sesija, adrese: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Работала программа удалённого доступа: {0}"
+msgstr "Darbojās attālās piekļuves programma: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью"
+msgstr "Ar tās palīdzību var redzēt ekrānu un vadīt peli"
+
+#: Checks/EpisodeChecks.cs
+msgid "Запускалась подозрительная команда: {0}"
+msgstr "Tika palaista aizdomīga komanda: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она похожа на то, как вирусы скачивают себя или отключают защиту"
+msgstr "Tā atgādina veidu, kādā vīrusi lejupielādē paši sevi vai izslēdz aizsardzību"
+
+#: Checks/EpisodeChecks.cs
+msgid "Она скрыта от глаз или запускает сценарий из необычного места"
+msgstr "Tā ir paslēpta vai palaiž skriptu no neparastas vietas"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Команда: {0}"
+msgstr "Komanda: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа без подписи из необычного места вышла в интернет: {0}"
+msgstr "Neparakstīta programma no neparastas vietas pieslēdzās internetam: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/WatchChecks.cs
+msgid "Временные и общие папки: любимое место вирусов, но так работают и некоторые установщики"
+msgstr "Pagaidu un koplietotās mapes ir vīrusu iecienīta vieta, taču tās izmanto arī dažas instalēšanas programmas"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Если это не вы и не человек, которому вы разрешили доступ, отключите интернет и смените пароли с другого устройства"
+msgstr "Ja to nedarījāt ne jūs, ne cilvēks, kuram devāt piekļuvi, atvienojiet datoru no interneta un nomainiet paroles, izmantojot citu ierīci"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, без подписи издателя"
+msgstr "Fails: {0}, bez izdevēja paraksta"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файл: {0}, подпись проверить не удалось"
+msgstr "Fails: {0}, parakstu neizdevās pārbaudīt"
+
+#: Checks/EpisodeChecks.cs Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/MinerChecks.cs Checks/ProgramChecks.cs Checks/ProtectionChecks.cs Checks/RemoteChecks.cs
+msgid "Файл: {0}"
+msgstr "Fails: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Адрес: {0}"
+msgstr "Adrese: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не ставили эту программу, запустите полную проверку антивируса"
+msgstr "Ja šo programmu neinstalējāt, veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/EpisodeChecks.cs
+msgid "Компьютер обращался к сайту для майнинга: {0}"
+msgstr "Dators sazinājās ar kriptovalūtas ieguves vietni: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Этот адрес недавно запрашивала какая-то программа или браузер"
+msgstr "Šo adresi nesen pieprasīja kāda programma vai pārlūks"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не открывали этот сайт сами, на компьютере может быть скрытый майнер"
+msgstr "Ja šo vietni neatvērāt jūs, datorā var būt slēpts kriptoracējs"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "{0} подключена к порту, который любят майнеры"
+msgstr "Programma {0} ir savienota ar portu, kuru iecienījuši kriptoracēji"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Порт сам по себе ничего не доказывает, но у программы нет подтверждённой подписи издателя"
+msgstr "Ports pats par sevi neko nepierāda, taču programmai nav apstiprināta izdevēja paraksta"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal"
+msgstr "Pārbaudiet failu vietnē VirusTotal"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "удалённый рабочий стол"
+msgstr "attālā darbvirsma"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из интернета: {0}"
+msgstr "Datoram kāds pieslēdzās no interneta: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "К компьютеру подключались из вашей сети: {0}"
+msgstr "Datoram kāds pieslēdzās no jūsu tīkla: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Другие компьютеры соединялись с программой {0}. Так работают игры и раздачи"
+msgstr "Citi datori izveidoja savienojumu ar programmu {0}. Tā darbojas spēles un failu apmaiņa"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из интернета через {0}"
+msgstr "Datoram kāds pieslēdzās no interneta, piekļuves veids: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "К компьютеру подключались из вашей сети через {0}"
+msgstr "Datoram kāds pieslēdzās no jūsu tīkla, piekļuves veids: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же"
+msgstr "Šo piekļuves veidu izmanto, lai vadītu datoru vai izpildītu tajā komandas. Pat neveiksmīgs mēģinājums izskatās tieši tāpat"
+
+#: Checks/EpisodeChecks.cs
+msgid "Порт: {0}, адреса: {1}"
+msgstr "Ports: {0}, adreses: {1}"
+
+#: Checks/EpisodeChecks.cs Checks/RemoteChecks.cs
+msgid "Порт: {0}"
+msgstr "Ports: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас и затихла, когда вы вернулись"
+msgstr "Programma {0} noslogoja datoru jūsu prombūtnē un pierima, kad atgriezāties"
+
+#: Checks/EpisodeChecks.cs
+msgid "{0} нагружала компьютер без вас"
+msgstr "Programma {0} noslogoja datoru jūsu prombūtnē"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Эта системная программа обычно почти ничего не делает. Долгая нагрузка бывает, когда внутри неё прячется майнер"
+msgstr "Šī sistēmas programma parasti gandrīz neko nedara. Ilgstoša noslodze mēdz būt tad, ja tajā slēpjas kriptoracējs"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так ведут себя майнеры, которые прячутся от хозяина."
+msgstr "Šādi uzvedas kriptoracēji, kas slēpjas no datora īpašnieka."
+
+#: Checks/EpisodeChecks.cs
+msgid "У программы нет подписи издателя"
+msgstr "Programmai nav izdevēja paraksta"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Подпись программы проверить не удалось"
+msgstr "Programmas parakstu neizdevās pārbaudīt"
+
+#: Checks/EpisodeChecks.cs
+msgid "Windows сама обслуживает компьютер, когда за ним никого нет"
+msgstr "Windows pati veic datora apkopi, kad pie tā neviena nav"
+
+#: Checks/EpisodeChecks.cs
+msgid "Для обновлений, обработки видео и резервных копий это нормально"
+msgstr "Atjaunināšanai, video apstrādei un dublēšanai tas ir normāli"
+
+#: Checks/EpisodeChecks.cs Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: {1} %"
+msgstr "Procesors: {0} %, videokarte: {1} %"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись администратора: {0}"
+msgstr "Parādījās vai mainījās administratora konts: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась учётная запись: {0}"
+msgstr "Parādījās vai mainījās konts: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилась или изменилась служба: {0}"
+msgstr "Parādījās vai mainījās pakalpojums: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Появилось или изменилось задание планировщика: {0}"
+msgstr "Parādījās vai mainījās plānotāja uzdevums: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Новое в автозагрузке: {0}"
+msgstr "Jauns ieraksts startēšanas programmās: {0}"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так закрепляются вирусы: программа запускается сама, а её файл или команда выглядят опасно"
+msgstr "Šādi datorā nostiprinās vīrusi: programma startē automātiski, bet tās fails vai komanda izskatās bīstami"
+
+#: Checks/EpisodeChecks.cs
+msgid "Программа теперь запускается сама, а подтвердить её издателя не удалось"
+msgstr "Programma tagad startē automātiski, bet tās izdevēju neizdevās apstiprināt"
+
+#: Checks/EpisodeChecks.cs
+msgid "Так делают многие программы при установке и обновлении"
+msgstr "Tā rīkojas daudzas programmas, kad tās instalē vai atjaunina"
+
+#: Checks/EpisodeChecks.cs Checks/JournalChecks.cs
+msgid "Если вы ничего не устанавливали в это время, запустите полную проверку антивируса"
+msgstr "Ja šajā laikā neko neinstalējāt, veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Защита Windows в реальном времени выключилась"
+msgstr "Windows aizsardzība reāllaikā izslēdzās"
+
+#: Checks/EpisodeChecks.cs
+msgid "Пока она выключена, вирус может запуститься незаметно"
+msgstr "Kamēr tā ir izslēgta, vīruss var sākt darboties nemanīts"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не выключали её сами, включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Ja to neizslēdzāt jūs, ieslēdziet: Windows drošība, Aizsardzība pret vīrusiem un apdraudējumiem"
+
+#: Checks/EpisodeChecks.cs Checks/Timeline.cs
+msgid "Антивирусу запретили проверять: {0}"
+msgstr "Pretvīrusu programmai tika aizliegts pārbaudīt: {0}"
+
+#: Checks/EpisodeChecks.cs Checks/ProtectionChecks.cs
+msgid "Майнеры и трояны добавляют такие исключения, чтобы их не нашли"
+msgstr "Kriptoracēji un Trojas zirgi pievieno šādus izņēmumus, lai tos neatrastu"
+
+#: Checks/EpisodeChecks.cs
+msgid "Файлы в этом месте он больше не проверяет"
+msgstr "Failus šajā vietā tā vairs nepārbauda"
+
+#: Checks/EpisodeChecks.cs
+msgid "Если вы не добавляли это исключение сами, удалите его: Безопасность Windows, Защита от вирусов и угроз, Исключения"
+msgstr "Ja šo izņēmumu nepievienojāt jūs, noņemiet to: Windows drošība, Aizsardzība pret vīrusiem un apdraudējumiem, Izņēmumi"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы Windows очищали"
+msgstr "Windows žurnāli tika notīrīti"
+
+#: Checks/JournalChecks.cs
+msgid "Так заметают следы. Но их чистят и программы для очистки компьютера"
+msgstr "Šādi slēpj pēdas. Taču žurnālus notīra arī datora tīrīšanas programmas"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не запускали чистильщик в это время, отнеситесь к этому серьёзно"
+msgstr "Ja šajā laikā nelietojāt tīrīšanas programmu, uztveriet to nopietni"
+
+#: Checks/JournalChecks.cs
+msgid "журнал не указан"
+msgstr "žurnāls nav norādīts"
+
+#: Checks/JournalChecks.cs
+msgid "Журналы никто не очищал"
+msgstr "Žurnālus neviens nav notīrījis"
+
+#: Checks/JournalChecks.cs
+msgid "Появилась подозрительная служба: {0}"
+msgstr "Parādījās aizdomīgs pakalpojums: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Это программа для удалённого управления"
+msgstr "Šī ir attālās vadības programma"
+
+#: Checks/JournalChecks.cs
+msgid "Файл службы лежит в необычном для программ месте"
+msgstr "Pakalpojuma fails atrodas programmām neparastā vietā"
+
+#: Checks/JournalChecks.cs Checks/ProtectionChecks.cs
+msgid "Когда: {0}"
+msgstr "Kad: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Установлено служб и драйверов: {0}"
+msgstr "Instalētie pakalpojumi un draiveri: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Их добавляют обычные установщики программ и игр"
+msgstr "Tos pievieno parastas programmu un spēļu instalēšanas programmas"
+
+#: Checks/JournalChecks.cs
+msgid "Сверьте даты с тем, что вы ставили"
+msgstr "Salīdziniet datumus ar to, ko instalējāt"
+
+#: Checks/JournalChecks.cs
+msgid "Новых служб не появлялось"
+msgstr "Jauni pakalpojumi nav parādījušies"
+
+#: Checks/JournalChecks.cs Checks/Timeline.cs
+msgid "Создана учётная запись: {0}"
+msgstr "Izveidots konts: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому-то выдали права администратора"
+msgstr "Kādam tika piešķirtas administratora tiesības"
+
+#: Checks/JournalChecks.cs
+msgid "Чужую запись создают, чтобы вернуться на компьютер позже"
+msgstr "Svešu kontu izveido, lai vēlāk atgrieztos datorā"
+
+#: Checks/JournalChecks.cs
+msgid "Если это сделали не вы, отключите запись и смените свой пароль"
+msgstr "Ja to neizdarījāt jūs, atspējojiet kontu un nomainiet savu paroli"
+
+#: Checks/JournalChecks.cs
+msgid "Кто сделал: {0}"
+msgstr "Kas to izdarīja: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кому: {0}"
+msgstr "Kam: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Новых учётных записей и администраторов не появлялось"
+msgstr "Jauni konti un administratori nav parādījušies"
+
+#: Checks/JournalChecks.cs
+msgid "Камера используется прямо сейчас"
+msgstr "Kamera tiek izmantota tieši tagad"
+
+#: Checks/JournalChecks.cs
+msgid "Микрофон используется прямо сейчас"
+msgstr "Mikrofons tiek izmantots tieši tagad"
+
+#: Checks/JournalChecks.cs
+msgid "Её включила программа, указанная ниже"
+msgstr "To ieslēdza tālāk norādītā programma"
+
+#: Checks/JournalChecks.cs
+msgid "Его включила программа, указанная ниже"
+msgstr "To ieslēdza tālāk norādītā programma"
+
+#: Checks/JournalChecks.cs
+msgid "Если вы не в звонке и ничего не записываете, закройте эту программу"
+msgstr "Ja pašlaik nepiedalāties zvanā un neko neierakstāt, aizveriet šo programmu"
+
+#: Checks/JournalChecks.cs Checks/MemoryChecks.cs Checks/RemoteChecks.cs
+msgid "Программа: {0}"
+msgstr "Programma: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "С какого времени: {0}"
+msgstr "Kopš kura laika: {0}"
+
+#: Checks/JournalChecks.cs
+msgid "Кто последним включал камеру и микрофон"
+msgstr "Kas pēdējais ieslēdza kameru un mikrofonu"
+
+#: Checks/JournalChecks.cs
+msgid "Список ведёт сама Windows"
+msgstr "Šo sarakstu veido pati Windows"
+
+#: Checks/JournalChecks.cs
+msgid "Незнакомая программа в списке: повод проверить её на VirusTotal"
+msgstr "Nepazīstama programma sarakstā ir iemesls to pārbaudīt vietnē VirusTotal"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, камера: {1}"
+msgstr "{0}, kamera: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, микрофон: {1}"
+msgstr "{0}, mikrofons: {1}"
+
+#: Checks/JournalChecks.cs
+msgid "Камеру и микрофон никто не включал"
+msgstr "Kameru un mikrofonu neviens nav ieslēdzis"
+
+#: Checks/JournalChecks.cs
+msgid "Когда компьютер включался за неделю"
+msgstr "Kad pēdējā nedēļā dators tika ieslēgts"
+
+#: Checks/JournalChecks.cs
+msgid "Помогает понять, работал ли он без вас"
+msgstr "Palīdz saprast, vai tas darbojās jūsu prombūtnē"
+
+#: Checks/JournalChecks.cs
+msgid "Сравните с тем, когда вы сами были за компьютером"
+msgstr "Salīdziniet ar laiku, kad pie datora bijāt jūs"
+
+#: Checks/JournalChecks.cs
+msgid "За неделю компьютер не включали и не будили"
+msgstr "Pēdējā nedēļā dators netika ne ieslēgts, ne pamodināts"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, включён"
+msgstr "{0}, ieslēgts"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна"
+msgstr "{0}, pamodās no miega režīma"
+
+#: Checks/JournalChecks.cs
+msgid "{0}, вышел из сна: {1}"
+msgstr "{0}, pamodās no miega režīma: {1}"
+
+#: Checks/Judgement.cs
+msgid "Команда открывает страницу из интернета как программу"
+msgstr "Komanda atver tīmekļa lapu kā programmu"
+
+#: Checks/Judgement.cs
+msgid "Команда загружает компонент из интернета"
+msgstr "Komanda ielādē komponentu no interneta"
+
+#: Checks/Judgement.cs
+msgid "Системная программа запускает сценарий вместо библиотеки"
+msgstr "Sistēmas programma bibliotēkas vietā palaiž skriptu"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает или распаковывает скрытый файл"
+msgstr "Komanda lejupielādē vai izpako slēptu failu"
+
+#: Checks/Judgement.cs
+msgid "Команда скрытно скачивает файл"
+msgstr "Komanda slepeni lejupielādē failu"
+
+#: Checks/Judgement.cs
+msgid "Команда устанавливает программу прямо из интернета"
+msgstr "Komanda instalē programmu tieši no interneta"
+
+#: Checks/Judgement.cs
+msgid "Файл на другом компьютере, программа его не открывала"
+msgstr "Fails atrodas citā datorā, PC Check to neatvēra"
+
+#: Checks/Judgement.cs
+msgid "Windows не дала открыть файл"
+msgstr "Windows neļāva atvērt failu"
+
+#: Checks/Judgement.cs
+msgid "Файла нет на диске"
+msgstr "Faila diskā nav"
+
+#: Checks/Judgement.cs
+msgid "Подпись не удалось прочитать"
+msgstr "Parakstu neizdevās nolasīt"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: есть"
+msgstr "Lietotnes pakotnes paraksts: ir"
+
+#: Checks/Judgement.cs
+msgid "Подпись: есть"
+msgstr "Paraksts: ir"
+
+#: Checks/Judgement.cs
+msgid "Подпись пакета приложения: {0}"
+msgstr "Lietotnes pakotnes paraksts: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подпись: {0}"
+msgstr "Paraksts: {0}"
+
+#: Checks/Judgement.cs
+msgid "Подписи издателя нет"
+msgstr "Izdevēja paraksta nav"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи"
+msgstr "Fails pēc parakstīšanas ir mainīts"
+
+#: Checks/Judgement.cs
+msgid "Файл изменили после подписи ({0})"
+msgstr "Fails pēc parakstīšanas ir mainīts ({0})"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows"
+msgstr "Windows parakstu neapstiprina"
+
+#: Checks/Judgement.cs
+msgid "Подпись не подтверждена Windows ({0})"
+msgstr "Windows parakstu neapstiprina ({0})"
+
+#: Checks/Judgement.cs
+msgid "Команда скачивает код из интернета и сразу запускает его"
+msgstr "Komanda lejupielādē kodu no interneta un uzreiz to palaiž"
+
+#: Checks/Judgement.cs
+msgid "Команда ослабляет защиту Windows"
+msgstr "Komanda vājina Windows aizsardzību"
+
+#: Checks/Judgement.cs
+msgid "Команда запускает файл с чужого сервера в интернете"
+msgstr "Komanda palaiž failu no sveša servera internetā"
+
+#: Checks/Judgement.cs
+msgid "Содержимое команды закодировано, чтобы его нельзя было прочитать сразу"
+msgstr "Komandas saturs ir kodēts, lai to nevarētu uzreiz izlasīt"
+
+#: Checks/Judgement.cs
+msgid "Запускается сценарий из необычного места: {0}"
+msgstr "Tiek palaists skripts no neparastas vietas: {0}"
+
+#: Checks/Judgement.cs
+msgid "Сценарий запускается в невидимом окне: {0}"
+msgstr "Skripts tiek palaists neredzamā logā: {0}"
+
+#: Checks/Judgement.cs
+msgid "Windows не показала команды запуска: {0}"
+msgstr "Windows neparādīja palaišanas komandas: {0}"
+
+#: Checks/Judgement.cs
+msgid "Просмотрено 30 дней"
+msgstr "Pārskatītas 30 dienas"
+
+#: Checks/Judgement.cs
+msgid "Журнал начинается только с {0}, более старых записей в нём нет"
+msgstr "Žurnāls sākas tikai {0}, vecāku ierakstu tajā nav"
+
+#: Checks/Judgement.cs
+msgid "Записи есть с {0}, раньше журнал не помнит"
+msgstr "Ieraksti ir kopš {0}, par agrāku laiku žurnālā nekā nav"
+
+#: Checks/Judgement.cs
+msgid "Не удалось проверить файлы: {0}"
+msgstr "Neizdevās pārbaudīt failus: {0}"
+
+#: Checks/Judgement.cs
+msgid "{0} и ещё {1}"
+msgstr "{0} un vēl {1}"
+
+#: Checks/LaunchChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника: она работает до загрузки Windows, и спрятаться от неё труднее"
+msgstr "Atvienojiet datoru no interneta un veiciet Microsoft Defender bezsaistes skenēšanu: tā notiek pirms Windows startēšanas, un no tās ir grūtāk paslēpties"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: номер {0}"
+msgstr "Programma slēpjas no Windows: procesa numurs {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Программа прячется от Windows: {0}"
+msgstr "Programma slēpjas no Windows: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Она работает, но её нет в общем списке процессов. Диспетчер задач и антивирус её тоже не видят"
+msgstr "Tā darbojas, bet kopējā procesu sarakstā tās nav. Arī uzdevumu pārvaldnieks un pretvīrusu programma to neredz"
+
+#: Checks/LaunchChecks.cs
+msgid "Номер процесса: {0}"
+msgstr "Procesa numurs: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Найден след программы-невидимки r77"
+msgstr "Atrastas slēpējprogrammas r77 pēdas"
+
+#: Checks/LaunchChecks.cs
+msgid "Она прячет файлы, процессы и записи автозапуска. С ней часто ходят скрытые майнеры"
+msgstr "Tā slēpj failus, procesus un automātiskās startēšanas ierakstus. Kopā ar to bieži nāk slēpti kriptoracēji"
+
+#: Checks/LaunchChecks.cs
+msgid "Все работающие процессы есть в общем списке Windows"
+msgstr "Visi procesi, kas darbojas, ir Windows kopējā sarakstā"
+
+#: Checks/LaunchChecks.cs Checks/MinerChecks.cs
+msgid "Имя программы совпадает с известным майнером"
+msgstr "Programmas nosaukums sakrīt ar zināma kriptoracēja nosaukumu"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Имя совпадает с известным трояном"
+msgstr "Nosaukums sakrīt ar zināma Trojas zirga nosaukumu"
+
+#: Checks/LaunchChecks.cs Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Программа прикидывается документом или картинкой: у файла два расширения"
+msgstr "Programma uzdodas par dokumentu vai attēlu: failam ir divi paplašinājumi"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя как у программы Windows, но запускали её из другого места"
+msgstr "Nosaukums ir tāds pats kā Windows programmai, bet šī programma tika palaista no citas vietas"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускалась опасная программа: {0}"
+msgstr "Tika palaista bīstama programma: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она может быть закрыта"
+msgstr "Tagad tā var būt aizvērta"
+
+#: Checks/LaunchChecks.cs
+msgid "Если вы не запускали её сами, проверьте компьютер полной проверкой антивируса"
+msgstr "Ja to nepalaidāt jūs, pārbaudiet datoru ar pilno pretvīrusu skenēšanu"
+
+#: Checks/LaunchChecks.cs
+msgid "Откуда известно: {0}"
+msgstr "Informācijas avots: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Недавно запускались программы без подписи из необычных мест: {0}"
+msgstr "Nesen tika palaistas neparakstītas programmas no neparastām vietām: {0}"
+
+#: Checks/LaunchChecks.cs Checks/MemoryChecks.cs Checks/ProgramChecks.cs Checks/WatchChecks.cs
+msgid "Незнакомый файл проверьте на VirusTotal"
+msgstr "Nepazīstamu failu pārbaudiet vietnē VirusTotal"
+
+#: Checks/LaunchChecks.cs
+msgid "Запускались из временных папок и уже удалены: {0}"
+msgstr "Palaistas no pagaidu mapēm un jau izdzēstas: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Обычно это установщики и обновления: они убирают за собой. Вирусы стирают себя так же"
+msgstr "Parasti tās ir instalēšanas programmas un atjauninājumi, kas sakopj aiz sevis. Tieši tāpat sevi izdzēš arī vīrusi"
+
+#: Checks/LaunchChecks.cs
+msgid "Сверьте даты с тем, что вы устанавливали"
+msgstr "Salīdziniet datumus ar to, ko instalējāt"
+
+#: Checks/LaunchChecks.cs
+msgid "Просмотрено программ, которые запускали раньше: {0}, опасных нет"
+msgstr "Pārskatītas agrāk palaistās programmas: {0}, bīstamu nav"
+
+#: Checks/LaunchChecks.cs
+msgid "Раньше запускалась программа удалённого доступа: {0}"
+msgstr "Agrāk tika palaista attālās piekļuves programma: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Сейчас она закрыта. Через неё другой человек мог видеть экран и двигать мышь"
+msgstr "Tagad tā ir aizvērta. Ar tās palīdzību cits cilvēks varēja redzēt ekrānu un kustināt peli"
+
+#: Checks/LaunchChecks.cs
+msgid "Вспомните, вы ли её открывали и кому давали код для подключения"
+msgstr "Mēģiniet atcerēties, vai to atvērāt jūs un kam devāt savienojuma kodu"
+
+#: Checks/LaunchChecks.cs
+msgid "Когда: Windows не записала"
+msgstr "Kad: Windows to nav pierakstījusi"
+
+#: Checks/LaunchChecks.cs
+msgid "Последний запуск: {0}"
+msgstr "Pēdējā palaišana: {0}"
+
+#: Checks/LaunchChecks.cs
+msgid "Имя файла: {0}"
+msgstr "Faila nosaukums: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Запустите автономную проверку Защитника Windows: она смотрит до загрузки Windows, когда чужой код ещё не работает"
+msgstr "Veiciet Microsoft Defender bezsaistes skenēšanu: tā notiek pirms Windows startēšanas, kad svešais kods vēl nedarbojas"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужие файлы без подписи внутри программ: {0}"
+msgstr "Sveši neparakstīti faili programmās: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Так работают дополнения: архиватор в меню Проводника, счётчик кадров в игре. Просмотрите список: всё ли вам знакомо"
+msgstr "Tā darbojas papildinājumi: arhivēšanas programma failu pārlūka izvēlnē, kadru skaitītājs spēlē. Pārskatiet sarakstu un pārliecinieties, vai visu tajā pazīstat"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}"
+msgstr "Svešs kods nav redzams. Pārbaudītās programmas: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "Чужого кода не видно. Проверено программ: {0}, ещё {1} Windows охраняет сама"
+msgstr "Svešs kods nav redzams. Pārbaudītās programmas: {0}, vēl {1} sargā pati Windows"
+
+#: Checks/MemoryChecks.cs
+msgid "Под именем {0} работает другой код"
+msgstr "Ar nosaukumu {0} darbojas cits kods"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое"
+msgstr "Programma ir palaista, bet tās pašas faila atmiņā nav. Vīrusi palaiž parastu programmu un aizstāj tās saturu"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа запущена, но её собственного файла в памяти нет. Вирусы запускают обычную программу и подменяют её содержимое. Изредка так устроена защита игр от взлома"
+msgstr "Programma ir palaista, bet tās pašas faila atmiņā nav. Vīrusi palaiž parastu programmu un aizstāj tās saturu. Retos gadījumos šādi ir veidota spēļu aizsardzība pret uzlaušanu"
+
+#: Checks/MemoryChecks.cs
+msgid "Не удалось проверить файлы на диске без буквы: {0}"
+msgstr "Neizdevās pārbaudīt failus diskā bez burta: {0}"
+
+#: Checks/MemoryChecks.cs
+msgid "В программе {0} работает файл, которого нет на диске: {1}"
+msgstr "Programmā {0} darbojas fails, kura diskā nav: {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Проверить такой файл нельзя. Вирусы стирают себя с диска и остаются в памяти, изредка то же бывает после обновления или когда вынули флешку"
+msgstr "Šādu failu pārbaudīt nevar. Vīrusi izdzēš sevi no diska un paliek atmiņā, retos gadījumos tā notiek arī pēc atjaunināšanas vai USB zibatmiņas atvienošanas"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри {0} есть код, которого нет ни в одном файле"
+msgstr "Programmā {0} ir kods, kura nav nevienā failā"
+
+#: Checks/MemoryChecks.cs
+msgid "Так прячется вирус, который не оставляет файла на диске. Антивирусы и программы, меняющие вид Windows, делают то же самое"
+msgstr "Šādi slēpjas vīruss, kas neatstāj failu diskā. Tāpat rīkojas arī pretvīrusu programmas un programmas, kas maina Windows izskatu"
+
+#: Checks/MemoryChecks.cs
+msgid "Размер кода без файла: {0} КБ"
+msgstr "Kods bez faila, apjoms: {0} KB"
+
+#: Checks/MemoryChecks.cs
+msgid "Программа подписана, а файл рядом с ней нет, и всё это лежит в необычном для программ месте. Вирусы кладут свою библиотеку рядом с чужой честной программой"
+msgstr "Programma ir parakstīta, bet tai blakus esošais fails nav, un tas viss atrodas programmām neparastā vietā. Vīrusi novieto savu bibliotēku blakus citu veidotai godprātīgai programmai"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл загружен с другого компьютера в сети"
+msgstr "Fails ir ielādēts no cita datora tīklā"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в необычном для программ месте. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Failu nav parakstījis izdevējs, un tas atrodas programmām neparastā vietā. Šādi zog paroles, taču tāpat darbojas arī programmas, kas maina Windows izskatu"
+
+#: Checks/MemoryChecks.cs
+msgid "Файл не подписан издателем и лежит в папке пользователя, куда программа может записаться без разрешения. Так крадут пароли, но так же работают и программы, которые меняют вид Windows"
+msgstr "Failu nav parakstījis izdevējs, un tas atrodas lietotāja mapē, kurā programma var ierakstīties bez atļaujas. Šādi zog paroles, taču tāpat darbojas arī programmas, kas maina Windows izskatu"
+
+#: Checks/MemoryChecks.cs
+msgid "{0}: {1}, изменён после подписи"
+msgstr "{0}: {1}, mainīts pēc parakstīšanas"
+
+#: Checks/MemoryChecks.cs
+msgid "В программу {0} загружен чужой файл {1}"
+msgstr "Programmā {0} ir ielādēts svešs fails {1}"
+
+#: Checks/MemoryChecks.cs
+msgid "Если вы не ставили такое дополнение, проверьте файл на VirusTotal и запустите автономную проверку Защитника Windows"
+msgstr "Ja šādu papildinājumu neinstalējāt, pārbaudiet failu vietnē VirusTotal un veiciet Microsoft Defender bezsaistes skenēšanu"
+
+#: Checks/MemoryChecks.cs
+msgid "Внутри программы: {0}"
+msgstr "Programmas iekšienē: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не майните сами, проверьте компьютер полной проверкой антивируса и удалите найденный файл"
+msgstr "Ja kriptovalūtu neiegūstat jūs, pārbaudiet datoru ar pilno pretvīrusu skenēšanu un izdzēsiet atrasto failu"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер работает сейчас: {0}"
+msgstr "Pašlaik darbojas kriptoracējs: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "В команде запуска указаны настройки добычи криптовалюты"
+msgstr "Palaišanas komandā ir norādīti kriptovalūtas ieguves iestatījumi"
+
+#: Checks/MinerChecks.cs
+msgid "Проверьте файл на VirusTotal. Если это программа для майнинга, которую вы ставили сами, отметьте её знакомой"
+msgstr "Pārbaudiet failu vietnē VirusTotal. Ja šī ir kriptovalūtas ieguves programma, ko instalējāt jūs, atzīmējiet to kā pazīstamu"
+
+#: Checks/MinerChecks.cs
+msgid "Майнер в автозапуске: {0}"
+msgstr "Kriptoracējs automātiskajā startēšanā: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Он будет запускаться снова после каждой перезагрузки"
+msgstr "Pēc katras restartēšanas tas atkal sāks darboties"
+
+#: Checks/MinerChecks.cs Checks/ProgramChecks.cs
+msgid "Где записан: {0}"
+msgstr "Kur ierakstīts: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Майнеров нет. Проверено процессов: {0}, просмотрен автозапуск"
+msgstr "Kriptoracēju nav. Pārbaudītie procesi: {0}, pārskatīta automātiskā startēšana"
+
+#: Checks/MinerChecks.cs
+msgid "Компьютер обращался к сайтам для майнинга"
+msgstr "Dators sazinājās ar kriptovalūtas ieguves vietnēm"
+
+#: Checks/MinerChecks.cs
+msgid "Эти адреса недавно запрашивала какая-то программа или браузер"
+msgstr "Šīs adreses nesen pieprasīja kāda programma vai pārlūks"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы не открывали эти сайты сами, на компьютере может быть скрытый майнер"
+msgstr "Ja šīs vietnes neatvērāt jūs, datorā var būt slēpts kriptoracējs"
+
+#: Checks/MinerChecks.cs
+msgid "Неизвестная программа подключена к порту, который любят майнеры"
+msgstr "Nezināma programma ir savienota ar portu, kuru iecienījuši kriptoracēji"
+
+#: Checks/MinerChecks.cs
+msgid "Адрес: {0}:{1}"
+msgstr "Adrese: {0}:{1}"
+
+#: Checks/MinerChecks.cs
+msgid "Соединений с пулами для майнинга не видно"
+msgstr "Savienojumi ar kriptovalūtas ieguves pūliem nav redzami"
+
+#: Checks/MinerChecks.cs
+msgid "{0} сильно грузит компьютер"
+msgstr "Programma {0} stipri noslogo datoru"
+
+#: Checks/MinerChecks.cs
+msgid "Для игр, монтажа и браузера с видео это нормально"
+msgstr "Spēlēm, video montāžai un pārlūkam, kurā tiek rādīts video, tas ir normāli"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в необычном для программ месте"
+msgstr "Programmai nav izdevēja paraksta, un tā atrodas programmām neparastā vietā"
+
+#: Checks/MinerChecks.cs
+msgid "У программы нет подписи издателя, она лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Programmai nav izdevēja paraksta, un tā atrodas lietotāja mapē, kurā programma var ierakstīties bez atļaujas"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку. Если нагрузка осталась, запустите полную проверку антивируса"
+msgstr "Aizveriet visas programmas, pagaidiet pāris minūtes un atkārtojiet pārbaudi. Ja noslodze saglabājas, veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/MinerChecks.cs
+msgid "Если вы ничего тяжёлого не запускали, проверьте, что это за программа"
+msgstr "Ja nepalaidāt neko prasīgu, noskaidrojiet, kas tā ir par programmu"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор занят на {0} %, работает много программ сразу"
+msgstr "Procesors ir noslogots par {0} %, vienlaikus darbojas daudz programmu"
+
+#: Checks/MinerChecks.cs
+msgid "Ни одна из них не выделяется. Но майнер в такой нагрузке легко не заметить"
+msgstr "Neviena no tām neizceļas. Taču kriptoracēju šādā noslodzē ir viegli nepamanīt"
+
+#: Checks/MinerChecks.cs
+msgid "Закройте все программы, подождите пару минут и повторите проверку"
+msgstr "Aizveriet visas programmas, pagaidiet pāris minūtes un atkārtojiet pārbaudi"
+
+#: Checks/MinerChecks.cs
+msgid "{0} %: номер {1}"
+msgstr "{0} %: procesa numurs {1}"
+
+#: Checks/MinerChecks.cs
+msgid "Скрытой нагрузки нет, процессор занят на {0} %. Майнер может включаться, только когда вы отошли"
+msgstr "Slēptas noslodzes nav, procesors ir noslogots par {0} %. Kriptoracējs var ieslēgties tikai tad, kad esat prom"
+
+#: Checks/MinerChecks.cs
+msgid "Процессор: {0} %, видеокарта: не измерена"
+msgstr "Procesors: {0} %, videokarte: nav izmērīta"
+
+#: Checks/MinerChecks.cs
+msgid "Это сама Windows и её драйверы. Так бывает при обновлении, проверке антивирусом и копировании файлов"
+msgstr "Tā ir pati Windows un tās draiveri. Tā mēdz būt atjaunināšanas, pretvīrusu skenēšanas un failu kopēšanas laikā"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} сильно грузит компьютер"
+msgstr "Programma ar procesa numuru {0} stipri noslogo datoru"
+
+#: Checks/MinerChecks.cs
+msgid "Программа с номером {0} грузила компьютер и закрылась во время проверки"
+msgstr "Programma ar procesa numuru {0} noslogoja datoru un pārbaudes laikā aizvērās"
+
+#: Checks/MinerChecks.cs
+msgid "{0} грузила компьютер и закрылась во время проверки"
+msgstr "Programma {0} noslogoja datoru un pārbaudes laikā aizvērās"
+
+#: Checks/MinerChecks.cs
+msgid "Она лежит в необычном для программ месте. Так ведут себя майнеры, которые прячутся от проверок"
+msgstr "Tā atrodas programmām neparastā vietā. Šādi uzvedas kriptoracēji, kas slēpjas no pārbaudēm"
+
+#: Checks/MinerChecks.cs
+msgid "Чаще всего программа просто закончила работу. Но так поступают и майнеры, которые прячутся от проверок"
+msgstr "Visbiežāk programma vienkārši ir pabeigusi darbu. Taču tāpat rīkojas arī kriptoracēji, kas slēpjas no pārbaudēm"
+
+#: Checks/MinerChecks.cs
+msgid "Повторите проверку, когда компьютер ничем не занят. Если это повторится, запустите автономную проверку Защитника Windows"
+msgstr "Atkārtojiet pārbaudi, kad dators ne ar ko nav aizņemts. Ja tas atkārtojas, veiciet Microsoft Defender bezsaistes skenēšanu"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер с полным доступом к железу: {0}"
+msgstr "Draiveris ar pilnu piekļuvi aparatūrai: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Его ставят программы для разгона, подсветки и температуры. Майнеры берут с собой такой же"
+msgstr "To instalē pārtaktēšanas, izgaismojuma un temperatūras kontroles programmas. Kriptoracēji atnes līdzi tieši tādu pašu"
+
+#: Checks/MinerChecks.cs
+msgid "Если у вас есть MSI Afterburner, OpenRGB или похожая программа, это она"
+msgstr "Ja jums ir MSI Afterburner, OpenRGB vai līdzīga programma, draiveris ir no tās"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер без подтверждённой подписи: {0}"
+msgstr "Draiveris bez apstiprināta paraksta: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Windows обычно не загружает такие драйверы. Драйвер работает с полными правами и может прятать другие программы"
+msgstr "Windows šādus draiverus parasti neielādē. Draiveris darbojas ar pilnām tiesībām un var paslēpt citas programmas"
+
+#: Checks/MinerChecks.cs
+msgid "Драйвер работает, а файла на диске нет: {0}"
+msgstr "Draiveris darbojas, bet tā faila diskā nav: {0}"
+
+#: Checks/MinerChecks.cs
+msgid "Так бывает после удаления или обновления программы, пока компьютер не перезагрузили. Но так прячут и чужие драйверы"
+msgstr "Tā mēdz būt pēc programmas noņemšanas vai atjaunināšanas, kamēr dators nav restartēts. Taču šādi slēpj arī svešus draiverus"
+
+#: Checks/MinerChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если драйвер останется в списке, запустите автономную проверку Защитника Windows"
+msgstr "Restartējiet datoru un atkārtojiet pārbaudi. Ja draiveris joprojām ir sarakstā, veiciet Microsoft Defender bezsaistes skenēšanu"
+
+#: Checks/MinerChecks.cs
+msgid "Проверено драйверов: {0}, подозрительных нет"
+msgstr "Pārbaudītie draiveri: {0}, aizdomīgu nav"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверьте файл на VirusTotal. Если программа вам незнакома, запустите полную проверку антивируса"
+msgstr "Pārbaudiet failu vietnē VirusTotal. Ja programmu nepazīstat, veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выдаёт себя за программу Windows"
+msgstr "Programma {0} uzdodas par Windows programmu"
+
+#: Checks/ProgramChecks.cs
+msgid "Системный файл не подписан Microsoft, его могли подменить"
+msgstr "Sistēmas failam nav Microsoft paraksta, tas, iespējams, ir aizstāts"
+
+#: Checks/ProgramChecks.cs Checks/Traits.cs
+msgid "Настоящий файл с таким именем лежит в папке Windows, а этот запущен из другого места"
+msgstr "Īstais fails ar šādu nosaukumu atrodas Windows mapē, bet šis ir palaists no citas vietas"
+
+#: Checks/ProgramChecks.cs
+msgid "Отключите интернет и запустите автономную проверку Защитника Windows"
+msgstr "Atvienojiet datoru no interneta un veiciet Microsoft Defender bezsaistes skenēšanu"
+
+#: Checks/ProgramChecks.cs
+msgid "Системные программы запущены из своих папок и подписаны Microsoft"
+msgstr "Sistēmas programmas ir palaistas no savām mapēm, un tām ir Microsoft paraksts"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в необычном для программ месте"
+msgstr "Fails ir paslēpts, nav parakstīts un atrodas programmām neparastā vietā"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл скрыт от глаз, не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Fails ir paslēpts, nav parakstīts un atrodas lietotāja mapē, kurā programma var ierakstīties bez atļaujas"
+
+#: Checks/ProgramChecks.cs
+msgid "У программы нет подтверждённой подписи издателя, она лежит в необычном для программ месте"
+msgstr "Programmai nav apstiprināta izdevēja paraksta, un tā atrodas programmām neparastā vietā"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл изменили после того, как издатель его подписал. Так бывает у взломанных программ и у вирусов"
+msgstr "Fails tika mainīts pēc tam, kad izdevējs to bija parakstījis. Tā mēdz būt ar uzlauztām programmām un vīrusiem"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительная программа"
+msgstr "{0}: aizdomīga programma"
+
+#: Checks/ProgramChecks.cs
+msgid "Работают программы без подписи издателя: {0}"
+msgstr "Darbojas programmas bez izdevēja paraksta: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Подписи часто нет у небольших и самодельных программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Nelielām un pašu veidotām programmām paraksta bieži nav. Pārskatiet sarakstu un pārliecinieties, vai visu tajā pazīstat"
+
+#: Checks/ProgramChecks.cs
+msgid "Все запущенные программы подписаны издателями"
+msgstr "Visām palaistajām programmām ir izdevēja paraksts"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в необычном для программ месте"
+msgstr "Tā palaiž failu {0}: tas nav parakstīts un atrodas programmām neparastā vietā"
+
+#: Checks/ProgramChecks.cs
+msgid "Она запускает файл {0}: он не подписан и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Tā palaiž failu {0}: tas nav parakstīts un atrodas lietotāja mapē, kurā programma var ierakstīties bez atļaujas"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} выполняет подозрительную команду"
+msgstr "Programma {0} izpilda aizdomīgu komandu"
+
+#: Checks/ProgramChecks.cs
+msgid "Посмотрите, какая программа её запустила. Если она вам незнакома, запустите полную проверку антивируса"
+msgstr "Apskatiet, kura programma to palaida. Ja šo programmu nepazīstat, veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/ProgramChecks.cs
+msgid "Расшифровка: {0}"
+msgstr "Atšifrējums: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} запущена с другого компьютера"
+msgstr "Programma {0} ir palaista no cita datora"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} работает, а её файла на диске нет"
+msgstr "Programma {0} darbojas, bet tās faila diskā nav"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл программы лежит не на этом диске, а в сети"
+msgstr "Programmas fails atrodas nevis šajā diskā, bet tīklā"
+
+#: Checks/ProgramChecks.cs
+msgid "Так бывает, когда программа обновилась на ходу. Вирусы стирают свой файл нарочно, чтобы его не нашли"
+msgstr "Tā mēdz būt, ja programma ir atjauninājusies darbības laikā. Vīrusi savu failu izdzēš tīši, lai to neatrastu"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы не открывали программы из общей папки, закройте её и запустите полную проверку антивируса"
+msgstr "Ja neatvērāt programmas no koplietotas mapes, aizveriet šo programmu un veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/ProgramChecks.cs
+msgid "Перезагрузите компьютер и повторите проверку. Если строка появится снова, запустите автономную проверку Защитника Windows"
+msgstr "Restartējiet datoru un atkārtojiet pārbaudi. Ja šī rinda parādās atkal, veiciet Microsoft Defender bezsaistes skenēšanu"
+
+#: Checks/ProgramChecks.cs
+msgid "Кто запустил: {0}"
+msgstr "Kas palaida: {0}"
+
+#: Checks/ProgramChecks.cs Collect/ProcessCollector.cs
+msgid "номер {0}"
+msgstr "procesa numurs {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "{0} подключена к интернету, подписи издателя нет"
+msgstr "Programma {0} ir pieslēgusies internetam, izdevēja paraksta nav"
+
+#: Checks/ProgramChecks.cs
+msgid "Так работают многие небольшие программы и игры"
+msgstr "Tā darbojas daudzas nelielas programmas un spēles"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в необычном для программ месте и прямо сейчас обменивается данными"
+msgstr "Programma atrodas programmām neparastā vietā un tieši tagad apmainās ar datiem"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа лежит в папке пользователя, куда программа может записаться без разрешения, и прямо сейчас обменивается данными"
+msgstr "Programma atrodas lietotāja mapē, kurā programma var ierakstīties bez atļaujas, un tieši tagad apmainās ar datiem"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программа вам незнакома, проверьте файл на VirusTotal"
+msgstr "Ja programmu nepazīstat, pārbaudiet failu vietnē VirusTotal"
+
+#: Checks/ProgramChecks.cs Checks/RemoteChecks.cs
+msgid "Адреса: {0}"
+msgstr "Adreses: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "В интернет сейчас выходят программ: {0}, все подписаны издателями"
+msgstr "Programmas, kas pašlaik izmanto internetu: {0}, visām ir izdevēja paraksts"
+
+#: Checks/ProgramChecks.cs
+msgid "Записей в автозапуске: {0}, подозрительных нет"
+msgstr "Automātiskās startēšanas ieraksti: {0}, aizdomīgu nav"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено служб: {0}, подозрительных нет"
+msgstr "Pārbaudītie pakalpojumi: {0}, aizdomīgu nav"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытое задание: {0}"
+msgstr "Slēpts uzdevums: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "У задания удалены сведения о правах, поэтому его не видно в планировщике. Так прячутся вирусы"
+msgstr "Uzdevumam ir izdzēstas ziņas par tiesībām, tāpēc plānotājā tas nav redzams. Šādi slēpjas vīrusi"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите полную проверку антивируса и покажите отчёт специалисту"
+msgstr "Veiciet pilno pretvīrusu skenēšanu un parādiet pārskatu speciālistam"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание: {0}"
+msgstr "Uzdevums: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Проверено заданий планировщика: {0}, подозрительных нет"
+msgstr "Pārbaudītie plānotāja uzdevumi: {0}, aizdomīgu nav"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, а её файл лежит на другом компьютере в сети"
+msgstr "Programma startē automātiski, bet tās fails atrodas citā datorā tīklā"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в необычном для программ месте"
+msgstr "Programma startē automātiski, nav parakstīta un atrodas programmām neparastā vietā"
+
+#: Checks/ProgramChecks.cs
+msgid "Программа запускается сама, не подписана и лежит в папке пользователя, куда программа может записаться без разрешения"
+msgstr "Programma startē automātiski, nav parakstīta un atrodas lietotāja mapē, kurā programma var ierakstīties bez atļaujas"
+
+#: Checks/ProgramChecks.cs
+msgid "Библиотека системной службы не подписана издателем"
+msgstr "Sistēmas pakalpojuma bibliotēkai nav izdevēja paraksta"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}: подозрительный автозапуск"
+msgstr "{0}: aizdomīga automātiskā startēšana"
+
+#: Checks/ProgramChecks.cs
+msgid "Задание помечено как скрытое"
+msgstr "Uzdevums ir atzīmēts kā slēpts"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами и не подписаны издателем: {0}"
+msgstr "Startē automātiski bez izdevēja paraksta: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Лежат в обычных папках для программ. Просмотрите список: всё ли вам знакомо"
+msgstr "Atrodas parastajās programmu mapēs. Pārskatiet sarakstu un pārliecinieties, vai visu tajā pazīstat"
+
+#: Checks/ProgramChecks.cs
+msgid "Запускаются сами, но файл на диске не найден: {0}"
+msgstr "Startē automātiski, bet fails diskā nav atrasts: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Обычно это остатки удалённых программ. Но так выглядит и файл на сетевом диске, который отсюда не виден: такой файл не проверен"
+msgstr "Parasti tās ir noņemtu programmu atliekas. Taču tāpat izskatās arī fails tīkla diskā, kas no šejienes nav redzams: šāds fails nav pārbaudīts"
+
+#: Checks/ProgramChecks.cs
+msgid "Если программу вы удалили, всё в порядке. Незнакомую запись покажите специалисту"
+msgstr "Ja programmu noņēmāt jūs, viss ir kārtībā. Nepazīstamu ierakstu parādiet speciālistam"
+
+#: Checks/ProgramChecks.cs
+msgid "Автозапуск выключен в диспетчере задач: {0}"
+msgstr "Automātiskā startēšana izslēgta uzdevumu pārvaldniekā: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Эти программы остались в списке, но сами больше не запускаются"
+msgstr "Šīs programmas ir palikušas sarakstā, bet automātiski vairs nestartē"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместе со входом в Windows запускается лишнее"
+msgstr "Līdz ar pierakstīšanos sistēmā Windows tiek palaists kaut kas lieks"
+
+#: Checks/ProgramChecks.cs
+msgid "Параметр {0} должен содержать только {1}"
+msgstr "Parametrā {0} jābūt tikai šādai vērtībai: {1}"
+
+#: Checks/ProgramChecks.cs
+msgid "Запуск {0} заблокирован"
+msgstr "Programmas {0} palaišana ir bloķēta"
+
+#: Checks/ProgramChecks.cs
+msgid "Вместо {0} запускается другая программа"
+msgstr "Programmas {0} vietā tiek palaista cita programma"
+
+#: Checks/ProgramChecks.cs
+msgid "Так открывают командную строку прямо с экрана входа, без пароля"
+msgstr "Šādi komandu uzvedni atver tieši no pierakstīšanās ekrāna, bez paroles"
+
+#: Checks/ProgramChecks.cs
+msgid "Это программа защиты. Вирусы не дают таким запускаться"
+msgstr "Šī ir aizsardzības programma. Vīrusi neļauj šādām programmām startēt"
+
+#: Checks/ProgramChecks.cs
+msgid "Так программы для настройки Windows отключают лишнее, например сбор статистики"
+msgstr "Šādi Windows pielāgošanas programmas izslēdz lieko, piemēram, statistikas vākšanu"
+
+#: Checks/ProgramChecks.cs
+msgid "Такую подмену делают и полезные программы, например Process Explorer вместо диспетчера задач"
+msgstr "Šādi rīkojas arī noderīgas programmas, piemēram, Process Explorer aizstāj uzdevumu pārvaldnieku"
+
+#: Checks/ProgramChecks.cs
+msgid "Посторонняя библиотека загружается во все программы"
+msgstr "Visās programmās tiek ielādēta sveša bibliotēka"
+
+#: Checks/ProgramChecks.cs
+msgid "Через этот параметр чужой код попадает в каждое окно"
+msgstr "Ar šo parametru svešs kods nonāk katrā logā"
+
+#: Checks/ProgramChecks.cs
+msgid "Подменён системный файл {0}"
+msgstr "Aizstāts sistēmas fails {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Файл не подписан Microsoft"
+msgstr "Failam nav Microsoft paraksta"
+
+#: Checks/ProgramChecks.cs
+msgid "На самом деле это {0}. Так открывают командную строку с экрана входа, без пароля"
+msgstr "Patiesībā tas ir {0}. Šādi komandu uzvedni atver no pierakstīšanās ekrāna, bez paroles"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы ставили такую программу, всё в порядке"
+msgstr "Ja šādu programmu instalējāt jūs, viss ir kārtībā"
+
+#: Checks/ProgramChecks.cs
+msgid "Запустите автономную проверку Защитника Windows и покажите отчёт специалисту"
+msgstr "Veiciet Microsoft Defender bezsaistes skenēšanu un parādiet pārskatu speciālistam"
+
+#: Checks/ProgramChecks.cs
+msgid "Значение: {0}"
+msgstr "Vērtība: {0}"
+
+#: Checks/ProgramChecks.cs Checks/ProtectionChecks.cs
+msgid "Где: {0}"
+msgstr "Kur: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Вход в Windows и системные кнопки не подменены"
+msgstr "Windows pierakstīšanās un sistēmas pogas nav aizstātas"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытый запуск по событию: {0}"
+msgstr "Notikuma izraisīta slēpta palaišana: {0}"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана в служебной базе Windows, её не видно в автозагрузке. На домашних компьютерах так делают почти только вирусы"
+msgstr "Komanda ir paslēpta Windows iekšējā datubāzē, un startēšanas programmās tā nav redzama. Mājas datoros tā dara gandrīz tikai vīrusi"
+
+#: Checks/ProgramChecks.cs
+msgid "Покажите команду специалисту или запустите полную проверку антивируса"
+msgstr "Parādiet komandu speciālistam vai veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/ProgramChecks.cs
+msgid "Скрытых запусков по событиям нет"
+msgstr "Notikumu izraisītas slēptas palaišanas nav"
+
+#: Checks/ProgramChecks.cs
+msgid "Команда спрятана от глаз или прикидывается проверкой «я не робот»"
+msgstr "Komanda ir paslēpta vai uzdodas par pārbaudi “Es neesmu robots”"
+
+#: Checks/ProgramChecks.cs
+msgid "В окно «Выполнить» вставляли опасную команду"
+msgstr "Palaišanas lodziņā (Win+R) tika ielīmēta bīstama komanda"
+
+#: Checks/ProgramChecks.cs
+msgid "{0}. Частая уловка: поддельная проверка «я не робот» просит нажать Win+R и вставить текст"
+msgstr "{0}. Izplatīts triks: viltota pārbaude “Es neesmu robots” lūdz nospiest Win+R un ielīmēt tekstu"
+
+#: Checks/ProgramChecks.cs
+msgid "Если вы это делали, считайте пароли в браузере украденными: смените их с другого устройства и выйдите из всех сеансов"
+msgstr "Ja to izdarījāt, uzskatiet, ka pārlūkā saglabātās paroles ir nozagtas: nomainiet tās, izmantojot citu ierīci, un izrakstieties no visām sesijām"
+
+#: Checks/ProgramChecks.cs
+msgid "История окна «Выполнить» пуста"
+msgstr "Palaišanas lodziņa (Win+R) vēsture ir tukša"
+
+#: Checks/ProgramChecks.cs
+msgid "Команд в истории: {0}, опасных нет"
+msgstr "Komandu skaits vēsturē: {0}, bīstamu nav"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитнику Windows пытались запретить работать"
+msgstr "Ir mēģināts aizliegt Microsoft Defender darbību"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита включена. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Aizliegums ir ierakstīts Windows iestatījumos, taču pašlaik aizsardzība ir ieslēgta. Šādu aizliegumu atstāj vīrusi, Windows aktivatori un Windows pielāgošanas programmas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрет записан в параметрах Windows, но сейчас защита не отвечает. Его оставляют вирусы, активаторы и программы для настройки Windows"
+msgstr "Aizliegums ir ierakstīts Windows iestatījumos, un pašlaik aizsardzība neatbild. Šādu aizliegumu atstāj vīrusi, Windows aktivatori un Windows pielāgošanas programmas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали Защитник сами, запустите полную проверку"
+msgstr "Ja Microsoft Defender neizslēdzāt jūs, veiciet pilno skenēšanu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Параметры: {0}"
+msgstr "Parametri: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows выключен политикой"
+msgstr "Microsoft Defender ir izslēgts ar politikas iestatījumu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Кто-то запретил Защитнику работать. Это делают вирусы, активаторы и программы для отключения защиты"
+msgstr "Kāds ir aizliedzis Microsoft Defender darbību. To dara vīrusi, Windows aktivatori un aizsardzības izslēgšanas programmas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не выключали его сами, запустите автономную проверку Защитника или загрузочный диск с антивирусом"
+msgstr "Ja to neizslēdzāt jūs, veiciet Microsoft Defender bezsaistes skenēšanu vai izmantojiet sāknēšanas disku ar pretvīrusu programmu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус не работает"
+msgstr "Pretvīrusu programma nedarbojas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защита в реальном времени выключена, другого антивируса Windows не видит"
+msgstr "Aizsardzība reāllaikā ir izslēgta, citu pretvīrusu programmu Windows neredz"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Защита от вирусов и угроз"
+msgstr "Ieslēdziet: Windows drošība, Aizsardzība pret vīrusiem un apdraudējumiem"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус давно не обновлялся"
+msgstr "Pretvīrusu programma sen nav atjaunināta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Базам дней: {0}. Новых угроз он не знает"
+msgstr "Vīrusu datubāzes vecums dienās: {0}. Jaunus apdraudējumus programma nepazīst"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и нажмите «Проверить наличие обновлений»"
+msgstr "Atveriet lietotni “Windows drošība” un nospiediet “Pārbaudīt, vai nav atjauninājumu”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полной проверки антивирусом давно не было"
+msgstr "Pilnā pretvīrusu skenēšana sen nav veikta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая проверка смотрит только основные места, полная просматривает все файлы"
+msgstr "Ātrā skenēšana pārbauda tikai galvenās vietas, pilnā skenēšana pārbauda visus failus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запустите её на ночь: Безопасность Windows, Параметры сканирования, Полное сканирование"
+msgstr "Palaidiet to pa nakti: Windows drošība, Skenēšanas opcijas, Pilnā skenēšana"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: не найдена"
+msgstr "Pilnā: nav atrasta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Полная: {0}"
+msgstr "Pilnā: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: не найдена"
+msgstr "Ātrā: nav atrasta"
+
+#: Checks/ProtectionChecks.cs
+msgid "Быстрая: {0}"
+msgstr "Ātrā: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Работает {0}"
+msgstr "Darbojas {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows включён, базы свежие"
+msgstr "Microsoft Defender ir ieslēgts, vīrusu datubāze ir aktuāla"
+
+#: Checks/ProtectionChecks.cs
+msgid "Эти сведения есть только в самом антивирусе: {0}"
+msgstr "Šīs ziņas ir pieejamas tikai pašā pretvīrusu programmā: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не ответил"
+msgstr "Microsoft Defender neatbildēja"
+
+#: Checks/ProtectionChecks.cs Collect/JournalCollector.cs Collect/ServiceCollector.cs
+msgid "Нужны права администратора"
+msgstr "Vajadzīgas administratora tiesības"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирусу запрещено смотреть в опасные места"
+msgstr "Pretvīrusu programmai ir aizliegts pārbaudīt bīstamas vietas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите исключения, которые не добавляли сами, и запустите полную проверку"
+msgstr "Noņemiet izņēmumus, kurus nepievienojāt jūs, un veiciet pilno skenēšanu"
+
+#: Checks/ProtectionChecks.cs
+msgid "У антивируса есть исключения: {0}"
+msgstr "Pretvīrusu programmai ir izņēmumi: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Файлы в этих местах он не проверяет"
+msgstr "Failus šajās vietās tā nepārbauda"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, вы ли их добавили. Ненужные удалите в Безопасности Windows"
+msgstr "Pārbaudiet, vai tos pievienojāt jūs. Nevajadzīgos noņemiet lietotnē “Windows drošība”"
+
+#: Checks/ProtectionChecks.cs
+msgid "Исключений у антивируса нет"
+msgstr "Pretvīrusu programmai izņēmumu nav"
+
+#: Checks/ProtectionChecks.cs
+msgid "Антивирус поймал: {0}"
+msgstr "Pretvīrusu programma noķēra: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Нежелательная программа не удалена: {0}"
+msgstr "Nevēlama programma nav noņemta: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза не обезврежена: {0}"
+msgstr "Apdraudējums nav neitralizēts: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это не троян: так Защитник помечает установщики с рекламой, активаторы, взломщики игр и навязчивые программы"
+msgstr "Parasti tas nav Trojas zirgs: šādi Microsoft Defender atzīmē instalēšanas programmas ar reklāmām, Windows aktivatorus, spēļu uzlaušanas rīkus un uzmācīgas programmas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows считает, что эта угроза ещё на компьютере"
+msgstr "Microsoft Defender uzskata, ka šis apdraudējums joprojām ir datorā"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник помнит эту находку, но не сообщает, чем она кончилась"
+msgstr "Microsoft Defender atceras šo atradumu, bet neziņo, ar ko tas beidzās"
+
+#: Checks/ProtectionChecks.cs
+msgid "Угроза обезврежена, но важно понять, откуда она взялась"
+msgstr "Apdraudējums ir neitralizēts, taču ir svarīgi saprast, no kurienes tas radās"
+
+#: Checks/ProtectionChecks.cs
+msgid "Откройте Безопасность Windows и выполните предложенное действие. Если файл вам не нужен, удалите его"
+msgstr "Atveriet lietotni “Windows drošība” un veiciet piedāvāto darbību. Ja fails jums nav vajadzīgs, izdzēsiet to"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вспомните, что вы скачивали или открывали в этот день"
+msgstr "Mēģiniet atcerēties, ko šajā dienā lejupielādējāt vai atvērāt"
+
+#: Checks/ProtectionChecks.cs
+msgid "Защитник Windows не находил угроз"
+msgstr "Microsoft Defender apdraudējumus nav atradis"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр Windows выключен"
+msgstr "Windows ugunsmūris ir izslēgts"
+
+#: Checks/ProtectionChecks.cs
+msgid "Он закрывает компьютер от подключений снаружи. Иногда его заменяет другой антивирус"
+msgstr "Tas neļauj datoram pieslēgties no ārpuses. Dažreiz to aizstāj cita pretvīrusu programma"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включите: Безопасность Windows, Брандмауэр и безопасность сети"
+msgstr "Ieslēdziet: Windows drošība, Ugunsmūra un tīkla aizsardzība"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба брандмауэра Windows не работает"
+msgstr "Windows ugunsmūra pakalpojums nedarbojas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Где выключен: {0}"
+msgstr "Kur izslēgts: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Брандмауэр включён для всех сетей"
+msgstr "Ugunsmūris ir ieslēgts visos tīklos"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запрещены системные инструменты"
+msgstr "Sistēmas rīki ir aizliegti"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вирусы отключают их, чтобы их не нашли и не закрыли. На рабочем компьютере это мог сделать администратор"
+msgstr "Vīrusi tos izslēdz, lai paši netiktu atrasti un aizvērti. Darba datorā to varēja izdarīt administrators"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, запустите автономную проверку Защитника Windows"
+msgstr "Ja dators ir jūsu personīgais, veiciet Microsoft Defender bezsaistes skenēšanu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows не спрашивает разрешения на изменения"
+msgstr "Windows neprasa atļauju veikt izmaiņas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Контроль учётных записей выключен: любая программа может получить полные права без вопроса"
+msgstr "Lietotāja konta kontrole ir izslēgta: jebkura programma var iegūt pilnas tiesības, neprasot atļauju"
+
+#: Checks/ProtectionChecks.cs
+msgid "Найдите в поиске Windows «Изменение параметров контроля учётных записей» и поднимите ползунок"
+msgstr "Atrodiet Windows meklēšanā lietotāja konta kontroles iestatījumus un pabīdiet slīdni uz augšu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows отключены"
+msgstr "Windows atjauninājumi ir izslēgti"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служба обновлений выключена. Это делают вручную, но и майнеры тоже"
+msgstr "Atjaunināšanas pakalpojums ir izslēgts. To mēdz izslēgt manuāli, bet to dara arī kriptoracēji"
+
+#: Checks/ProtectionChecks.cs
+msgid "Без обновлений старые дыры остаются открытыми. Включите службу «Центр обновления Windows»"
+msgstr "Bez atjauninājumiem vecie drošības caurumi paliek vaļā. Ieslēdziet Windows atjaunināšanas pakalpojumu (Windows Update)"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows запрещено обновляться самой. Так настраивают вручную и на рабочих компьютерах, но так делают и майнеры"
+msgstr "Windows ir aizliegts atjaunināties automātiski. Tā mēdz iestatīt manuāli un darba datoros, taču tāpat rīkojas arī kriptoracēji"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обновления Windows остановлены до: {0}"
+msgstr "Windows atjauninājumi ir apturēti līdz: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Пока они остановлены, старые дыры остаются открытыми"
+msgstr "Kamēr tie ir apturēti, vecie drošības caurumi paliek vaļā"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы их не останавливали, возобновите: Параметры, Центр обновления Windows"
+msgstr "Ja tos neapturējāt jūs, atsāciet tos: Iestatījumi, Windows Update"
+
+#: Checks/ProtectionChecks.cs
+msgid "Запретов нет, Windows спрашивает разрешение, обновления не отключены"
+msgstr "Aizliegumu nav, Windows prasa atļauju, atjauninājumi nav izslēgti"
+
+#: Checks/ProtectionChecks.cs
+msgid "Закрыт доступ к антивирусам или обновлениям"
+msgstr "Piekļuve pretvīrusu programmu vai atjauninājumu vietnēm ir slēgta"
+
+#: Checks/ProtectionChecks.cs
+msgid "В файле hosts записано, что эти сайты открывать нельзя. Так делают вирусы"
+msgstr "Failā hosts ir ierakstīts, ka šīs vietnes atvērt nedrīkst. Tā rīkojas vīrusi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Удалите эти строки из файла hosts и запустите полную проверку антивируса"
+msgstr "Izdzēsiet šīs rindas no faila hosts un veiciet pilno pretvīrusu skenēšanu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Известные сайты ведут на чужой адрес"
+msgstr "Plaši zināmas vietnes ved uz svešu adresi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Вместо настоящего сайта может открываться подделка, которая крадёт пароли"
+msgstr "Īstās vietnes vietā var atvērties viltojums, kas zog paroles"
+
+#: Checks/ProtectionChecks.cs
+msgid "Не вводите пароли на этих сайтах, пока не удалите строки из файла hosts"
+msgstr "Neievadiet paroles šajās vietnēs, kamēr rindas nav izdzēstas no faila hosts"
+
+#: Checks/ProtectionChecks.cs
+msgid "Windows берёт адреса сайтов из другого файла hosts"
+msgstr "Windows tīmekļa vietņu adreses ņem no cita hosts faila"
+
+#: Checks/ProtectionChecks.cs
+msgid "Место этого файла сменили в реестре Windows. Так прячут подмену сайтов: в обычном файле hosts её не видно"
+msgstr "Šī faila atrašanās vieta ir mainīta Windows reģistrā. Šādi slēpj tīmekļa vietņu pāradresēšanu: parastajā hosts failā tā nav redzama"
+
+#: Checks/ProtectionChecks.cs
+msgid "Подмены адресов сайтов нет"
+msgstr "Pāradresētu tīmekļa vietņu nav"
+
+#: Checks/ProtectionChecks.cs
+msgid "Своих записей в hosts: {0}, антивирусы и известные сайты не затронуты"
+msgstr "Pievienotie ieraksti failā hosts: {0}, pretvīrusu programmu vietnes un plaši zināmas vietnes nav skartas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Служебная запись программы Codex: {0}"
+msgstr "Programmas Codex pakalpojuma konts: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Помощник с ИИ Codex создаёт её, чтобы выполнять команды с урезанными правами. Прав администратора у неё нет"
+msgstr "To izveido mākslīgā intelekta palīgs Codex, lai izpildītu komandas ar ierobežotām tiesībām. Administratora tiesību šim kontam nav"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не ставили Codex, отключите эту запись"
+msgstr "Ja Codex neinstalējāt, atspējojiet šo kontu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Скрытая учётная запись: {0}"
+msgstr "Slēpts konts: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа, но у неё полные права"
+msgstr "Pierakstīšanās ekrānā tas nav redzams, bet tam ir pilnas tiesības"
+
+#: Checks/ProtectionChecks.cs
+msgid "Её не видно на экране входа"
+msgstr "Pierakstīšanās ekrānā tas nav redzams"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы или ваша программа её не создавали, отключите запись и смените свой пароль"
+msgstr "Ja to neizveidojāt ne jūs, ne kāda jūsu programma, atspējojiet kontu un nomainiet savu paroli"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена гостевая запись"
+msgstr "Viesa konts ir iespējots"
+
+#: Checks/ProtectionChecks.cs
+msgid "По ней можно зайти без пароля. По умолчанию она выключена"
+msgstr "Ar to var pierakstīties bez paroles. Pēc noklusējuma tas ir atspējots"
+
+#: Checks/ProtectionChecks.cs
+msgid "Выключите запись «Гость»"
+msgstr "Atspējojiet viesa kontu"
+
+#: Checks/ProtectionChecks.cs
+msgid "Включена встроенная запись администратора"
+msgstr "Iebūvētais administratora konts ir iespējots"
+
+#: Checks/ProtectionChecks.cs
+msgid "По умолчанию она выключена. На неё не действуют запросы разрешений"
+msgstr "Pēc noklusējuma tas ir atspējots. Atļauju pieprasījumi uz to neattiecas"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не включали её сами, выключите"
+msgstr "Ja to neiespējojāt jūs, atspējojiet to"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: нет локальных записей"
+msgstr "Var pierakstīties: lokālu kontu nav"
+
+#: Checks/ProtectionChecks.cs
+msgid "{0} (администратор)"
+msgstr "{0} (administrators)"
+
+#: Checks/ProtectionChecks.cs
+msgid "Могут войти: {0}"
+msgstr "Var pierakstīties: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Администраторов несколько: {0}"
+msgstr "Ir vairāki administratori: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "У каждого из них полные права на компьютере"
+msgstr "Katram no viņiem ir pilnas tiesības datorā"
+
+#: Checks/ProtectionChecks.cs
+msgid "Проверьте, всех ли вы знаете"
+msgstr "Pārbaudiet, vai pazīstat visus"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через программу на этом компьютере"
+msgstr "Interneta datplūsma iet caur programmu šajā datorā"
+
+#: Checks/ProtectionChecks.cs
+msgid "Интернет идёт через чужой сервер"
+msgstr "Interneta datplūsma iet caur svešu serveri"
+
+#: Checks/ProtectionChecks.cs
+msgid "Обычно это VPN или блокировщик рекламы"
+msgstr "Parasti tas ir VPN vai reklāmu bloķētājs"
+
+#: Checks/ProtectionChecks.cs
+msgid "Владелец сервера видит, какие сайты вы открываете"
+msgstr "Servera īpašnieks redz, kādas vietnes atverat"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если у вас нет VPN, найдите, какая программа это включила"
+msgstr "Ja jums nav VPN, noskaidrojiet, kura programma to ieslēdza"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, откройте командную строку от имени администратора и выполните: netsh winhttp reset proxy"
+msgstr "Ja starpniekserveri neiestatījāt, atveriet komandu uzvedni ar administratora tiesībām un izpildiet: netsh winhttp reset proxy"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если вы не настраивали прокси, выключите: Параметры, Сеть и Интернет, Прокси"
+msgstr "Ja starpniekserveri neiestatījāt, izslēdziet to: Iestatījumi, Tīkls un internets, Starpniekserveris"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси: {0}"
+msgstr "Starpniekserveris: {0}"
+
+#: Checks/ProtectionChecks.cs
+msgid "Расширения браузера установлены принудительно"
+msgstr "Pārlūka paplašinājumi ir instalēti piespiedu kārtā"
+
+#: Checks/ProtectionChecks.cs
+msgid "Их нельзя удалить обычным способом. Так ставят расширения на работе, и так же делают рекламные вирусы"
+msgstr "Tos nevar noņemt parastajā veidā. Šādi paplašinājumus instalē darbavietās, un tāpat rīkojas arī reklāmas vīrusi"
+
+#: Checks/ProtectionChecks.cs
+msgid "Если компьютер личный, проверьте эти расширения в браузере"
+msgstr "Ja dators ir jūsu personīgais, pārbaudiet šos paplašinājumus pārlūkā"
+
+#: Checks/ProtectionChecks.cs
+msgid "Прокси нет, списки принудительных расширений пусты. Проверены Chrome, Edge, Яндекс Браузер и Brave"
+msgstr "Starpniekservera nav, piespiedu kārtā instalēto paplašinājumu saraksti ir tukši. Pārbaudītie pārlūki: Chrome, Edge, Yandex Browser un Brave"
+
+#: Checks/RemoteChecks.cs
+msgid "Прямо сейчас к компьютеру подключены удалённо"
+msgstr "Tieši tagad kāds ir attālināti pieslēdzies datoram"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый сеанс отключён, но не завершён"
+msgstr "Attālā sesija ir atvienota, bet nav pabeigta"
+
+#: Checks/RemoteChecks.cs
+msgid "Открыт сеанс удалённого рабочего стола Windows под именем {0}"
+msgstr "Ir atvērta Windows attālās darbvirsmas sesija ar lietotājvārdu {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: неизвестен"
+msgstr "Dators: nav zināms"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер: {0}"
+msgstr "Dators: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: никого"
+msgstr "Windows attālo sesiju nav, un pie datora neviena nav"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённых сеансов Windows нет, за компьютером: {0}"
+msgstr "Windows attālo sesiju nav, pie datora: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: работает сейчас"
+msgstr "{0}: pašlaik darbojas"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: запускается вместе с Windows"
+msgstr "{0}: startē kopā ar Windows"
+
+#: Checks/RemoteChecks.cs
+msgid "{0}: установлена, но не запущена"
+msgstr "{0}: instalēta, bet nav palaista"
+
+#: Checks/RemoteChecks.cs
+msgid "Через неё можно видеть экран и управлять мышью. Такие программы часто ставят скрытно"
+msgstr "Ar tās palīdzību var redzēt ekrānu un vadīt peli. Šādas programmas bieži instalē slepeni"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы её не ставили и никого не просили подключиться, удалите её и смените пароли с другого устройства"
+msgstr "Ja to neinstalējāt un nevienam nelūdzāt pieslēgties, noņemiet to un nomainiet paroles, izmantojot citu ierīci"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: время неизвестно"
+msgstr "Palaista: laiks nav zināms"
+
+#: Checks/RemoteChecks.cs
+msgid "Запущена: {0}"
+msgstr "Palaista: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Автозапуск: {0}"
+msgstr "Automātiskā startēšana: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Установлена: {0}"
+msgstr "Instalēta: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Известных программ удалённого доступа нет. Проверено по списку: {0}"
+msgstr "Zināmu attālās piekļuves programmu nav. Pārbaudīts pēc saraksta, programmu skaits tajā: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За экраном разрешено следить без спроса"
+msgstr "Ekrānu ir atļauts novērot, neprasot jūsu piekrišanu"
+
+#: Checks/RemoteChecks.cs
+msgid "Включено скрытое подключение к вашему сеансу с управлением мышью"
+msgstr "Ir ieslēgta slēpta pieslēgšanās jūsu sesijai ar peles vadību"
+
+#: Checks/RemoteChecks.cs
+msgid "Включён скрытый просмотр вашего экрана"
+msgstr "Ir ieslēgta slēpta jūsu ekrāna skatīšana"
+
+#: Checks/RemoteChecks.cs
+msgid "На домашнем компьютере такой настройки быть не должно. На рабочем спросите системного администратора"
+msgstr "Mājas datorā šādam iestatījumam nevajadzētu būt. Ja tas ir darba dators, jautājiet sistēmas administratoram"
+
+#: Checks/RemoteChecks.cs
+msgid "Параметр Shadow в {0}"
+msgstr "Parametrs Shadow atrodas šeit: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows включён"
+msgstr "Windows attālā darbvirsma ir ieslēgta"
+
+#: Checks/RemoteChecks.cs
+msgid "К компьютеру можно подключиться по сети даже без пароля"
+msgstr "Datoram var pieslēgties pa tīklu pat bez paroles"
+
+#: Checks/RemoteChecks.cs
+msgid "Тот, кто знает пароль, может подключиться к компьютеру по сети. По умолчанию это выключено"
+msgstr "Ikviens, kurš zina paroli, var pieslēgties datoram pa tīklu. Pēc noklusējuma tas ir izslēgts"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы этим не пользуетесь, выключите: Параметры, Система, Удалённый рабочий стол"
+msgstr "Ja to neizmantojat, izslēdziet: Iestatījumi, Sistēma, Attālā darbvirsma"
+
+#: Checks/RemoteChecks.cs
+msgid "Удалённый рабочий стол Windows выключен"
+msgstr "Windows attālā darbvirsma ir izslēgta"
+
+#: Checks/RemoteChecks.cs
+msgid "Компьютер ждёт подключений по {0}"
+msgstr "Dators gaida savienojumus, izmantojot {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} можно зайти на компьютер с другого устройства и выполнять команды"
+msgstr "Izmantojot {0}, datoram var pieslēgties no citas ierīces un izpildīt tajā komandas"
+
+#: Checks/RemoteChecks.cs
+msgid "Если вы это не настраивали, отключите соответствующую службу"
+msgstr "Ja to neiestatījāt, atspējojiet attiecīgo pakalpojumu"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: системная"
+msgstr "Programmas veids: sistēmas"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа: неизвестна"
+msgstr "Programma: nav zināma"
+
+#: Checks/RemoteChecks.cs
+msgid "SSH, Telnet, VNC, Radmin и WinRM не принимают подключений из сети"
+msgstr "SSH, Telnet, VNC, Radmin un WinRM nepieņem savienojumus no tīkla"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из интернета"
+msgstr "Pierakstīšanās pa tīklu no interneta"
+
+#: Checks/RemoteChecks.cs
+msgid "Вход по сети из домашней сети"
+msgstr "Pierakstīšanās pa tīklu no mājas tīkla"
+
+#: Checks/RemoteChecks.cs
+msgid "Обычно так открывают общие папки с другого устройства в той же сети"
+msgstr "Parasti šādi atver koplietotās mapes no citas ierīces tajā pašā tīklā"
+
+#: Checks/RemoteChecks.cs
+msgid "Проверьте, знакомо ли вам устройство с этим адресом"
+msgstr "Pārbaudiet, vai pazīstat ierīci ar šo adresi"
+
+#: Checks/RemoteChecks.cs
+msgid "Кто-то подбирает пароль по сети"
+msgstr "Kāds pa tīklu mēģina uzminēt paroli"
+
+#: Checks/RemoteChecks.cs Checks/Timeline.cs
+msgid "Неудачные попытки войти по сети: {0}"
+msgstr "Neveiksmīgi mēģinājumi pierakstīties pa tīklu: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "За 30 дней неудачных попыток входа: {0}"
+msgstr "Neveiksmīgi pierakstīšanās mēģinājumi 30 dienās: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Все они из вашей сети. Чаще всего это своё устройство, которое помнит старый пароль, но подбор пароля выглядит так же"
+msgstr "Visi mēģinājumi nāk no jūsu tīkla. Visbiežāk tā ir jūsu pašu ierīce, kas atceras vecu paroli, taču paroles minēšana izskatās tieši tāpat"
+
+#: Checks/RemoteChecks.cs
+msgid "Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль"
+msgstr "Izslēdziet attālo darbvirsmu, ja tā nav vajadzīga, un iestatiet garu paroli"
+
+#: Checks/RemoteChecks.cs
+msgid "Последняя попытка: {0}"
+msgstr "Pēdējais mēģinājums: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} пытались подключиться, но доступ не получили"
+msgstr "Izmantojot programmu {0}, kāds mēģināja pieslēgties, bet piekļuvi neieguva"
+
+#: Checks/RemoteChecks.cs
+msgid "Программа сама ведёт журнал подключений. Ниже его последние строки: время и номер того, кто подключался"
+msgstr "Programma pati veido savienojumu žurnālu. Tālāk ir tā pēdējās rindas: laiks un numurs, no kura pieslēdzās"
+
+#: Checks/RemoteChecks.cs
+msgid "Сверьте даты с теми днями, когда вы сами просили помощи"
+msgstr "Salīdziniet datumus ar dienām, kad lūdzāt palīdzību"
+
+#: Checks/RemoteChecks.cs
+msgid "Через {0} подключались к этому компьютеру"
+msgstr "Izmantojot programmu {0}, kāds pieslēdzās šim datoram"
+
+#: Checks/RemoteChecks.cs
+msgid "Никто не заходил на компьютер по сети"
+msgstr "Neviens nav pierakstījies datorā pa tīklu"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из интернета"
+msgstr "Kāds pierakstījās datorā no interneta, izmantojot attālo darbvirsmu"
+
+#: Checks/RemoteChecks.cs
+msgid "На компьютер заходили через удалённый рабочий стол из домашней сети"
+msgstr "Kāds pierakstījās datorā no mājas tīkla, izmantojot attālo darbvirsmu"
+
+#: Checks/RemoteChecks.cs
+msgid "Во время такого сеанса другой человек видит экран и управляет компьютером"
+msgstr "Šādas sesijas laikā cits cilvēks redz ekrānu un vada datoru"
+
+#: Checks/RemoteChecks.cs
+msgid "Пользователь: {0}"
+msgstr "Lietotājs: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Сколько раз за 30 дней: {0}"
+msgstr "Reižu skaits 30 dienās: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "Последний раз: {0}"
+msgstr "Pēdējā reize: {0}"
+
+#: Checks/RemoteChecks.cs
+msgid "{0} может двигать мышь за вас"
+msgstr "Programma {0} var kustināt peli jūsu vietā"
+
+#: Checks/RemoteChecks.cs
+msgid "Вспомните, работала ли эта программа, когда вам показалось, что компьютером управляют"
+msgstr "Mēģiniet atcerēties, vai šī programma darbojās brīdī, kad jums šķita, ka datoru kāds vada"
+
+#: Checks/RemoteChecks.cs
+msgid "Программ, которые сами двигают мышь, не запущено"
+msgstr "Nav palaista neviena programma, kas pati kustina peli"
+
+#: Checks/Secrets.cs
+msgid "команда не записана: не удалось проверить, есть ли в ней пароль"
+msgstr "komanda nav ierakstīta: neizdevās pārbaudīt, vai tajā ir parole"
+
+#: Checks/Timeline.cs
+msgid "Компьютер включился"
+msgstr "Dators ieslēdzās"
+
+#: Checks/Timeline.cs
+msgid "Компьютер выключился"
+msgstr "Dators izslēdzās"
+
+#: Checks/Timeline.cs
+msgid "Компьютер уснул"
+msgstr "Dators pārgāja miega režīmā"
+
+#: Checks/Timeline.cs
+msgid "Компьютер проснулся"
+msgstr "Dators pamodās no miega režīma"
+
+#: Checks/Timeline.cs
+msgid "Что разбудило: {0}"
+msgstr "Kas pamodināja: {0}"
+
+#: Checks/Timeline.cs
+msgid "В прошлый раз компьютер выключился аварийно"
+msgstr "Iepriekšējā reizē dators izslēdzās neparedzēti"
+
+#: Checks/Timeline.cs
+msgid "Пропало питание, система зависла или её выключили кнопкой"
+msgstr "Pazuda elektrība, sistēma uzkārās vai dators tika izslēgts ar pogu"
+
+#: Checks/Timeline.cs
+msgid "Вход в Windows: {0}"
+msgstr "Pierakstīšanās sistēmā Windows: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защита Windows в реальном времени включилась"
+msgstr "Windows aizsardzība reāllaikā ieslēdzās"
+
+#: Checks/Timeline.cs
+msgid "Очистили журнал Windows: {0}"
+msgstr "Notīrīts Windows žurnāls: {0}"
+
+#: Checks/Timeline.cs
+msgid "Кто: {0}"
+msgstr "Kas to izdarīja: {0}"
+
+#: Checks/Timeline.cs
+msgid "Выданы права администратора: {0}"
+msgstr "Piešķirtas administratora tiesības: {0}"
+
+#: Checks/Timeline.cs
+msgid "Установлена служба или драйвер: {0}"
+msgstr "Instalēts pakalpojums vai draiveris: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход через удалённый рабочий стол: {0}"
+msgstr "Pierakstīšanās, izmantojot attālo darbvirsmu: {0}"
+
+#: Checks/Timeline.cs
+msgid "Вход по сети: {0}"
+msgstr "Pierakstīšanās pa tīklu: {0}"
+
+#: Checks/Timeline.cs
+msgid "Адрес: {0}, раз: {1}"
+msgstr "Adrese: {0}, reižu skaits: {1}"
+
+#: Checks/Timeline.cs
+msgid "Имена: {0}"
+msgstr "Lietotājvārdi: {0}"
+
+#: Checks/Timeline.cs
+msgid "Защитник Windows нашёл угрозу: {0}"
+msgstr "Microsoft Defender atrada apdraudējumu: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включалась камера: {0}"
+msgstr "Tika ieslēgta kamera: {0}"
+
+#: Checks/Timeline.cs
+msgid "Включался микрофон: {0}"
+msgstr "Tika ieslēgts mikrofons: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}"
+msgstr "Tika palaista programma: {0}"
+
+#: Checks/Timeline.cs
+msgid "Запускалась программа: {0}, раз: {1}"
+msgstr "Tika palaista programma: {0}, reižu skaits: {1}"
+
+#: Checks/Timeline.cs
+msgid "{0}, без подписи издателя"
+msgstr "{0}, bez izdevēja paraksta"
+
+#: Checks/Timeline.cs
+msgid "Вас не было, экран был заблокирован"
+msgstr "Jūs bijāt prom, ekrāns bija bloķēts"
+
+#: Checks/Timeline.cs Watch/WatchText.cs
+msgid "Вас не было за компьютером"
+msgstr "Jūs nebijāt pie datora"
+
+#: Checks/Traits.cs
+msgid "Работал майнер: {0}"
+msgstr "Darbojās kriptoracējs: {0}"
+
+#: Checks/Traits.cs
+msgid "Похоже на переименованный майнер: {0}"
+msgstr "Izskatās pēc pārdēvēta kriptoracēja: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускался троян: {0}"
+msgstr "Tika palaists Trojas zirgs: {0}"
+
+#: Checks/Traits.cs
+msgid "Программа выдаёт себя за часть Windows: {0}"
+msgstr "Programma uzdodas par Windows daļu: {0}"
+
+#: Checks/Traits.cs
+msgid "Запускалась подозрительная программа: {0}"
+msgstr "Tika palaista aizdomīga programma: {0}"
+
+#: Checks/Traits.cs
+msgid "Название или команда совпадают с известными программами для добычи криптовалюты"
+msgstr "Nosaukums vai komanda sakrīt ar zināmām kriptovalūtas ieguves programmām"
+
+#: Checks/Traits.cs
+msgid "Подписи издателя нет, а внутри файла есть слова, по которым узнают майнеры: адреса пулов и способы добычи"
+msgstr "Izdevēja paraksta nav, bet failā ir vārdi, pēc kuriem atpazīst kriptoracējus: pūlu adreses un ieguves metodes"
+
+#: Checks/Traits.cs
+msgid "Файл скрыт от глаз, не подписан и лежит там, куда программа может записаться без разрешения"
+msgstr "Fails ir paslēpts, nav parakstīts un atrodas vietā, kurā programma var ierakstīties bez atļaujas"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал наблюдения пока пуст или принадлежит другому пользователю"
+msgstr "Uzraudzības žurnāls vēl ir tukšs vai pieder citam lietotājam"
+
+#: Checks/WatchChecks.cs Ui/WatchState.cs
+msgid "Наблюдение выключено"
+msgstr "Uzraudzība ir izslēgta"
+
+#: Checks/WatchChecks.cs
+msgid "Проверка видит только то, что работает сейчас. Майнер, который включается без вас, и короткое чужое подключение она может не застать"
+msgstr "Pārbaude redz tikai to, kas darbojas tagad. Kriptoracēju, kas ieslēdzas jūsu prombūtnē, un īsu svešu pieslēgšanos tā var nepamanīt"
+
+#: Checks/WatchChecks.cs
+msgid "Нажмите «Наблюдение» слева внизу и включите его на несколько дней, потом повторите проверку"
+msgstr "Nospiediet “Uzraudzība” kreisajā pusē apakšā un ieslēdziet to uz dažām dienām, pēc tam atkārtojiet pārbaudi"
+
+#: Checks/WatchChecks.cs
+msgid "всего раз: {0}"
+msgstr "kopējais reižu skaits: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Замечено при наблюдении, похоже на обычную работу: {0}"
+msgstr "Pamanīts uzraudzības laikā, izskatās pēc parastas darbības: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Игры, раздачи и обслуживание Windows ведут себя так же. Просмотрите список: всё ли вам знакомо"
+msgstr "Spēles, failu apmaiņa un Windows apkope uzvedas tāpat. Pārskatiet sarakstu un pārliecinieties, vai visu tajā pazīstat"
+
+#: Checks/WatchChecks.cs
+msgid "Подробности есть в журнале наблюдения: кнопка «Наблюдение» слева внизу"
+msgstr "Sīkāka informācija ir uzraudzības žurnālā: poga “Uzraudzība” kreisajā pusē apakšā"
+
+#: Checks/WatchChecks.cs
+msgid "Журнал за {0}: {1}"
+msgstr "Žurnāls par {0}: {1}"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет"
+msgstr "Uzraudzība ir ieslēgta, bet jaunu ierakstu žurnālā nav"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение включено, но свежих записей в журнале нет, последняя сделана {0}"
+msgstr "Uzraudzība ir ieslēgta, bet jaunu ierakstu žurnālā nav, pēdējais veikts {0}"
+
+#: Checks/WatchChecks.cs
+msgid "Если вы включили его только что, повторите проверку через несколько минут"
+msgstr "Ja to ieslēdzāt tikko, atkārtojiet pārbaudi pēc dažām minūtēm"
+
+#: Checks/WatchChecks.cs
+msgid "Наблюдение шло всего {0}, для вывода этого мало"
+msgstr "Uzraudzība ilga tikai {0}, ar to secinājumam nepietiek"
+
+#: Checks/WatchChecks.cs
+msgid "Подозрительного нет. Дней наблюдения: {0}, время: {1}"
+msgstr "Nekā aizdomīga nav. Uzraudzības dienas: {0}, laiks: {1}"
+
+#: Checks/WatchChecks.cs Ui/SettingsState.cs
+msgid "Сейчас наблюдение выключено"
+msgstr "Pašlaik uzraudzība ir izslēgta"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы без подписи из необычных мест"
+msgstr "Uzraudzības laikā tika palaistas neparakstītas programmas no neparastām vietām"
+
+#: Checks/WatchChecks.cs
+msgid "Без вас выходили в интернет программы без подписи"
+msgstr "Jūsu prombūtnē internetam pieslēdzās neparakstītas programmas"
+
+#: Checks/WatchChecks.cs
+msgid "Многие честные программы обходятся без подписи. Важно, знакомы ли они вам"
+msgstr "Daudzas godprātīgas programmas iztiek bez paraksta. Svarīgi ir tas, vai jūs tās pazīstat"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении запускались программы, чью подпись проверить не удалось"
+msgstr "Uzraudzības laikā tika palaistas programmas, kuru parakstu neizdevās pārbaudīt"
+
+#: Checks/WatchChecks.cs
+msgid "Файл закрыт от чтения, уже стёрт или лежит на другом компьютере. Стирают за собой и установщики, и вирусы"
+msgstr "Failu nav atļauts nolasīt, tas jau ir izdzēsts vai atrodas citā datorā. Aiz sevis failus izdzēš gan instalēšanas programmas, gan vīrusi"
+
+#: Checks/WatchChecks.cs
+msgid "Не удалось проверить подпись у программ из журнала: {0}"
+msgstr "Neizdevās pārbaudīt parakstu žurnālā minētajām programmām: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "При наблюдении не видны команды запуска, программы закрылись слишком быстро или защищены Windows: {0}"
+msgstr "Uzraudzības laikā nebija redzamas palaišanas komandas, programmas aizvērās pārāk ātri vai tās aizsargā Windows: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0}, последний раз {1}"
+msgstr "{0}, pēdējoreiz {1}"
+
+#: Checks/WatchChecks.cs
+msgid "выходила в интернет без вас: {0}"
+msgstr "pieslēdzās internetam jūsu prombūtnē: {0}"
+
+#: Checks/WatchChecks.cs
+msgid "{0} ч {1} мин"
+msgstr "{0} st. {1} min"
+
+#: Checks/WatchChecks.cs
+msgid "{0} мин"
+msgstr "{0} min"
+
+#: Collect/AdminFolder.cs
+msgid "папку {0} создал кто-то без прав администратора, запись отменена"
+msgstr "mapi {0} izveidoja kāds bez administratora tiesībām, rakstīšana ir atcelta"
+
+#: Collect/AdminFolder.cs
+msgid "не удалось закрыть папку {0} от посторонних: {1}"
+msgstr "neizdevās liegt citiem piekļuvi mapei {0}: {1}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к автозапуску другого вошедшего пользователя"
+msgstr "Nevar piekļūt automātiskajai startēšanai, kas pieder citam lietotājam, kurš ir pierakstījies"
+
+#: Collect/AutostartCollector.cs
+msgid "Не видно, что запускается у тех, кто сейчас не вошёл в Windows: {0}"
+msgstr "Nav redzams, kas startē lietotājiem, kuri pašlaik nav pierakstījušies sistēmā Windows: {0}"
+
+#: Collect/AutostartCollector.cs
+msgid "Нет доступа к папке автозапуска другого пользователя"
+msgstr "Nevar piekļūt cita lietotāja startēšanas mapei"
+
+#: Collect/AutostartCollector.cs
+msgid "Без прав администратора видны не все задания"
+msgstr "Bez administratora tiesībām ir redzama tikai daļa uzdevumu"
+
+#: Collect/AutostartCollector.cs
+msgid "Не прочитано заданий: {0}"
+msgstr "Nenolasītie uzdevumi: {0}"
+
+#: Collect/ClosedPlaces.cs
+msgid "настройки другого вошедшего пользователя"
+msgstr "iestatījumi, kas pieder citam lietotājam, kurš ir pierakstījies"
+
+#: Collect/ClosedPlaces.cs
+msgid "Windows не дала прочитать: {0}"
+msgstr "Windows neļāva nolasīt: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список полной проверки мог подменить кто угодно, он не учитывается"
+msgstr "pilnās pārbaudes sarakstu varēja aizstāt jebkurš, tāpēc tas netiek ņemts vērā"
+
+#: Collect/HistoryStore.cs
+msgid "Один из двух списков для сравнения не прочитался: {0}"
+msgstr "Vienu no diviem salīdzināmajiem sarakstiem neizdevās nolasīt: {0}"
+
+#: Collect/HistoryStore.cs
+msgid "список с прошлой проверки испорчен, сравнение начнётся заново"
+msgstr "iepriekšējās pārbaudes saraksts ir bojāts, salīdzināšana sāksies no jauna"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал сеансов Windows пуст или выключен"
+msgstr "Windows sesiju žurnāls ir tukšs vai izslēgts"
+
+#: Collect/JournalCollector.cs
+msgid "Системный журнал Windows пуст или выключен"
+msgstr "Windows sistēmas žurnāls ir tukšs vai izslēgts"
+
+#: Collect/JournalCollector.cs
+msgid "Журнал безопасности Windows пуст или выключен"
+msgstr "Windows drošības žurnāls ir tukšs vai izslēgts"
+
+#: Collect/JournalCollector.cs Collect/RemoteCollector.cs
+msgid "Не прочитан журнал {0}: {1}"
+msgstr "Nav nolasīts žurnāls {0}: {1}"
+
+#: Collect/JournalCollector.cs
+msgid "Записей в журнале слишком много, просмотрено последних: {0}"
+msgstr "Žurnālā ir pārāk daudz ierakstu, pārskatīti pēdējie: {0}"
+
+#: Collect/JournalCollector.cs
+msgid "Не прочитано записей журнала: {0}"
+msgstr "Nenolasītie žurnāla ieraksti: {0}"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но сейчас не удалось проверить, прежний ли это файл"
+msgstr "Jūs to {0} atzīmējāt kā pazīstamu, bet tagad neizdevās pārbaudīt, vai tas ir tas pats fails"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор файл изменился"
+msgstr "Jūs to {0} atzīmējāt kā pazīstamu, bet kopš tā laika fails ir mainījies"
+
+#: Collect/KnownStore.cs
+msgid "Вы отмечали это знакомым {0}, но с тех пор запись изменилась"
+msgstr "Jūs to {0} atzīmējāt kā pazīstamu, bet kopš tā laika ieraksts ir mainījies"
+
+#: Collect/KnownStore.cs
+msgid "файл не прочитался, и узнать его в следующий раз будет нельзя. {0}"
+msgstr "failu neizdevās nolasīt, un nākamreiz to nevarēs atpazīt. {0}"
+
+#: Collect/KnownStore.cs
+msgid "отметку поставили при полной проверке, снять её может только администратор"
+msgstr "atzīme tika pievienota pilnās pārbaudes laikā, noņemt to var tikai administrators"
+
+#: Collect/KnownStore.cs
+msgid "отметки полной проверки мог подменить кто угодно, они не учитываются"
+msgstr "pilnās pārbaudes atzīmes varēja aizstāt jebkurš, tāpēc tās netiek ņemtas vērā"
+
+#: Collect/KnownStore.cs
+msgid "список того, что вы отметили знакомым, испорчен. Отметьте пункты ещё раз"
+msgstr "saraksts ar to, ko atzīmējāt kā pazīstamu, ir bojāts. Atzīmējiet vienumus vēlreiz"
+
+#: Collect/KnownStore.cs
+msgid "Файл лежит на другом компьютере, программа его не открывает"
+msgstr "Fails atrodas citā datorā, PC Check to neatver"
+
+#: Collect/LaunchCollector.cs
+msgid "меню и рабочий стол"
+msgstr "izvēlne un darbvirsma"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал совместимости"
+msgstr "saderības žurnāls"
+
+#: Collect/LaunchCollector.cs
+msgid "список названий программ"
+msgstr "programmu nosaukumu saraksts"
+
+#: Collect/LaunchCollector.cs
+msgid "Без прав администратора не видны фоновые запуски, только то, что открывали через рабочий стол и меню"
+msgstr "Bez administratora tiesībām nav redzams, kas palaists fonā, redzams tikai tas, kas atvērts no darbvirsmas un izvēlnes"
+
+#: Collect/LaunchCollector.cs
+msgid "журнал фоновых запусков"
+msgstr "fona palaišanas žurnāls"
+
+#: Collect/LaunchCollector.cs
+msgid "папка Prefetch"
+msgstr "mape Prefetch"
+
+#: Collect/LaunchCollector.cs
+msgid "Папку Prefetch прочитать не удалось"
+msgstr "Mapi Prefetch neizdevās nolasīt"
+
+#: Collect/MemoryCollector.cs
+msgid "Windows не дала заглянуть внутрь: {0}"
+msgstr "Windows neļāva ieskatīties iekšienē: {0}"
+
+#: Collect/MemoryCollector.cs
+msgid "Без прав администратора не видно, что внутри у части программ. Таких программ: {0}"
+msgstr "Bez administratora tiesībām nav redzams, kas ir dažu programmu iekšienē. Šādu programmu skaits: {0}"
+
+#: Collect/OwnFolder.cs
+msgid "{0} ведёт в другое место, запись отменена"
+msgstr "{0} ved uz citu vietu, rakstīšana ir atcelta"
+
+#: Collect/OwnFolder.cs
+msgid "{0} подменили во время записи, запись отменена"
+msgstr "mape {0} rakstīšanas laikā tika aizstāta, tāpēc rakstīšana ir atcelta"
+
+#: Collect/OwnProgram.cs Ui/AskWindow.xaml Ui/MainWindow.xaml
+msgid "Проверка ПК"
+msgstr "PC Check"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не показала, откуда запущены: {0}"
+msgstr "Windows neparādīja, no kurienes ir palaistas programmas: {0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Не из общего списка, а рассмотреть Windows не дала: {0}. Чаще всего это уже закрытые программы"
+msgstr "Nav kopējā sarakstā, un Windows neļāva aplūkot tuvāk: {0}. Visbiežāk tās ir jau aizvērtas programmas"
+
+#: Collect/ProcessCollector.cs
+msgid "Раздел реестра: HKLM\\{0}"
+msgstr "Reģistra atslēga: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Запись реестра: HKLM\\{0}"
+msgstr "Reģistra ieraksts: HKLM\\{0}"
+
+#: Collect/ProcessCollector.cs
+msgid "Windows не отдала данные о загрузке видеокарты"
+msgstr "Windows nesniedza datus par videokartes noslodzi"
+
+#: Collect/ProtectionCollector.cs
+msgid "Windows не назвала установленные антивирусы: {0}"
+msgstr "Windows neziņoja, kuras pretvīrusu programmas ir instalētas: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Защитник Windows не ответил: {0}"
+msgstr "Microsoft Defender neatbildēja: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Угроза {0}"
+msgstr "Apdraudējums {0}"
+
+#: Collect/ProtectionCollector.cs Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать файл: {0}"
+msgstr "Neizdevās nolasīt failu: {0}"
+
+#: Collect/ProtectionCollector.cs
+msgid "Диспетчер задач"
+msgstr "Uzdevumu pārvaldnieks"
+
+#: Collect/ProtectionCollector.cs
+msgid "Редактор реестра"
+msgstr "Reģistra redaktors"
+
+#: Collect/ProtectionCollector.cs
+msgid "Командная строка"
+msgstr "Komandu uzvedne"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть"
+msgstr "domēna tīkls"
+
+#: Collect/ProtectionCollector.cs
+msgid "доменная сеть (используется сейчас)"
+msgstr "domēna tīkls (pašlaik tiek izmantots)"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть"
+msgstr "privātais tīkls"
+
+#: Collect/ProtectionCollector.cs
+msgid "частная сеть (используется сейчас)"
+msgstr "privātais tīkls (pašlaik tiek izmantots)"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть"
+msgstr "publiskais tīkls"
+
+#: Collect/ProtectionCollector.cs
+msgid "общедоступная сеть (используется сейчас)"
+msgstr "publiskais tīkls (pašlaik tiek izmantots)"
+
+#: Collect/Scanner.cs
+msgid "Windows не ответила за отведённое время, секунд: {0}"
+msgstr "Windows neatbildēja atvēlētajā laikā, sekundes: {0}"
+
+#: Collect/Scanner.cs
+msgid "Ошибка чтения: {0}"
+msgstr "Lasīšanas kļūda: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть опасные признаки: {0}"
+msgstr "Ir bīstamas pazīmes: {0}"
+
+#: Model/ReportText.cs
+msgid "Есть что проверить: {0}"
+msgstr "Ir ko pārbaudīt: {0}"
+
+#: Model/ReportText.cs
+msgid "В проверенной части только знакомое вам"
+msgstr "Pārbaudītajā daļā ir tikai tas, ko pazīstat"
+
+#: Model/ReportText.cs
+msgid "Найдено только знакомое вам"
+msgstr "Atrasts tikai tas, ko pazīstat"
+
+#: Model/ReportText.cs
+msgid "В проверенной части чисто"
+msgstr "Pārbaudītajā daļā viss tīrs"
+
+#: Model/ReportText.cs
+msgid "Следов взлома не найдено"
+msgstr "Ielaušanās pēdas nav atrastas"
+
+#: Model/ReportText.cs
+msgid "Отмечено вами как знакомое: {0}"
+msgstr "Vienumi, ko atzīmējāt kā pazīstamus: {0}"
+
+#: Model/ReportText.cs
+msgid "Часть проверок неполная, они отмечены отдельно"
+msgstr "Dažas pārbaudes ir nepilnīgas, tās ir atzīmētas atsevišķi"
+
+#: Model/ReportText.cs
+msgid "Так выглядят вирусы, майнеры и чужое управление. Начните с красных строк: в каждой написано, что делать"
+msgstr "Šādi izskatās vīrusi, kriptoracēji un datora vadīšana no malas. Sāciet ar sarkanajām rindām: katrā ir rakstīts, ko darīt"
+
+#: Model/ReportText.cs
+msgid "Это ещё не взлом. Так бывает и у обычных программ, поэтому решает одно: знакомо ли вам то, что написано ниже"
+msgstr "Tā vēl nav ielaušanās. Šādi mēdz uzvesties arī parastas programmas, tāpēc izšķirošais ir viens: vai pazīstat to, kas rakstīts tālāk"
+
+#: Model/ReportText.cs
+msgid "Часть проверок пропущена, поэтому вывод неполный"
+msgstr "Dažas pārbaudes ir izlaistas, tāpēc secinājums ir nepilnīgs"
+
+#: Model/ReportText.cs
+msgid "Явных признаков нет. Это не полная гарантия: хорошо спрятанный вирус может обмануть любую программу внутри Windows"
+msgstr "Skaidru pazīmju nav. Tā nav pilnīga garantija: labi paslēpies vīruss var apmānīt jebkuru programmu, kas darbojas sistēmā Windows"
+
+#: Model/ReportText.cs
+msgid "Опасно"
+msgstr "Bīstami"
+
+#: Model/ReportText.cs
+msgid "Проверьте"
+msgstr "Pārbaudiet"
+
+#: Model/ReportText.cs
+msgid "К сведению"
+msgstr "Zināšanai"
+
+#: Model/ReportText.cs
+msgid "Не проверено"
+msgstr "Nav pārbaudīts"
+
+#: Model/ReportText.cs
+msgid "Чисто"
+msgstr "Viss tīrs"
+
+#: Model/ReportText.cs
+msgid "Проверка ПК: отчёт"
+msgstr "PC Check: pārskats"
+
+#: Model/ReportText.cs
+msgid "Дата: {0}"
+msgstr "Datums: {0}"
+
+#: Model/ReportText.cs
+msgid "Компьютер: {0}, пользователь: {1}"
+msgstr "Dators: {0}, lietotājs: {1}"
+
+#: Model/ReportText.cs
+msgid "Система: {0}"
+msgstr "Sistēma: {0}"
+
+#: Model/ReportText.cs
+msgid "Права администратора: да"
+msgstr "Administratora tiesības: ir"
+
+#: Model/ReportText.cs
+msgid "Права администратора: нет, часть проверок пропущена"
+msgstr "Administratora tiesības: nav, dažas pārbaudes ir izlaistas"
+
+#: Model/ReportText.cs
+msgid "Время проверки, секунд: {0}"
+msgstr "Pārbaudes ilgums sekundēs: {0}"
+
+#: Model/ReportText.cs
+msgid "Что делать: {0}"
+msgstr "Ko darīt: {0}"
+
+#: Model/ReportText.cs
+msgid "Вы отметили это знакомым: {0}"
+msgstr "Jūs to atzīmējāt kā pazīstamu: {0}"
+
+#: Model/ReportText.cs
+msgid "ВСЕ ПРОВЕРКИ"
+msgstr "VISAS PĀRBAUDES"
+
+#: Model/ReportText.cs Watch/WatchText.cs
+msgid "Пробел: {0}"
+msgstr "Robs pārbaudē: {0}"
+
+#: Model/StoredText.cs
+msgid "(без имени)"
+msgstr "(bez nosaukuma)"
+
+#: Model/StoredText.cs
+msgid "HKLM (32-бит)\\{0}"
+msgstr "HKLM (32 bitu)\\{0}"
+
+#: Model/StoredText.cs
+msgid "Сценарий: {0}"
+msgstr "Skripts: {0}"
+
+#: Model/StoredText.cs
+msgid "Службы Windows: {0}"
+msgstr "Windows pakalpojumi: {0}"
+
+#: Model/StoredText.cs
+msgid "Яндекс Браузер: {0}"
+msgstr "Yandex Browser: {0}"
+
+#: Native/FilePlace.cs
+msgid "Windows не назвала место файла"
+msgstr "Windows nenorādīja faila atrašanās vietu"
+
+#: Native/SystemTables.cs
+msgid "Таблица соединений меняется быстрее, чем читается"
+msgstr "Savienojumu tabula mainās ātrāk, nekā to var nolasīt"
+
+#: Native/SystemTables.cs
+msgid "имя неизвестно"
+msgstr "nosaukums nav zināms"
+
+#: Native/SystemTables.cs
+msgid "Windows не отдала список недавних адресов"
+msgstr "Windows nesniedza neseno adrešu sarakstu"
+
+#: Program.cs
+msgid "Программа остановилась из-за ошибки"
+msgstr "Programma apstājās kļūdas dēļ"
+
+#: Program.cs
+msgid "Не удалось перенести записи прежней версии: {0}"
+msgstr "Neizdevās pārnest iepriekšējās versijas ierakstus: {0}"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве нет программы"
+msgstr "lejupielādētajā arhīvā programmas nav"
+
+#: Setup/Package.cs
+msgid "в скачанном архиве другая программа или другая версия"
+msgstr "lejupielādētajā arhīvā ir cita programma vai cita versija"
+
+#: Setup/Release.cs
+msgid "GitHub ответил непонятно"
+msgstr "GitHub atbilde nav saprotama"
+
+#: Setup/Release.cs
+msgid "в выпуске {0} нет файла {1}"
+msgstr "laidienā {0} nav faila {1}"
+
+#: Setup/Release.cs
+msgid "файл {0} лежит не там, где должен"
+msgstr "fails {0} neatrodas tur, kur tam jābūt"
+
+#: Setup/Release.cs
+msgid "у файла {0} странный размер"
+msgstr "failam {0} ir neparasts lielums"
+
+#: Setup/Release.cs
+msgid "GitHub не прислал отпечаток файла {0}, без него обновление не проверить"
+msgstr "GitHub neatsūtīja faila {0} digitālo nospiedumu, bez tā atjauninājumu nevar pārbaudīt"
+
+#: Setup/Releases.cs
+msgid "на GitHub пока нет выпусков"
+msgstr "vietnē GitHub vēl nav laidienu"
+
+#: Setup/Releases.cs
+msgid "скачанный файл не совпал с выпуском на GitHub, обновление отменено"
+msgstr "lejupielādētais fails nesakrita ar laidienu vietnē GitHub, atjaunināšana ir atcelta"
+
+#: Setup/Releases.cs
+msgid "GitHub отправил на чужой адрес: {0}"
+msgstr "GitHub pāradresēja uz svešu adresi: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub слишком много раз отправил на другой адрес"
+msgstr "GitHub pārāk daudz reižu pāradresēja uz citu adresi"
+
+#: Setup/Releases.cs
+msgid "GitHub ответил кодом {0}"
+msgstr "GitHub atbildēja ar kodu {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub прислал больше, чем обещал"
+msgstr "GitHub atsūtīja vairāk, nekā solīja"
+
+#: Setup/Releases.cs
+msgid "нет связи с GitHub: {0}"
+msgstr "nav savienojuma ar GitHub: {0}"
+
+#: Setup/Releases.cs
+msgid "GitHub не ответил за отведённое время, секунд: {0}"
+msgstr "GitHub neatbildēja atvēlētajā laikā, sekundes: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Настройки и наблюдение изменить не удалось: {0}"
+msgstr "Neizdevās mainīt iestatījumus un uzraudzību: {0}"
+
+#: Setup/SetupWork.cs
+msgid "Это окно открыто от имени «{0}», а за компьютером «{1}». Откройте его обычным способом: права администратора Windows спросит сама"
+msgstr "Šis logs ir atvērts ar lietotāja “{0}” kontu, bet pie datora ir “{1}”. Atveriet to parastajā veidā: administratora tiesības Windows pieprasīs pati"
+
+#: Setup/SetupWork.cs
+msgid "Программу уже устанавливает, обновляет или удаляет другое окно. Дождитесь его"
+msgstr "Cits logs jau instalē, atjaunina vai noņem programmu. Pagaidiet, līdz tas pabeigs darbu"
+
+#: Setup/SetupWork.cs
+msgid "Windows не дала права администратора"
+msgstr "Windows nepiešķīra administratora tiesības"
+
+#: Setup/SetupWork.cs
+msgid "код ошибки {0}"
+msgstr "kļūdas kods {0}"
+
+#: Setup/Updater.cs Ui/UpdateState.cs
+msgid "Последняя версия уже стоит"
+msgstr "Jaunākā versija jau ir instalēta"
+
+#: Ui/AskWindow.xaml
+msgid "Не сейчас"
+msgstr "Ne tagad"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить компьютер и проверить его до запуска Windows?"
+msgstr "Vai restartēt datoru un skenēt to pirms Windows startēšanas?"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Перезагрузить и проверить"
+msgstr "Restartēt un skenēt"
+
+#: Ui/AskWindow.xaml.cs
+msgid "Автономная проверка Защитника смотрит компьютер, пока Windows ещё не запущена: спрятанный вирус в это время не работает. Компьютер перезагрузится почти сразу и будет занят около 15 минут."
+msgstr "Microsoft Defender bezsaistes skenēšana pārbauda datoru, kamēr Windows vēl nedarbojas: paslēpies vīruss šajā laikā ir neaktīvs. Dators restartēsies gandrīz uzreiz un būs aizņemts aptuveni 15 minūtes."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Сохраните файлы и закройте программы. Если диск зашифрован BitLocker, Windows может спросить ключ восстановления: сначала проверьте, что он у вас есть."
+msgstr "Saglabājiet failus un aizveriet programmas. Ja disks ir šifrēts ar BitLocker, Windows var pieprasīt atkopšanas atslēgu: vispirms pārliecinieties, ka tā jums ir."
+
+#: Ui/AskWindow.xaml.cs
+msgid "Что нашлось, будет написано в «Безопасности Windows»: «Защита от вирусов и угроз», «Журнал защиты»."
+msgstr "Atrastais būs redzams lietotnē “Windows drošība”: “Aizsardzība pret vīrusiem un apdraudējumiem”, “Aizsardzības vēsture”."
+
+#: Ui/MainWindow.xaml
+msgid "Подробности"
+msgstr "Sīkāk"
+
+#: Ui/MainWindow.xaml
+msgid "Что делать:"
+msgstr "Ko darīt:"
+
+#: Ui/MainWindow.xaml
+msgid "Показать файл"
+msgstr "Rādīt failu"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить на VirusTotal"
+msgstr "Pārbaudīt vietnē VirusTotal"
+
+#: Ui/MainWindow.xaml
+msgid "Откроется сайт в браузере. Уйдёт только отпечаток файла, не сам файл"
+msgstr "Pārlūkā atvērsies vietne. Tiks nosūtīts tikai faila digitālais nospiedums, nevis pats fails"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/WatchWindow.xaml
+msgid "Что было на компьютере"
+msgstr "Kas notika datorā"
+
+#: Ui/MainWindow.xaml Ui/SettingsWindow.xaml
+msgid "Настройки"
+msgstr "Iestatījumi"
+
+#: Ui/MainWindow.xaml
+msgid "Разделы проверки"
+msgstr "Pārbaudes sadaļas"
+
+#: Ui/MainWindow.xaml
+msgid "Обновить"
+msgstr "Atjaunināt"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить без прав администратора"
+msgstr "Pārbaudīt bez administratora tiesībām"
+
+#: Ui/MainWindow.xaml Ui/WatchState.cs
+msgid "Остановить"
+msgstr "Apturēt"
+
+#: Ui/MainWindow.xaml
+msgid "Проверить всё с правами администратора"
+msgstr "Pārbaudīt visu ar administratora tiesībām"
+
+#: Ui/MainWindow.xaml
+msgid "Сохранить отчёт"
+msgstr "Saglabāt pārskatu"
+
+#: Ui/MainWindow.xaml
+msgid "Безопасность Windows"
+msgstr "Windows drošība"
+
+#: Ui/MainWindow.xaml
+msgid "Здесь запускается полная проверка антивирусом"
+msgstr "Šeit var sākt pilno pretvīrusu skenēšanu"
+
+#: Ui/MainWindow.xaml
+msgid "Автономная проверка"
+msgstr "Bezsaistes skenēšana"
+
+#: Ui/MainWindow.xaml Ui/PastWindow.xaml Ui/SetupState.cs
+msgid "Повторить"
+msgstr "Atkārtot"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора. Можно проверить без них, но часть проверок будет пропущена"
+msgstr "Windows nepiešķīra administratora tiesības. Var pārbaudīt arī bez tām, taču dažas pārbaudes tiks izlaistas"
+
+#: Ui/MainWindow.xaml.cs Ui/WatchState.cs
+msgid "Не удалось открыть программу"
+msgstr "Neizdevās atvērt programmu"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки: {0}"
+msgstr "Neizdevās nolasīt iestatījumus: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить список для следующего сравнения: {0}"
+msgstr "Neizdevās saglabāt sarakstu nākamajai salīdzināšanai: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось прочитать настройки"
+msgstr "Neizdevās nolasīt iestatījumus"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Windows не дала права администратора, без них автономная проверка не начнётся"
+msgstr "Windows nepiešķīra administratora tiesības, bez tām bezsaistes skenēšana nesāksies"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Куда сохранить отчёт"
+msgstr "Kur saglabāt pārskatu"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Текстовый файл"
+msgstr "Teksta fails"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось сохранить отчёт"
+msgstr "Neizdevās saglabāt pārskatu"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось скопировать отчёт"
+msgstr "Neizdevās kopēt pārskatu"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Файла уже нет на диске: {0}"
+msgstr "Faila diskā vairs nav: {0}"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть папку"
+msgstr "Neizdevās atvērt mapi"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть сайт VirusTotal"
+msgstr "Neizdevās atvērt vietni VirusTotal"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось снять отметку"
+msgstr "Neizdevās noņemt atzīmi"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось запомнить отметку"
+msgstr "Neizdevās saglabāt atzīmi"
+
+#: Ui/MainWindow.xaml.cs
+msgid "Не удалось открыть {0}"
+msgstr "Neizdevās atvērt: {0}"
+
+#: Ui/PastState.cs Ui/PastWindow.xaml
+msgid "Без вас"
+msgstr "Jūsu prombūtnē"
+
+#: Ui/PastState.cs
+msgid "Всё"
+msgstr "Viss"
+
+#: Ui/PastState.cs
+msgid "За это время записей нет"
+msgstr "Par šo laiku ierakstu nav"
+
+#: Ui/PastState.cs
+msgid "Здесь будет то, что началось, пока за компьютером никого не было. Это знает только наблюдение: пока оно выключено, список пуст"
+msgstr "Šeit būs redzams tas, kas sākās, kamēr pie datora neviena nebija. To zina tikai uzraudzība: kamēr tā ir izslēgta, saraksts ir tukšs"
+
+#: Ui/PastState.cs
+msgid "Странное"
+msgstr "Neparastais"
+
+#: Ui/PastState.cs
+msgid "Ничего странного за это время не записано"
+msgstr "Šajā laikā nekas neparasts nav ierakstīts"
+
+#: Ui/PastState.cs
+msgid "Журналы Windows, следы запусков и записи наблюдения, дней: {0}"
+msgstr "Windows žurnāli, palaišanas pēdas un uzraudzības ieraksti, dienu skaits: {0}"
+
+#: Ui/PastState.cs
+msgid "Входы по сети и новые учётные записи Windows показывает только администратору: они появятся здесь после полной проверки"
+msgstr "Pierakstīšanos pa tīklu un jaunus kontus Windows rāda tikai administratoram: tie parādīsies šeit pēc pilnās pārbaudes"
+
+#: Ui/PastState.cs
+msgid "Прочитано не всё: {0}"
+msgstr "Visu nolasīt neizdevās: {0}"
+
+#: Ui/PastState.cs
+msgid "Историю прочитать не удалось: {0}"
+msgstr "Neizdevās nolasīt vēsturi: {0}"
+
+#: Ui/PastState.cs
+msgid "Сегодня"
+msgstr "Šodien"
+
+#: Ui/PastState.cs
+msgid "Вчера"
+msgstr "Vakar"
+
+#: Ui/PastWindow.xaml
+msgid "Какие события показать"
+msgstr "Kurus notikumus rādīt"
+
+#: Ui/PastWindow.xaml
+msgid "Показывать обычные запуски программ"
+msgstr "Rādīt parastu programmu palaišanu"
+
+#: Ui/PastWindow.xaml Watch/WatchText.cs
+msgid "События"
+msgstr "Notikumi"
+
+#: Ui/PastWindow.xaml
+msgid "Читаю журналы Windows, это несколько секунд"
+msgstr "Notiek Windows žurnālu lasīšana, tas prasīs dažas sekundes"
+
+#: Ui/Screen.cs
+msgid "{0}, требуют внимания: {1}"
+msgstr "{0}, jāpievērš uzmanība: {1}"
+
+#: Ui/Screen.cs
+msgid "Снова предупреждать"
+msgstr "Atkal brīdināt"
+
+#: Ui/Screen.cs
+msgid "Я это знаю"
+msgstr "Es to pazīstu"
+
+#: Ui/Screen.cs
+msgid "Пункт вернётся в «Требует внимания»"
+msgstr "Vienums atgriezīsies sadaļā “Jāpievērš uzmanība”"
+
+#: Ui/Screen.cs
+msgid "Пункт уйдёт из «Требует внимания». Если файл или запись изменится, предупреждение вернётся"
+msgstr "Vienums pazudīs no sadaļas “Jāpievērš uzmanība”. Ja fails vai ieraksts mainīsies, brīdinājums atgriezīsies"
+
+#: Ui/Screen.cs
+msgid "Вы отметили это знакомым {0}. Если файл или запись изменится, предупреждение вернётся"
+msgstr "Jūs to {0} atzīmējāt kā pazīstamu. Ja fails vai ieraksts mainīsies, brīdinājums atgriezīsies"
+
+#: Ui/Screen.cs
+msgid "Снять отметку можно после проверки с правами администратора"
+msgstr "Atzīmi var noņemt pēc pārbaudes ar administratora tiesībām"
+
+#: Ui/Screen.cs
+msgid "Сайт открылся в браузере. Вверху страницы видно, сколько антивирусов считают файл опасным. «Item not found» значит, что этот файл там ещё не проверяли: это не «вирус» и не «чисто», решает, знаком ли он вам"
+msgstr "Vietne ir atvērta pārlūkā. Lapas augšdaļā ir redzams, cik pretvīrusu programmu uzskata failu par bīstamu. “Item not found” nozīmē, ka šis fails tur vēl nav pārbaudīts: tas nenozīmē ne “vīruss”, ne “tīrs”, izšķirošais ir tas, vai failu pazīstat"
+
+#: Ui/Screen.cs
+msgid "Не удалось посмотреть: {0}"
+msgstr "Neizdevās apskatīt: {0}"
+
+#: Ui/Screen.cs
+msgid "Требует внимания"
+msgstr "Jāpievērš uzmanība"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой. Если отчёт нужен, сначала сохраните его"
+msgstr "Programma aizvērsies un atvērsies jau jaunajā versijā. Ja pārskats ir vajadzīgs, vispirms saglabājiet to"
+
+#: Ui/Screen.cs
+msgid "Программа закроется и откроется уже новой"
+msgstr "Programma aizvērsies un atvērsies jau jaunajā versijā"
+
+#: Ui/Screen.cs
+msgid "Начать проверку"
+msgstr "Sākt pārbaudi"
+
+#: Ui/Screen.cs
+msgid "Начать полную проверку"
+msgstr "Sākt pilno pārbaudi"
+
+#: Ui/Screen.cs
+msgid "Скопировано"
+msgstr "Nokopēts"
+
+#: Ui/Screen.cs
+msgid "Скопировать"
+msgstr "Kopēt"
+
+#: Ui/Screen.cs
+msgid "Проверим, нет ли чужого доступа и майнеров"
+msgstr "Pārbaudīsim, vai nav svešas piekļuves un kriptoracēju"
+
+#: Ui/Screen.cs
+msgid "Идёт проверка"
+msgstr "Notiek pārbaude"
+
+#: Ui/Screen.cs
+msgid "Каждая клетка ниже: одна проверка. Обычно все вместе занимают меньше минуты"
+msgstr "Katrs tālāk redzamais lauciņš ir viena pārbaude. Visas kopā parasti ilgst mazāk par minūti"
+
+#: Ui/Screen.cs
+msgid "Готово {0} из {1}. Компьютером можно пользоваться, но лучше ничего тяжёлого не запускать"
+msgstr "Pabeigts: {0} no {1}. Datoru var lietot, bet labāk nepalaist neko prasīgu"
+
+#: Ui/Screen.cs
+msgid "Программа только смотрит: ничего не удаляет и не меняет настройки без вашей просьбы. Сведения о компьютере она никуда не отправляет, в интернет выходит только узнать о новой версии, и это можно выключить в настройках. Если что-то найдётся, она объяснит, что это и что делать."
+msgstr "Programma tikai skatās: tā neko neizdzēš un nemaina iestatījumus bez jūsu lūguma. Ziņas par datoru tā nekur nesūta, internetam pieslēdzas tikai tāpēc, lai uzzinātu par jaunu versiju, un to var izslēgt iestatījumos. Ja kaut kas tiks atrasts, programma paskaidros, kas tas ir un ko darīt."
+
+#: Ui/Screen.cs
+msgid "Все файлы подряд она не проверяет, это делает антивирус. Здесь видно, кто управляет компьютером, что запущено, что прячется или уже закрылось, что запускается само и что отключено в защите. У себя программа запоминает список автозапуска, программ и учётных записей, чтобы в следующий раз показать новое."
+msgstr "Visus failus pēc kārtas tā nepārbauda, to dara pretvīrusu programma. Šeit ir redzams, kas vada datoru, kas ir palaists, kas slēpjas vai jau ir aizvērts, kas startē automātiski un kas aizsardzībā ir izslēgts. Programma saglabā savu automātiskās startēšanas, programmu un kontu sarakstu, lai nākamreiz parādītu, kas ir jauns."
+
+#: Ui/Screen.cs
+msgid "Майнер может включаться, только когда вас нет, а чужое подключение длится минуты. Для этого есть «Наблюдение» слева внизу: включите его, и о подозрительном программа сообщит сразу."
+msgstr "Kriptoracējs var ieslēgties tikai jūsu prombūtnē, bet sveša pieslēgšanās ilgst dažas minūtes. Tam ir paredzēta “Uzraudzība” kreisajā pusē apakšā: ieslēdziet to, un programma uzreiz paziņos par visu aizdomīgo."
+
+#: Ui/Screen.cs
+msgid "Для полной проверки Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи. Без прав администратора часть проверок будет пропущена, об этом будет написано."
+msgstr "Pirms pilnās pārbaudes Windows prasīs atļauju un norādīs, ka izdevējs nav zināms: programmai nav maksas ciparparaksta. Bez administratora tiesībām dažas pārbaudes tiks izlaistas, un tas būs norādīts."
+
+#: Ui/Screen.cs
+msgid "В отчёте есть имена программ и папок. Показывайте его только тем, кому доверяете"
+msgstr "Pārskatā ir programmu un mapju nosaukumi. Rādiet to tikai tiem, kuriem uzticaties"
+
+#: Ui/Screen.cs
+msgid "Права администратора есть"
+msgstr "Ir administratora tiesības"
+
+#: Ui/Screen.cs
+msgid "Запущена без прав администратора"
+msgstr "Palaista bez administratora tiesībām"
+
+#: Ui/Screen.cs
+msgid "Неизвестно"
+msgstr "Nav zināms"
+
+#: Ui/Screen.cs
+msgid "Включено"
+msgstr "Ieslēgta"
+
+#: Ui/Screen.cs
+msgid "Выключено"
+msgstr "Izslēgta"
+
+#: Ui/Screen.cs
+msgid "Защитник проверит компьютер до запуска Windows. Понадобится перезагрузка, перед ней программа спросит"
+msgstr "Microsoft Defender skenēs datoru pirms Windows startēšanas. Dators būs jārestartē, pirms tam programma pajautās"
+
+#: Ui/Screen.cs
+msgid "Защитник Windows выключен или его заменяет другой антивирус"
+msgstr "Microsoft Defender ir izslēgts vai to aizstāj cita pretvīrusu programma"
+
+#: Ui/Screen.cs
+msgid "Защитник согласился на автономную проверку. Компьютер сейчас перезагрузится"
+msgstr "Microsoft Defender ir piekritis bezsaistes skenēšanai. Dators tūlīt restartēsies"
+
+#: Ui/Screen.cs
+msgid "Защитник не начал автономную проверку, код {0}. Так бывает, когда работает другой антивирус или отключена среда восстановления Windows. Попробуйте начать её сами: «Безопасность Windows», «Защита от вирусов и угроз», «Параметры сканирования»"
+msgstr "Microsoft Defender nesāka bezsaistes skenēšanu, kods {0}. Tā mēdz būt, ja darbojas cita pretvīrusu programma vai ir izslēgta Windows atkopšanas vide. Mēģiniet sākt to manuāli: “Windows drošība”, “Aizsardzība pret vīrusiem un apdraudējumiem”, “Skenēšanas opcijas”"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: ничего опасного и подозрительного не нашлось. Подробности по каждой проверке есть в разделах слева"
+msgstr "Šeit ir tukšs: nekas bīstams vai aizdomīgs nav atrasts. Sīkāka informācija par katru pārbaudi ir sadaļās pa kreisi"
+
+#: Ui/Screen.cs
+msgid "Здесь пусто: всё, что нашлось, вы отметили знакомым. Снять отметку можно в разделах слева"
+msgstr "Šeit ir tukšs: visu, kas tika atrasts, atzīmējāt kā pazīstamu. Atzīmi var noņemt sadaļās pa kreisi"
+
+#: Ui/Screen.cs
+msgid "То, что вы отметили знакомым, осталось в разделах слева. Там отметку можно снять"
+msgstr "Tas, ko atzīmējāt kā pazīstamu, joprojām ir sadaļās pa kreisi. Tur atzīmi var noņemt"
+
+#: Ui/SettingsState.cs
+msgid "Открываю заново"
+msgstr "Atveras no jauna"
+
+#: Ui/SettingsState.cs
+msgid "Открыть заново"
+msgstr "Atvērt no jauna"
+
+#: Ui/SettingsState.cs
+msgid "Чтобы сменить язык, программа откроется заново."
+msgstr "Lai mainītu valodu, programma tiks atvērta no jauna."
+
+#: Ui/SettingsState.cs
+msgid "Результаты этой проверки закроются: если они нужны, сначала сохраните отчёт."
+msgstr "Šīs pārbaudes rezultāti tiks aizvērti: ja tie ir vajadzīgi, vispirms saglabājiet pārskatu."
+
+#: Ui/SettingsState.cs
+msgid "Программа спросит у GitHub номер последней версии. Сведения о компьютере она не передаёт"
+msgstr "Programma pajautās vietnei GitHub jaunākās versijas numuru. Ziņas par datoru tā nenosūta"
+
+#: Ui/SettingsState.cs Ui/SetupState.cs
+msgid "Версия {0}"
+msgstr "Versija {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сохранить настройку: {0}"
+msgstr "Neizdevās saglabāt iestatījumu: {0}"
+
+#: Ui/SettingsState.cs
+msgid "Не удалось сменить язык: {0}"
+msgstr "Neizdevās mainīt valodu: {0}"
+
+#: Ui/SettingsWindow.xaml
+msgid "Язык"
+msgstr "Valoda"
+
+#: Ui/SettingsWindow.xaml
+msgid "Узнавать о новых версиях"
+msgstr "Uzzināt par jaunām versijām"
+
+#: Ui/SettingsWindow.xaml
+msgid "Проверить сейчас"
+msgstr "Pārbaudīt tagad"
+
+#: Ui/SetupState.cs
+msgid "Выберите язык"
+msgstr "Izvēlieties valodu"
+
+#: Ui/SetupState.cs
+msgid "Удалить программу?"
+msgstr "Vai noņemt programmu?"
+
+#: Ui/SetupState.cs
+msgid "Устанавливаю"
+msgstr "Notiek instalēšana"
+
+#: Ui/SetupState.cs
+msgid "Обновляю"
+msgstr "Notiek atjaunināšana"
+
+#: Ui/SetupState.cs
+msgid "Удаляю"
+msgstr "Notiek noņemšana"
+
+#: Ui/SetupState.cs
+msgid "Программа установлена"
+msgstr "Programma ir instalēta"
+
+#: Ui/SetupState.cs
+msgid "Программа обновлена"
+msgstr "Programma ir atjaunināta"
+
+#: Ui/SetupState.cs
+msgid "Программа удалена"
+msgstr "Programma ir noņemta"
+
+#: Ui/SetupState.cs
+msgid "Установить не получилось"
+msgstr "Neizdevās instalēt"
+
+#: Ui/SetupState.cs
+msgid "Обновить не получилось"
+msgstr "Neizdevās atjaunināt"
+
+#: Ui/SetupState.cs
+msgid "Удалить не получилось"
+msgstr "Neizdevās noņemt"
+
+#: Ui/SetupState.cs
+msgid "С компьютера уйдут программа, ярлыки и наблюдение"
+msgstr "No datora tiks noņemta programma, saīsnes un uzraudzība"
+
+#: Ui/SetupState.cs
+msgid "Эта версия уже стоит, она будет установлена заново"
+msgstr "Šī versija jau ir instalēta, tā tiks instalēta no jauna"
+
+#: Ui/SetupState.cs
+msgid "Сейчас стоит версия {0}, вместо неё будет {1}"
+msgstr "Pašlaik ir instalēta versija {0}, tās vietā būs {1}"
+
+#: Ui/SetupState.cs
+msgid "Это займёт несколько секунд"
+msgstr "Tas prasīs dažas sekundes"
+
+#: Ui/SetupState.cs
+msgid "Спрашиваю у GitHub последнюю версию"
+msgstr "Notiek jaunākās versijas noskaidrošana vietnē GitHub"
+
+#: Ui/SetupState.cs
+msgid "Скачано {0:P0}"
+msgstr "Lejupielādēts {0:P0}"
+
+#: Ui/SetupState.cs
+msgid "Она есть в меню «Пуск». Что она проверит:"
+msgstr "Tā ir atrodama izvēlnē “Sākums”. Ko tā pārbaudīs:"
+
+#: Ui/SetupState.cs
+msgid "Наблюдать за компьютером"
+msgstr "Uzraudzīt datoru"
+
+#: Ui/SetupState.cs
+msgid "Значок у часов включается вместе с Windows и предупреждает о майнере или чужом входе"
+msgstr "Ikona pie pulksteņa ieslēdzas kopā ar Windows un brīdina par kriptoracēju vai svešu pieslēgšanos"
+
+#: Ui/SetupState.cs
+msgid "Ярлык на рабочем столе"
+msgstr "Saīsne darbvirsmā"
+
+#: Ui/SetupState.cs
+msgid "Windows спросит разрешение и напишет, что издатель неизвестен: у программы нет платной цифровой подписи"
+msgstr "Windows prasīs atļauju un norādīs, ka izdevējs nav zināms: programmai nav maksas ciparparaksta"
+
+#: Ui/SetupState.cs
+msgid "Удалить и записи программы"
+msgstr "Noņemt arī programmas ierakstus"
+
+#: Ui/SetupState.cs
+msgid "Журнал наблюдения, отметки «Я это знаю» и настройки"
+msgstr "Uzraudzības žurnāls, atzīmes “Es to pazīstu” un iestatījumi"
+
+#: Ui/SetupState.cs
+msgid "Установить"
+msgstr "Instalēt"
+
+#: Ui/SetupState.cs
+msgid "Удалить"
+msgstr "Noņemt"
+
+#: Ui/SetupState.cs
+msgid "Открыть"
+msgstr "Atvērt"
+
+#: Ui/SetupState.cs
+msgid "Отмена"
+msgstr "Atcelt"
+
+#: Ui/SetupState.cs
+msgid "Закрыть"
+msgstr "Aizvērt"
+
+#: Ui/SetupState.cs
+msgid "Вы отменили обновление, программа осталась прежней"
+msgstr "Jūs atcēlāt atjaunināšanu, programma nav mainīta"
+
+#: Ui/UpdateState.cs
+msgid "Вышла версия {0}"
+msgstr "Ir iznākusi versija {0}"
+
+#: Ui/UpdateState.cs
+msgid "Спрашиваю у GitHub"
+msgstr "Notiek informācijas saņemšana no GitHub"
+
+#: Ui/UpdateState.cs
+msgid "Узнать о новой версии не удалось: {0}"
+msgstr "Neizdevās uzzināt par jaunu versiju: {0}"
+
+#: Ui/UpdateState.cs
+msgid "Обновление не началось: {0}"
+msgstr "Atjaunināšana nesākās: {0}"
+
+#: Ui/WatchState.cs
+msgid "Наблюдение включено"
+msgstr "Uzraudzība ir ieslēgta"
+
+#: Ui/WatchState.cs
+msgid "Проверка видит только то, что происходит сейчас. Наблюдение помнит и то, что было без вас"
+msgstr "Pārbaude redz tikai to, kas notiek tagad. Uzraudzība atceras arī to, kas notika jūsu prombūtnē"
+
+#: Ui/WatchState.cs
+msgid "Последняя запись сделана в {0}. Если за несколько минут не появится новая, остановите наблюдение и включите снова"
+msgstr "Pēdējais ieraksts veikts plkst. {0}. Ja dažu minūšu laikā neparādās jauns, apturiet uzraudzību un ieslēdziet to vēlreiz"
+
+#: Ui/WatchState.cs
+msgid "Первые записи появятся через минуту. Если их нет дольше пяти минут, журнал не записывается: остановите наблюдение и включите снова"
+msgstr "Pirmie ieraksti parādīsies pēc minūtes. Ja to nav ilgāk par piecām minūtēm, žurnāls netiek rakstīts: apturiet uzraudzību un ieslēdziet to vēlreiz"
+
+#: Ui/WatchState.cs
+msgid "Сегодня записано {0}, программ замечено: {1}"
+msgstr "Šodien ierakstīts: {0}, pamanītās programmas: {1}"
+
+#: Ui/WatchState.cs
+msgid "Ничего странного"
+msgstr "Nekā neparasta"
+
+#: Ui/WatchState.cs
+msgid "Программа сидит у часов и записывает, что запускалось, что выходило в интернет и что нагружало компьютер, пока вас не было. Сообщает только о подозрительном: о майнере, чужом подключении, выключенной защите."
+msgstr "Programma atrodas pie pulksteņa un pieraksta, kas tika palaists, kas pieslēdzās internetam un kas noslogoja datoru jūsu prombūtnē. Tā ziņo tikai par aizdomīgo: kriptoracēju, svešu pieslēgšanos, izslēgtu aizsardzību."
+
+#: Ui/WatchState.cs
+msgid "Журнал хранится только на этом компьютере, дней: {0}. Пароли в командах программа старается скрыть."
+msgstr "Žurnāls tiek glabāts tikai šajā datorā, dienu skaits: {0}. Paroles komandās programma cenšas paslēpt."
+
+#: Ui/WatchState.cs
+msgid "Если значка у часов не видно, он спрятан под стрелкой."
+msgstr "Ja ikona pie pulksteņa nav redzama, tā ir paslēpta zem bultiņas."
+
+#: Ui/WatchState.cs
+msgid "После перезагрузки наблюдение включится само"
+msgstr "Pēc restartēšanas uzraudzība ieslēgsies pati"
+
+#: Ui/WatchState.cs
+msgid "Без этой отметки после перезагрузки наблюдение придётся включать снова"
+msgstr "Ja šī rūtiņa nav atzīmēta, pēc restartēšanas uzraudzība būs jāieslēdz vēlreiz"
+
+#: Ui/WatchState.cs
+msgid "Сегодня в журнале есть пробелы: {0}"
+msgstr "Šodienas žurnālā ir robi: {0}"
+
+#: Ui/WatchState.cs
+msgid "Включается"
+msgstr "Ieslēdzas"
+
+#: Ui/WatchState.cs
+msgid "Включить наблюдение"
+msgstr "Ieslēgt uzraudzību"
+
+#: Ui/WatchState.cs
+msgid "Останавливается"
+msgstr "Apstājas"
+
+#: Ui/WatchState.cs
+msgid "Не удалось узнать, работает ли наблюдение"
+msgstr "Neizdevās uzzināt, vai uzraudzība darbojas"
+
+#: Ui/WatchState.cs
+msgid "Не удалось включить наблюдение"
+msgstr "Neizdevās ieslēgt uzraudzību"
+
+#: Ui/WatchState.cs
+msgid "Не удалось остановить наблюдение"
+msgstr "Neizdevās apturēt uzraudzību"
+
+#: Ui/WatchState.cs
+msgid "Не удалось изменить автозапуск"
+msgstr "Neizdevās mainīt automātisko startēšanu"
+
+#: Ui/WatchState.cs
+msgid "Не удалось открыть журнал"
+msgstr "Neizdevās atvērt žurnālu"
+
+#: Ui/WatchTray.cs
+msgid "Проверка ПК: идёт наблюдение"
+msgstr "PC Check: notiek uzraudzība"
+
+#: Ui/WatchTray.cs
+msgid "Наблюдение остановилось из-за ошибки"
+msgstr "Uzraudzība apstājās kļūdas dēļ"
+
+#: Ui/WatchWindow.xaml Watch/WatchNews.cs
+msgid "Странное за сегодня"
+msgstr "Neparastais šodien"
+
+#: Ui/WatchWindow.xaml
+msgid "Проверить компьютер"
+msgstr "Pārbaudīt datoru"
+
+#: Ui/WatchWindow.xaml
+msgid "Открыть журнал"
+msgstr "Atvērt žurnālu"
+
+#: Ui/WatchWindow.xaml
+msgid "Включать вместе с Windows"
+msgstr "Ieslēgt kopā ar Windows"
+
+#: Watch/WatchControl.cs
+msgid "Программа сейчас работает от имени «{0}», а за компьютером «{1}». Откройте её обычным способом, без прав администратора, и управляйте наблюдением оттуда"
+msgstr "Programma pašlaik darbojas ar lietotāja “{0}” kontu, bet pie datora ir “{1}”. Atveriet to parastajā veidā, bez administratora tiesībām, un pārvaldiet uzraudzību no turienes"
+
+#: Watch/WatchControl.cs
+msgid "Программа открыта с флешки или из сети: пропадёт этот диск, оборвётся и наблюдение. Скопируйте её на диск компьютера и откройте оттуда"
+msgstr "Programma ir atvērta no USB zibatmiņas vai tīkla: ja šis disks pazudīs, pārtrūks arī uzraudzība. Kopējiet programmu datora diskā un atveriet to no turienes"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не ответило за отведённое время, секунд: {0}"
+msgstr "uzraudzība neatbildēja atvēlētajā laikā, sekundes: {0}"
+
+#: Watch/WatchControl.cs
+msgid "наблюдение не закрылось за отведённое время, секунд: {0}"
+msgstr "uzraudzība neaizvērās atvēlētajā laikā, sekundes: {0}"
+
+#: Watch/WatchControl.cs
+msgid "рабочий стол Windows не отвечает"
+msgstr "Windows darbvirsma neatbild"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал наблюдения не записывается"
+msgstr "Uzraudzības žurnāls netiek rakstīts"
+
+#: Watch/WatchJournal.cs
+msgid "Журнал за {0} пока не записан"
+msgstr "Žurnāls par {0} vēl nav ierakstīts"
+
+#: Watch/WatchJournal.cs
+msgid "Старые записи остались на диске"
+msgstr "Vecie ieraksti palika diskā"
+
+#: Watch/WatchRecorder.cs
+msgid "{0}, компьютер {1}"
+msgstr "{0}, dators {1}"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много разных программ, записаны только первые: {0}"
+msgstr "Pārāk daudz dažādu programmu, ierakstītas tikai pirmās: {0}"
+
+#: Watch/WatchRecorder.cs
+msgid "и другие, они не записаны"
+msgstr "un citas, tās nav ierakstītas"
+
+#: Watch/WatchRecorder.cs
+msgid "Windows не отдаёт загрузку видеокарты"
+msgstr "Windows nesniedz datus par videokartes noslodzi"
+
+#: Watch/WatchRecorder.cs
+msgid "Слишком много однотипных событий за день, записаны только первые: {0}"
+msgstr "Pārāk daudz viena veida notikumu dienā, ierakstīti tikai pirmie: {0}"
+
+#: Watch/WatchStore.cs
+msgid "прежняя запись этого дня отложена в файл «{0}»"
+msgstr "iepriekšējais šīs dienas ieraksts ir pārcelts uz atsevišķu failu “{0}”"
+
+#: Watch/WatchStore.cs
+msgid "Проверка идёт от имени «{0}», поэтому журнал наблюдения пользователя «{1}» отсюда не виден. Повторите проверку без прав администратора"
+msgstr "Pārbaude notiek ar lietotāja “{0}” kontu, tāpēc lietotāja “{1}” uzraudzības žurnāls no šejienes nav redzams. Atkārtojiet pārbaudi bez administratora tiesībām"
+
+#: Watch/WatchStore.cs
+msgid "Старые записи наблюдения остались на диске: {0}"
+msgstr "Vecie uzraudzības ieraksti palika diskā: {0}"
+
+#: Watch/WatchStore.cs
+msgid "не удаляется старый журнал «{0}»"
+msgstr "neizdodas izdzēst veco žurnālu “{0}”"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала не открылся"
+msgstr "žurnāla failu neizdevās atvērt"
+
+#: Watch/WatchStore.cs
+msgid "файл журнала испорчен"
+msgstr "žurnāla fails ir bojāts"
+
+#: Watch/WatchText.cs
+msgid "Проверка ПК: журнал наблюдения"
+msgstr "PC Check: uzraudzības žurnāls"
+
+#: Watch/WatchText.cs
+msgid "Записан {0}. Хранится только на этом компьютере, дни старше {1} удаляются сами"
+msgstr "Ierakstīts {0}. Glabājas tikai šajā datorā, ieraksti, kas vecāki par {1} dienām, tiek izdzēsti automātiski"
+
+#: Watch/WatchText.cs
+msgid "Программа смотрит раз в две секунды: то, что живёт меньше, могло сюда не попасть. Пароли в командах заменены звёздочками, насколько программа смогла их узнать"
+msgstr "Programma pārbauda reizi divās sekundēs: tas, kas darbojās īsāku brīdi, varēja šeit nenonākt. Paroles komandās ir aizstātas ar zvaigznītēm, ciktāl programma spēja tās atpazīt"
+
+#: Watch/WatchText.cs
+msgid "Записей пока нет"
+msgstr "Ierakstu pagaidām nav"
+
+#: Watch/WatchText.cs
+msgid "{0}, наблюдение шло {1}"
+msgstr "{0}, uzraudzība ilga {1}"
+
+#: Watch/WatchText.cs
+msgid "экран был заблокирован"
+msgstr "ekrāns bija bloķēts"
+
+#: Watch/WatchText.cs
+msgid "Выходили в интернет, пока вас не было"
+msgstr "Pieslēdzās internetam jūsu prombūtnē"
+
+#: Watch/WatchText.cs
+msgid "Все программы: {0}"
+msgstr "Visas programmas: {0}"
+
+#: Watch/WatchText.cs
+msgid "запусков: {0}"
+msgstr "palaišanas reizes: {0}"
+
+#: Watch/WatchText.cs
+msgid "запущена раньше"
+msgstr "palaista agrāk"
+
+#: Watch/WatchText.cs
+msgid "без подписи"
+msgstr "bez paraksta"
+
+#: Watch/WatchText.cs
+msgid "подпись проверить не удалось"
+msgstr "parakstu neizdevās pārbaudīt"
+
+#: Watch/WatchText.cs
+msgid "команда запуска не видна"
+msgstr "palaišanas komanda nav redzama"
+
+#: Watch/Watcher.cs
+msgid "часть времени Windows не отвечала: {0}"
+msgstr "daļu laika Windows neatbildēja: {0}"
+
+#: Watch/Watcher.cs
+msgid "автозапуск и защиту сравнить не удалось: {0}"
+msgstr "automātisko startēšanu un aizsardzību neizdevās salīdzināt: {0}"
