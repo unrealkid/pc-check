@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using PcCheck.Model;
 using static PcCheck.Model.Lang;
@@ -27,6 +28,8 @@ namespace PcCheck.Checks
 
         public static void Tools(Snapshot s, CheckResult r)
         {
+            // Чего не прочитали, про то нельзя сказать «не запущена».
+            bool complete = !new[] { "processes", "services", "run", "tasks" }.Any(s.Failed.ContainsKey);
             foreach (KnownTool tool in Catalog.RemoteTools)
             {
                 List<ProcessFact> running = s.Processes.Where(p => Judgement.Matches(tool, p.Name, p.File?.OriginalName, p.File?.Description)).ToList();
@@ -40,7 +43,7 @@ namespace PcCheck.Checks
                 var finding = new Finding
                 {
                     Level = !live ? Level.Info : tool.OftenAbused || Judgement.ZoneOf(path) == Zone.Unusual ? Level.Danger : Level.Warning,
-                    Title = running.Count > 0 ? F($"{tool.Title}: работает сейчас") : live ? F($"{tool.Title}: запускается вместе с Windows") : F($"{tool.Title}: установлена, но не запущена"),
+                    Title = running.Count > 0 ? F($"{tool.Title}: работает сейчас") : live ? F($"{tool.Title}: запускается вместе с Windows") : complete ? F($"{tool.Title}: установлена, но не запущена") : tool.Title,
                     Why = tool.Note ?? (tool.OftenAbused
                         ? T("Через неё можно видеть экран и управлять мышью. Такие программы часто ставят скрытно")
                         : T("Через неё можно видеть экран и управлять мышью")),
@@ -59,7 +62,7 @@ namespace PcCheck.Checks
         }
 
         private static string InstallDate(string value) =>
-            DateTime.TryParseExact(value, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None, out DateTime date) ? Words.Day(date) : value;
+            DateTime.TryParseExact(value, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date) ? Words.Day(date) : value;
 
         public static void RemoteDesktop(Snapshot s, CheckResult r)
         {
@@ -100,7 +103,7 @@ namespace PcCheck.Checks
                     Why = F($"Через {known[port.LocalPort]} можно зайти на компьютер с другого устройства и выполнять команды"),
                     Advice = T("Если вы это не настраивали, отключите соответствующую службу"),
                     FilePath = owner?.Path,
-                }.With(F($"Порт: {port.LocalPort}"), owner == null ? T("Программа: системная") : F($"Программа: {owner.Path ?? owner.Name}")));
+                }.With(F($"Порт: {port.LocalPort}"), port.ProcessId == Judgement.Kernel ? T("Программа: системная") : owner == null ? T("Программа: неизвестна") : F($"Программа: {owner.Path ?? owner.Name}")));
             }
             r.Summary = T("SSH, Telnet, VNC, Radmin и WinRM не принимают подключений из сети");
         }
@@ -109,32 +112,31 @@ namespace PcCheck.Checks
 
         public static void History(Snapshot s, CheckResult r)
         {
-            foreach (var group in s.Journal.Where(j => j.Kind == JournalKind.RemoteDesktopLogon || j.Kind == JournalKind.NetworkLogon).GroupBy(j => new { j.Address, Desktop = j.Kind == JournalKind.RemoteDesktopLogon || j.Text == "10" }))
+            List<Logon> desktop = Logon.Desktop(s, out List<JournalFact> network);
+            foreach (var same in desktop.GroupBy(l => l.Address)) AddDesktop(same.ToList(), r);
+            foreach (var same in network.GroupBy(j => j.Address))
             {
-                bool outside = Judgement.IsPublic(group.First().Address);
-                bool desktop = group.First().Kind == JournalKind.RemoteDesktopLogon || group.First().Text == "10";
+                string address = same.First().Address;
+                bool outside = Judgement.IsPublic(address);
                 r.Findings.Add(new Finding
                 {
-                    Level = outside ? Level.Danger : desktop ? Level.Warning : Level.Info,
-                    Title = desktop
-                        ? (outside ? T("На компьютер заходили через удалённый рабочий стол из интернета") : T("На компьютер заходили через удалённый рабочий стол из домашней сети"))
-                        : (outside ? T("Вход по сети из интернета") : T("Вход по сети из домашней сети")),
-                    Why = desktop ? T("Во время такого сеанса другой человек видит экран и управляет компьютером") : T("Обычно так открывают общие папки с другого устройства в той же сети"),
+                    Level = outside ? Level.Danger : Level.Info,
+                    Title = outside ? T("Вход по сети из интернета") : T("Вход по сети из домашней сети"),
+                    Why = T("Обычно так открывают общие папки с другого устройства в той же сети"),
                     Advice = outside ? CutOff : T("Проверьте, знакомо ли вам устройство с этим адресом"),
-                }.With(F($"Адрес: {group.First().Address}"),
-                    F($"Пользователь: {string.Join(", ", group.Select(j => j.User).Where(u => u != null).Distinct().Take(4))}"),
-                    F($"Сколько раз за 30 дней: {group.Count()}"),
-                    F($"Последний раз: {Words.Date(group.Max(j => j.When))}")));
+                }.With(Visits(address, same.Select(j => j.User), same.Count(), same.Max(j => j.When))));
             }
 
             List<JournalFact> failed = s.Journal.Where(j => j.Kind == JournalKind.FailedLogon).ToList();
+            bool stranger = failed.Any(j => Judgement.IsPublic(j.Address));
             if (failed.Count >= 20)
                 r.Findings.Add(new Finding
                 {
                     Level = Level.Warning,
-                    Title = T("Кто-то подбирает пароль по сети"),
-                    Why = F($"За 30 дней неудачных попыток входа: {failed.Count}"),
-                    Advice = T("Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль"),
+                    Title = stranger ? T("Кто-то подбирает пароль по сети") : F($"Неудачные попытки войти по сети: {failed.Count}"),
+                    Why = stranger ? F($"За 30 дней неудачных попыток входа: {failed.Count}")
+                        : T("Все они из вашей сети. Чаще всего это своё устройство, которое помнит старый пароль, но подбор пароля выглядит так же"),
+                    Advice = stranger ? T("Выключите удалённый рабочий стол, если он не нужен, и поставьте длинный пароль") : T("Проверьте, знакомо ли вам устройство с этим адресом"),
                 }.With(F($"Адреса: {string.Join(", ", failed.GroupBy(j => j.Address).OrderByDescending(g => g.Count()).Take(5).Select(g => g.First().Address))}"), F($"Последняя попытка: {Words.Date(failed.Max(j => j.When))}")));
 
             foreach (RemoteToolLog log in s.RemoteToolLogs.Where(l => l.LastLines.Count > 0))
@@ -148,6 +150,29 @@ namespace PcCheck.Checks
                 }.With(log.LastLines.Select(l => Judgement.Short(l, 200)).ToArray()));
 
             r.Summary = T("Никто не заходил на компьютер по сети") + ". " + Judgement.Since(s, r, "rdplog", "security");
+        }
+
+        private static void AddDesktop(List<Logon> all, CheckResult r)
+        {
+            string address = all[0].Address, entrance = T("удалённый рабочий стол");
+            bool outside = Judgement.IsPublic(address), entered = all.Any(l => l.Entered);
+            List<Logon> logons = all.Where(l => l.Entered == entered).ToList();
+            r.Findings.Add(new Finding
+            {
+                Level = outside && entered ? Level.Danger : Level.Warning,
+                Title = entered
+                    ? (outside ? T("На компьютер заходили через удалённый рабочий стол из интернета") : T("На компьютер заходили через удалённый рабочий стол из домашней сети"))
+                    : (outside ? F($"К компьютеру подключались из интернета через {entrance}") : F($"К компьютеру подключались из вашей сети через {entrance}")),
+                Why = entered ? T("Во время такого сеанса другой человек видит экран и управляет компьютером")
+                    : T("Через этот вход управляют компьютером или выполняют на нём команды. Даже неудачная попытка выглядит так же"),
+                Advice = outside ? CutOff : T("Проверьте, знакомо ли вам устройство с этим адресом"),
+            }.With(Visits(address, logons.SelectMany(l => l.Users), logons.Count, logons.Max(l => l.When))));
+        }
+
+        private static string[] Visits(string address, IEnumerable<string> users, int count, DateTime last)
+        {
+            string names = string.Join(", ", users.Where(u => !string.IsNullOrEmpty(u)).Distinct().Take(4));
+            return new[] { F($"Адрес: {address}"), F($"Пользователь: {names}"), F($"Сколько раз за 30 дней: {count}"), F($"Последний раз: {Words.Date(last)}") };
         }
 
         public static void InputTools(Snapshot s, CheckResult r)

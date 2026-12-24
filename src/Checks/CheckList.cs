@@ -83,9 +83,9 @@ namespace PcCheck.Checks
             new Check("watch", News, T("Наблюдение"), WatchChecks.Seen, "watch"),
 
             new Check("sessions", Remote, T("Кто подключён сейчас"), RemoteChecks.Sessions, "sessions"),
-            new Check("remote-tools", Remote, T("Программы удалённого доступа"), RemoteChecks.Tools, "processes", "services", "run", "installed"),
+            new Check("remote-tools", Remote, T("Программы удалённого доступа"), RemoteChecks.Tools, "processes", "services", "run", "tasks", "installed"),
             new Check("remote-desktop", Remote, T("Удалённый рабочий стол"), RemoteChecks.RemoteDesktop, "rdp"),
-            new Check("remote-ports", Remote, T("Открытые входы в компьютер"), RemoteChecks.Ports, "network"),
+            new Check("remote-ports", Remote, T("Открытые входы в компьютер"), RemoteChecks.Ports, "network", "processes"),
             new Check("remote-history", Remote, T("Входы по сети за 30 дней"), RemoteChecks.History, "rdplog", "toollogs", "security"),
             new Check("input-tools", Remote, T("Кто может двигать мышь"), RemoteChecks.InputTools, "processes"),
 

@@ -12,9 +12,9 @@ namespace PcCheck.Checks
     {
         private static string Verify => T("Проверьте файл на VirusTotal. Если программа вам незнакома, запустите полную проверку антивируса");
 
-        internal static readonly Regex DoubleExtension =new Regex(@"\.(jpe?g|png|pdf|docx?|xlsx?|txt|mp4|mp3|zip|rar)\s*\.(exe|scr|com|pif|bat|cmd)$", RegexOptions.IgnoreCase);
+        internal static readonly Regex DoubleExtension = new Regex(@"\.(jpe?g|png|pdf|docx?|xlsx?|txt|mp4|mp3|zip|rar)\s*\.(exe|scr|com|pif|bat|cmd)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-        private static readonly Regex Library = new Regex(@"\.(dll|ocx|cpl|sct)$", RegexOptions.IgnoreCase);
+        private static readonly Regex Library = new Regex(@"\.(dll|ocx|cpl|sct)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         public static void Masquerade(Snapshot s, CheckResult r)
         {
@@ -93,13 +93,14 @@ namespace PcCheck.Checks
                 if (level == Level.Ok && payload != null && payload.Unsigned && (zone == Zone.Unusual || (zone == Zone.Profile && Library.IsMatch(payload.Path))))
                 {
                     level = Level.Warning;
+                    string started = Judgement.FileName(Secrets.Hide(payload.Path));
                     reason = zone == Zone.Unusual
-                        ? F($"Она запускает файл {Judgement.FileName(payload.Path)}: он не подписан и лежит в необычном для программ месте")
-                        : F($"Она запускает файл {Judgement.FileName(payload.Path)}: он не подписан и лежит в папке пользователя, куда программа может записаться без разрешения");
+                        ? F($"Она запускает файл {started}: он не подписан и лежит в необычном для программ месте")
+                        : F($"Она запускает файл {started}: он не подписан и лежит в папке пользователя, куда программа может записаться без разрешения");
                 }
                 if (level == Level.Ok) continue;
                 r.Findings.Add(new Finding { Level = level, Title = F($"{p.Name} выполняет подозрительную команду"), Why = reason, Advice = T("Посмотрите, какая программа её запустила. Если она вам незнакома, запустите полную проверку антивируса"), FilePath = payload?.Path ?? p.Path }
-                    .With(Parent(s, p), F($"Команда: {Judgement.Short(p.CommandLine, 300)}"), decoded == null ? null : F($"Расшифровка: {Judgement.Short(decoded, 400)}")));
+                    .With(Parent(s, p), F($"Команда: {Secrets.Short(p.CommandLine, 300)}"), decoded == null ? null : F($"Расшифровка: {Secrets.Short(decoded)}")));
             }
         }
 
@@ -128,11 +129,19 @@ namespace PcCheck.Checks
         public static void Internet(Snapshot s, CheckResult r)
         {
             int total = 0;
+            var unknown = new List<string>();
             foreach (var group in s.Connections.Where(c => !c.Listening && Judgement.IsPublic(c.RemoteAddress)).GroupBy(c => c.ProcessId))
             {
                 total++;
-                ProcessFact p = s.Processes.FirstOrDefault(x => x.Id == group.First().ProcessId);
-                if (p?.File == null || !p.File.Unsigned) continue;
+                int id = group.First().ProcessId;
+                ProcessFact p = s.Processes.FirstOrDefault(x => x.Id == id);
+                // Ядро Windows тоже выходит в сеть, но файла и подписи у него нет.
+                if (id == Judgement.Kernel || p?.File?.Trusted == true) continue;
+                if (p?.File == null || !p.File.Unsigned)
+                {
+                    unknown.Add(p?.Name ?? F($"номер {id}"));
+                    continue;
+                }
                 Zone zone = Judgement.ZoneOf(p.Path);
                 r.Findings.Add(new Finding
                 {
@@ -146,6 +155,8 @@ namespace PcCheck.Checks
                     Identity = new Identity(p.Path) { Files = new[] { p.Path } },
                 }.With(F($"Файл: {p.Path}"), F($"Адреса: {string.Join(", ", group.Select(c => c.RemoteAddress + ":" + c.RemotePort).Distinct().Take(5))}")));
             }
+            // Без списка процессов неизвестны все сразу, и причина уже названа.
+            if (!s.Failed.ContainsKey("processes")) Judgement.NoteUnverified(r, unknown);
             r.Summary = F($"В интернет сейчас выходят программ: {total}, все подписаны издателями");
         }
 
@@ -178,6 +189,7 @@ namespace PcCheck.Checks
         private static void Autostart(List<AutostartFact> entries, CheckResult r, string summary)
         {
             var ordinary = new List<string>();
+            var missing = new List<string>();
             foreach (AutostartFact entry in entries)
             {
                 Level level = Judgement.Command(entry.File?.Path ?? entry.Command, entry.Arguments, out string why, out string decoded);
@@ -194,11 +206,16 @@ namespace PcCheck.Checks
                     else if (file.Signature == Signature.Changed) { level = Level.Warning; why = T("Файл изменили после того, как издатель его подписал. Так бывает у взломанных программ и у вирусов"); }
                     else if (zone == Zone.Profile) { level = Level.Warning; why = T("Программа запускается сама, не подписана и лежит в папке пользователя, куда программа может записаться без разрешения"); }
                     else if (entry.Kind == AutostartKind.ServiceDll) { level = Level.Warning; why = T("Библиотека системной службы не подписана издателем"); }
-                    else ordinary.Add(StoredText.Shown(entry.Name) + ": " + file.Path);
+                    else ordinary.Add(StoredText.Shown(entry.Name) + ": " + Secrets.Hide(file.Path));
                 }
-                if (level == Level.Ok) continue;
+                if (level == Level.Ok)
+                {
+                    FileFacts absent = new[] { entry.File, entry.Payload }.FirstOrDefault(f => f != null && !f.Exists && !f.Unreadable && !f.Remote);
+                    if (absent != null) missing.Add(StoredText.Shown(entry.Name) + ": " + Secrets.Hide(absent.Path));
+                    continue;
+                }
                 r.Findings.Add(new Finding { Level = level, Title = F($"{StoredText.Shown(entry.Name)}: подозрительный автозапуск"), Why = why, Advice = Verify, FilePath = file?.Path, Identity = plain && !file.Remote ? OfEntry(entry) : null }
-                    .With(F($"Команда: {Judgement.Short(entry.Command, 300)}"), decoded == null ? null : F($"Расшифровка: {Judgement.Short(decoded, 400)}"), F($"Где записан: {StoredText.Shown(entry.Location)}"), Judgement.SignatureText(file), entry.Hidden ? T("Задание помечено как скрытое") : null));
+                    .With(F($"Команда: {Secrets.Short(entry.Command, 300)}"), decoded == null ? null : F($"Расшифровка: {Secrets.Short(decoded)}"), F($"Где записан: {StoredText.Shown(entry.Location)}"), Judgement.SignatureText(file), entry.Hidden ? T("Задание помечено как скрытое") : null));
             }
 
             if (ordinary.Count > 0)
@@ -209,6 +226,15 @@ namespace PcCheck.Checks
                     Why = T("Лежат в обычных папках для программ. Просмотрите список: всё ли вам знакомо"),
                     Advice = T("Незнакомый файл проверьте на VirusTotal"),
                 }.With(ordinary.Distinct().OrderBy(x => x).Take(25).ToArray()));
+            missing = missing.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x).ToList();
+            if (missing.Count > 0)
+                r.Findings.Add(new Finding
+                {
+                    Level = Level.Info,
+                    Title = F($"Запускаются сами, но файл на диске не найден: {missing.Count}"),
+                    Why = T("Обычно это остатки удалённых программ. Но так выглядит и файл на сетевом диске, который отсюда не виден: такой файл не проверен"),
+                    Advice = T("Если программу вы удалили, всё в порядке. Незнакомую запись покажите специалисту"),
+                }.With(missing.Take(25).ToArray()).With(missing.Count > 25 ? F($"И ещё {missing.Count - 25}") : null));
             Judgement.NoteUnverified(r, entries.SelectMany(e => new[] { e.File, e.Payload }));
             r.Summary = summary;
         }
@@ -241,7 +267,7 @@ namespace PcCheck.Checks
                         break;
                     case "debugger":
                         bool entrance = Catalog.EntranceProgram.IsMatch(h.Target), guard = Catalog.SecurityProgram.IsMatch(h.Target);
-                        bool stub = Regex.IsMatch(actual, @"^(taskkill|systray|rundll32|svchost|dllhost)\.exe$", RegexOptions.IgnoreCase);
+                        bool stub = Regex.IsMatch(actual, @"^(taskkill|systray|rundll32|svchost|dllhost)\.exe$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
                         level = entrance || guard ? Level.Danger : h.File != null && h.File.Trusted ? Level.Info : Level.Warning;
                         title = guard || (stub && !entrance) ? F($"Запуск {h.Target} заблокирован") : F($"Вместо {h.Target} запускается другая программа");
                         why = entrance ? T("Так открывают командную строку прямо с экрана входа, без пароля")
@@ -263,7 +289,7 @@ namespace PcCheck.Checks
                 }
                 if (level != Level.Ok)
                     r.Findings.Add(new Finding { Level = level, Title = title, Why = why, Identity = h.File == null || !h.File.Exists || h.File.Remote ? null : new Identity(h.Location + "|" + h.Target, h.Value, h.Arguments) { Files = new[] { h.File.Path } }, Advice = level == Level.Info ? T("Если вы ставили такую программу, всё в порядке") : T("Запустите автономную проверку Защитника Windows и покажите отчёт специалисту"), FilePath = h.File?.Path }
-                        .With(h.Value == null ? null : F($"Значение: {Judgement.Short(h.Value, 300)}"), F($"Где: {StoredText.Shown(h.Location)}")));
+                        .With(h.Value == null ? null : F($"Значение: {Secrets.Short(h.Value, 300)}"), F($"Где: {StoredText.Shown(h.Location)}")));
             }
             Judgement.NoteUnverified(r, s.Hijacks.Select(h => h.File));
             r.Summary = T("Вход в Windows и системные кнопки не подменены");
@@ -278,7 +304,7 @@ namespace PcCheck.Checks
                     Title = F($"Скрытый запуск по событию: {c.Name}"),
                     Why = T("Команда спрятана в служебной базе Windows, её не видно в автозагрузке. На домашних компьютерах так делают почти только вирусы"),
                     Advice = T("Покажите команду специалисту или запустите полную проверку антивируса"),
-                }.With(F($"Команда: {Judgement.Short(c.Command)}")));
+                }.With(F($"Команда: {Secrets.Short(c.Command)}")));
             r.Summary = T("Скрытых запусков по событиям нет");
         }
 
@@ -296,7 +322,7 @@ namespace PcCheck.Checks
                     Title = T("В окно «Выполнить» вставляли опасную команду"),
                     Why = F($"{why}. Частая уловка: поддельная проверка «я не робот» просит нажать Win+R и вставить текст"),
                     Advice = T("Если вы это делали, считайте пароли в браузере украденными: смените их с другого устройства и выйдите из всех сеансов"),
-                }.With(F($"Команда: {Judgement.Short(command)}"), decoded == null ? null : F($"Расшифровка: {Judgement.Short(decoded, 400)}")));
+                }.With(F($"Команда: {Secrets.Short(command)}"), decoded == null ? null : F($"Расшифровка: {Secrets.Short(decoded)}")));
             }
             if (s.Settings.Closed.Count > 0) r.Note(Collect.ClosedPlaces.Text(s.Settings.Closed));
             r.Summary = s.Settings.RunDialogHistory.Count == 0 ? T("История окна «Выполнить» пуста") : F($"Команд в истории: {s.Settings.RunDialogHistory.Count}, опасных нет");

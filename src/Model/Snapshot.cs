@@ -27,6 +27,9 @@ namespace PcCheck.Model
         /// <summary>Внутри есть слова, по которым узнают майнеры. Пусто: внутрь не смотрели, это делается только для работающих программ без подписи.</summary>
         public bool? MinerInside { get; set; }
 
+        /// <summary>Файл слишком большой: внутри просмотрено только начало, и слов майнера там нет.</summary>
+        public bool SearchedPartly { get; set; }
+
         /// <summary>Файл есть, но Windows не дала его открыть.</summary>
         public bool Unreadable { get; set; }
 
@@ -227,6 +230,10 @@ namespace PcCheck.Model
         public DateTime When { get; set; }
         public string User { get; set; }
         public string Address { get; set; }
+
+        /// <summary>Windows записала подключение, но не говорит, вошёл ли человек.</summary>
+        public bool Unconfirmed { get; set; }
+
         public string Text { get; set; }
         public FileFacts File { get; set; }
         public string Command { get; set; }

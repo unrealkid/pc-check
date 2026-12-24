@@ -90,19 +90,22 @@ namespace PcCheck.Checks
             return new PastEvent
             {
                 When = j.When, Level = level, Title = F($"Установлена служба или драйвер: {j.Text}"),
-                Detail = level == Level.Info ? j.File?.Path : (why == null ? "" : why + "\n") + Judgement.Short(Secrets.Hide(j.Command), 200),
+                Detail = level != Level.Info ? (why == null ? "" : why + "\n") + Secrets.Short(j.Command, 200) : j.File == null ? null : Secrets.Hide(j.File.Path),
             };
         }
 
         private static IEnumerable<PastEvent> Logons(Snapshot s)
         {
-            // Один вход Windows записывает в два журнала с разницей в секунды.
-            foreach (var same in s.Journal.Where(j => j.Kind == JournalKind.RemoteDesktopLogon).GroupBy(j => j.When.Ticks / TimeSpan.FromMinutes(1).Ticks + "|" + j.Address))
-            {
-                JournalFact j = same.OrderBy(x => x.When).First();
-                yield return new PastEvent { When = j.When, Level = Level.Warning, Title = F($"Вход через удалённый рабочий стол: {j.User}"), Detail = F($"Адрес: {j.Address}") };
-            }
-            foreach (var same in s.Journal.Where(j => j.Kind == JournalKind.NetworkLogon).GroupBy(j => j.When.Date + "|" + j.User + "|" + j.Address))
+            string entrance = T("удалённый рабочий стол");
+            List<Logon> desktop = Logon.Desktop(s, out List<JournalFact> network);
+            foreach (Logon l in desktop)
+                yield return new PastEvent
+                {
+                    When = l.When, Level = Level.Warning, Detail = F($"Адрес: {l.Address}"),
+                    Title = l.Entered ? F($"Вход через удалённый рабочий стол: {l.User}")
+                        : Judgement.IsPublic(l.Address) ? F($"К компьютеру подключались из интернета через {entrance}") : F($"К компьютеру подключались из вашей сети через {entrance}"),
+                };
+            foreach (var same in network.GroupBy(j => j.When.Date + "|" + j.User + "|" + j.Address))
             {
                 JournalFact first = same.OrderBy(x => x.When).First();
                 yield return new PastEvent
@@ -125,7 +128,7 @@ namespace PcCheck.Checks
 
         private static IEnumerable<PastEvent> Threats(Snapshot s) => s.Defender.Threats.Where(t => t.When != null).Select(t => new PastEvent
         {
-            When = t.When.Value, Level = t.Active == false ? Level.Warning : Level.Danger, Title = F($"Защитник Windows нашёл угрозу: {t.Name}"), Detail = string.Join("\n", t.Resources.Take(5)),
+            When = t.When.Value, Level = t.Active == false ? Level.Warning : Level.Danger, Title = F($"Защитник Windows нашёл угрозу: {t.Name}"), Detail = string.Join("\n", t.Resources.Take(5).Select(Secrets.Hide)),
         });
 
         private static IEnumerable<PastEvent> Devices(Snapshot s) => s.DeviceUse.Select(d => new PastEvent
